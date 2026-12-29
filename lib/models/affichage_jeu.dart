@@ -2,12 +2,14 @@
 /// affichage_jeu.dart — Réglages d'affichage propres à chaque mode de jeu.
 ///
 /// Contenu principal :
-///  - AffichageJeu.faceAFace() / definirFaceAFace() : équipes en miroir.
+///  - AffichageJeu.disposition() / definirDisposition() : écran normal, face à
+///    face (équipes en miroir) ou même sens.
 ///  - AffichageJeu.barres() / definirBarres() : points en barres ou en cercles.
 ///  - AffichageJeu.atout() / definirAtout() : suivi du joueur qui fait atout.
 ///  - AffichageJeu.suiviBlind / blindParDefaut() : suivi de la blind (Pomme).
 ///  - AffichageJeu.nomsEquipes / nomsJoueurs : affichés, cachés ou auto.
 ///  - AffichageJeu.objectifBase() : objectif quand il est laissé vide.
+///  - AffichageJeu.atoutObligatoire : choisir l'atout avant de valider.
 ///  - AffichageJeu.saisieObjectif : objectif demandé au lancement.
 ///  - AffichageJeu.cartesAllemandes : symboles des couleurs d'atout.
 ///  - AffichageJeu.tailleCartes : cartes du comptage avancé.
@@ -26,14 +28,23 @@ enum AffichageNom { actif, desactive, auto }
 /// ecran : les cartes remplissent la place libre.
 enum TailleCartes { ecran, petite, moyenne, grande }
 
+/// Écran de jeu Jass / Mise. faceAFace et memeSens : une moitié par équipe,
+/// celle du haut étant retournée en face à face. Noms enregistrés.
+enum Disposition { normal, faceAFace, memeSens }
+
 abstract final class AffichageJeu {
   static Box get _box => Hive.box('settings_box');
 
-  static bool faceAFace(String mode) =>
-      _box.get('faceAFace_$mode', defaultValue: false) == true;
+  static Disposition disposition(String mode) => Disposition.values.firstWhere(
+    (d) => d.name == _box.get('disposition_$mode'),
+    // Ancien réglage : seulement face à face, oui ou non
+    orElse: () => _box.get('faceAFace_$mode') == true
+        ? Disposition.faceAFace
+        : Disposition.normal,
+  );
 
-  static Future<void> definirFaceAFace(String mode, bool valeur) =>
-      _box.put('faceAFace_$mode', valeur);
+  static Future<void> definirDisposition(String mode, Disposition valeur) =>
+      _box.put('disposition_$mode', valeur.name);
 
   static bool barres(String mode) =>
       _box.get('barres_$mode', defaultValue: false) == true;
@@ -46,6 +57,12 @@ abstract final class AffichageJeu {
 
   static Future<void> definirAtout(String mode, bool valeur) =>
       _box.put('atout_$mode', valeur);
+
+  /// Jass et Mise : les points ne se valident pas sans la couleur d'atout.
+  static bool get atoutObligatoire =>
+      _box.get('atoutObligatoire', defaultValue: false) == true;
+  static Future<void> definirAtoutObligatoire(bool valeur) =>
+      _box.put('atoutObligatoire', valeur);
 
   static AffichageNom _nom(
     String cle, {

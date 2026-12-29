@@ -1,5 +1,6 @@
 /// ============================================================================
-/// face_a_face.dart — Éléments du mode « face à face » (Jass / Mise).
+/// face_a_face.dart — Une moitié d'écran par équipe (Jass / Mise) : modes
+/// « face à face » et « même sens ».
 ///
 /// Contenu principal :
 ///  - margeSymetrique() : même marge en haut et en bas (encoche, barre système).
@@ -143,16 +144,14 @@ class MoitieEquipe extends StatelessWidget {
 class BandeCentrale extends StatelessWidget {
   final Widget menu;
   final Widget couleurs;
-  final bool actif;
-  final VoidCallback onValider;
+  final Widget valider;
   final VoidCallback onHistorique;
 
   const BandeCentrale({
     super.key,
     required this.menu,
     required this.couleurs,
-    required this.actif,
-    required this.onValider,
+    required this.valider,
     required this.onHistorique,
   });
 
@@ -177,13 +176,11 @@ class BandeCentrale extends StatelessWidget {
     children: [
       menu,
       const SizedBox(width: AppSpacing.sm),
-      Expanded(child: _buildValider()),
+      Expanded(child: valider),
       const SizedBox(width: AppSpacing.sm),
       _buildHistorique(context),
     ],
   );
-
-  Widget _buildValider() => BoutonValider(actif: actif, onPressed: onValider);
 
   Widget _buildHistorique(BuildContext context) => IconButton(
     onPressed: onHistorique,

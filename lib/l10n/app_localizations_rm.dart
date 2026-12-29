@@ -21,15 +21,6 @@ class AppLocalizationsRm extends AppLocalizations {
   String get acceuil => 'Pagina principala';
 
   @override
-  String get jasssetup => 'Configuraziun dal jass';
-
-  @override
-  String get misesetup => 'Configuraziun da la Mise';
-
-  @override
-  String get pommesetup => 'Configuraziun da la Pomme';
-
-  @override
   String get nompartie => 'Num da la partida';
 
   @override
@@ -64,9 +55,6 @@ class AppLocalizationsRm extends AppLocalizations {
 
   @override
   String get joueurs => 'Giugaders';
-
-  @override
-  String get statistique => 'Statistica';
 
   @override
   String get pts => 'pts';
@@ -117,12 +105,6 @@ class AppLocalizationsRm extends AppLocalizations {
   String get supprimer => 'Stizzar';
 
   @override
-  String get etesvoussurdevouloirsupprimer => 'Vuls ti propi stizzar';
-
-  @override
-  String get delalistedesjoueurcetteactionestirreversible => 'da la glista dals giugaders? Questa acziun na po betg vegnir revocada.';
-
-  @override
   String get supprimerlejoueur => 'Stizzar il giugader';
 
   @override
@@ -130,9 +112,6 @@ class AppLocalizationsRm extends AppLocalizations {
 
   @override
   String get modifierunjoueur => 'Modifitgar in giugader';
-
-  @override
-  String get joueursequipe => 'Giugaders equipa';
 
   @override
   String get commencer => 'Cumenzar';
@@ -153,15 +132,6 @@ class AppLocalizationsRm extends AppLocalizations {
   String get lenomdelasauvegardeexistedeja => 'il num da la memorisaziun exista gia';
 
   @override
-  String get unesauvegardenommee => 'Ina memorisaziun cun il num';
-
-  @override
-  String get existedeja => 'exista gia.';
-
-  @override
-  String get quesouhaitezvousfaire => 'Tge vuls ti far?';
-
-  @override
   String get remplacer => 'Remplazzar';
 
   @override
@@ -169,12 +139,6 @@ class AppLocalizationsRm extends AppLocalizations {
 
   @override
   String get partie => 'Partida';
-
-  @override
-  String get sauvegardee => 'memorisada!';
-
-  @override
-  String get erreurdesauvegarde => 'Errur da memorisaziun:';
 
   @override
   String get chargerunepartie => 'Chargiar ina partida';
@@ -207,18 +171,6 @@ class AppLocalizationsRm extends AppLocalizations {
   String get egalite => 'Pareglia! ';
 
   @override
-  String get afiniavec => ' ha terminà cun ';
-
-  @override
-  String get et => 'e';
-
-  @override
-  String get lequipe => 'L\'equipa';
-
-  @override
-  String get aremportelapartie => 'ha gudagnà la partida!';
-
-  @override
   String get reveniralacceuil => 'Turnar a la pagina principala';
 
   @override
@@ -226,15 +178,6 @@ class AppLocalizationsRm extends AppLocalizations {
 
   @override
   String get voirleresumer => 'Mussar la resumaziun';
-
-  @override
-  String get revenirautourn => 'Turnar a la runda nr. ';
-
-  @override
-  String get touteslesactionsettoursenregistresapresletourn => 'Tut las acziuns e rundas registradas suenter la runda nr. ';
-
-  @override
-  String get serontannulesdefinitivement => 'vegnan annulladas definitivamain';
 
   @override
   String get revenir => 'Turnar';
@@ -273,9 +216,6 @@ class AppLocalizationsRm extends AppLocalizations {
   String get quitterlapartieetsauvegarder => 'Bandunar la partida e memorisar';
 
   @override
-  String get obj => 'Fin.';
-
-  @override
   String get invalide => 'Nunvalid';
 
   @override
@@ -295,9 +235,6 @@ class AppLocalizationsRm extends AppLocalizations {
 
   @override
   String get sauvegarderlaconfiguration => 'Memorisar la configuraziun';
-
-  @override
-  String get choisissezunnompourvotreconfiguration => 'Tscherna in num per la configuraziun';
 
   @override
   String get chargeruneconfiguration => 'Chargiar ina configuraziun';
@@ -346,9 +283,6 @@ class AppLocalizationsRm extends AppLocalizations {
 
   @override
   String get point => 'Punct';
-
-  @override
-  String get moyennedepoint => 'Media dals puncts';
 
   @override
   String get partiedemise => 'Partida da Mise';
@@ -984,12 +918,6 @@ class AppLocalizationsRm extends AppLocalizations {
   String get voirseulement => 'Mussar mo';
 
   @override
-  String get modefaceaface => 'Modus fatscha a fatscha';
-
-  @override
-  String get modefaceafaceaide => 'Ina equipa sura e l\'autra sut, sco en il spievel. Metta il telefon amez la maisa.';
-
-  @override
   String get affichagedespoints => 'Visualisaziun dals puncts';
 
   @override
@@ -997,15 +925,6 @@ class AppLocalizationsRm extends AppLocalizations {
 
   @override
   String get affichagebarres => 'Travs';
-
-  @override
-  String get pointsavecbarres => 'Puncts cun travs';
-
-  @override
-  String get ajouterlespoints => 'Agiuntar ils puncts';
-
-  @override
-  String get retourner => 'Volver';
 
   @override
   String get communjassmise => 'Cuminaivel per Jass e Mise';
@@ -1095,6 +1014,9 @@ class AppLocalizationsRm extends AppLocalizations {
 
   @override
   String get affichage => 'Visualisaziun';
+
+  @override
+  String get regles => 'Reglas';
 
   @override
   String get joueuratout => 'Giugader che fa trumf';
@@ -1278,4 +1200,41 @@ class AppLocalizationsRm extends AppLocalizations {
 
   @override
   String get taillegrande => 'Gronda';
+
+  @override
+  String get dispositionecran => 'Modus da visualisaziun';
+
+  @override
+  String get dispositionecranaide => 'Fatscha a fatscha: ina mesadad dal visur per equipa, en spievel. Medema direcziun: il medem, ma legibel dad ina vart.';
+
+  @override
+  String get dispositionnormale => 'Normal';
+
+  @override
+  String get dispositionfaceaface => 'Fatscha a fatscha';
+
+  @override
+  String get dispositionmemesens => 'Medema direcziun';
+
+  @override
+  String get atoutobligatoire => 'Atout obligatoric';
+
+  @override
+  String get atoutobligatoireaide => 'I sto vegnir tschernì la colur d\'atout avant che confermar ils puncts d\'ina runda.';
+
+  @override
+  String cartesnoncomptees(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n cartas betg distribuidas, betg dumbradas',
+      one: '1 carta betg distribuida, betg dumbrada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String restepour(int points, String nom) {
+    return 'Il rest va a $nom: $points pcts';
+  }
 }

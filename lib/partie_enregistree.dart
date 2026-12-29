@@ -3,7 +3,7 @@
 ///
 /// Contenu principal :
 ///  - toMap() / fromMap() : enregistrement (anciens formats acceptés).
-///  - contientJoueur(), scoreEquipe(), points*Equipe(), nbTours.
+///  - scoreEquipe(), points*Equipe(), nbTours.
 ///  - equipeGagnante, ratio*, joueursPommeClasses.
 ///  - statPour() / statPourEquipe() / statPourJoueurPomme() : statistiques.
 /// ============================================================================
@@ -219,12 +219,6 @@ class PartieEnregistree {
   }
 
   // ================= DÉCOMPOSITION =================
-
-  bool contientJoueur(String joueurId) {
-    if (mode == 'pomme') return joueursPomme.any((j) => j.id == joueurId);
-    return joueursEquipe1.contains(joueurId) ||
-        joueursEquipe2.contains(joueurId);
-  }
 
   double _somme(int equipe, {bool? annonce}) {
     return historique

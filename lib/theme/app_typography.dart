@@ -3,7 +3,7 @@
 ///
 /// Contenu principal :
 ///  - AppTypography.police : police commune à toute l'application.
-///  - AppTypography.<role> : styles par rôle (taille, graisse, interligne).
+///  - `AppTypography.<role>` : styles par rôle (taille, graisse, interligne).
 ///  - AppTypography.textTheme : TextTheme Material construit depuis ces rôles.
 ///
 /// Règle : aucune `fontSize` en dur ailleurs. Une couleur s'ajoute avec

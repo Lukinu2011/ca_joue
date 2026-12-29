@@ -4,7 +4,6 @@
 /// Contenu principal :
 ///  - _buildCartes() / _buildCarte() : une ligne par couleur ; à la taille de
 ///    l'écran ou à la hauteur choisie (_hauteurCarte).
-///  - _buildFigure() / _buildDessin() : carte avec ou sans image.
 ///  - _buildParticipants() / _buildParticipant() : points, « Reste » et
 ///    dernier pli de chaque équipe ou joueur.
 ///  - _texteEtat : ce qu'il reste à faire.
@@ -25,6 +24,7 @@ import '../../theme/app_dimensions.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/app_typography.dart';
 import '../../widgets/barre_app.dart';
+import '../../widgets/carte_a_jouer.dart';
 import '../../widgets/couleurs_cartes.dart';
 
 class Page_Comptage extends StatefulWidget {
@@ -69,17 +69,34 @@ class _Page_ComptageState extends State<Page_Comptage> {
     TailleCartes.grande => AppSizes.carteComptageGrande,
   };
 
-  String _lettre(ValeurCarte valeur) => lettreCarte(
-    valeur,
-    AffichageJeu.cartesAllemandes
-        ? lettresAlemaniques
-        : context.l10n.lettrescartes,
-  );
+  /// Une seule équipe a des cartes : ce que l'autre recevra.
+  String? get _resteEquipe {
+    if (widget.pomme) return null;
+    final [a, b] = widget.participants;
+    for (final (p, autre) in [(a, b), (b, a)]) {
+      if (!_comptage.resteA(p.cle, autre.cle)) continue;
+      return context.l10n.restepour(
+        _comptage.pointsEquipe(p.cle, autre.cle, _atout),
+        _nom(p),
+      );
+    }
+    return null;
+  }
+
+  // Sans « [Invité] » : les cadres sont étroits
+  String _nom(Participant p) => p.nom.replaceAll(RegExp(r'\s*\[.*?\]'), '');
 
   String get _texteEtat {
     final l = context.l10n;
     if (_atout == null) return l.choisiratout;
-    if (_comptage.restantes > 0) return l.cartesrestantes(_comptage.restantes);
+    if (!_comptage.validable(_atout)) {
+      return l.cartesrestantes(_comptage.restantes);
+    }
+    final reste = _resteEquipe;
+    if (reste != null) return reste;
+    if (_comptage.restantes > 0) {
+      return l.cartesnoncomptees(_comptage.restantes);
+    }
     if (_comptage.dernierPli == null) return l.quidernierpli;
     return l.comptagetermine;
   }
@@ -91,50 +108,22 @@ class _Page_ComptageState extends State<Page_Comptage> {
   }
 
   // ================= ÉLÉMENTS VISUELS =================
-  Widget _buildLettre(String lettre) => Text(
-    lettre,
-    style: AppTypography.bodyStrong.copyWith(color: AppColors.carteNoire),
-  );
-
+  /// Points de la carte ; un peu plus petits quand la carte est basse.
   Widget _buildPoints(int points) => Text(
     '$points',
-    style: AppTypography.micro.copyWith(color: AppColors.statNeutre),
-  );
-
-  /// Carte sans image : lettre et symbole, à la taille de la carte.
-  Widget _buildDessin(Carte carte, String lettre) => Padding(
-    padding: const EdgeInsets.all(AppSpacing.xxs),
-    child: FittedBox(
-      child: SizedBox(
-        width: AppIconSize.md, // même agrandissement pour toutes les lettres
-        child: Column(
-          children: [
-            _buildLettre(lettre),
-            SymboleCouleur(carte.couleur, taille: AppIconSize.sm),
-          ],
-        ),
-      ),
-    ),
-  );
-
-  /// Figure : le haut de la carte.
-  Widget _buildFigure(String image, Color? teinte) => Image.asset(
-    image,
-    width: double.infinity,
-    fit: BoxFit.cover,
-    alignment: Alignment.topCenter,
-    filterQuality: FilterQuality.medium,
-    // Même teinte que le fond des autres cartes distribuées
-    color: teinte?.withValues(alpha: 0.35),
-    colorBlendMode: BlendMode.srcATop,
+    textScaler: TextScaler.noScaling,
+    style:
+        (AffichageJeu.tailleCartes == TailleCartes.petite
+                ? AppTypography.bodyStrong
+                : AppTypography.score)
+            .copyWith(color: AppColors.carteNoire, height: 1.1),
   );
 
   Widget _buildCarte(Carte carte) {
     final proprietaire = _comptage.proprietaire(carte);
     final teinte = proprietaire == null ? null : _teinte(proprietaire);
     final points = carte.valeur.points(atout: carte.couleur == _atout);
-    final lettre = _lettre(carte.valeur);
-    final image = imageCarte(carte, allemandes: AffichageJeu.cartesAllemandes);
+    final lettre = FaceCarte.lettre(context, carte);
     return Semantics(
       button: true,
       selected: proprietaire != null,
@@ -157,14 +146,10 @@ class _Page_ComptageState extends State<Page_Comptage> {
           onTap: () => setState(() => _comptage.basculer(carte, _choisi)),
           child: Column(
             children: [
-              Expanded(
-                child: image == null
-                    ? _buildDessin(carte, lettre)
-                    : _buildFigure(image, teinte),
-              ),
+              Expanded(child: FaceCarte(carte)),
               // Même hauteur et même taille sur toutes les cartes
               _buildPoints(points),
-              const SizedBox(height: AppSpacing.xs),
+              const SizedBox(height: AppSpacing.xxs),
             ],
           ),
         ),
@@ -261,7 +246,7 @@ class _Page_ComptageState extends State<Page_Comptage> {
           ? AppTypography.caption
           : AppTypography.captionStrong.copyWith(color: couleur),
     );
-    if (widget.pomme && _comptage.complet(_atout)) {
+    if (widget.pomme && _comptage.validable(_atout)) {
       final cles = widget.participants.map((p) => p.cle);
       if (_comptage.meilleurs(cles, _atout).contains(cle)) {
         return texte('+1 ${l.point}', AppColors.succes);
@@ -303,8 +288,7 @@ class _Page_ComptageState extends State<Page_Comptage> {
                   const SizedBox(width: AppSpacing.xs),
                   Expanded(
                     child: Text(
-                      // Sans « [Invité] » : les cadres sont étroits
-                      p.nom.replaceAll(RegExp(r'\s*\[.*?\]'), ''),
+                      _nom(p),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTypography.bodyStrong,
@@ -378,7 +362,7 @@ class _Page_ComptageState extends State<Page_Comptage> {
     width: double.infinity,
     child: ElevatedButton.icon(
       style: context.boutons.validerPoints,
-      onPressed: _comptage.complet(_atout)
+      onPressed: _comptage.validable(_atout)
           ? () => Navigator.of(context).pop(true)
           : null,
       icon: const Icon(Icons.check, size: AppIconSize.md),

@@ -14,12 +14,21 @@ Flutter app (Dart package `ca_joue`, Android id `com.example.jassapp`) for keepi
 flutter pub get
 flutter run                       # add -d <device>, e.g. -d chrome, -d linux
 flutter analyze
-flutter test                      # test/adaptation_ecran_test.dart: pages at 5 screen sizes; widget_test.dart is empty and fails to load
+flutter test                      # test/adaptation_ecran_test.dart: pages at 5 screen sizes
 flutter test test/foo_test.dart --plain-name "test name"   # single test
 flutter gen-l10n                  # after editing lib/l10n/*.arb
 flutter build apk
 dart run flutter_launcher_icons   # regenerate icons from assets/icon/app_icon.png
 ```
+
+## After every task: push to Git
+
+Once a task that changed files is finished and its checks pass, publish it without being asked:
+
+1. `git status` and `git diff --stat`: review what will be sent. **The repository is public** (`Lukinu2011/ca_joue`): never commit keystores, tokens, `.env` files, personal data or temporary files.
+2. `git add -A`, then commit with a short message in French saying what changed.
+3. `git pull --rebase`, then `git push` (branch `main`). Never force-push.
+4. Tell the user the commit was pushed. If tests fail, the push is refused or a rebase conflicts, don't push: explain the problem instead.
 
 ## Architecture
 

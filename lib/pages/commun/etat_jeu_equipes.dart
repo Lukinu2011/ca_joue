@@ -16,14 +16,15 @@
 ///  Affichage  : _buildBarre(), _buildEquipes(), _buildPlaceEquipes(),
 ///               _buildScores(), _buildSaisie(),
 ///               _buildAnnonces(), _buildHistorique(), _buildDisposition().
-///  Face à face : _buildMoitie(), _buildCote(), _buildBande(), _buildFaceAFace(),
+///  Deux moitiés : _buildMoitie(), _buildCote(), _buildBande(),
+///               _buildFaceAFace(), _buildMemeSens(),
 ///               _buildPanneauAnnonces(), _choisirDansPanneau(),
 ///               _validerConflit(),
-///               _basculerFaceAFace(), _basculerBarres().
+///               _changerDisposition(), _changerBarres().
 ///  Fin        : _dialogueFin(), _buildContenuFin(), _buildActionsFin().
 ///
 /// Pour réorganiser l'écran : changer l'ordre dans _buildDisposition()
-/// (normal) ou _buildFaceAFace() (face à face).
+/// (normal), _buildFaceAFace() ou _buildMemeSens().
 /// ============================================================================
 library;
 
@@ -110,7 +111,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
   bool _invalide2 = false;
   bool _chargementAuto = false;
   bool _finManuelle = false; // partie terminée depuis le menu
-  /// Face à face : panneaux d'annonces ouverts (équipe -> annonce en attente
+  /// Deux moitiés : panneaux d'annonces ouverts (équipe -> annonce en attente
   /// de confirmation, ou null). Les deux peuvent être ouverts en même temps.
   final Map<int, String?> _panneaux = {};
 
@@ -179,13 +180,25 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
       .where(_comparable)
       .fold(0.0, (m, e) => _pointsDe(e, equipe) > m ? _pointsDe(e, equipe) : m);
 
-  bool get _saisieValide =>
+  bool get _pointsValides =>
       !_invalide1 &&
       !_invalide2 &&
       _saisie1.text.trim().isNotEmpty &&
       _saisie2.text.trim().isNotEmpty;
 
-  bool get _faceAFace => AffichageJeu.faceAFace(mode);
+  bool get _atoutManquant =>
+      AffichageJeu.atoutObligatoire && _couleurAtout == null;
+
+  bool get _saisieValide => _pointsValides && !_atoutManquant;
+
+  /// Pourquoi des points corrects ne peuvent pas être validés.
+  String? get _raisonBlocage =>
+      _pointsValides && _atoutManquant ? context.l10n.choisiratout : null;
+
+  Disposition get _disposition => AffichageJeu.disposition(mode);
+
+  /// Une moitié d'écran par équipe (face à face ou même sens).
+  bool get _deuxMoities => _disposition != Disposition.normal;
   bool get _barres => AffichageJeu.barres(mode);
 
   // ================= ATOUT =================
@@ -280,8 +293,8 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
     if (reprendre != true || !mounted) return;
     setState(() {
       _viderSaisie();
-      _saisie1.text = '${_comptage.points('1', _couleurAtout)}';
-      _saisie2.text = '${_comptage.points('2', _couleurAtout)}';
+      _saisie1.text = '${_comptage.pointsEquipe('1', '2', _couleurAtout)}';
+      _saisie2.text = '${_comptage.pointsEquipe('2', '1', _couleurAtout)}';
     });
   }
 
@@ -312,13 +325,13 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
 
   // ================= AFFICHAGE =================
   // Corps en bloc : setState refuse une fonction qui retourne un Future.
-  void _basculerFaceAFace() => setState(() {
+  void _changerDisposition(Disposition valeur) => setState(() {
     _panneaux.clear();
-    AffichageJeu.definirFaceAFace(mode, !_faceAFace);
+    AffichageJeu.definirDisposition(mode, valeur);
   });
 
-  void _basculerBarres() => setState(() {
-    AffichageJeu.definirBarres(mode, !_barres);
+  void _changerBarres(bool valeur) => setState(() {
+    AffichageJeu.definirBarres(mode, valeur);
   });
 
   // ================= RÈGLES =================
@@ -644,9 +657,9 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
       if (e.type == TypeGain.annonce && e.description != null) e.description!,
   };
 
-  /// Face à face : panneau dans la moitié de l'équipe. Sinon : dialogue.
+  /// Deux moitiés : panneau dans celle de l'équipe. Sinon : dialogue.
   void _ouvrirAnnonces(int equipe) {
-    if (_faceAFace) {
+    if (_deuxMoities) {
       setState(() => _panneaux[equipe] = null);
       return;
     }
@@ -850,10 +863,10 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
     onTerminer: _confirmerTerminer,
     onQuitterEtSauver: _quitterEtSauver,
     onQuitter: _quitterSansSauver,
-    faceAFace: _faceAFace,
-    onFaceAFace: _basculerFaceAFace,
+    disposition: _disposition,
+    onDisposition: _changerDisposition,
     barres: _barres,
-    onBarres: _basculerBarres,
+    onBarres: _changerBarres,
     atout: AffichageJeu.atout(mode),
     onAtout: _basculerAtout,
     onTable: _joueurs1.isEmpty && _joueurs2.isEmpty ? null : _ouvrirTable,
@@ -898,7 +911,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
     objectif1: _objectif1,
     objectif2: _objectif2,
     separes: objectifsSepares,
-    onChangerVue: _basculerBarres,
+    onChangerVue: () => _changerBarres(!_barres),
   );
 
   Widget _buildScores() => !_barres
@@ -934,8 +947,11 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
     ],
   );
 
-  Widget _buildBoutonValider() =>
-      BoutonValider(actif: _saisieValide, onPressed: ajouterPli);
+  Widget _buildBoutonValider() => BoutonValider(
+    actif: _saisieValide,
+    raison: _raisonBlocage,
+    onPressed: ajouterPli,
+  );
 
   Widget _buildCouleurs() => ChoixCouleur(
     choisie: _couleurAtout,
@@ -996,7 +1012,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
     );
   }
 
-  // ================= MODE FACE À FACE =================
+  // ================= UNE MOITIÉ PAR ÉQUIPE =================
   Widget _buildMoitie(int equipe) {
     final un = equipe == 1;
     return MoitieEquipe(
@@ -1054,8 +1070,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
   Widget _buildBande() => BandeCentrale(
     menu: _buildMenu(),
     couleurs: _buildCouleurs(),
-    actif: _saisieValide,
-    onValider: ajouterPli,
+    valider: _buildBoutonValider(),
     onHistorique: () => _cleScaffold.currentState?.openDrawer(),
   );
 
@@ -1071,9 +1086,20 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
     ),
   );
 
+  /// Même disposition, sans moitié retournée : tout se lit du même côté.
+  /// Équipe 1 en haut, équipe 2 en bas.
+  Widget _buildMemeSens() => SafeArea(
+    child: Column(
+      children: [
+        Expanded(child: _buildCote(1)),
+        _buildBande(),
+        Expanded(child: _buildCote(2)),
+      ],
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
-    final faceAFace = _faceAFace;
     // Le bouton retour ferme d'abord les panneaux d'annonces
     return PopScope(
       canPop: _panneaux.isEmpty,
@@ -1086,11 +1112,13 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
           if (!ouvert) _verifierVictoire();
         },
         drawer: _buildPanneau(),
-        appBar: faceAFace ? null : _buildBarre(),
+        appBar: _deuxMoities ? null : _buildBarre(),
         resizeToAvoidBottomInset: true,
-        body: faceAFace
-            ? _buildFaceAFace()
-            : SafeArea(child: _buildDisposition()),
+        body: switch (_disposition) {
+          Disposition.normal => SafeArea(child: _buildDisposition()),
+          Disposition.faceAFace => _buildFaceAFace(),
+          Disposition.memeSens => _buildMemeSens(),
+        },
       ),
     );
   }

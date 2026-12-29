@@ -25,12 +25,12 @@ MyApp (main.dart)
 | `Page_Jass_setup` | Préparer un Jass | comptes, objectif, 2 équipes | partie chargeable, configuration chargeable |
 | `Page_Mise_setup` | Préparer une Mise | idem, 2 objectifs | idem |
 | `Page_Pomme_setup` | Préparer une Pomme | comptes, objectif, joueurs | idem ; « Commencer » actif dès 2 joueurs |
-| `Page_Jass_game` / `Page_Mise_game` | Compter les points | historique des plis, annonces, points spéciaux | saisie valide / invalide, vue cercles / barres, normal / face à face, fin manuelle |
+| `Page_Jass_game` / `Page_Mise_game` | Compter les points | historique des plis, annonces, points spéciaux | saisie valide / invalide, vue cercles / barres, normal / face à face / même sens, bloqué sans atout (réglage), fin manuelle |
 | `Page_Pomme_game` | Compter points et pommes | joueurs, historique, classement | en cours, terminée, fin manuelle |
-| `Page_Comptage` (`commun/`) | Comptage avancé : répartir les 36 cartes | `Comptage` de la partie (en mémoire, vidé à la fin du tour) | atout, cartes restantes, dernier pli, match |
+| `Page_Comptage` (`commun/`) | Comptage avancé : répartir les cartes, toutes ou en partie | `Comptage` de la partie (en mémoire, vidé à la fin du tour) | atout, cartes restantes, dernier pli, match |
 | `Page_Statistiques` | Statistiques et parties enregistrées | Hive `comptes_box`, `parties_box` | vue parties / joueurs, mode, tri, recherche, filtres |
 | `Page_Compte` | Créer, modifier, supprimer des joueurs | Hive `comptes_box` | chargement, recherche, liste vide |
-| `Page_Parametre` | Thème (« Système » : couleurs d'Android 12+), langue, retour haptique ; menus dépliants Commun, Jass, Mise, Pomme, Ramasse 36 | Hive `settings_box` | thème choisi, interrupteurs |
+| `Page_Parametre` | Partie « Affichage » : thème (« Système » : couleurs d'Android 12+), langue, retour haptique, menus Commun, Jass, Mise ; partie « Règles » : menus Commun, Jass, Mise, Pomme ; puis Ramasse 36 | Hive `settings_box` | thème choisi, interrupteurs |
 | `Page_Theme_Personnalise` | Créer ou modifier un thème | palette de travail | aperçu en direct |
 
 ## Navigations
@@ -88,7 +88,7 @@ MyApp (main.dart)
 | Stockage | Clés |
 |---|---|
 | Hive | `comptes_box`, `parties_box`, `settings_box` |
-| Affichage (dans `settings_box`) | `faceAFace_<mode>`, `barres_<mode>`, `atout_<mode>` (`jass`, `mise`) ; `objectifBase_<mode>` ; Pomme : `suiviBlind` (`auto` par défaut) ; communs : `cartesAllemandes` (bool), `tailleCartes` (`ecran` par défaut, `petite`, `moyenne`, `grande`), `saisieObjectif`, `joueursVisibles`, `affichageNomsJoueurs`, `affichageNomsEquipes` (`actif`, `desactive`, `auto`) |
+| Affichage (dans `settings_box`) | `disposition_<mode>` (`normal` par défaut, `faceAFace`, `memeSens` ; sinon ancien `faceAFace_<mode>`, bool), `barres_<mode>`, `atout_<mode>` (`jass`, `mise`) ; `objectifBase_<mode>` ; Pomme : `suiviBlind` (`auto` par défaut) ; communs : `atoutObligatoire` (bool), `cartesAllemandes` (bool), `tailleCartes` (`ecran` par défaut, `petite`, `moyenne`, `grande`), `saisieObjectif`, `joueursVisibles`, `affichageNomsJoueurs`, `affichageNomsEquipes` (`actif`, `desactive`, `auto`) |
 | Ramasse 36 (dans `settings_box`) | `chute_<réglage>` (entiers) : `cartes` (0 à 36) ; en % : `poidsBoutons`, `poidsCartes`, `gravite`, `rebond`, `secousses`, `impulsion` |
 | Retour haptique (dans `settings_box`) | `retourHaptique` (bool, désactivé par défaut) |
 | Parties Jass / Mise | `<mode>_saved_games_index`, `<mode>_auto_save`, `<mode>_save_<nom>` |

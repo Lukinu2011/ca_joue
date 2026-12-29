@@ -4,9 +4,6 @@
   "themeclair": "Tema cler",
   "themeSombre": "Tema stgir",
   "acceuil": "Pagina principala",
-  "jasssetup": "Configuraziun dal jass",
-  "misesetup": "Configuraziun da la Mise",
-  "pommesetup": "Configuraziun da la Pomme",
   "nompartie": "Num da la partida",
   "nouvellepartie": "Nova partida",
   "nomequipe1": "Num da l'equipa 1",
@@ -19,7 +16,6 @@
   "parametres": "Parameters",
   "langue": "Lingua",
   "joueurs": "Giugaders",
-  "statistique": "Statistica",
   "pts": "pts",
   "objectif": "Finamira",
   "melanger": "Maschadar",
@@ -36,26 +32,18 @@
   "cechampsnepeutpasetrevide": "Quest champ na dastga betg esser vid.",
   "nom": "Num",
   "supprimer": "Stizzar",
-  "etesvoussurdevouloirsupprimer": "Vuls ti propi stizzar",
-  "delalistedesjoueurcetteactionestirreversible": "da la glista dals giugaders? Questa acziun na po betg vegnir revocada.",
   "supprimerlejoueur": "Stizzar il giugader",
   "ajouterunjoueur": "Agiuntar in giugader",
   "modifierunjoueur": "Modifitgar in giugader",
-  "joueursequipe": "Giugaders equipa",
   "commencer": "Cumenzar",
   "partiedejass": "Partida da jass",
   "sauvegarderlapartie": "Memorisar la partida",
   "choisissezunnompourvotresauvegarde": "Tscherna in num per la memorisaziun:",
   "nomdelasauvegarde": "Num da la memorisaziun",
   "lenomdelasauvegardeexistedeja": "il num da la memorisaziun exista gia",
-  "unesauvegardenommee": "Ina memorisaziun cun il num",
-  "existedeja": "exista gia.",
-  "quesouhaitezvousfaire": "Tge vuls ti far?",
   "remplacer": "Remplazzar",
   "sauvegarder": "Memorisar",
   "partie": "Partida",
-  "sauvegardee": "memorisada!",
-  "erreurdesauvegarde": "Errur da memorisaziun:",
   "chargerunepartie": "Chargiar ina partida",
   "aucunesauvegardedisponible": "Nagina memorisaziun disponibla.",
   "sauvegardeautomatique": "Memorisaziun automatica",
@@ -66,16 +54,9 @@
   "erreurlorsdelapplication": "Errur cun applitgar: ",
   "findelapartie": "Fin da la partida!",
   "egalite": "Pareglia! ",
-  "afiniavec": " ha terminà cun ",
-  "et": "e",
-  "lequipe": "L'equipa",
-  "aremportelapartie": "ha gudagnà la partida!",
   "reveniralacceuil": "Turnar a la pagina principala",
   "annulerladerniereaction": "Annullar l'ultima acziun",
   "voirleresumer": "Mussar la resumaziun",
-  "revenirautourn": "Turnar a la runda nr. ",
-  "touteslesactionsettoursenregistresapresletourn": "Tut las acziuns e rundas registradas suenter la runda nr. ",
-  "serontannulesdefinitivement": "vegnan annulladas definitivamain",
   "revenir": "Turnar",
   "quitterlapartiesanssauvegarder": "Bandunar la partida senza memorisar",
   "etesvoussurdevouloirquitterlapartiesanslasauvegarder": "Vuls ti propi bandunar la partida senza la memorisar?",
@@ -88,7 +69,6 @@
   "tourn": "Runda nr. ",
   "reveniracetour": "Turnar a questa runda",
   "quitterlapartieetsauvegarder": "Bandunar la partida e memorisar",
-  "obj": "Fin.",
   "invalide": "Nunvalid",
   "validerlespoints": "Confermar ils puncts",
   "valeurnulleouinvalide": "Valur nulla u nunvalida",
@@ -96,7 +76,6 @@
   "revanche": "Revanscha",
   "configuration": "Configuraziun",
   "sauvegarderlaconfiguration": "Memorisar la configuraziun",
-  "choisissezunnompourvotreconfiguration": "Tscherna in num per la configuraziun",
   "chargeruneconfiguration": "Chargiar ina configuraziun",
   "sansnom": "Senza num",
   "configurationchargeeavecsucces": "Chargià la configuraziun cun success!",
@@ -113,7 +92,6 @@
   "pointdesannonces": "Puncts da las annunzias",
   "pointsdesplies": "Puncts dals stitgs",
   "point": "Punct",
-  "moyennedepoint": "Media dals puncts",
   "partiedemise": "Partida da Mise",
   "statistiques": "Statisticas",
   "partiedepomme": "Partida da Pomme",
@@ -573,14 +551,9 @@
     }
   },
   "voirseulement": "Mussar mo",
-  "modefaceaface": "Modus fatscha a fatscha",
-  "modefaceafaceaide": "Ina equipa sura e l'autra sut, sco en il spievel. Metta il telefon amez la maisa.",
   "affichagedespoints": "Visualisaziun dals puncts",
   "affichagecercles": "Rintgs",
   "affichagebarres": "Travs",
-  "pointsavecbarres": "Puncts cun travs",
-  "ajouterlespoints": "Agiuntar ils puncts",
-  "retourner": "Volver",
   "communjassmise": "Cuminaivel per Jass e Mise",
   "suividelatout": "Survista dal trumf",
   "horaire": "En il senn da l'ura",
@@ -617,6 +590,7 @@
   "desactive": "Deactivà",
   "auto": "Auto",
   "affichage": "Visualisaziun",
+  "regles": "Reglas",
   "joueuratout": "Giugader che fa trumf",
   "autorose": "Automatic (rosa)",
   "objectifbase": "Finamira da basa",
@@ -692,5 +666,31 @@
   "tailleecran": "Visur",
   "taillepetite": "Pitschna",
   "taillemoyenne": "Mesauna",
-  "taillegrande": "Gronda"
+  "taillegrande": "Gronda",
+  "dispositionecran": "Modus da visualisaziun",
+  "dispositionecranaide": "Fatscha a fatscha: ina mesadad dal visur per equipa, en spievel. Medema direcziun: il medem, ma legibel dad ina vart.",
+  "dispositionnormale": "Normal",
+  "dispositionfaceaface": "Fatscha a fatscha",
+  "dispositionmemesens": "Medema direcziun",
+  "atoutobligatoire": "Atout obligatoric",
+  "atoutobligatoireaide": "I sto vegnir tschernì la colur d'atout avant che confermar ils puncts d'ina runda.",
+  "cartesnoncomptees": "{n, plural, =1{1 carta betg distribuida, betg dumbrada} other{{n} cartas betg distribuidas, betg dumbradas}}",
+  "@cartesnoncomptees": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "restepour": "Il rest va a {nom}: {points} pcts",
+  "@restepour": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "nom": {
+        "type": "String"
+      }
+    }
+  }
 }

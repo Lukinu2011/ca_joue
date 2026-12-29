@@ -21,15 +21,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get acceuil => 'Home';
 
   @override
-  String get jasssetup => 'Jass setup';
-
-  @override
-  String get misesetup => 'Mise setup';
-
-  @override
-  String get pommesetup => 'Pomme setup';
-
-  @override
   String get nompartie => 'Game name';
 
   @override
@@ -64,9 +55,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get joueurs => 'Players';
-
-  @override
-  String get statistique => 'Statistic';
 
   @override
   String get pts => 'pts';
@@ -117,12 +105,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get supprimer => 'Delete';
 
   @override
-  String get etesvoussurdevouloirsupprimer => 'Are you sure you want to delete';
-
-  @override
-  String get delalistedesjoueurcetteactionestirreversible => 'from the player list? This cannot be undone.';
-
-  @override
   String get supprimerlejoueur => 'Delete player';
 
   @override
@@ -130,9 +112,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get modifierunjoueur => 'Edit a player';
-
-  @override
-  String get joueursequipe => 'Team players';
 
   @override
   String get commencer => 'Start';
@@ -153,15 +132,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lenomdelasauvegardeexistedeja => 'This save name already exists';
 
   @override
-  String get unesauvegardenommee => 'A save named';
-
-  @override
-  String get existedeja => 'already exists.';
-
-  @override
-  String get quesouhaitezvousfaire => 'What would you like to do?';
-
-  @override
   String get remplacer => 'Replace';
 
   @override
@@ -169,12 +139,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get partie => 'Game';
-
-  @override
-  String get sauvegardee => 'saved!';
-
-  @override
-  String get erreurdesauvegarde => 'Save error:';
 
   @override
   String get chargerunepartie => 'Load a game';
@@ -207,18 +171,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get egalite => 'It\'s a draw!';
 
   @override
-  String get afiniavec => ' finished with ';
-
-  @override
-  String get et => 'and';
-
-  @override
-  String get lequipe => 'Team';
-
-  @override
-  String get aremportelapartie => 'won the game!';
-
-  @override
   String get reveniralacceuil => 'Back to home';
 
   @override
@@ -226,15 +178,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get voirleresumer => 'View summary';
-
-  @override
-  String get revenirautourn => 'Go back to round ';
-
-  @override
-  String get touteslesactionsettoursenregistresapresletourn => 'All actions and rounds recorded after round ';
-
-  @override
-  String get serontannulesdefinitivement => 'will be permanently undone';
 
   @override
   String get revenir => 'Go back';
@@ -273,9 +216,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quitterlapartieetsauvegarder => 'Save and quit';
 
   @override
-  String get obj => 'Target';
-
-  @override
   String get invalide => 'Invalid';
 
   @override
@@ -295,9 +235,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sauvegarderlaconfiguration => 'Save setup';
-
-  @override
-  String get choisissezunnompourvotreconfiguration => 'Choose a name for your setup';
 
   @override
   String get chargeruneconfiguration => 'Load a setup';
@@ -346,9 +283,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get point => 'Point';
-
-  @override
-  String get moyennedepoint => 'Average points';
 
   @override
   String get partiedemise => 'Mise game';
@@ -982,12 +916,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get voirseulement => 'Show only';
 
   @override
-  String get modefaceaface => 'Face-to-face mode';
-
-  @override
-  String get modefaceafaceaide => 'One team at the top and the other at the bottom, mirrored. Put the phone in the middle of the table.';
-
-  @override
   String get affichagedespoints => 'Score display';
 
   @override
@@ -995,15 +923,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get affichagebarres => 'Tally marks';
-
-  @override
-  String get pointsavecbarres => 'Score as tally marks';
-
-  @override
-  String get ajouterlespoints => 'Add points';
-
-  @override
-  String get retourner => 'Flip';
 
   @override
   String get communjassmise => 'Shared by Jass and Mise';
@@ -1093,6 +1012,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get affichage => 'Display';
+
+  @override
+  String get regles => 'Rules';
 
   @override
   String get joueuratout => 'Player choosing trump';
@@ -1276,4 +1198,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get taillegrande => 'Large';
+
+  @override
+  String get dispositionecran => 'Display mode';
+
+  @override
+  String get dispositionecranaide => 'Face to face: one half of the screen per team, mirrored. Same direction: the same, but read from one side.';
+
+  @override
+  String get dispositionnormale => 'Normal';
+
+  @override
+  String get dispositionfaceaface => 'Face to face';
+
+  @override
+  String get dispositionmemesens => 'Same direction';
+
+  @override
+  String get atoutobligatoire => 'Trump required';
+
+  @override
+  String get atoutobligatoireaide => 'The trump suit must be chosen before the points of a round can be confirmed.';
+
+  @override
+  String cartesnoncomptees(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n cards not dealt out, not counted',
+      one: '1 card not dealt out, not counted',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String restepour(int points, String nom) {
+    return 'The rest goes to $nom: $points pts';
+  }
 }

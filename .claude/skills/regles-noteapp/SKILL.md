@@ -60,11 +60,12 @@ library;
 | Pomme (jeu) | `_Page_Pomme_gameState._buildDisposition()` | objectif, couleur d'atout, liste des joueurs, « Tour suivant » (si la blind est suivie), historique |
 | Comptage avancé | `Page_Comptage.build()` | atout, cartes, équipes ou joueurs, état, bouton |
 | Accueil | `Page_Acceuil._buildMenu()` | titre, boutons |
-| Paramètres | `build()` | thème, langue, retour haptique, règles |
+| Paramètres | `build()` | « Affichage » (thème, langue, retour haptique, menus), « Règles » (menus), Ramasse 36 |
 | Joueurs | `build()` | recherche, liste, bouton « + » |
 | Thème | `build()` | aperçu, nom, mode sombre, couleurs, cercles, atout, boutons |
 | Statistiques | `Page_Statistiques.build()` | sélecteurs, tri, filtres, liste |
 | Jass + Mise (face à face) | `EtatJeuEquipes._buildFaceAFace()` | équipe 2 retournée, `BandeCentrale`, équipe 1 |
+| Jass + Mise (même sens) | `EtatJeuEquipes._buildMemeSens()` | équipe 1, `BandeCentrale`, équipe 2 ; rien de retourné |
 | Fenêtre de la table (atout) | `_DialogueTableState._buildContenu()` | mode, table, aide, outils (cadenas, mélange), équipes |
 | Moitié d'une équipe | `MoitieEquipe.build()` | nom, score, objectif, annonces (du milieu vers le bord) |
 
@@ -73,7 +74,7 @@ Mode face à face :
 - Marge haute et basse identiques (`margeSymetrique`) pour garder la bande au milieu du téléphone.
 - Toute fenêtre d'annonce passe par `PanneauDemiEcran` (paramètre `demiEcran`).
 
-Réglages d'affichage : `models/affichage_jeu.dart` (un par mode). Un nouveau réglage s'ajoute là, dans `MenuPartie` (option cochable du sous-menu « Affichage ») **et** dans la section du mode de `Page_Parametre`.
+Réglages d'affichage : `models/affichage_jeu.dart` (un par mode). Un nouveau réglage s'ajoute là, dans `MenuPartie` (option cochable du sous-menu « Affichage ») **et** dans la section du mode de `Page_Parametre`, partie « Affichage » (ou « Règles » s'il change le déroulement de la partie).
 
 Comportements à conserver :
 - Le corps défile ; l'historique Jass / Mise reste en bas.
@@ -166,3 +167,7 @@ Garder le plus d'information possible en prenant le moins de place :
 
 - **`docs/PAGES_AND_NAVIGATION.md`** : mettre à jour si une page, une navigation, une fenêtre, un paramètre ou une clé de stockage a changé.
 - **En-tête des fichiers modifiés** : le tenir à jour.
+
+## 12. Envoyer sur Git
+
+Une fois la tâche terminée, vérifiée et notée, faire un commit et un `git push` sans attendre qu'on le demande : étapes et précautions dans `CLAUDE.md`, « After every task: push to Git ». Le dépôt est public.

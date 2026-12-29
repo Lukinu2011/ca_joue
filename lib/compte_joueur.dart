@@ -45,9 +45,6 @@ class CompteJoueur {
   int get totalPointAnnonceJass =>
       partiesJass.fold(0, (sum, p) => sum + p.pointsAnnonces);
   int get totalPointsJass => totalPointplieJass + totalPointAnnonceJass;
-  int get totalObjectifJass =>
-      partiesJass.fold(0, (sum, p) => sum + p.objectif);
-  int get totalToursJass => partiesJass.fold(0, (sum, p) => sum + p.nbTours);
 
   double get ratioVictoiresJass =>
       nbPartiesJass > 0 ? (nbVictoiresJass / nbPartiesJass) * 100 : 0.0;
@@ -56,8 +53,6 @@ class CompteJoueur {
   double get ratioAnnonceJass => totalPointsJass > 0
       ? (totalPointAnnonceJass / totalPointsJass) * 100
       : 0.0;
-  double get moyenneToursJass =>
-      nbPartiesJass > 0 ? totalToursJass / nbPartiesJass : 0.0;
 
   // ================= MISE =================
   int get nbPartiesMise => partiesMise.length;
@@ -71,7 +66,6 @@ class CompteJoueur {
   int get totalPointAnnonceMise =>
       partiesMise.fold(0, (sum, p) => sum + p.pointsAnnonces);
   int get totalPointsMise => totalPointplieMise + totalPointAnnonceMise;
-  int get totalToursMise => partiesMise.fold(0, (sum, p) => sum + p.nbTours);
   double get ratioVictoiresMise =>
       nbPartiesMise > 0 ? (nbVictoiresMise / nbPartiesMise) * 100 : 0.0;
   double get ratioplieMise =>
@@ -79,8 +73,6 @@ class CompteJoueur {
   double get ratioAnnonceMise => totalPointsMise > 0
       ? (totalPointAnnonceMise / totalPointsMise) * 100
       : 0.0;
-  double get moyenneToursMise =>
-      nbPartiesMise > 0 ? totalToursMise / nbPartiesMise : 0.0;
 
   // ================= POMME =================
   int get nbPartiesPomme => partiesPomme.length;

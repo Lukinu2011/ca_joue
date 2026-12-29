@@ -32,7 +32,10 @@ import 'package:ca_joue/pages/pomme/Page_Pomme_game.dart';
 import 'package:ca_joue/pages/pomme/Page_Pomme_setup.dart';
 import 'package:ca_joue/partie_enregistree.dart';
 import 'package:ca_joue/widgets/couleurs_cartes.dart';
+import 'package:ca_joue/widgets/jeu_equipes/face_a_face.dart';
 import 'package:ca_joue/widgets/jeu_equipes/ordre_atout.dart';
+import 'package:ca_joue/widgets/jeu_equipes/panneau_annonces.dart';
+import 'package:ca_joue/widgets/jeu_equipes/saisie.dart';
 import 'package:ca_joue/widgets/jeu_equipes/table_joueurs.dart';
 import 'package:ca_joue/widgets/pomme/carte_joueur.dart';
 import 'package:flutter/material.dart';
@@ -247,7 +250,8 @@ void main() {
       ('Jass', 'le même nombre de joueurs'),
       ('Mise', 'exactement un joueur de plus'),
     ]) {
-      await toucher(tester, find.text(jeu));
+      // Partie « Règles » : la deuxième section de ce nom
+      await toucher(tester, find.text(jeu).last);
       await toucher(
         tester,
         find.descendant(
@@ -258,7 +262,7 @@ void main() {
       expect(find.textContaining(texte), findsOneWidget);
       await tester.tapAt(const Offset(5, 5));
       await tester.pumpAndSettle();
-      await toucher(tester, find.text(jeu));
+      await toucher(tester, find.text(jeu).last);
     }
     await toucher(tester, find.text('Pomme'));
     await tester.ensureVisible(find.text('Suivi de la blind'));
@@ -453,7 +457,7 @@ void main() {
     });
 
     testWidgets('Face à face et cartes allemandes', (tester) async {
-      AffichageJeu.definirFaceAFace('jass', true);
+      AffichageJeu.definirDisposition('jass', Disposition.faceAFace);
       AffichageJeu.definirCartesAllemandes(true);
       await ouvrir(
         tester,
@@ -469,7 +473,7 @@ void main() {
       );
       expect(find.byTooltip('Glands'), findsOneWidget);
       await capture(tester, 'f3_face');
-      AffichageJeu.definirFaceAFace('jass', false);
+      AffichageJeu.definirDisposition('jass', Disposition.normal);
     });
 
     testWidgets('Pomme', (tester) async {
@@ -532,7 +536,8 @@ void main() {
       tester.state<NavigatorState>(find.byType(Navigator)).pop();
       await tester.pumpAndSettle();
       await toucher(tester, find.byIcon(Icons.settings));
-      await toucher(tester, find.text('Commun'));
+      // Partie « Affichage »
+      await toucher(tester, find.text('Commun').first);
       await toucher(tester, find.text('Romandes'));
       await toucher(tester, find.text('Allemandes').last);
       expect(AffichageJeu.cartesAllemandes, isTrue);
@@ -590,6 +595,134 @@ void main() {
     expect(c.complet(atout), isTrue); // dernier pli déduit
     expect(c.points('a', atout), 257);
     expect(c.points('b', atout), 0);
+  });
+
+  test('Comptage : cartes non distribuées', () {
+    const atout = CouleurCarte.coeur;
+    final c = Comptage();
+    expect(c.validable(atout), isFalse); // aucune carte
+    c.basculer((couleur: atout, valeur: ValeurCarte.valet), 'a');
+    expect(c.validable(null), isFalse);
+    expect(c.validable(atout), isTrue);
+    // Une seule équipe comptée : l'autre reçoit le reste
+    expect(c.pointsEquipe('a', 'b', atout), 20);
+    expect(c.pointsEquipe('b', 'a', atout), 137);
+    c.basculerDernierPli('a');
+    expect(c.pointsEquipe('b', 'a', atout), 132);
+    c.basculerDernierPli('b');
+    expect(c.pointsEquipe('b', 'a', atout), 137);
+    // Les deux ont des cartes : seules les cartes distribuées comptent
+    c.basculer((couleur: atout, valeur: ValeurCarte.neuf), 'b');
+    expect(c.pointsEquipe('a', 'b', atout), 20);
+    expect(c.pointsEquipe('b', 'a', atout), 19);
+    // Match : 257 à 0
+    c
+      ..effacer()
+      ..donnerReste('a');
+    expect(c.pointsEquipe('a', 'b', atout), 257);
+    expect(c.pointsEquipe('b', 'a', atout), 0);
+  });
+
+  test('Mode d\'affichage : ancien réglage repris', () {
+    final box = Hive.box('settings_box');
+    addTearDown(() => box.deleteAll(['faceAFace_mise', 'disposition_mise']));
+    expect(AffichageJeu.disposition('mise'), Disposition.normal);
+    box.put('faceAFace_mise', true);
+    expect(AffichageJeu.disposition('mise'), Disposition.faceAFace);
+    AffichageJeu.definirDisposition('mise', Disposition.normal);
+    expect(AffichageJeu.disposition('mise'), Disposition.normal);
+  });
+
+  Page_Jass_game jass() => Page_Jass_game(
+    nompartie: 'Test',
+    objectif: '1000',
+    nomequipe1: 'Les Montagnards',
+    nomequipe2: 'Les Vaudois',
+    joueurequipe1: joueurs(['Anna', 'Bob']),
+    joueurequipe2: joueurs(['Carl', 'Dora']),
+    atout: const OrdreAtout(depart: 0),
+  );
+
+  testWidgets('Mode même sens, choisi dans le menu', (tester) async {
+    addTearDown(() {
+      AffichageJeu.definirDisposition('jass', Disposition.normal);
+      AffichageJeu.definirBarres('jass', false);
+    });
+    Future<void> choisir(String actuel, String voulu) async {
+      await toucher(tester, find.byIcon(Icons.menu));
+      await toucher(tester, find.text('Affichage'));
+      await capture(tester, 'k0_menu');
+      await toucher(tester, find.text(actuel));
+      await tester.tap(find.text(voulu).last);
+      await tester.pumpAndSettle();
+      expect(find.text('Affichage'), findsNothing, reason: 'menu fermé');
+    }
+
+    await ouvrir(tester, jass());
+    await choisir('Normal', 'Même sens');
+    expect(AffichageJeu.disposition('jass'), Disposition.memeSens);
+    final moities = find.byType(MoitieEquipe);
+    expect(moities, findsNWidgets(2));
+    expect(
+      find.ancestor(of: moities, matching: find.byType(RotatedBox)),
+      findsNothing,
+    );
+    double haut(String nom) => tester.getTopLeft(find.text(nom).first).dy;
+    expect(haut('Les Montagnards'), lessThan(haut('Les Vaudois')));
+    await capture(tester, 'k1_memesens');
+
+    await choisir('Cercles', 'Barres');
+    expect(AffichageJeu.barres('jass'), isTrue);
+    await capture(tester, 'k2_barres');
+    // Panneau d'annonces dans la moitié de l'équipe
+    await toucher(tester, find.text('Annonces').first);
+    expect(find.byType(PanneauAnnoncesEquipe), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byType(PanneauAnnoncesEquipe), findsNothing);
+    await choisir('Même sens', 'Face à face');
+    expect(
+      find.ancestor(of: moities, matching: find.byType(RotatedBox)),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Atout obligatoire pour valider les points', (tester) async {
+    AffichageJeu.definirAtoutObligatoire(true);
+    addTearDown(() {
+      AffichageJeu.definirAtoutObligatoire(false);
+      AffichageJeu.definirDisposition('jass', Disposition.normal);
+    });
+    for (final d in Disposition.values) {
+      AffichageJeu.definirDisposition('jass', d);
+      await ouvrir(tester, jass());
+      bool actif() =>
+          tester.widget<BoutonValider>(find.byType(BoutonValider)).actif;
+      expect(find.text('Valeur nulle ou invalide'), findsOneWidget);
+      await tester.enterText(find.byType(ChampPoints).first, '100');
+      await tester.pumpAndSettle();
+      expect(actif(), isFalse);
+      expect(find.text("Choisissez l'atout"), findsOneWidget);
+      if (d == Disposition.normal) await capture(tester, 'k3_atout');
+      await toucher(
+        tester,
+        find
+            .descendant(
+              of: find.byType(ChoixCouleur),
+              matching: find.byType(SymboleCouleur),
+            )
+            .first,
+      );
+      expect(actif(), isTrue);
+      await toucher(tester, find.text('Valider les points'));
+      expect(actif(), isFalse);
+      AffichageJeu.definirAtoutObligatoire(false);
+      await tester.enterText(find.byType(ChampPoints).first, '100');
+      await tester.pumpAndSettle();
+      expect(actif(), isTrue, reason: 'réglage désactivé');
+      AffichageJeu.definirAtoutObligatoire(true);
+    }
   });
 
   testWidgets('Comptage : une image par figure', (tester) async {

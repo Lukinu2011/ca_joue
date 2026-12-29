@@ -4,9 +4,6 @@
   "themeclair": "Light theme",
   "themeSombre": "Dark theme",
   "acceuil": "Home",
-  "jasssetup": "Jass setup",
-  "misesetup": "Mise setup",
-  "pommesetup": "Pomme setup",
   "nompartie": "Game name",
   "nouvellepartie": "New game",
   "nomequipe1": "Team 1 name",
@@ -19,7 +16,6 @@
   "parametres": "Settings",
   "langue": "Language",
   "joueurs": "Players",
-  "statistique": "Statistic",
   "pts": "pts",
   "objectif": "Target",
   "melanger": "Shuffle",
@@ -36,26 +32,18 @@
   "cechampsnepeutpasetrevide": "This field cannot be empty.",
   "nom": "Name",
   "supprimer": "Delete",
-  "etesvoussurdevouloirsupprimer": "Are you sure you want to delete",
-  "delalistedesjoueurcetteactionestirreversible": "from the player list? This cannot be undone.",
   "supprimerlejoueur": "Delete player",
   "ajouterunjoueur": "Add a player",
   "modifierunjoueur": "Edit a player",
-  "joueursequipe": "Team players",
   "commencer": "Start",
   "partiedejass": "Jass game",
   "sauvegarderlapartie": "Save game",
   "choisissezunnompourvotresauvegarde": "Choose a name for your save:",
   "nomdelasauvegarde": "Save name",
   "lenomdelasauvegardeexistedeja": "This save name already exists",
-  "unesauvegardenommee": "A save named",
-  "existedeja": "already exists.",
-  "quesouhaitezvousfaire": "What would you like to do?",
   "remplacer": "Replace",
   "sauvegarder": "Save",
   "partie": "Game",
-  "sauvegardee": "saved!",
-  "erreurdesauvegarde": "Save error:",
   "chargerunepartie": "Load a game",
   "aucunesauvegardedisponible": "No save available.",
   "sauvegardeautomatique": "Auto-save",
@@ -66,16 +54,9 @@
   "erreurlorsdelapplication": "Error while applying: ",
   "findelapartie": "Game over!",
   "egalite": "It's a draw!",
-  "afiniavec": " finished with ",
-  "et": "and",
-  "lequipe": "Team",
-  "aremportelapartie": "won the game!",
   "reveniralacceuil": "Back to home",
   "annulerladerniereaction": "Undo last action",
   "voirleresumer": "View summary",
-  "revenirautourn": "Go back to round ",
-  "touteslesactionsettoursenregistresapresletourn": "All actions and rounds recorded after round ",
-  "serontannulesdefinitivement": "will be permanently undone",
   "revenir": "Go back",
   "quitterlapartiesanssauvegarder": "Quit without saving",
   "etesvoussurdevouloirquitterlapartiesanslasauvegarder": "Are you sure you want to quit without saving?",
@@ -88,7 +69,6 @@
   "tourn": "Round ",
   "reveniracetour": "Go back to this round",
   "quitterlapartieetsauvegarder": "Save and quit",
-  "obj": "Target",
   "invalide": "Invalid",
   "validerlespoints": "Confirm points",
   "valeurnulleouinvalide": "Empty or invalid value",
@@ -96,7 +76,6 @@
   "revanche": "Rematch",
   "configuration": "Setup",
   "sauvegarderlaconfiguration": "Save setup",
-  "choisissezunnompourvotreconfiguration": "Choose a name for your setup",
   "chargeruneconfiguration": "Load a setup",
   "sansnom": "Untitled",
   "configurationchargeeavecsucces": "Setup loaded!",
@@ -113,7 +92,6 @@
   "pointdesannonces": "Meld points",
   "pointsdesplies": "Trick points",
   "point": "Point",
-  "moyennedepoint": "Average points",
   "partiedemise": "Mise game",
   "statistiques": "Statistics",
   "partiedepomme": "Pomme game",
@@ -573,14 +551,9 @@
     }
   },
   "voirseulement": "Show only",
-  "modefaceaface": "Face-to-face mode",
-  "modefaceafaceaide": "One team at the top and the other at the bottom, mirrored. Put the phone in the middle of the table.",
   "affichagedespoints": "Score display",
   "affichagecercles": "Circles",
   "affichagebarres": "Tally marks",
-  "pointsavecbarres": "Score as tally marks",
-  "ajouterlespoints": "Add points",
-  "retourner": "Flip",
   "communjassmise": "Shared by Jass and Mise",
   "suividelatout": "Trump tracking",
   "horaire": "Clockwise",
@@ -617,6 +590,7 @@
   "desactive": "Off",
   "auto": "Auto",
   "affichage": "Display",
+  "regles": "Rules",
   "joueuratout": "Player choosing trump",
   "autorose": "Automatic (pink)",
   "objectifbase": "Default target",
@@ -692,5 +666,31 @@
   "tailleecran": "Fit screen",
   "taillepetite": "Small",
   "taillemoyenne": "Medium",
-  "taillegrande": "Large"
+  "taillegrande": "Large",
+  "dispositionecran": "Display mode",
+  "dispositionecranaide": "Face to face: one half of the screen per team, mirrored. Same direction: the same, but read from one side.",
+  "dispositionnormale": "Normal",
+  "dispositionfaceaface": "Face to face",
+  "dispositionmemesens": "Same direction",
+  "atoutobligatoire": "Trump required",
+  "atoutobligatoireaide": "The trump suit must be chosen before the points of a round can be confirmed.",
+  "cartesnoncomptees": "{n, plural, =1{1 card not dealt out, not counted} other{{n} cards not dealt out, not counted}}",
+  "@cartesnoncomptees": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "restepour": "The rest goes to {nom}: {points} pts",
+  "@restepour": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "nom": {
+        "type": "String"
+      }
+    }
+  }
 }

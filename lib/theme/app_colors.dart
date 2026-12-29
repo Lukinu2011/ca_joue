@@ -28,10 +28,10 @@ abstract final class AppColors {
   static const Color transparent = Colors.transparent;
 
   // Symboles des cartes, toujours sur fond blanc
-  static const Color carteRouge = Color(0xFFD32F2F);
-  static const Color carteNoire = Color(0xFF1B1B1B);
-  static const Color carteJaune = Color(0xFFFFC928);
-  static const Color carteVerte = Color(0xFF2E7D32);
+  static const Color carteRouge = Color(0xFFD8393B);
+  static const Color carteNoire = Color(0xFF24272E);
+  static const Color carteJaune = Color(0xFFF4B830);
+  static const Color carteVerte = Color(0xFF3D9A5A);
 
   // Équipes ou joueurs du comptage avancé (texte blanc lisible dessus)
   static const List<Color> participants = [

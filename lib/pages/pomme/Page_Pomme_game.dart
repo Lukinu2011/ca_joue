@@ -198,13 +198,14 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
   String? get _blindCourant =>
       _suiviBlind ? _enJeu(_blind, inclus: true) : null;
 
-  void _tourSuivant() {
+  /// [compte] : tour validé par le comptage, même sans toutes les cartes.
+  void _tourSuivant({bool compte = false}) {
     setState(() {
       _historique.add({
         'type': typeTourPomme,
         'avant': _blind,
         'couleurAtout': ?_couleurAtout?.name,
-        if (_comptage.complet(_couleurAtout))
+        if (compte || _comptage.complet(_couleurAtout))
           'cartes': {
             for (final j in listejoueurs)
               if (_comptage.nombre(_cle(j)) > 0)
@@ -274,7 +275,7 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
         ajouter(c, 'pomme');
       }
     });
-    _tourSuivant();
+    _tourSuivant(compte: true);
     verifierVictoire();
     _autoSauvegarder();
   }

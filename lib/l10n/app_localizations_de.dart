@@ -21,15 +21,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get acceuil => 'Start';
 
   @override
-  String get jasssetup => 'Jass-Einstellungen';
-
-  @override
-  String get misesetup => 'Mise-Einstellungen';
-
-  @override
-  String get pommesetup => 'Pomme-Einstellungen';
-
-  @override
   String get nompartie => 'Name der Partie';
 
   @override
@@ -64,9 +55,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get joueurs => 'Spieler';
-
-  @override
-  String get statistique => 'Statistik';
 
   @override
   String get pts => 'Pkt.';
@@ -117,12 +105,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get supprimer => 'Löschen';
 
   @override
-  String get etesvoussurdevouloirsupprimer => 'Möchtest du wirklich löschen:';
-
-  @override
-  String get delalistedesjoueurcetteactionestirreversible => 'aus der Spielerliste? Dies kann nicht rückgängig gemacht werden.';
-
-  @override
   String get supprimerlejoueur => 'Spieler löschen';
 
   @override
@@ -130,9 +112,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get modifierunjoueur => 'Spieler bearbeiten';
-
-  @override
-  String get joueursequipe => 'Spieler Team';
 
   @override
   String get commencer => 'Starten';
@@ -153,15 +132,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get lenomdelasauvegardeexistedeja => 'Dieser Name existiert bereits';
 
   @override
-  String get unesauvegardenommee => 'Ein Spielstand namens';
-
-  @override
-  String get existedeja => 'existiert bereits.';
-
-  @override
-  String get quesouhaitezvousfaire => 'Was möchtest du tun?';
-
-  @override
   String get remplacer => 'Ersetzen';
 
   @override
@@ -169,12 +139,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get partie => 'Partie';
-
-  @override
-  String get sauvegardee => 'gespeichert!';
-
-  @override
-  String get erreurdesauvegarde => 'Fehler beim Speichern:';
 
   @override
   String get chargerunepartie => 'Partie laden';
@@ -207,18 +171,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get egalite => 'Unentschieden!';
 
   @override
-  String get afiniavec => ' endete mit ';
-
-  @override
-  String get et => 'und';
-
-  @override
-  String get lequipe => 'Das Team';
-
-  @override
-  String get aremportelapartie => 'hat die Partie gewonnen!';
-
-  @override
   String get reveniralacceuil => 'Zur Startseite';
 
   @override
@@ -226,15 +178,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get voirleresumer => 'Zusammenfassung ansehen';
-
-  @override
-  String get revenirautourn => 'Zurück zu Runde ';
-
-  @override
-  String get touteslesactionsettoursenregistresapresletourn => 'Alle Aktionen und Runden nach Runde ';
-
-  @override
-  String get serontannulesdefinitivement => 'werden endgültig rückgängig gemacht';
 
   @override
   String get revenir => 'Zurück';
@@ -273,9 +216,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get quitterlapartieetsauvegarder => 'Speichern und verlassen';
 
   @override
-  String get obj => 'Ziel';
-
-  @override
   String get invalide => 'Ungültig';
 
   @override
@@ -295,9 +235,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sauvegarderlaconfiguration => 'Konfiguration speichern';
-
-  @override
-  String get choisissezunnompourvotreconfiguration => 'Wähle einen Namen für die Konfiguration';
 
   @override
   String get chargeruneconfiguration => 'Konfiguration laden';
@@ -346,9 +283,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get point => 'Punkt';
-
-  @override
-  String get moyennedepoint => 'Punkteschnitt';
 
   @override
   String get partiedemise => 'Mise-Partie';
@@ -982,12 +916,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get voirseulement => 'Nur anzeigen';
 
   @override
-  String get modefaceaface => 'Gegenüber-Modus';
-
-  @override
-  String get modefaceafaceaide => 'Ein Team oben und das andere unten, gespiegelt. Lege das Telefon in die Mitte des Tisches.';
-
-  @override
   String get affichagedespoints => 'Punkteanzeige';
 
   @override
@@ -995,15 +923,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get affichagebarres => 'Striche';
-
-  @override
-  String get pointsavecbarres => 'Punkte als Striche';
-
-  @override
-  String get ajouterlespoints => 'Punkte hinzufügen';
-
-  @override
-  String get retourner => 'Umdrehen';
 
   @override
   String get communjassmise => 'Gilt für Jass und Mise';
@@ -1093,6 +1012,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get affichage => 'Anzeige';
+
+  @override
+  String get regles => 'Regeln';
 
   @override
   String get joueuratout => 'Wer Trumpf macht';
@@ -1276,4 +1198,41 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get taillegrande => 'Gross';
+
+  @override
+  String get dispositionecran => 'Anzeigemodus';
+
+  @override
+  String get dispositionecranaide => 'Gegenüber: eine Bildschirmhälfte pro Team, gespiegelt. Gleiche Richtung: ebenso, aber von einer Seite lesbar.';
+
+  @override
+  String get dispositionnormale => 'Normal';
+
+  @override
+  String get dispositionfaceaface => 'Gegenüber';
+
+  @override
+  String get dispositionmemesens => 'Gleiche Richtung';
+
+  @override
+  String get atoutobligatoire => 'Trumpf obligatorisch';
+
+  @override
+  String get atoutobligatoireaide => 'Die Trumpffarbe muss gewählt sein, bevor die Punkte einer Runde bestätigt werden können.';
+
+  @override
+  String cartesnoncomptees(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Karten nicht verteilt, nicht gezählt',
+      one: '1 Karte nicht verteilt, nicht gezählt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String restepour(int points, String nom) {
+    return 'Der Rest geht an $nom: $points Pkt.';
+  }
 }

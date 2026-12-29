@@ -6,7 +6,8 @@
 ///  - imageCarte() / lettreCarte() : ce qui est dessiné sur une carte.
 ///  - Comptage.basculer() / donnerReste() : distribue les cartes.
 ///  - Comptage.points() : total d'un participant (dernier pli, match).
-///  - Comptage.complet : tout est distribué.
+///  - Comptage.complet : tout est distribué ; validable : assez pour valider.
+///  - Comptage.resteA() / pointsEquipe() : cartes non distribuées.
 ///  - Comptage.meilleurs() / aPomme() : résultat d'un tour de Pomme.
 /// ============================================================================
 library;
@@ -47,8 +48,8 @@ String? imageCarte(Carte carte, {required bool allemandes}) {
     _ => false,
   };
   if (!avecImage) return null;
-  final dossier = allemandes ? 'cartealemanique' : 'carterommand';
-  return 'assets/$dossier/${carte.couleur.name}_${carte.valeur.name}.webp';
+  final dossier = allemandes ? 'alemaniques' : 'romandes';
+  return 'assets/cartes/$dossier/${carte.couleur.name}_${carte.valeur.name}.webp';
 }
 
 /// Lettres des cartes alémaniques : Under, Ober, König, Ass.
@@ -68,6 +69,7 @@ typedef Participant = ({String cle, String nom});
 class Comptage {
   static const int pointsDernierPli = 5;
   static const int pointsMatch = 257;
+  static const int pointsTour = 157; // avec le dernier pli
 
   /// Pomme : en dessous, le joueur reçoit une pomme.
   static const int seuilPomme = 21;
@@ -93,6 +95,20 @@ class Comptage {
 
   bool complet(CouleurCarte? atout) =>
       atout != null && restantes == 0 && dernierPli != null;
+
+  /// Il n'est pas nécessaire de distribuer toutes les cartes.
+  bool validable(CouleurCarte? atout) => atout != null && _cartes.isNotEmpty;
+
+  /// Deux équipes : une seule a des cartes, l'autre ([cle]) reçoit donc tout
+  /// ce qui n'est pas distribué.
+  bool resteA(String cle, String autre) =>
+      restantes > 0 && nombre(cle) == 0 && nombre(autre) > 0;
+
+  /// Points d'une équipe, reste compris.
+  int pointsEquipe(String cle, String autre, CouleurCarte? atout) =>
+      resteA(cle, autre)
+      ? pointsTour - points(autre, atout)
+      : points(cle, atout);
 
   /// Donne la carte à [cle], ou la reprend si elle est déjà à lui.
   void basculer(Carte carte, String cle) =>

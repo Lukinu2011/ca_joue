@@ -60,26 +60,6 @@ class GestionComptes {
 
   // ================= STATISTIQUES (décomposées) =================
 
-  /// Comptes avec leurs statistiques reconstruites à partir des parties
-  /// (+ anciennes stats déjà présentes dans le compte).
-  /// ⚠️ Pour l'affichage uniquement : ne pas re-sauvegarder ces objets
-  /// avec `sauvegarderCompte`, sinon les stats dérivées seraient dupliquées.
-  static List<CompteJoueur> recupererTousLesComptesAvecStats() {
-    final comptes = recupererTousLesComptes();
-    final parties = recupererToutesLesParties();
-    for (final c in comptes) {
-      _appliquerParties(c, parties);
-    }
-    return comptes;
-  }
-
-  static CompteJoueur? trouverJoueurParIdAvecStats(String id) {
-    final c = trouverJoueurParId(id);
-    if (c == null) return null;
-    _appliquerParties(c, recupererToutesLesParties());
-    return c;
-  }
-
   /// Comptes + invités (joueurs sans compte, regroupés par nom) avec leurs
   /// statistiques reconstruites à partir des parties.
   /// ⚠️ Pour l'affichage uniquement : ne pas re-sauvegarder ces objets.

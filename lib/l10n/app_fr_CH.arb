@@ -4,9 +4,6 @@
   "themeclair": "Thème clair",
   "themeSombre": "Thème sombre",
   "acceuil": "Acceuil",
-  "jasssetup": "Configuration du chibre",
-  "misesetup": "Configuration de la mise",
-  "pommesetup": "Configuration de la poutz",
   "nompartie": "Nom de la partie",
   "nouvellepartie": "Nouvelle partie",
   "nomequipe1": "Nom de l'équipe 1",
@@ -19,7 +16,6 @@
   "parametres": "Paramètres",
   "langue": "Langue",
   "joueurs": "Joueurs",
-  "statistique": "Statistique",
   "pts": "pts",
   "objectif": "Objectif",
   "melanger": "Mélanger",
@@ -36,26 +32,18 @@
   "cechampsnepeutpasetrevide": "Ce champ ne peut pas être vide.",
   "nom": "Nom",
   "supprimer": "Supprimer",
-  "etesvoussurdevouloirsupprimer": "Êtes-vous sûr de vouloir supprimer",
-  "delalistedesjoueurcetteactionestirreversible": "de la liste des joueurs ? Cette action est irréversible.",
   "supprimerlejoueur": "Supprimer le joueur",
   "ajouterunjoueur": "Ajouter un joueur",
   "modifierunjoueur": "Modifier un joueur",
-  "joueursequipe": "Joueurs équipe",
   "commencer": "Commencer",
   "partiedejass": "Partie de Chibre",
   "sauvegarderlapartie": "Sauvegarder la partie",
   "choisissezunnompourvotresauvegarde": "Choisissez un nom pour votre sauvegarde :",
   "nomdelasauvegarde": "Nom de la sauvegarde",
   "lenomdelasauvegardeexistedeja": "le nom de la sauvegarde existe déjà",
-  "unesauvegardenommee": "Une sauvegarde nommée",
-  "existedeja": "existe déjà.",
-  "quesouhaitezvousfaire": "Que souhaitez-vous faire ?",
   "remplacer": "Remplacer",
   "sauvegarder": "Sauvegarder",
   "partie": "Partie",
-  "sauvegardee": "sauvegardée !",
-  "erreurdesauvegarde": "Erreur de sauvegarde:",
   "chargerunepartie": "Charger une partie",
   "aucunesauvegardedisponible": "Aucune sauvegarde disponible.",
   "sauvegardeautomatique": "Sauvegarde automatique",
@@ -66,16 +54,9 @@
   "erreurlorsdelapplication": "Erreur lors de l'application : ",
   "findelapartie": "Fin de la partie !",
   "egalite": "Égalité ! ",
-  "afiniavec": " a fini avec ",
-  "et": "et",
-  "lequipe": "L'équipe",
-  "aremportelapartie": "a remporté la partie !",
   "reveniralacceuil": "Revenir à l'acceuil",
   "annulerladerniereaction": "Annuler la dernière action",
   "voirleresumer": "Voir le résumer",
-  "revenirautourn": "Revenir au tour n°",
-  "touteslesactionsettoursenregistresapresletourn": "Toutes les actions et tours enregistrés après le tour n°",
-  "serontannulesdefinitivement": "seront annulés définitivement",
   "revenir": "Revenir",
   "quitterlapartiesanssauvegarder": "Quitter la partie sans sauvegarder",
   "etesvoussurdevouloirquitterlapartiesanslasauvegarder": "Êtes-vous sûr de vouloir quitter la partie sans la sauvegarder ?",
@@ -88,7 +69,6 @@
   "tourn": "Tour n°",
   "reveniracetour": "Revenir à ce tour",
   "quitterlapartieetsauvegarder": "Quitter la partie et sauvegarder",
-  "obj": "Obj",
   "invalide": "Invalide",
   "validerlespoints": "Valider les points",
   "valeurnulleouinvalide": "Valeur nulle ou invalide",
@@ -96,7 +76,6 @@
   "revanche": "Revanche",
   "configuration": "Configuration",
   "sauvegarderlaconfiguration": "Sauvegarder la configuration",
-  "choisissezunnompourvotreconfiguration": "Choisissez un nom pour votre configuration",
   "chargeruneconfiguration": "Charger une configuration",
   "sansnom": "Sans nom",
   "configurationchargeeavecsucces": "Configuration chargée avec succès !",
@@ -113,7 +92,6 @@
   "pointdesannonces": "Point des annonces",
   "pointsdesplies": "Points des plies",
   "point": "Point",
-  "moyennedepoint": "Moyenne de point",
   "partiedemise": "Partie de Mise",
   "statistiques": "Statistiques",
   "partiedepomme": "Partie de poutz",
@@ -573,14 +551,9 @@
     }
   },
   "voirseulement": "Voir seulement",
-  "modefaceaface": "Mode face à face",
-  "modefaceafaceaide": "Une équipe en haut et l'autre en bas, en miroir. Posez le téléphone au milieu de la table.",
   "affichagedespoints": "Affichage des points",
   "affichagecercles": "Cercles",
   "affichagebarres": "Barres",
-  "pointsavecbarres": "Points avec des barres",
-  "ajouterlespoints": "Ajouter les points",
-  "retourner": "Retourner",
   "communjassmise": "Commun au Jass et à la Mise",
   "suividelatout": "Suivi de l'atout",
   "horaire": "Horaire",
@@ -617,6 +590,7 @@
   "desactive": "Désactivé",
   "auto": "Auto",
   "affichage": "Affichage",
+  "regles": "Règles",
   "joueuratout": "Joueur qui fait atout",
   "autorose": "Automatique (rose)",
   "objectifbase": "Objectif de base",
@@ -692,5 +666,31 @@
   "tailleecran": "Écran",
   "taillepetite": "Petite",
   "taillemoyenne": "Moyenne",
-  "taillegrande": "Grande"
+  "taillegrande": "Grande",
+  "dispositionecran": "Mode d'affichage",
+  "dispositionecranaide": "Face à face : une moitié d'écran par équipe, en miroir. Même sens : pareil, mais lisible du même côté.",
+  "dispositionnormale": "Normal",
+  "dispositionfaceaface": "Face à face",
+  "dispositionmemesens": "Même sens",
+  "atoutobligatoire": "Atout obligatoire",
+  "atoutobligatoireaide": "Il faut choisir la couleur d'atout avant de pouvoir valider les points d'un tour.",
+  "cartesnoncomptees": "{n, plural, =1{1 carte non distribuée, pas comptée} other{{n} cartes non distribuées, pas comptées}}",
+  "@cartesnoncomptees": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "restepour": "Le reste va à {nom} : {points} pts",
+  "@restepour": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "nom": {
+        "type": "String"
+      }
+    }
+  }
 }

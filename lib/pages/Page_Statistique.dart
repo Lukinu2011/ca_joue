@@ -19,7 +19,6 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import '../l10n/app_localizations.dart';
 import '../compte_joueur.dart';
 import '../partie_stat.dart';
 import '../partie_enregistree.dart';

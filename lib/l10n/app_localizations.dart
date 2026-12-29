@@ -124,24 +124,6 @@ abstract class AppLocalizations {
   /// **'Home'**
   String get acceuil;
 
-  /// No description provided for @jasssetup.
-  ///
-  /// In en, this message translates to:
-  /// **'Jass setup'**
-  String get jasssetup;
-
-  /// No description provided for @misesetup.
-  ///
-  /// In en, this message translates to:
-  /// **'Mise setup'**
-  String get misesetup;
-
-  /// No description provided for @pommesetup.
-  ///
-  /// In en, this message translates to:
-  /// **'Pomme setup'**
-  String get pommesetup;
-
   /// No description provided for @nompartie.
   ///
   /// In en, this message translates to:
@@ -213,12 +195,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Players'**
   String get joueurs;
-
-  /// No description provided for @statistique.
-  ///
-  /// In en, this message translates to:
-  /// **'Statistic'**
-  String get statistique;
 
   /// No description provided for @pts.
   ///
@@ -316,18 +292,6 @@ abstract class AppLocalizations {
   /// **'Delete'**
   String get supprimer;
 
-  /// No description provided for @etesvoussurdevouloirsupprimer.
-  ///
-  /// In en, this message translates to:
-  /// **'Are you sure you want to delete'**
-  String get etesvoussurdevouloirsupprimer;
-
-  /// No description provided for @delalistedesjoueurcetteactionestirreversible.
-  ///
-  /// In en, this message translates to:
-  /// **'from the player list? This cannot be undone.'**
-  String get delalistedesjoueurcetteactionestirreversible;
-
   /// No description provided for @supprimerlejoueur.
   ///
   /// In en, this message translates to:
@@ -345,12 +309,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit a player'**
   String get modifierunjoueur;
-
-  /// No description provided for @joueursequipe.
-  ///
-  /// In en, this message translates to:
-  /// **'Team players'**
-  String get joueursequipe;
 
   /// No description provided for @commencer.
   ///
@@ -388,24 +346,6 @@ abstract class AppLocalizations {
   /// **'This save name already exists'**
   String get lenomdelasauvegardeexistedeja;
 
-  /// No description provided for @unesauvegardenommee.
-  ///
-  /// In en, this message translates to:
-  /// **'A save named'**
-  String get unesauvegardenommee;
-
-  /// No description provided for @existedeja.
-  ///
-  /// In en, this message translates to:
-  /// **'already exists.'**
-  String get existedeja;
-
-  /// No description provided for @quesouhaitezvousfaire.
-  ///
-  /// In en, this message translates to:
-  /// **'What would you like to do?'**
-  String get quesouhaitezvousfaire;
-
   /// No description provided for @remplacer.
   ///
   /// In en, this message translates to:
@@ -423,18 +363,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Game'**
   String get partie;
-
-  /// No description provided for @sauvegardee.
-  ///
-  /// In en, this message translates to:
-  /// **'saved!'**
-  String get sauvegardee;
-
-  /// No description provided for @erreurdesauvegarde.
-  ///
-  /// In en, this message translates to:
-  /// **'Save error:'**
-  String get erreurdesauvegarde;
 
   /// No description provided for @chargerunepartie.
   ///
@@ -496,30 +424,6 @@ abstract class AppLocalizations {
   /// **'It\'s a draw!'**
   String get egalite;
 
-  /// No description provided for @afiniavec.
-  ///
-  /// In en, this message translates to:
-  /// **' finished with '**
-  String get afiniavec;
-
-  /// No description provided for @et.
-  ///
-  /// In en, this message translates to:
-  /// **'and'**
-  String get et;
-
-  /// No description provided for @lequipe.
-  ///
-  /// In en, this message translates to:
-  /// **'Team'**
-  String get lequipe;
-
-  /// No description provided for @aremportelapartie.
-  ///
-  /// In en, this message translates to:
-  /// **'won the game!'**
-  String get aremportelapartie;
-
   /// No description provided for @reveniralacceuil.
   ///
   /// In en, this message translates to:
@@ -537,24 +441,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View summary'**
   String get voirleresumer;
-
-  /// No description provided for @revenirautourn.
-  ///
-  /// In en, this message translates to:
-  /// **'Go back to round '**
-  String get revenirautourn;
-
-  /// No description provided for @touteslesactionsettoursenregistresapresletourn.
-  ///
-  /// In en, this message translates to:
-  /// **'All actions and rounds recorded after round '**
-  String get touteslesactionsettoursenregistresapresletourn;
-
-  /// No description provided for @serontannulesdefinitivement.
-  ///
-  /// In en, this message translates to:
-  /// **'will be permanently undone'**
-  String get serontannulesdefinitivement;
 
   /// No description provided for @revenir.
   ///
@@ -628,12 +514,6 @@ abstract class AppLocalizations {
   /// **'Save and quit'**
   String get quitterlapartieetsauvegarder;
 
-  /// No description provided for @obj.
-  ///
-  /// In en, this message translates to:
-  /// **'Target'**
-  String get obj;
-
   /// No description provided for @invalide.
   ///
   /// In en, this message translates to:
@@ -675,12 +555,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save setup'**
   String get sauvegarderlaconfiguration;
-
-  /// No description provided for @choisissezunnompourvotreconfiguration.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a name for your setup'**
-  String get choisissezunnompourvotreconfiguration;
 
   /// No description provided for @chargeruneconfiguration.
   ///
@@ -777,12 +651,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Point'**
   String get point;
-
-  /// No description provided for @moyennedepoint.
-  ///
-  /// In en, this message translates to:
-  /// **'Average points'**
-  String get moyennedepoint;
 
   /// No description provided for @partiedemise.
   ///
@@ -1894,18 +1762,6 @@ abstract class AppLocalizations {
   /// **'Show only'**
   String get voirseulement;
 
-  /// No description provided for @modefaceaface.
-  ///
-  /// In en, this message translates to:
-  /// **'Face-to-face mode'**
-  String get modefaceaface;
-
-  /// No description provided for @modefaceafaceaide.
-  ///
-  /// In en, this message translates to:
-  /// **'One team at the top and the other at the bottom, mirrored. Put the phone in the middle of the table.'**
-  String get modefaceafaceaide;
-
   /// No description provided for @affichagedespoints.
   ///
   /// In en, this message translates to:
@@ -1923,24 +1779,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tally marks'**
   String get affichagebarres;
-
-  /// No description provided for @pointsavecbarres.
-  ///
-  /// In en, this message translates to:
-  /// **'Score as tally marks'**
-  String get pointsavecbarres;
-
-  /// No description provided for @ajouterlespoints.
-  ///
-  /// In en, this message translates to:
-  /// **'Add points'**
-  String get ajouterlespoints;
-
-  /// No description provided for @retourner.
-  ///
-  /// In en, this message translates to:
-  /// **'Flip'**
-  String get retourner;
 
   /// No description provided for @communjassmise.
   ///
@@ -2115,6 +1953,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Display'**
   String get affichage;
+
+  /// No description provided for @regles.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules'**
+  String get regles;
 
   /// No description provided for @joueuratout.
   ///
@@ -2445,6 +2289,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Large'**
   String get taillegrande;
+
+  /// No description provided for @dispositionecran.
+  ///
+  /// In en, this message translates to:
+  /// **'Display mode'**
+  String get dispositionecran;
+
+  /// No description provided for @dispositionecranaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Face to face: one half of the screen per team, mirrored. Same direction: the same, but read from one side.'**
+  String get dispositionecranaide;
+
+  /// No description provided for @dispositionnormale.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get dispositionnormale;
+
+  /// No description provided for @dispositionfaceaface.
+  ///
+  /// In en, this message translates to:
+  /// **'Face to face'**
+  String get dispositionfaceaface;
+
+  /// No description provided for @dispositionmemesens.
+  ///
+  /// In en, this message translates to:
+  /// **'Same direction'**
+  String get dispositionmemesens;
+
+  /// No description provided for @atoutobligatoire.
+  ///
+  /// In en, this message translates to:
+  /// **'Trump required'**
+  String get atoutobligatoire;
+
+  /// No description provided for @atoutobligatoireaide.
+  ///
+  /// In en, this message translates to:
+  /// **'The trump suit must be chosen before the points of a round can be confirmed.'**
+  String get atoutobligatoireaide;
+
+  /// No description provided for @cartesnoncomptees.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 card not dealt out, not counted} other{{n} cards not dealt out, not counted}}'**
+  String cartesnoncomptees(int n);
+
+  /// No description provided for @restepour.
+  ///
+  /// In en, this message translates to:
+  /// **'The rest goes to {nom}: {points} pts'**
+  String restepour(int points, String nom);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

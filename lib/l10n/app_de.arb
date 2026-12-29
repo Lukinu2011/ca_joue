@@ -4,9 +4,6 @@
   "themeclair": "Helles Design",
   "themeSombre": "Dunkles Design",
   "acceuil": "Start",
-  "jasssetup": "Jass-Einstellungen",
-  "misesetup": "Mise-Einstellungen",
-  "pommesetup": "Pomme-Einstellungen",
   "nompartie": "Name der Partie",
   "nouvellepartie": "Neue Partie",
   "nomequipe1": "Name Team 1",
@@ -19,7 +16,6 @@
   "parametres": "Einstellungen",
   "langue": "Sprache",
   "joueurs": "Spieler",
-  "statistique": "Statistik",
   "pts": "Pkt.",
   "objectif": "Ziel",
   "melanger": "Mischen",
@@ -36,26 +32,18 @@
   "cechampsnepeutpasetrevide": "Dieses Feld darf nicht leer sein.",
   "nom": "Name",
   "supprimer": "Löschen",
-  "etesvoussurdevouloirsupprimer": "Möchtest du wirklich löschen:",
-  "delalistedesjoueurcetteactionestirreversible": "aus der Spielerliste? Dies kann nicht rückgängig gemacht werden.",
   "supprimerlejoueur": "Spieler löschen",
   "ajouterunjoueur": "Spieler hinzufügen",
   "modifierunjoueur": "Spieler bearbeiten",
-  "joueursequipe": "Spieler Team",
   "commencer": "Starten",
   "partiedejass": "Jass-Partie",
   "sauvegarderlapartie": "Partie speichern",
   "choisissezunnompourvotresauvegarde": "Wähle einen Namen für den Spielstand:",
   "nomdelasauvegarde": "Name des Spielstands",
   "lenomdelasauvegardeexistedeja": "Dieser Name existiert bereits",
-  "unesauvegardenommee": "Ein Spielstand namens",
-  "existedeja": "existiert bereits.",
-  "quesouhaitezvousfaire": "Was möchtest du tun?",
   "remplacer": "Ersetzen",
   "sauvegarder": "Speichern",
   "partie": "Partie",
-  "sauvegardee": "gespeichert!",
-  "erreurdesauvegarde": "Fehler beim Speichern:",
   "chargerunepartie": "Partie laden",
   "aucunesauvegardedisponible": "Kein Spielstand vorhanden.",
   "sauvegardeautomatique": "Automatische Speicherung",
@@ -66,16 +54,9 @@
   "erreurlorsdelapplication": "Fehler beim Anwenden: ",
   "findelapartie": "Partie beendet!",
   "egalite": "Unentschieden!",
-  "afiniavec": " endete mit ",
-  "et": "und",
-  "lequipe": "Das Team",
-  "aremportelapartie": "hat die Partie gewonnen!",
   "reveniralacceuil": "Zur Startseite",
   "annulerladerniereaction": "Letzte Aktion rückgängig",
   "voirleresumer": "Zusammenfassung ansehen",
-  "revenirautourn": "Zurück zu Runde ",
-  "touteslesactionsettoursenregistresapresletourn": "Alle Aktionen und Runden nach Runde ",
-  "serontannulesdefinitivement": "werden endgültig rückgängig gemacht",
   "revenir": "Zurück",
   "quitterlapartiesanssauvegarder": "Ohne Speichern beenden",
   "etesvoussurdevouloirquitterlapartiesanslasauvegarder": "Möchtest du wirklich ohne Speichern beenden?",
@@ -88,7 +69,6 @@
   "tourn": "Runde ",
   "reveniracetour": "Zu dieser Runde zurück",
   "quitterlapartieetsauvegarder": "Speichern und verlassen",
-  "obj": "Ziel",
   "invalide": "Ungültig",
   "validerlespoints": "Punkte bestätigen",
   "valeurnulleouinvalide": "Leerer oder ungültiger Wert",
@@ -96,7 +76,6 @@
   "revanche": "Revanche",
   "configuration": "Konfiguration",
   "sauvegarderlaconfiguration": "Konfiguration speichern",
-  "choisissezunnompourvotreconfiguration": "Wähle einen Namen für die Konfiguration",
   "chargeruneconfiguration": "Konfiguration laden",
   "sansnom": "Ohne Namen",
   "configurationchargeeavecsucces": "Konfiguration geladen!",
@@ -113,7 +92,6 @@
   "pointdesannonces": "Weispunkte",
   "pointsdesplies": "Stichpunkte",
   "point": "Punkt",
-  "moyennedepoint": "Punkteschnitt",
   "partiedemise": "Mise-Partie",
   "statistiques": "Statistiken",
   "partiedepomme": "Pomme-Partie",
@@ -573,14 +551,9 @@
     }
   },
   "voirseulement": "Nur anzeigen",
-  "modefaceaface": "Gegenüber-Modus",
-  "modefaceafaceaide": "Ein Team oben und das andere unten, gespiegelt. Lege das Telefon in die Mitte des Tisches.",
   "affichagedespoints": "Punkteanzeige",
   "affichagecercles": "Kreise",
   "affichagebarres": "Striche",
-  "pointsavecbarres": "Punkte als Striche",
-  "ajouterlespoints": "Punkte hinzufügen",
-  "retourner": "Umdrehen",
   "communjassmise": "Gilt für Jass und Mise",
   "suividelatout": "Trumpf-Anzeige",
   "horaire": "Im Uhrzeigersinn",
@@ -617,6 +590,7 @@
   "desactive": "Aus",
   "auto": "Auto",
   "affichage": "Anzeige",
+  "regles": "Regeln",
   "joueuratout": "Wer Trumpf macht",
   "autorose": "Automatisch (pink)",
   "objectifbase": "Standardziel",
@@ -692,5 +666,31 @@
   "tailleecran": "Bildschirm",
   "taillepetite": "Klein",
   "taillemoyenne": "Mittel",
-  "taillegrande": "Gross"
+  "taillegrande": "Gross",
+  "dispositionecran": "Anzeigemodus",
+  "dispositionecranaide": "Gegenüber: eine Bildschirmhälfte pro Team, gespiegelt. Gleiche Richtung: ebenso, aber von einer Seite lesbar.",
+  "dispositionnormale": "Normal",
+  "dispositionfaceaface": "Gegenüber",
+  "dispositionmemesens": "Gleiche Richtung",
+  "atoutobligatoire": "Trumpf obligatorisch",
+  "atoutobligatoireaide": "Die Trumpffarbe muss gewählt sein, bevor die Punkte einer Runde bestätigt werden können.",
+  "cartesnoncomptees": "{n, plural, =1{1 Karte nicht verteilt, nicht gezählt} other{{n} Karten nicht verteilt, nicht gezählt}}",
+  "@cartesnoncomptees": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "restepour": "Der Rest geht an {nom}: {points} Pkt.",
+  "@restepour": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "nom": {
+        "type": "String"
+      }
+    }
+  }
 }

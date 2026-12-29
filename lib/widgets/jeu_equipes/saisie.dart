@@ -202,11 +202,13 @@ class ChampPoints extends StatelessWidget {
 
 class BoutonValider extends StatelessWidget {
   final bool actif;
+  final String? raison; // pourquoi il est bloqué ; null : points incorrects
   final VoidCallback onPressed;
 
   const BoutonValider({
     super.key,
     required this.actif,
+    this.raison,
     required this.onPressed,
   });
 
@@ -223,7 +225,7 @@ class BoutonValider extends StatelessWidget {
         child: Text(
           actif
               ? context.l10n.validerlespoints
-              : context.l10n.valeurnulleouinvalide,
+              : raison ?? context.l10n.valeurnulleouinvalide,
           style: AppTypography.button,
         ),
       ),

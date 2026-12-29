@@ -158,3 +158,9 @@ flowchart TD
 | **Documentation** | Rédigez un README détaillé (ex. API, flow, architecture). |
 
 > *Cette revue résume l’essentiel du projet pour que d’autres agents ou développeurs puissent commencer rapidement sans devoir parcourir chaque fichier.*
+
+---
+
+## ✅ À faire par l'IA après chaque tâche
+
+Quand la tâche est terminée et vérifiée, l'IA fait un commit (message court en français) et un `git push` sur `main`. Étapes et précautions dans `CLAUDE.md`, « After every task: push to Git ». Le dépôt est public : jamais de clé, de mot de passe ni de donnée personnelle.

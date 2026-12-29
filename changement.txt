@@ -51,3 +51,9 @@
 29.12.2026 18:12 - Cercles de score : la couleur de l'adversaire est une nuance de celle de l'équipe, au lieu d'une couleur opposée, dans tous les thèmes
 29.12.2026 18:19 - Ramasse 36 : cartes deux fois plus petites, jusqu'à 36 ; paramètres pour le nombre de cartes, le poids des boutons et des cartes, la gravité, le rebond, les secousses et l'impulsion
 29.12.2026 18:19 - Comptage avancé : les cartes remplissent la place libre de l'écran ; paramètre « Taille des cartes » (Écran, Petite, Moyenne, Grande) dans Commun
+29.12.2026 23:03 - Cartes : les deux jeux (romand et alémanique) redessinés dans un style minimaliste, du 6 à l'as ; habits selon la couleur, lettre dans la langue de l'application ; anciennes images dans archives/
+29.12.2026 23:03 - Paramètres : séparés en deux parties, « Affichage » et « Règles », avec Ramasse 36 à part
+29.12.2026 23:20 - Jass et Mise : mode d'affichage « Même sens » (une moitié d'écran par équipe, sans retournement) ; mode d'affichage et affichage des points en listes déroulantes, dans les paramètres et le menu de partie
+29.12.2026 23:20 - Paramètres, Règles : « Atout obligatoire », les points du Jass et de la Mise ne se valident pas sans la couleur d'atout (désactivé par défaut)
+29.12.2026 23:20 - Comptage avancé : points des cartes plus grands ; validation possible sans distribuer toutes les cartes, le reste va à l'autre équipe si une seule a des cartes
+29.12.2026 23:20 - Nettoyage : code, textes, paquets et test vide inutilisés retirés ; l'IA envoie le projet sur Git après chaque tâche

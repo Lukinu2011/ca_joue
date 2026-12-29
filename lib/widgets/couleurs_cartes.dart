@@ -7,7 +7,8 @@
 ///  - PastilleCouleur : petit symbole sur fond de carte (historiques).
 ///  - ChoixCouleur : les quatre boutons des pages de jeu, et l'accès au
 ///    comptage avancé.
-///  - _PeintreRomand / _PeintreAllemand : dessins, dans un carré de 100.
+///  - _PeintreRomand / _PeintreAllemand : dessins, dans un carré de 100 ; les
+///    mêmes que dans outils/dessin_cartes.py (figures).
 /// ============================================================================
 library;
 
@@ -171,13 +172,6 @@ abstract class _Peintre extends CustomPainter {
 
 Paint _plein(Color c) => Paint()..color = c;
 
-Paint _trait(Color c, double largeur) => Paint()
-  ..color = c
-  ..style = PaintingStyle.stroke
-  ..strokeWidth = largeur
-  ..strokeCap = StrokeCap.round
-  ..strokeJoin = StrokeJoin.round;
-
 class _PeintreRomand extends _Peintre {
   const _PeintreRomand(super.couleur);
 
@@ -189,57 +183,58 @@ class _PeintreRomand extends _Peintre {
       case CouleurCarte.coeur:
         canvas.drawPath(
           Path()
-            ..moveTo(50, 92)
-            ..cubicTo(22, 66, 6, 50, 6, 31)
-            ..cubicTo(6, 16, 17, 8, 28, 8)
-            ..cubicTo(39, 8, 47, 15, 50, 25)
-            ..cubicTo(53, 15, 61, 8, 72, 8)
-            ..cubicTo(83, 8, 94, 16, 94, 31)
-            ..cubicTo(94, 50, 78, 66, 50, 92)
+            ..moveTo(50, 90)
+            ..cubicTo(22, 66, 7, 50, 7, 32)
+            ..cubicTo(7, 18, 18, 9, 29, 9)
+            ..cubicTo(39, 9, 47, 15, 50, 25)
+            ..cubicTo(53, 15, 61, 9, 71, 9)
+            ..cubicTo(82, 9, 93, 18, 93, 32)
+            ..cubicTo(93, 50, 78, 66, 50, 90)
             ..close(),
           rouge,
         );
       case CouleurCarte.carreau:
         canvas.drawPath(
-          Path()..addPolygon(const [
-            Offset(50, 4),
-            Offset(86, 50),
-            Offset(50, 96),
-            Offset(14, 50),
-          ], true),
+          Path()
+            ..moveTo(50, 5)
+            ..quadraticBezierTo(64, 29, 86, 50)
+            ..quadraticBezierTo(64, 71, 50, 95)
+            ..quadraticBezierTo(36, 71, 14, 50)
+            ..quadraticBezierTo(36, 29, 50, 5)
+            ..close(),
           rouge,
         );
       case CouleurCarte.pique:
         canvas.drawPath(
           Path()
-            ..moveTo(50, 5)
-            ..cubicTo(62, 27, 94, 42, 94, 62)
-            ..cubicTo(94, 75, 84, 82, 74, 82)
-            ..cubicTo(65, 82, 57, 78, 54, 71)
-            ..cubicTo(55, 82, 58, 90, 65, 95)
-            ..lineTo(35, 95)
-            ..cubicTo(42, 90, 45, 82, 46, 71)
-            ..cubicTo(43, 78, 35, 82, 26, 82)
-            ..cubicTo(16, 82, 6, 75, 6, 62)
-            ..cubicTo(6, 42, 38, 27, 50, 5)
+            ..moveTo(50, 6)
+            ..cubicTo(61, 28, 92, 42, 92, 62)
+            ..cubicTo(92, 76, 80, 82, 71, 82)
+            ..cubicTo(63, 82, 57, 79, 54, 73)
+            ..quadraticBezierTo(55, 87, 65, 94)
+            ..lineTo(35, 94)
+            ..quadraticBezierTo(45, 87, 46, 73)
+            ..cubicTo(43, 79, 37, 82, 29, 82)
+            ..cubicTo(20, 82, 8, 76, 8, 62)
+            ..cubicTo(8, 42, 39, 28, 50, 6)
             ..close(),
           noir,
         );
       case CouleurCarte.trefle:
         for (final centre in const [
-          Offset(50, 26),
-          Offset(27, 58),
-          Offset(73, 58),
+          Offset(50, 28),
+          Offset(27, 60),
+          Offset(73, 60),
         ]) {
           canvas.drawCircle(centre, 21, noir);
         }
         canvas.drawPath(
           Path()
-            ..moveTo(44, 40)
-            ..lineTo(56, 40)
-            ..cubicTo(54, 70, 57, 88, 66, 95)
-            ..lineTo(34, 95)
-            ..cubicTo(43, 88, 46, 70, 44, 40)
+            ..moveTo(44, 45)
+            ..lineTo(56, 45)
+            ..quadraticBezierTo(54, 82, 65, 94)
+            ..lineTo(35, 94)
+            ..quadraticBezierTo(46, 82, 44, 45)
             ..close(),
           noir,
         );
@@ -250,6 +245,11 @@ class _PeintreRomand extends _Peintre {
 class _PeintreAllemand extends _Peintre {
   const _PeintreAllemand(super.couleur);
 
+  static final Paint _rouge = _plein(AppColors.carteRouge);
+  static final Paint _noir = _plein(AppColors.carteNoire);
+  static final Paint _jaune = _plein(AppColors.carteJaune);
+  static final Paint _vert = _plein(AppColors.carteVerte);
+
   @override
   void dessiner(Canvas canvas) => switch (couleur) {
     CouleurCarte.coeur => _rose(canvas),
@@ -258,81 +258,83 @@ class _PeintreAllemand extends _Peintre {
     CouleurCarte.trefle => _gland(canvas),
   };
 
-  static final Paint _contour = _trait(AppColors.carteNoire, 4);
-
   void _rose(Canvas canvas) {
     const centre = Offset(50, 50);
-    Offset autour(double angle, double rayon) =>
-        centre + Offset(sin(angle), -cos(angle)) * rayon;
-    // Feuilles entre les pétales
-    for (var i = 0; i < 5; i++) {
-      final a = (i + 0.5) * 2 * pi / 5;
-      canvas.drawPath(
-        Path()..addPolygon([
-          autour(a - 0.3, 26),
-          autour(a, 49),
-          autour(a + 0.3, 26),
-        ], true),
-        _plein(AppColors.carteVerte),
-      );
+    void tour(double depart, double rayon, double taille, Paint couleur) {
+      for (var i = 0; i < 5; i++) {
+        final a = (i + depart) * 2 * pi / 5;
+        canvas.drawCircle(
+          centre + Offset(sin(a), -cos(a)) * rayon,
+          taille,
+          couleur,
+        );
+      }
     }
-    for (var i = 0; i < 5; i++) {
-      final petale = autour(i * 2 * pi / 5, 27);
-      canvas.drawCircle(petale, 18, _plein(AppColors.carteRouge));
-      canvas.drawCircle(petale, 18, _trait(AppColors.carteNoire, 3));
-    }
-    canvas.drawCircle(centre, 15, _plein(AppColors.carteJaune));
-    canvas.drawCircle(centre, 15, _trait(AppColors.carteNoire, 3));
+
+    tour(0.5, 37, 10, _vert); // feuilles entre les pétales
+    tour(0, 26, 19, _jaune);
+    canvas.drawCircle(centre, 14, _rouge);
   }
 
   void _grelot(Canvas canvas) {
-    const centre = Offset(50, 54);
-    canvas.drawCircle(const Offset(50, 12), 8, _contour);
-    canvas.drawCircle(centre, 38, _plein(AppColors.carteJaune));
-    canvas.drawRect(
-      const Rect.fromLTRB(13, 46, 87, 58),
-      _plein(AppColors.carteRouge),
+    final boule = Rect.fromCircle(center: const Offset(50, 56), radius: 38);
+    canvas.drawCircle(
+      const Offset(50, 14),
+      8,
+      Paint()
+        ..color = AppColors.carteNoire
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 6,
     );
-    canvas.drawCircle(centre, 38, _contour);
+    canvas.drawOval(boule, _jaune);
+    canvas.save();
+    canvas.clipPath(Path()..addOval(boule));
+    canvas.drawRect(const Rect.fromLTRB(0, 50, 100, 63), _rouge);
+    canvas.restore();
     // Fente du grelot
-    canvas.drawCircle(const Offset(50, 70), 5, _plein(AppColors.carteNoire));
-    canvas.drawLine(const Offset(50, 70), const Offset(50, 90), _contour);
+    canvas.drawCircle(const Offset(50, 74), 5, _noir);
+    canvas.drawRect(const Rect.fromLTRB(47.5, 74, 52.5, 93), _noir);
   }
 
   void _ecusson(Canvas canvas) {
-    final forme = Path()
-      ..moveTo(12, 10)
-      ..lineTo(88, 10)
-      ..lineTo(88, 48)
-      ..cubicTo(88, 72, 70, 86, 50, 95)
-      ..cubicTo(30, 86, 12, 72, 12, 48)
-      ..close();
-    canvas.drawPath(forme, _plein(AppColors.carteJaune));
-    canvas.save();
-    canvas.clipPath(forme);
-    canvas.drawRect(
-      const Rect.fromLTRB(0, 0, 50, 100),
-      _plein(AppColors.carteNoire),
+    canvas.drawPath(
+      Path()
+        ..moveTo(12, 10)
+        ..lineTo(88, 10)
+        ..lineTo(88, 50)
+        ..cubicTo(88, 73, 70, 87, 50, 95)
+        ..cubicTo(30, 87, 12, 73, 12, 50)
+        ..close(),
+      _noir,
     );
-    canvas.restore();
-    canvas.drawPath(forme, _contour);
+    canvas.drawRect(const Rect.fromLTRB(43, 22, 57, 76), _jaune);
+    canvas.drawRect(const Rect.fromLTRB(27, 36, 73, 50), _jaune);
   }
 
   void _gland(Canvas canvas) {
-    final fruit = Path()
-      ..moveTo(24, 42)
-      ..cubicTo(22, 70, 38, 84, 50, 95)
-      ..cubicTo(62, 84, 78, 70, 76, 42)
-      ..close();
-    final chapeau = Path()
-      ..moveTo(16, 46)
-      ..cubicTo(16, 22, 34, 16, 50, 16)
-      ..cubicTo(66, 16, 84, 22, 84, 46)
-      ..close();
-    canvas.drawLine(const Offset(50, 16), const Offset(56, 4), _contour);
-    canvas.drawPath(fruit, _plein(AppColors.carteJaune));
-    canvas.drawPath(fruit, _contour);
-    canvas.drawPath(chapeau, _plein(AppColors.carteVerte));
-    canvas.drawPath(chapeau, _contour);
+    canvas.drawRRect(
+      RRect.fromLTRBR(46, 3, 54, 23, const Radius.circular(4)),
+      _vert,
+    );
+    canvas.drawPath(
+      Path()
+        ..moveTo(24, 44)
+        ..lineTo(76, 44)
+        ..cubicTo(77, 70, 62, 86, 50, 96)
+        ..cubicTo(38, 86, 23, 70, 24, 44)
+        ..close(),
+      _jaune,
+    );
+    canvas.drawPath(
+      Path()
+        ..moveTo(15, 48)
+        ..cubicTo(15, 26, 32, 17, 50, 17)
+        ..cubicTo(68, 17, 85, 26, 85, 48)
+        ..quadraticBezierTo(85, 52, 80, 52)
+        ..lineTo(20, 52)
+        ..quadraticBezierTo(15, 52, 15, 48)
+        ..close(),
+      _vert,
+    );
   }
 }

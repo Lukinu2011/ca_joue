@@ -6,14 +6,15 @@
 ///  - _buildSelecteurTheme() / _buildThemeActif() / _buildSelecteurLangue()
 ///  - _buildRetourHaptique() : vibration des boutons.
 ///  - _buildSectionMode() : menu dépliant d'un mode de jeu.
-///  - _buildFaceAFace() / _buildVuePoints() : affichage Jass / Mise.
+///  - _buildDisposition() / _buildVuePoints() : affichage Jass / Mise.
 ///  - _buildAtout() : suivi du joueur qui fait atout (Jass / Mise).
 ///  - _buildTailleCartes() : cartes du comptage avancé.
 ///  - _buildJoueursVisibles() / _buildChoixAffichage() : réglages communs.
 ///  - _buildObjectifBase() : objectif quand il est laissé vide.
 ///  - _buildCurseurChute() / _buildReglagesChute() : « Ramasse 36 ».
-///  - _buildEgalite() / _buildClassementPomme() : interrupteurs de règles.
-///  - build() : ORDRE des réglages.
+///  - _buildEgalite() / _buildAtoutObligatoire() / _buildClassementPomme() :
+///    interrupteurs de règles.
+///  - build() : ORDRE des réglages, en deux parties : affichage et règles.
 /// ============================================================================
 library;
 
@@ -26,6 +27,7 @@ import '../theme/app_dimensions.dart';
 import '../theme/app_typography.dart';
 import '../theme/retour_haptique.dart';
 import '../widgets/barre_app.dart';
+import '../widgets/choix_affichage.dart';
 import '../widgets/confirmation.dart';
 import '../widgets/couleurs_cartes.dart';
 import 'Page_Theme_Personnalise.dart';
@@ -375,32 +377,41 @@ class _Page_ParametreState extends State<Page_Parametre> {
     ),
   );
 
-  Widget _buildFaceAFace(String mode) => _buildInterrupteur(
-    titre: context.l10n.modefaceaface,
-    aide: context.l10n.modefaceafaceaide,
-    icone: Icons.swap_vert,
-    valeur: AffichageJeu.faceAFace(mode),
-    onChanged: (v) => setState(() {
-      AffichageJeu.definirFaceAFace(mode, v);
-    }),
+  Widget _buildDisposition(String mode) => ListTile(
+    leading: const Icon(Icons.swap_vert),
+    title: Text(context.l10n.dispositionecran, style: AppTypography.body),
+    subtitle: Text(
+      context.l10n.dispositionecranaide,
+      style: AppTypography.caption,
+    ),
+    trailing: ListeDisposition(
+      valeur: AffichageJeu.disposition(mode),
+      onChoix: (v) => setState(() {
+        AffichageJeu.definirDisposition(mode, v);
+      }),
+    ),
   );
 
   Widget _buildVuePoints(String mode) => ListTile(
     leading: const Icon(Icons.donut_large),
     title: Text(context.l10n.affichagedespoints, style: AppTypography.body),
-    trailing: DropdownButton<bool>(
-      value: AffichageJeu.barres(mode),
-      items: [
-        DropdownMenuItem(
-          value: false,
-          child: Text(context.l10n.affichagecercles),
-        ),
-        DropdownMenuItem(value: true, child: Text(context.l10n.affichagebarres)),
-      ],
-      onChanged: (v) => setState(() {
-        AffichageJeu.definirBarres(mode, v ?? false);
+    trailing: ListeVuePoints(
+      barres: AffichageJeu.barres(mode),
+      onChoix: (v) => setState(() {
+        AffichageJeu.definirBarres(mode, v);
       }),
     ),
+  );
+
+  Widget _buildAtoutObligatoire() => _buildInterrupteur(
+    titre: context.l10n.atoutobligatoire,
+    sousTitre: context.l10n.communjassmise,
+    aide: context.l10n.atoutobligatoireaide,
+    icone: Icons.rule,
+    valeur: AffichageJeu.atoutObligatoire,
+    onChanged: (v) => setState(() {
+      AffichageJeu.definirAtoutObligatoire(v);
+    }),
   );
 
   Widget _buildAtout(String mode) => _buildInterrupteur(
@@ -533,7 +544,8 @@ class _Page_ParametreState extends State<Page_Parametre> {
     ),
   );
 
-  List<Widget> _buildReglagesCommuns() => [
+  /// Affichage commun à tous les modes.
+  List<Widget> _buildAffichageCommun() => [
     _buildCartes(),
     _buildTailleCartes(),
     _buildJoueursVisibles(),
@@ -550,13 +562,6 @@ class _Page_ParametreState extends State<Page_Parametre> {
       aide: context.l10n.affichagenomaide,
       valeur: AffichageJeu.nomsEquipes,
       onChanged: AffichageJeu.definirNomsEquipes,
-    ),
-    _buildChoixAffichage(
-      icone: Icons.emoji_events,
-      titre: context.l10n.saisieobjectif,
-      aide: context.l10n.saisieobjectifaide,
-      valeur: AffichageJeu.saisieObjectif,
-      onChanged: AffichageJeu.definirSaisieObjectif,
     ),
   ];
 
@@ -705,38 +710,65 @@ class _Page_ParametreState extends State<Page_Parametre> {
     ];
   }
 
-  /// Réglages d'un mode à équipes ('jass' ou 'mise').
-  List<Widget> _buildReglagesEquipes(String mode) => [
-    _buildFaceAFace(mode),
+  /// Affichage d'un mode à équipes ('jass' ou 'mise').
+  List<Widget> _buildAffichageEquipes(String mode) => [
+    _buildDisposition(mode),
     _buildVuePoints(mode),
+  ];
+
+  /// Règles communes au Jass et à la Mise.
+  List<Widget> _buildReglesCommunes() => [
+    _buildEgalite(),
+    _buildAtoutObligatoire(),
+    _buildChoixAffichage(
+      icone: Icons.emoji_events,
+      titre: context.l10n.saisieobjectif,
+      aide: context.l10n.saisieobjectifaide,
+      valeur: AffichageJeu.saisieObjectif,
+      onChanged: AffichageJeu.definirSaisieObjectif,
+    ),
+  ];
+
+  /// Règles d'un mode à équipes ('jass' ou 'mise').
+  List<Widget> _buildReglesEquipes(String mode) => [
     _buildAtout(mode),
     _buildObjectifBase(mode),
-    _buildEgalite(),
   ];
+
+  Widget _buildTitre(String titre) => Padding(
+    padding: const EdgeInsets.only(top: AppSpacing.xl, bottom: AppSpacing.sm),
+    child: Semantics(
+      header: true,
+      child: Text(titre, style: AppTypography.headline),
+    ),
+  );
 
   /// ORDRE des réglages : déplacer une ligne pour réorganiser.
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: BarreApp(context.l10n.parametres),
-    body: ListView(
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      children: [
-        _buildSelecteurTheme(),
-        _buildThemeActif(),
-        const SizedBox(height: AppSpacing.lg),
-        _buildSelecteurLangue(),
-        const SizedBox(height: AppSpacing.lg),
-        _buildRetourHaptique(),
-        const SizedBox(height: AppSpacing.lg),
-        _buildSectionMode(context.l10n.commun, _buildReglagesCommuns()),
-        _buildSectionMode(context.l10n.jass, _buildReglagesEquipes('jass')),
-        _buildSectionMode(context.l10n.mise, _buildReglagesEquipes('mise')),
-        _buildSectionMode(context.l10n.pomme, [
-          _buildClassementPomme(),
-          _buildBlind(),
-        ]),
-        _buildSectionMode(context.l10n.ramasse36, _buildReglagesChute()),
-      ],
-    ),
-  );
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return Scaffold(
+      appBar: BarreApp(l.parametres),
+      body: ListView(
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        children: [
+          _buildTitre(l.affichage),
+          _buildSelecteurTheme(),
+          _buildThemeActif(),
+          _buildSelecteurLangue(),
+          _buildRetourHaptique(),
+          _buildSectionMode(l.commun, _buildAffichageCommun()),
+          _buildSectionMode(l.jass, _buildAffichageEquipes('jass')),
+          _buildSectionMode(l.mise, _buildAffichageEquipes('mise')),
+          _buildTitre(l.regles),
+          _buildSectionMode(l.commun, _buildReglesCommunes()),
+          _buildSectionMode(l.jass, _buildReglesEquipes('jass')),
+          _buildSectionMode(l.mise, _buildReglesEquipes('mise')),
+          _buildSectionMode(l.pomme, [_buildClassementPomme(), _buildBlind()]),
+          const SizedBox(height: AppSpacing.xl),
+          _buildSectionMode(l.ramasse36, _buildReglagesChute()),
+        ],
+      ),
+    );
+  }
 }

@@ -33,7 +33,6 @@ dependencies:
   flutter:
     sdk: flutter
   shared_preferences: ^2.2.2
-  auto_size_text_field: ^2.0.1
   wakelock_plus: ^1.2.8
 
   flutter_localizations:
@@ -41,8 +40,6 @@ dependencies:
   intl: ^0.20.2
   hive_flutter: ^1.1.0
 
-  cupertino_icons: ^1.0.8
-  flutter_localization: ^0.4.1
   font_awesome_flutter: ^11.0.0
   forge2d: ^0.14.2+1
   sensors_plus: ^7.1.1
@@ -71,11 +68,10 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
-  # Figures des cartes (sources et licences : assets/LICENCES_CARTES.txt)
+  # Figures des cartes, dessinées par outils/dessin_cartes.py
   assets:
-    - assets/carterommand/
-    - assets/cartealemanique/
-    - assets/LICENCES_CARTES.txt
+    - assets/cartes/romandes/
+    - assets/cartes/alemaniques/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

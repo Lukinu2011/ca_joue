@@ -4,15 +4,18 @@
 /// Contenu principal :
 ///  - MenuPartie.build() : liste des actions.
 ///  - _entree() : une ligne icône + libellé.
-///  - _option() : une option d'affichage cochable.
+///  - _option() : une option cochable ; _liste() : un choix déroulant.
 ///  - _SousMenu : options d'affichage dépliables dans le menu.
 /// ============================================================================
 library;
 
 import 'package:flutter/material.dart';
 import '../l10n/l10n_ext.dart';
+import '../models/affichage_jeu.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_dimensions.dart';
+import '../theme/app_typography.dart';
+import 'choix_affichage.dart';
 
 class MenuPartie extends StatelessWidget {
   final bool peutAnnuler;
@@ -24,10 +27,10 @@ class MenuPartie extends StatelessWidget {
   final VoidCallback onQuitterEtSauver;
   final VoidCallback onQuitter;
   // Affichage (Pomme : seulement le suivi de la blind)
-  final bool faceAFace;
-  final VoidCallback? onFaceAFace;
+  final Disposition disposition;
+  final ValueChanged<Disposition>? onDisposition;
   final bool barres;
-  final VoidCallback? onBarres;
+  final ValueChanged<bool>? onBarres;
   final bool atout; // suivi du joueur qui fait atout
   final VoidCallback? onAtout;
   final VoidCallback? onTable; // null : aucun joueur
@@ -43,8 +46,8 @@ class MenuPartie extends StatelessWidget {
     required this.onTerminer,
     required this.onQuitterEtSauver,
     required this.onQuitter,
-    this.faceAFace = false,
-    this.onFaceAFace,
+    this.disposition = Disposition.normal,
+    this.onDisposition,
     this.barres = false,
     this.onBarres,
     this.atout = false,
@@ -82,13 +85,51 @@ class MenuPartie extends StatelessWidget {
     child: Text(libelle),
   );
 
+  /// Choix déroulant ; [construire] reçoit ce qu'il faut faire de la valeur :
+  /// fermer le menu, puis l'appliquer.
+  Widget _liste<T>(
+    String libelle,
+    ValueChanged<T> onChoix,
+    Widget Function(ValueChanged<T> choisir) construire,
+  ) => Padding(
+    padding: const EdgeInsets.symmetric(
+      horizontal: AppSpacing.md,
+      vertical: AppSpacing.xs,
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(libelle, style: AppTypography.caption),
+        Builder(
+          builder: (menu) => construire(
+            (v) => Navigator.of(menu).pop<VoidCallback>(() => onChoix(v)),
+          ),
+        ),
+      ],
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final options = [
-      if (onFaceAFace != null)
-        _option(l.modefaceaface, faceAFace, onFaceAFace!),
-      if (onBarres != null) _option(l.pointsavecbarres, barres, onBarres!),
+      if (onDisposition != null)
+        _liste<Disposition>(
+          l.dispositionecran,
+          onDisposition!,
+          (choisir) => ListeDisposition(
+            valeur: disposition,
+            onChoix: choisir,
+            large: true,
+          ),
+        ),
+      if (onBarres != null)
+        _liste<bool>(
+          l.affichagedespoints,
+          onBarres!,
+          (choisir) =>
+              ListeVuePoints(barres: barres, onChoix: choisir, large: true),
+        ),
       if (onAtout != null)
         _option(blind ? l.suividelablind : l.suividelatout, atout, onAtout!),
     ];
