@@ -1138,6 +1138,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get restedescartes => 'Reste';
 
   @override
+  String get touteslescartes => 'Tout';
+
+  @override
   String get dernierpli => 'Dernier pli +5';
 
   @override
@@ -1237,6 +1240,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String restepour(int points, String nom) {
     return 'Le reste va à $nom : $points pts';
+  }
+
+  @override
+  String cartesmultiple(String nom, String cartes, int joueurs) {
+    return '$nom : $cartes, il faut un multiple de $joueurs';
   }
 }
 
@@ -2374,6 +2382,9 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
   String get restedescartes => 'Reste';
 
   @override
+  String get touteslescartes => 'Tout';
+
+  @override
   String get dernierpli => 'Dernier pli +5';
 
   @override
@@ -2473,5 +2484,10 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
   @override
   String restepour(int points, String nom) {
     return 'Le reste va à $nom : $points pts';
+  }
+
+  @override
+  String cartesmultiple(String nom, String cartes, int joueurs) {
+    return '$nom : $cartes, il faut un multiple de $joueurs';
   }
 }

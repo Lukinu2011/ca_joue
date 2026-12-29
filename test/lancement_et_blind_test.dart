@@ -597,6 +597,20 @@ void main() {
     expect(c.points('b', atout), 0);
   });
 
+  test('Comptage : plis entiers', () {
+    final c = Comptage();
+    expect(c.plisEntiers('a', 4), isTrue); // aucune carte
+    for (final v in ValeurCarte.values.take(3)) {
+      c.basculer((couleur: CouleurCarte.coeur, valeur: v), 'a');
+    }
+    expect(c.plisEntiers('a', 4), isFalse);
+    expect(c.plisEntiers('a', 3), isTrue);
+    expect(c.plisEntiers('a', 5), isTrue); // 36 ne se divise pas par 5
+    expect(c.plisEntiers('a', null), isTrue);
+    c.basculer((couleur: CouleurCarte.coeur, valeur: ValeurCarte.neuf), 'a');
+    expect(c.plisEntiers('a', 4), isTrue);
+  });
+
   test('Comptage : cartes non distribuées', () {
     const atout = CouleurCarte.coeur;
     final c = Comptage();
@@ -839,6 +853,8 @@ void main() {
     await capture(tester, 'h0_jass');
     await toucher(tester, find.byIcon(Icons.calculate));
     expect(find.text("Choisissez l'atout"), findsOneWidget);
+    expect(find.text('Tout'), findsNWidgets(2));
+    expect(find.text('Reste'), findsNothing);
     await toucher(
       tester,
       find
@@ -852,7 +868,18 @@ void main() {
       await toucher(tester, carte(CouleurCarte.coeur, l));
     }
     expect(find.text('45 pts'), findsOneWidget);
+    expect(find.text('Tout'), findsNothing);
+    expect(find.text('Reste'), findsNWidgets(2));
+    // 3 cartes à 4 joueurs : validation bloquée
+    expect(
+      find.text('Les Montagnards : 3 cartes, il faut un multiple de 4'),
+      findsOneWidget,
+    );
     await capture(tester, 'h1_encours');
+    await toucher(tester, find.text('Utiliser ces points'));
+    expect(find.byType(Page_Comptage), findsOneWidget);
+    await toucher(tester, carte(CouleurCarte.coeur, '6'));
+    expect(find.textContaining('il faut un multiple'), findsNothing);
     // Fermer puis rouvrir ne perd rien
     await toucher(tester, find.byIcon(Icons.arrow_back));
     await toucher(tester, find.byIcon(Icons.calculate));
@@ -884,7 +911,7 @@ void main() {
           )
           .first,
     );
-    await toucher(tester, find.text('Reste').first);
+    await toucher(tester, find.text('Tout').first);
     expect(find.text('Match'), findsOneWidget);
     await capture(tester, 'h3_match');
     await toucher(tester, find.text('Utiliser ces points'));
@@ -942,7 +969,7 @@ void main() {
         .firstOrNull
         ?.nom;
 
-    // Anna : le buur (20) ; Bob : le reste ; Carl et Dora : rien
+    // Anna : le buur (20) et trois cartes sans valeur ; Bob : le reste ; Carl et Dora : rien
     Future<void> compter() async {
       // Après une annulation, la couleur du tour est déjà remise
       if (tester.widget<ChoixCouleur>(find.byType(ChoixCouleur)).choisie ==
@@ -958,7 +985,9 @@ void main() {
         );
       }
       await toucher(tester, find.byIcon(Icons.calculate));
-      await toucher(tester, carte(CouleurCarte.pique, 'V'));
+      for (final l in ['V', '6', '7', '8']) {
+        await toucher(tester, carte(CouleurCarte.pique, l));
+      }
       await toucher(tester, find.text('Reste').at(1));
       await toucher(tester, find.text('Dernier pli +5').at(1));
     }
@@ -1027,7 +1056,10 @@ void main() {
     for (final l in ['6', '7', '8', '9', '10', 'V', 'D', 'R', 'A']) {
       await toucher(tester, carte(CouleurCarte.coeur, l));
     }
-    await toucher(tester, carte(CouleurCarte.pique, 'V'));
+    // Et des cartes sans valeur : 12 chacun, soit 4 plis à 3 joueurs
+    for (final l in ['V', '6', '7']) {
+      await toucher(tester, carte(CouleurCarte.pique, l));
+    }
     await toucher(tester, find.text('Bob').last);
     for (final c in [CouleurCarte.trefle, CouleurCarte.carreau]) {
       for (final l in ['10', 'V', 'D', 'R', 'A']) {
@@ -1035,6 +1067,7 @@ void main() {
       }
     }
     await toucher(tester, carte(CouleurCarte.pique, 'R'));
+    await toucher(tester, carte(CouleurCarte.pique, '8'));
     await toucher(tester, find.text('Reste').at(2));
     await toucher(tester, find.text('Dernier pli +5').at(2));
     expect(find.text('64 pts'), findsNWidgets(2));

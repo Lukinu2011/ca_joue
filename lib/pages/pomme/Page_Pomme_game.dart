@@ -240,6 +240,7 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
           participants: participants,
           atout: _couleurAtout,
           onAtout: _choisirCouleur,
+          nbJoueurs: _nbJoueursEnJeu,
           pomme: true,
         ),
       ),

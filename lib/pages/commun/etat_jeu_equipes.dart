@@ -276,6 +276,15 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
   void _choisirCouleur(CouleurCarte? couleur) =>
       _modifier(() => _couleurAtout = couleur);
 
+  /// Cartes par pli. Sans joueurs dans les deux équipes : 4 au Jass, inconnu
+  /// à la Mise (3, 5 ou 7).
+  int? get _joueursParPli {
+    if (_joueurs1.isNotEmpty && _joueurs2.isNotEmpty) {
+      return _joueurs1.length + _joueurs2.length;
+    }
+    return mode == 'mise' ? null : OrdreAtout.minimum(mode);
+  }
+
   /// Les points comptés vont dans la saisie ; il reste à les valider.
   Future<void> _ouvrirComptage() async {
     final reprendre = await Navigator.of(context).push<bool>(
@@ -287,6 +296,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
           ],
           atout: _couleurAtout,
           onAtout: _choisirCouleur,
+          nbJoueurs: _joueursParPli,
         ),
       ),
     );

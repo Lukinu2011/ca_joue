@@ -4,8 +4,9 @@
 /// Contenu principal :
 ///  - _buildCartes() / _buildCarte() : une ligne par couleur ; à la taille de
 ///    l'écran ou à la hauteur choisie (_hauteurCarte).
-///  - _buildParticipants() / _buildParticipant() : points, « Reste » et
-///    dernier pli de chaque équipe ou joueur.
+///  - _buildParticipants() / _buildParticipant() : points, « Reste »
+///    (« Tout » sans carte distribuée) et dernier pli de chacun.
+///  - _validable : assez de cartes, et des plis entiers pour chacun.
 ///  - _texteEtat : ce qu'il reste à faire.
 ///  - build() : ORDRE des blocs.
 ///
@@ -33,6 +34,9 @@ class Page_Comptage extends StatefulWidget {
   final CouleurCarte? atout;
   final ValueChanged<CouleurCarte?> onAtout;
 
+  /// Joueurs qui jouent le tour, donc cartes par pli ; null : inconnu.
+  final int? nbJoueurs;
+
   /// Pomme : montre qui gagne le point et qui reçoit une pomme.
   final bool pomme;
 
@@ -42,6 +46,7 @@ class Page_Comptage extends StatefulWidget {
     required this.participants,
     required this.atout,
     required this.onAtout,
+    this.nbJoueurs,
     this.pomme = false,
   });
 
@@ -60,6 +65,13 @@ class _Page_ComptageState extends State<Page_Comptage> {
     final i = widget.participants.indexWhere((p) => p.cle == cle);
     return AppColors.participants[i % AppColors.participants.length];
   }
+
+  /// Premier participant dont les cartes ne forment pas des plis entiers.
+  Participant? get _plisIncomplets => widget.participants
+      .where((p) => !_comptage.plisEntiers(p.cle, widget.nbJoueurs))
+      .firstOrNull;
+
+  bool get _validable => _comptage.validable(_atout) && _plisIncomplets == null;
 
   /// null : les cartes remplissent la place libre.
   double? get _hauteurCarte => switch (AffichageJeu.tailleCartes) {
@@ -89,7 +101,15 @@ class _Page_ComptageState extends State<Page_Comptage> {
   String get _texteEtat {
     final l = context.l10n;
     if (_atout == null) return l.choisiratout;
-    if (!_comptage.validable(_atout)) {
+    final incomplet = _plisIncomplets;
+    if (incomplet != null) {
+      return l.cartesmultiple(
+        _nom(incomplet),
+        l.nombrecartes(_comptage.nombre(incomplet.cle)),
+        widget.nbJoueurs!,
+      );
+    }
+    if (!_validable) {
       return l.cartesrestantes(_comptage.restantes);
     }
     final reste = _resteEquipe;
@@ -246,7 +266,7 @@ class _Page_ComptageState extends State<Page_Comptage> {
           ? AppTypography.caption
           : AppTypography.captionStrong.copyWith(color: couleur),
     );
-    if (widget.pomme && _comptage.validable(_atout)) {
+    if (widget.pomme && _validable) {
       final cles = widget.participants.map((p) => p.cle);
       if (_comptage.meilleurs(cles, _atout).contains(cle)) {
         return texte('+1 ${l.point}', AppColors.succes);
@@ -304,7 +324,9 @@ class _Page_ComptageState extends State<Page_Comptage> {
               Row(
                 children: [
                   _buildBoutonParticipant(
-                    libelle: l.restedescartes,
+                    libelle: _comptage.restantes == Comptage.jeu.length
+                        ? l.touteslescartes
+                        : l.restedescartes,
                     actif: false,
                     teinte: teinte,
                     onPressed: _comptage.restantes == 0
@@ -362,9 +384,7 @@ class _Page_ComptageState extends State<Page_Comptage> {
     width: double.infinity,
     child: ElevatedButton.icon(
       style: context.boutons.validerPoints,
-      onPressed: _comptage.validable(_atout)
-          ? () => Navigator.of(context).pop(true)
-          : null,
+      onPressed: _validable ? () => Navigator.of(context).pop(true) : null,
       icon: const Icon(Icons.check, size: AppIconSize.md),
       label: Text(context.l10n.utiliserpoints, style: AppTypography.button),
     ),

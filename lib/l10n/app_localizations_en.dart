@@ -1136,6 +1136,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restedescartes => 'Rest';
 
   @override
+  String get touteslescartes => 'All';
+
+  @override
   String get dernierpli => 'Last trick +5';
 
   @override
@@ -1234,5 +1237,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String restepour(int points, String nom) {
     return 'The rest goes to $nom: $points pts';
+  }
+
+  @override
+  String cartesmultiple(String nom, String cartes, int joueurs) {
+    return '$nom: $cartes, must be a multiple of $joueurs';
   }
 }

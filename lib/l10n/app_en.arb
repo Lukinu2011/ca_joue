@@ -637,6 +637,7 @@
   "comptageavance": "Advanced counting",
   "lettrescartes": "JQKA",
   "restedescartes": "Rest",
+  "touteslescartes": "All",
   "dernierpli": "Last trick +5",
   "cartesrestantes": "{n, plural, =1{1 card left to assign} other{{n} cards left to assign}}",
   "@cartesrestantes": {
@@ -690,6 +691,20 @@
       },
       "nom": {
         "type": "String"
+      }
+    }
+  },
+  "cartesmultiple": "{nom}: {cartes}, must be a multiple of {joueurs}",
+  "@cartesmultiple": {
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      },
+      "cartes": {
+        "type": "String"
+      },
+      "joueurs": {
+        "type": "int"
       }
     }
   }

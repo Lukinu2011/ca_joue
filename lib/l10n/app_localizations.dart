@@ -2194,6 +2194,12 @@ abstract class AppLocalizations {
   /// **'Rest'**
   String get restedescartes;
 
+  /// No description provided for @touteslescartes.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get touteslescartes;
+
   /// No description provided for @dernierpli.
   ///
   /// In en, this message translates to:
@@ -2343,6 +2349,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The rest goes to {nom}: {points} pts'**
   String restepour(int points, String nom);
+
+  /// No description provided for @cartesmultiple.
+  ///
+  /// In en, this message translates to:
+  /// **'{nom}: {cartes}, must be a multiple of {joueurs}'**
+  String cartesmultiple(String nom, String cartes, int joueurs);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

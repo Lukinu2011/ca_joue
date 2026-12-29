@@ -27,7 +27,7 @@ MyApp (main.dart)
 | `Page_Pomme_setup` | Préparer une Pomme | comptes, objectif, joueurs | idem ; « Commencer » actif dès 2 joueurs |
 | `Page_Jass_game` / `Page_Mise_game` | Compter les points | historique des plis, annonces, points spéciaux | saisie valide / invalide, vue cercles / barres, normal / face à face / même sens, bloqué sans atout (réglage), fin manuelle |
 | `Page_Pomme_game` | Compter points et pommes | joueurs, historique, classement | en cours, terminée, fin manuelle |
-| `Page_Comptage` (`commun/`) | Comptage avancé : répartir les cartes, toutes ou en partie | `Comptage` de la partie (en mémoire, vidé à la fin du tour) | atout, cartes restantes, dernier pli, match |
+| `Page_Comptage` (`commun/`) | Comptage avancé : répartir les cartes, toutes ou en partie | `Comptage` de la partie (en mémoire, vidé à la fin du tour) | atout, cartes restantes, plis incomplets (cartes pas multiples du nombre de joueurs : validation bloquée), dernier pli, match |
 | `Page_Statistiques` | Statistiques et parties enregistrées | Hive `comptes_box`, `parties_box` | vue parties / joueurs, mode, tri, recherche, filtres |
 | `Page_Compte` | Créer, modifier, supprimer des joueurs | Hive `comptes_box` | chargement, recherche, liste vide |
 | `Page_Parametre` | Partie « Affichage » : thème (« Système » : couleurs d'Android 12+), langue, retour haptique, menus Commun, Jass, Mise ; partie « Règles » : menus Commun, Jass, Mise, Pomme ; puis Ramasse 36 | Hive `settings_box` | thème choisi, interrupteurs |
@@ -44,7 +44,7 @@ MyApp (main.dart)
 | Setup (×3) | Partie | « Commencer » (mémorise d'abord la configuration) | voir ci-dessous, `ouvrirchargementauto: false` | au retour : revérifie les sauvegardes |
 | Setup (×3) | Partie | « Charger » (bloc Partie) | mêmes champs, `ouvrirchargementauto: true` | idem |
 | Setup (×3) | `Page_Compte` | feuille de choix › « Ajouter un joueur » | `ouvrirCreationAuto: true` | au retour : recharge les comptes |
-| Partie (×3) | `Page_Comptage` | icône calculatrice, à côté des couleurs | `comptage`, `participants`, `atout`, `onAtout`, `pomme` | `true` : points repris dans la saisie (Jass, Mise) ; Pomme : point au meilleur, pomme sous 21, tour terminé |
+| Partie (×3) | `Page_Comptage` | icône calculatrice, à côté des couleurs | `comptage`, `participants`, `atout`, `onAtout`, `nbJoueurs`, `pomme` | `true` : points repris dans la saisie (Jass, Mise) ; Pomme : point au meilleur, pomme sous 21, tour terminé |
 | Partie | Setup (remplacement) | « Annuler » dans le chargement ouvert automatiquement | aucun | `pushReplacement` |
 | Partie | Accueil | « Quitter », « Sauvegarder et quitter », « Revenir à l'accueil » | aucun | `popUntil(isFirst)` |
 | `Page_Compte` (auto) | page précédente | joueur créé | aucun | ferme le dialogue puis la page |

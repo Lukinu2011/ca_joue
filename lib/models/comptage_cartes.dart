@@ -7,6 +7,7 @@
 ///  - Comptage.basculer() / donnerReste() : distribue les cartes.
 ///  - Comptage.points() : total d'un participant (dernier pli, match).
 ///  - Comptage.complet : tout est distribué ; validable : assez pour valider.
+///  - Comptage.plisEntiers() : cartes d'un participant = plis complets.
 ///  - Comptage.resteA() / pointsEquipe() : cartes non distribuées.
 ///  - Comptage.meilleurs() / aPomme() : résultat d'un tour de Pomme.
 /// ============================================================================
@@ -98,6 +99,15 @@ class Comptage {
 
   /// Il n'est pas nécessaire de distribuer toutes les cartes.
   bool validable(CouleurCarte? atout) => atout != null && _cartes.isNotEmpty;
+
+  /// Un pli compte une carte par joueur : le nombre de cartes de [cle] doit
+  /// être un multiple de [nbJoueurs]. Toujours vrai si le nombre de joueurs
+  /// est inconnu (null) ou ne divise pas le jeu (5 ou 7 joueurs).
+  bool plisEntiers(String cle, int? nbJoueurs) =>
+      nbJoueurs == null ||
+      nbJoueurs <= 0 ||
+      jeu.length % nbJoueurs != 0 ||
+      nombre(cle) % nbJoueurs == 0;
 
   /// Deux équipes : une seule a des cartes, l'autre ([cle]) reçoit donc tout
   /// ce qui n'est pas distribué.
