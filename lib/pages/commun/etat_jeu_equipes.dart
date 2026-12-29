@@ -7,6 +7,7 @@
 ///  Atout      : _siegeAtout, _nomAtout(), _nomAtoutDuPli(),
 ///               _ouvrirTable(), _basculerAtout().
 ///  Couleur    : _choisirCouleur(), _buildCouleurs() (atout du tour).
+///  Variante   : _tourDouble, _bonusDouble() (tour compté double).
 ///  Comptage   : _ouvrirComptage() (cartes distribuées, points repris).
 ///  Noms       : _nomVisible(), _joueursVisibles() (cachés ou non).
 ///  Historique : _tours, _annulerDerniere(), _confirmerRetour().
@@ -59,6 +60,7 @@ import '../../widgets/messages.dart';
 import '../../widgets/sauvegardes.dart';
 import '../../models/affichage_jeu.dart';
 import '../../widgets/jeu_equipes/face_a_face.dart';
+import '../Page_Regles.dart';
 import 'Page_Comptage.dart';
 
 /// Valeurs de départ transmises par la page de préparation.
@@ -351,10 +353,30 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
     _autoSauvegarder();
   }
 
+  /// Variante « Points doublés » : l'atout du tour compte double.
+  bool get _tourDouble =>
+      AffichageJeu.pointsDoubles(mode).couleurs.contains(_couleurAtout);
+
+  /// Points à ajouter pour doubler le tour : le pli et les annonces, pas les
+  /// points spéciaux. Enregistrés à part, les totaux restent de simples sommes.
+  EntreePoint _bonusDouble(double pli1, double pli2) {
+    double annonces(int equipe) => _tourCourant
+        .where((e) => e.type == TypeGain.annonce)
+        .fold(0.0, (s, e) => s + _pointsDe(e, equipe));
+    return EntreePoint(
+      ptsEquipe1: pli1 + annonces(1),
+      ptsEquipe2: pli2 + annonces(2),
+      type: TypeGain.special,
+      description: Annonces.atoutDouble,
+    );
+  }
+
   void ajouterPli() {
     final p1 = double.tryParse(_saisie1.text) ?? 0.0;
     final p2 = double.tryParse(_saisie2.text) ?? 0.0;
     _modifier(() {
+      // Avant le pli, qui termine le tour
+      if (_tourDouble) _historique.add(_bonusDouble(p1, p2));
       _historique.add(
         EntreePoint(
           ptsEquipe1: p1,
@@ -495,6 +517,9 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
       // Le tour annulé redevient le tour en cours
       if (annulee.type == TypeGain.plie) {
         _couleurAtout = annulee.couleurAtout;
+        if (_historique.lastOrNull?.description == Annonces.atoutDouble) {
+          _historique.removeLast();
+        }
         _comptage.effacer();
       }
     });
@@ -870,6 +895,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
     onSauvegarder: _dialogueSauvegarde,
     onCharger: _dialogueChargement,
     onSpecial: _ouvrirSpecial,
+    onRegles: () => Page_Regles.ouvrir(context, mode),
     onTerminer: _confirmerTerminer,
     onQuitterEtSauver: _quitterEtSauver,
     onQuitter: _quitterSansSauver,
@@ -969,6 +995,9 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
     onComptage: _ouvrirComptage,
   );
 
+  Widget _buildTourDouble() =>
+      Text(context.l10n.tourdouble, style: AppTypography.captionStrong);
+
   Widget _buildAnnonces() => ZoneAnnonces(onAnnonce: _ouvrirAnnonces);
 
   Widget _buildHistorique() => BoutonHistorique(
@@ -1000,6 +1029,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
                           petit,
                           separateur,
                           _buildCouleurs(),
+                          if (_tourDouble) _buildTourDouble(),
                           petit,
                           _buildSaisie(),
                           petit,

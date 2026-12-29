@@ -23,6 +23,7 @@ class MenuPartie extends StatelessWidget {
   final VoidCallback onSauvegarder;
   final VoidCallback onCharger;
   final VoidCallback? onSpecial; // absent pour la Pomme
+  final VoidCallback onRegles;
   final VoidCallback onTerminer;
   final VoidCallback onQuitterEtSauver;
   final VoidCallback onQuitter;
@@ -43,6 +44,7 @@ class MenuPartie extends StatelessWidget {
     required this.onSauvegarder,
     required this.onCharger,
     this.onSpecial,
+    required this.onRegles,
     required this.onTerminer,
     required this.onQuitterEtSauver,
     required this.onQuitter,
@@ -178,6 +180,12 @@ class MenuPartie extends StatelessWidget {
             onTable ?? () {},
             actif: onTable != null,
           ),
+        _entree(
+          Icons.menu_book,
+          AppColors.menuAffichage,
+          l.reglesdujeu,
+          onRegles,
+        ),
         if (options.isNotEmpty) ...[
           const PopupMenuDivider(),
           _SousMenu(

@@ -8,6 +8,7 @@
 ///  - construireChampNom() / construireChampNombre() / construireChampTexte()
 ///  - construireActionsPartie() : « Commencer » et « Charger ».
 ///  - construireActionsConfig() : « Sauvegarder » et « Charger ».
+///  - build() : barre avec l'accès aux règles du jeu.
 ///
 /// Les sous-classes fournissent les données propres au mode et l'ordre des
 /// éléments dans construireElements().
@@ -26,6 +27,7 @@ import '../../widgets/barre_app.dart';
 import '../../widgets/joueurs.dart';
 import '../../widgets/messages.dart';
 import '../../widgets/sauvegardes.dart';
+import '../Page_Regles.dart';
 import '../Page_compte.dart';
 
 abstract class EtatConfigPartie<T extends StatefulWidget> extends State<T> {
@@ -323,7 +325,7 @@ abstract class EtatConfigPartie<T extends StatefulWidget> extends State<T> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: BarreApp(titre),
+    appBar: BarreApp(titre, actions: [BoutonRegles(mode)]),
     body: SingleChildScrollView(
       padding: const EdgeInsets.all(AppSpacing.lg),
       child: Column(

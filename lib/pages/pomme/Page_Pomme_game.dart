@@ -32,6 +32,7 @@ import '../../partie_enregistree.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_typography.dart';
 import '../../widgets/barre_app.dart';
+import '../Page_Regles.dart';
 import '../../widgets/confirmation.dart';
 import '../../widgets/couleurs_cartes.dart';
 import '../../widgets/jeu_equipes/ordre_atout.dart';
@@ -769,6 +770,7 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
         onAnnuler: _annulerDerniereAction,
         onSauvegarder: _dialogueSauvegarde,
         onCharger: _dialogueChargement,
+        onRegles: () => Page_Regles.ouvrir(context, 'pomme'),
         onTerminer: _confirmerTerminerPartie,
         onQuitterEtSauver: _quitterEtSauver,
         onQuitter: _quitterSansSauver,

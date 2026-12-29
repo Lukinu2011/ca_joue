@@ -1246,6 +1246,195 @@ class AppLocalizationsFr extends AppLocalizations {
   String cartesimpossibles(String nom) {
     return 'Nombre de cartes impossible pour $nom';
   }
+
+  @override
+  String get reglesdujeu => 'Règles et variantes';
+
+  @override
+  String get variantes => 'Variantes';
+
+  @override
+  String get reglesavertissementtitre => 'Vos règles avant tout !';
+
+  @override
+  String get reglesavertissement => 'Ces règles ne sont pas définitives : elles changent selon les régions, les familles et les tables. Ne les suivez pas à la lettre, jouez plutôt avec vos propres règles. Mettez-vous simplement d\'accord avant de commencer.';
+
+  @override
+  String get reglebut => 'But du jeu';
+
+  @override
+  String get regledistribution => 'Distribution';
+
+  @override
+  String get reglederoulement => 'Déroulement';
+
+  @override
+  String get reglevaleurs => 'Valeur des cartes';
+
+  @override
+  String get regleencheres => 'La mise';
+
+  @override
+  String get regleblind => 'La blind';
+
+  @override
+  String get regleannonces => 'Annonces';
+
+  @override
+  String get reglejassbut => 'Deux équipes de deux joueurs, assis en croix. La première équipe qui atteint l\'objectif (souvent 1000 ou 2500 points) gagne.';
+
+  @override
+  String get reglejassdistribution => '36 cartes, du 6 à l\'as : 9 par joueur, données trois par trois. Un joueur choisit l\'atout, ou « chibre » : il laisse alors le choix à son partenaire.';
+
+  @override
+  String get reglejassderoulement => 'On joue dans le sens inverse des aiguilles d\'une montre. Il faut suivre la couleur demandée, mais on peut toujours couper avec un atout. Si l\'atout est demandé et qu\'on n\'a que le valet, on peut le garder. Le gagnant du pli rejoue.';
+
+  @override
+  String get reglevaleurstexte => 'Atout : valet 20, neuf (nell) 14, as 11, dix 10, roi 4, dame 3.\nAutres couleurs : as 11, dix 10, roi 4, dame 3, valet 2.\nLe reste vaut 0. Dernier pli : 5 points. Total d\'un tour : 157, ou 257 avec le match (tous les plis).';
+
+  @override
+  String get regleannoncestexte => 'Suite de 3 cartes : 20, de 4 : 50, de 5 : 100. Carré : 100, carré de neuf : 150, carré de valets : 200. Seule l\'équipe avec la plus grosse annonce marque les siennes. Le stöck (roi et dame d\'atout) vaut toujours 20.';
+
+  @override
+  String get regleappvariantepoints => 'Disponible dans l\'app : Paramètres › Règles › Points doublés.';
+
+  @override
+  String get variantepiquedouble => 'Pique double';
+
+  @override
+  String get variantepiquedoubletexte => 'Quand l\'atout est pique (écussons), tous les points du tour comptent double, annonces comprises.';
+
+  @override
+  String get variantenoirsdouble => 'Pique et trèfle double';
+
+  @override
+  String get variantenoirsdoubletexte => 'Les deux couleurs noires comptent double, cœur et carreau comptent simple. Fréquent dans les longues parties en 2500 points.';
+
+  @override
+  String get varianteobenabe => 'Obenabe et Undenufe';
+
+  @override
+  String get varianteobenabetexte => 'Sans atout. Obenabe : l\'as est la plus forte carte. Undenufe : l\'ordre s\'inverse et le 6 est le plus fort (il vaut alors souvent 11 à la place de l\'as). Les huit valent 8 points, le total reste 157. Ces tours comptent parfois triple.';
+
+  @override
+  String get varianteslalom => 'Slalom';
+
+  @override
+  String get varianteslalomtexte => 'Sans atout : on alterne Obenabe et Undenufe à chaque pli. Celui qui choisit dit par lequel on commence.';
+
+  @override
+  String get variantecoiffeur => 'Coiffeur';
+
+  @override
+  String get variantecoiffeurtexte => 'Chaque équipe doit jouer une seule fois chaque type de tour : les quatre couleurs, Obenabe, Undenufe et parfois Slalom ou un joker. Chaque type a son multiplicateur (par exemple de 1 à 8). Le meilleur total gagne.';
+
+  @override
+  String get variantedifferentiel => 'Différentiel (Differenzler)';
+
+  @override
+  String get variantedifferentieltexte => 'Chacun pour soi, sans annonces. L\'atout est tiré au hasard et chacun prédit ses points. L\'écart entre la prédiction et le résultat est noté : le plus petit total gagne.';
+
+  @override
+  String get variantesidi => 'Sidi Barrani';
+
+  @override
+  String get variantesiditexte => 'Les équipes misent à tour de rôle un nombre de points et un atout. La plus haute mise choisit l\'atout, et son équipe doit atteindre les points annoncés. Sinon, l\'équipe adverse les reçoit.';
+
+  @override
+  String get variantemolotow => 'Molotow';
+
+  @override
+  String get variantemolotowtexte => 'Il faut faire le moins de points possible. On commence sans atout : la première carte jouée par quelqu\'un qui ne peut pas suivre la couleur fixe l\'atout.';
+
+  @override
+  String get reglemisebut => 'Le « roi » joue contre tous les autres. Il gagne s\'il atteint les points qu\'il a misés avant que les autres atteignent leur objectif, souvent 1000 points.';
+
+  @override
+  String get reglemisedistribution => 'À trois : 10 cartes chacun et 6 au milieu (le talon), dont 3 visibles. Aux tours suivants : 12 cartes chacun, sans talon.';
+
+  @override
+  String get reglemiseencheres => 'Chacun annonce les points qu\'il pense faire sur toute la partie, dès 500 ou 550 selon les tables. La plus haute mise devient roi : ce joueur prend le talon, écarte autant de cartes (elles comptent pour lui) et choisit l\'atout.';
+
+  @override
+  String get reglemisederoulement => 'Le roi joue la première carte du premier tour. Les cartes, les annonces et la façon de jouer sont celles du Jass. Dès le deuxième tour, l\'atout est la couleur de la dernière carte distribuée, montrée à tous.';
+
+  @override
+  String get variantemisetrois => 'À trois';
+
+  @override
+  String get variantemisetroistexte => 'La forme classique : le roi, seul, contre deux joueurs.';
+
+  @override
+  String get variantemisecinq => 'À cinq, avec un partenaire';
+
+  @override
+  String get variantemisecinqtexte => 'Chacun reçoit moins de cartes. Le roi nomme une carte qu\'il n\'a pas : celui qui la possède devient son partenaire. On joue alors à 2 contre 3.';
+
+  @override
+  String get variantemisesecret => 'Partenaire secret';
+
+  @override
+  String get variantemisesecrettexte => 'Le partenaire ne dit rien : on le découvre quand il pose la carte nommée. Le roi peut aussi jouer le premier tour seul et nommer sa carte au deuxième.';
+
+  @override
+  String get variantemiserenoncer => 'Renoncer à un tour';
+
+  @override
+  String get variantemiserenoncertexte => 'Si le roi pense ne faire aucun pli, il peut renoncer à jouer le tour : les autres marquent 157 points au lieu de risquer le match à 257.';
+
+  @override
+  String get reglepommebut => 'Chacun pour soi, de 2 à 4 joueurs. Le premier qui atteint l\'objectif, souvent 7 points, gagne la partie.';
+
+  @override
+  String get reglepommedistribution => '9 cartes par joueur. On retourne la carte suivante : sa couleur est l\'atout. Celui qui a le 6 d\'atout peut l\'échanger contre cette carte.';
+
+  @override
+  String get reglepommeblind => 'Un petit paquet de cartes cachées. On peut l\'échanger contre ses propres cartes, en entier ou pas du tout, sans le regarder avant.';
+
+  @override
+  String get reglepommepoints => 'Le tour se joue et se compte comme au Jass. Le meilleur marque 1 point. Celui qui fait moins de 21 reçoit une pomme, qui enlève 1 point.';
+
+  @override
+  String get variantepommedeux => 'À deux';
+
+  @override
+  String get variantepommedeuxtexte => 'Chaque joueur a sa propre blind de 3 cartes. Il l\'échange contre 3 cartes de sa main ou garde son jeu.';
+
+  @override
+  String get variantepommetrois => 'À trois, avec passe';
+
+  @override
+  String get variantepommetroistexte => 'Une seule blind pour la table. Chacun à son tour prend la blind (et doit alors jouer), joue avec sa main ou passe. Les deux meilleurs marquent 1 point ; celui qui joue seul en marque 2. Qui a passé ne risque pas de pomme.';
+
+  @override
+  String get variantepommequatre => 'À quatre';
+
+  @override
+  String get variantepommequatretexte => 'Toutes les cartes sont distribuées, il n\'y a pas de blind. L\'atout est la dernière carte, montrée à tous. Les deux meilleurs marquent 1 point. Si les trois autres sont pommes, le meilleur en marque 2. Objectif fréquent : 6.';
+
+  @override
+  String get variantetroispommes => 'Trois pommes, perdu';
+
+  @override
+  String get variantetroispommestexte => 'Celui qui reçoit sa troisième pomme perd tout de suite la partie. L\'app ne le vérifie pas : terminez la partie depuis le menu.';
+
+  @override
+  String get pointsdoubles => 'Points doublés';
+
+  @override
+  String get pointsdoublesaide => 'Selon la couleur d\'atout indiquée pendant le tour';
+
+  @override
+  String get pointsdoublespiqueettrefle => 'Pique, trèfle';
+
+  @override
+  String get pointsdoublespique => 'Pique';
+
+  @override
+  String get bonusatoutdouble => 'Atout double';
+
+  @override
+  String get tourdouble => 'Tour compté double';
 }
 
 /// The translations for French, as used in Switzerland (`fr_CH`).
@@ -2490,4 +2679,193 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
   String cartesimpossibles(String nom) {
     return 'Nombre de cartes impossible pour $nom';
   }
+
+  @override
+  String get reglesdujeu => 'Règles et variantes';
+
+  @override
+  String get variantes => 'Variantes';
+
+  @override
+  String get reglesavertissementtitre => 'Vos règles avant tout !';
+
+  @override
+  String get reglesavertissement => 'Ces règles ne sont pas définitives : elles changent selon les régions, les familles et les tables. Ne les suivez pas à la lettre, jouez plutôt avec vos propres règles. Mettez-vous simplement d\'accord avant de commencer.';
+
+  @override
+  String get reglebut => 'But du jeu';
+
+  @override
+  String get regledistribution => 'Distribution';
+
+  @override
+  String get reglederoulement => 'Déroulement';
+
+  @override
+  String get reglevaleurs => 'Valeur des cartes';
+
+  @override
+  String get regleencheres => 'La mise';
+
+  @override
+  String get regleblind => 'La blind';
+
+  @override
+  String get regleannonces => 'Annonces';
+
+  @override
+  String get reglejassbut => 'Deux équipes de deux joueurs, assis en croix. La première équipe qui atteint l\'objectif (souvent 1000 ou 2500 points) gagne.';
+
+  @override
+  String get reglejassdistribution => '36 cartes, du 6 à l\'as : 9 par joueur, données trois par trois. Un joueur choisit l\'atout, ou « chibre » : il laisse alors le choix à son partenaire.';
+
+  @override
+  String get reglejassderoulement => 'On joue dans le sens inverse des aiguilles d\'une montre. Il faut suivre la couleur demandée, mais on peut toujours couper avec un atout. Si l\'atout est demandé et qu\'on n\'a que le valet, on peut le garder. Le gagnant du pli rejoue.';
+
+  @override
+  String get reglevaleurstexte => 'Atout : valet 20, neuf (nell) 14, as 11, dix 10, roi 4, dame 3.\nAutres couleurs : as 11, dix 10, roi 4, dame 3, valet 2.\nLe reste vaut 0. Dernier pli : 5 points. Total d\'un tour : 157, ou 257 avec le match (tous les plis).';
+
+  @override
+  String get regleannoncestexte => 'Suite de 3 cartes : 20, de 4 : 50, de 5 : 100. Carré : 100, carré de neuf : 150, carré de valets : 200. Seule l\'équipe avec la plus grosse annonce marque les siennes. Le stöck (roi et dame d\'atout) vaut toujours 20.';
+
+  @override
+  String get regleappvariantepoints => 'Disponible dans l\'app : Paramètres › Règles › Points doublés.';
+
+  @override
+  String get variantepiquedouble => 'Pique double';
+
+  @override
+  String get variantepiquedoubletexte => 'Quand l\'atout est pique (écussons), tous les points du tour comptent double, annonces comprises.';
+
+  @override
+  String get variantenoirsdouble => 'Pique et trèfle double';
+
+  @override
+  String get variantenoirsdoubletexte => 'Les deux couleurs noires comptent double, cœur et carreau comptent simple. Fréquent dans les longues parties en 2500 points.';
+
+  @override
+  String get varianteobenabe => 'Obenabe et Undenufe';
+
+  @override
+  String get varianteobenabetexte => 'Sans atout. Obenabe : l\'as est la plus forte carte. Undenufe : l\'ordre s\'inverse et le 6 est le plus fort (il vaut alors souvent 11 à la place de l\'as). Les huit valent 8 points, le total reste 157. Ces tours comptent parfois triple.';
+
+  @override
+  String get varianteslalom => 'Slalom';
+
+  @override
+  String get varianteslalomtexte => 'Sans atout : on alterne Obenabe et Undenufe à chaque pli. Celui qui choisit dit par lequel on commence.';
+
+  @override
+  String get variantecoiffeur => 'Coiffeur';
+
+  @override
+  String get variantecoiffeurtexte => 'Chaque équipe doit jouer une seule fois chaque type de tour : les quatre couleurs, Obenabe, Undenufe et parfois Slalom ou un joker. Chaque type a son multiplicateur (par exemple de 1 à 8). Le meilleur total gagne.';
+
+  @override
+  String get variantedifferentiel => 'Différentiel (Differenzler)';
+
+  @override
+  String get variantedifferentieltexte => 'Chacun pour soi, sans annonces. L\'atout est tiré au hasard et chacun prédit ses points. L\'écart entre la prédiction et le résultat est noté : le plus petit total gagne.';
+
+  @override
+  String get variantesidi => 'Sidi Barrani';
+
+  @override
+  String get variantesiditexte => 'Les équipes misent à tour de rôle un nombre de points et un atout. La plus haute mise choisit l\'atout, et son équipe doit atteindre les points annoncés. Sinon, l\'équipe adverse les reçoit.';
+
+  @override
+  String get variantemolotow => 'Molotow';
+
+  @override
+  String get variantemolotowtexte => 'Il faut faire le moins de points possible. On commence sans atout : la première carte jouée par quelqu\'un qui ne peut pas suivre la couleur fixe l\'atout.';
+
+  @override
+  String get reglemisebut => 'Le « roi » joue contre tous les autres. Il gagne s\'il atteint les points qu\'il a misés avant que les autres atteignent leur objectif, souvent 1000 points.';
+
+  @override
+  String get reglemisedistribution => 'À trois : 10 cartes chacun et 6 au milieu (le talon), dont 3 visibles. Aux tours suivants : 12 cartes chacun, sans talon.';
+
+  @override
+  String get reglemiseencheres => 'Chacun annonce les points qu\'il pense faire sur toute la partie, dès 500 ou 550 selon les tables. La plus haute mise devient roi : ce joueur prend le talon, écarte autant de cartes (elles comptent pour lui) et choisit l\'atout.';
+
+  @override
+  String get reglemisederoulement => 'Le roi joue la première carte du premier tour. Les cartes, les annonces et la façon de jouer sont celles du Jass. Dès le deuxième tour, l\'atout est la couleur de la dernière carte distribuée, montrée à tous.';
+
+  @override
+  String get variantemisetrois => 'À trois';
+
+  @override
+  String get variantemisetroistexte => 'La forme classique : le roi, seul, contre deux joueurs.';
+
+  @override
+  String get variantemisecinq => 'À cinq, avec un partenaire';
+
+  @override
+  String get variantemisecinqtexte => 'Chacun reçoit moins de cartes. Le roi nomme une carte qu\'il n\'a pas : celui qui la possède devient son partenaire. On joue alors à 2 contre 3.';
+
+  @override
+  String get variantemisesecret => 'Partenaire secret';
+
+  @override
+  String get variantemisesecrettexte => 'Le partenaire ne dit rien : on le découvre quand il pose la carte nommée. Le roi peut aussi jouer le premier tour seul et nommer sa carte au deuxième.';
+
+  @override
+  String get variantemiserenoncer => 'Renoncer à un tour';
+
+  @override
+  String get variantemiserenoncertexte => 'Si le roi pense ne faire aucun pli, il peut renoncer à jouer le tour : les autres marquent 157 points au lieu de risquer le match à 257.';
+
+  @override
+  String get reglepommebut => 'Chacun pour soi, de 2 à 4 joueurs. Le premier qui atteint l\'objectif, souvent 7 points, gagne la partie.';
+
+  @override
+  String get reglepommedistribution => '9 cartes par joueur. On retourne la carte suivante : sa couleur est l\'atout. Celui qui a le 6 d\'atout peut l\'échanger contre cette carte.';
+
+  @override
+  String get reglepommeblind => 'Un petit paquet de cartes cachées. On peut l\'échanger contre ses propres cartes, en entier ou pas du tout, sans le regarder avant.';
+
+  @override
+  String get reglepommepoints => 'Le tour se joue et se compte comme au Jass. Le meilleur marque 1 point. Celui qui fait moins de 21 reçoit une pomme, qui enlève 1 point.';
+
+  @override
+  String get variantepommedeux => 'À deux';
+
+  @override
+  String get variantepommedeuxtexte => 'Chaque joueur a sa propre blind de 3 cartes. Il l\'échange contre 3 cartes de sa main ou garde son jeu.';
+
+  @override
+  String get variantepommetrois => 'À trois, avec passe';
+
+  @override
+  String get variantepommetroistexte => 'Une seule blind pour la table. Chacun à son tour prend la blind (et doit alors jouer), joue avec sa main ou passe. Les deux meilleurs marquent 1 point ; celui qui joue seul en marque 2. Qui a passé ne risque pas de pomme.';
+
+  @override
+  String get variantepommequatre => 'À quatre';
+
+  @override
+  String get variantepommequatretexte => 'Toutes les cartes sont distribuées, il n\'y a pas de blind. L\'atout est la dernière carte, montrée à tous. Les deux meilleurs marquent 1 point. Si les trois autres sont pommes, le meilleur en marque 2. Objectif fréquent : 6.';
+
+  @override
+  String get variantetroispommes => 'Trois pommes, perdu';
+
+  @override
+  String get variantetroispommestexte => 'Celui qui reçoit sa troisième pomme perd tout de suite la partie. L\'app ne le vérifie pas : terminez la partie depuis le menu.';
+
+  @override
+  String get pointsdoubles => 'Points doublés';
+
+  @override
+  String get pointsdoublesaide => 'Selon la couleur d\'atout indiquée pendant le tour';
+
+  @override
+  String get pointsdoublespiqueettrefle => 'Pique, trèfle';
+
+  @override
+  String get pointsdoublespique => 'Pique';
+
+  @override
+  String get bonusatoutdouble => 'Atout double';
+
+  @override
+  String get tourdouble => 'Tour compté double';
 }

@@ -1243,4 +1243,193 @@ class AppLocalizationsEn extends AppLocalizations {
   String cartesimpossibles(String nom) {
     return 'Impossible number of cards for $nom';
   }
+
+  @override
+  String get reglesdujeu => 'Rules and variants';
+
+  @override
+  String get variantes => 'Variants';
+
+  @override
+  String get reglesavertissementtitre => 'Your rules come first!';
+
+  @override
+  String get reglesavertissement => 'These rules are not set in stone: they change from region to region, family to family and table to table. Don\'t follow them to the letter, play by your own rules instead. Just agree on them before you start.';
+
+  @override
+  String get reglebut => 'Aim of the game';
+
+  @override
+  String get regledistribution => 'Dealing';
+
+  @override
+  String get reglederoulement => 'Play';
+
+  @override
+  String get reglevaleurs => 'Card values';
+
+  @override
+  String get regleencheres => 'The bidding';
+
+  @override
+  String get regleblind => 'The blind';
+
+  @override
+  String get regleannonces => 'Melds';
+
+  @override
+  String get reglejassbut => 'Two teams of two players, partners facing each other. The first team to reach the target (often 1000 or 2500 points) wins.';
+
+  @override
+  String get reglejassdistribution => '36 cards, from 6 to ace: 9 per player, dealt three at a time. One player chooses trump, or passes the choice on to their partner (“schieben”).';
+
+  @override
+  String get reglejassderoulement => 'Play goes anticlockwise. You must follow suit, but you may always play a trump instead. If trump is led and your only trump is the jack, you may keep it. The winner of the trick leads next.';
+
+  @override
+  String get reglevaleurstexte => 'Trump: jack 20, nine (nell) 14, ace 11, ten 10, king 4, queen 3.\nOther suits: ace 11, ten 10, king 4, queen 3, jack 2.\nEverything else is worth 0. Last trick: 5 points. Total per round: 157, or 257 with a match (all tricks).';
+
+  @override
+  String get regleannoncestexte => 'Run of 3 cards: 20, of 4: 50, of 5: 100. Four of a kind: 100, four nines: 150, four jacks: 200. Only the team with the highest meld scores its melds. The stöck (king and queen of trump) is always worth 20.';
+
+  @override
+  String get regleappvariantepoints => 'Available in the app: Settings › Rules › Doubled points.';
+
+  @override
+  String get variantepiquedouble => 'Double spades';
+
+  @override
+  String get variantepiquedoubletexte => 'When spades (shields) are trump, all points of the round count double, melds included.';
+
+  @override
+  String get variantenoirsdouble => 'Double spades and clubs';
+
+  @override
+  String get variantenoirsdoubletexte => 'Both black suits count double, hearts and diamonds count once. Common in long games to 2500 points.';
+
+  @override
+  String get varianteobenabe => 'Obenabe and Undenufe';
+
+  @override
+  String get varianteobenabetexte => 'No trump. Obenabe: the ace is the highest card. Undenufe: the order is reversed and the 6 is the highest (it is then often worth 11 instead of the ace). Eights are worth 8 points, the total stays 157. These rounds sometimes count triple.';
+
+  @override
+  String get varianteslalom => 'Slalom';
+
+  @override
+  String get varianteslalomtexte => 'No trump: Obenabe and Undenufe alternate with every trick. Whoever chooses says which one comes first.';
+
+  @override
+  String get variantecoiffeur => 'Coiffeur';
+
+  @override
+  String get variantecoiffeurtexte => 'Each team must play every type of round exactly once: the four suits, Obenabe, Undenufe and sometimes Slalom or a joker. Each type has its own multiplier (for example 1 to 8). The best total wins.';
+
+  @override
+  String get variantedifferentiel => 'Differenzler';
+
+  @override
+  String get variantedifferentieltexte => 'Everyone plays alone, without melds. Trump is drawn at random and each player predicts their points. The gap between prediction and result is written down: the lowest total wins.';
+
+  @override
+  String get variantesidi => 'Sidi Barrani';
+
+  @override
+  String get variantesiditexte => 'Teams take turns bidding a number of points and a trump. The highest bid sets trump, and that team must reach the points it announced. If not, the other team gets them.';
+
+  @override
+  String get variantemolotow => 'Molotow';
+
+  @override
+  String get variantemolotowtexte => 'Score as few points as possible. Play starts without trump: the first card played by someone who cannot follow suit sets the trump.';
+
+  @override
+  String get reglemisebut => 'The “king” plays against everyone else. The king wins by reaching the points they bid before the others reach their own target, often 1000 points.';
+
+  @override
+  String get reglemisedistribution => 'With three players: 10 cards each and 6 in the middle (the stock), 3 of them face up. In later rounds: 12 cards each, no stock.';
+
+  @override
+  String get reglemiseencheres => 'Each player bids the points they expect to make over the whole game, starting at 500 or 550 depending on the table. The highest bidder becomes king: they take the stock, discard as many cards (which count for them) and choose trump.';
+
+  @override
+  String get reglemisederoulement => 'The king leads to the first round. Cards, melds and play are the same as in Jass. From the second round on, trump is the suit of the last card dealt, shown to everyone.';
+
+  @override
+  String get variantemisetrois => 'With three players';
+
+  @override
+  String get variantemisetroistexte => 'The classic form: the king alone against two players.';
+
+  @override
+  String get variantemisecinq => 'With five players and a partner';
+
+  @override
+  String get variantemisecinqtexte => 'Everyone gets fewer cards. The king names a card they don\'t have: whoever holds it becomes their partner. It is then 2 against 3.';
+
+  @override
+  String get variantemisesecret => 'Secret partner';
+
+  @override
+  String get variantemisesecrettexte => 'The partner says nothing: they are revealed when they play the named card. The king may also play the first round alone and name the card in the second.';
+
+  @override
+  String get variantemiserenoncer => 'Giving up a round';
+
+  @override
+  String get variantemiserenoncertexte => 'If the king expects to win no trick, they may give up the round: the others score 157 points instead of a possible 257 match.';
+
+  @override
+  String get reglepommebut => 'Everyone plays alone, with 2 to 4 players. The first to reach the target, often 7 points, wins the game.';
+
+  @override
+  String get reglepommedistribution => '9 cards per player. The next card is turned over: its suit is trump. Whoever holds the 6 of trump may swap it for that card.';
+
+  @override
+  String get reglepommeblind => 'A small pile of face-down cards. You may swap it for cards of your own, all or nothing, without looking at it first.';
+
+  @override
+  String get reglepommepoints => 'The round is played and counted as in Jass. The best player scores 1 point. Anyone below 21 gets an apple, which takes away 1 point.';
+
+  @override
+  String get variantepommedeux => 'With two players';
+
+  @override
+  String get variantepommedeuxtexte => 'Each player has their own blind of 3 cards. They swap it for 3 cards from their hand or keep their hand.';
+
+  @override
+  String get variantepommetrois => 'With three players, passing allowed';
+
+  @override
+  String get variantepommetroistexte => 'One blind for the whole table. In turn, each player takes the blind (and must then play), plays their hand or passes. The two best score 1 point; someone playing alone scores 2. Those who passed cannot get an apple.';
+
+  @override
+  String get variantepommequatre => 'With four players';
+
+  @override
+  String get variantepommequatretexte => 'All cards are dealt, so there is no blind. Trump is the last card, shown to everyone. The two best score 1 point. If the other three get apples, the best scores 2. Common target: 6.';
+
+  @override
+  String get variantetroispommes => 'Three apples and you lose';
+
+  @override
+  String get variantetroispommestexte => 'Whoever gets a third apple loses the game at once. The app does not check this: end the game from the menu.';
+
+  @override
+  String get pointsdoubles => 'Doubled points';
+
+  @override
+  String get pointsdoublesaide => 'Depends on the trump suit selected during the round';
+
+  @override
+  String get pointsdoublespiqueettrefle => 'Spades, clubs';
+
+  @override
+  String get pointsdoublespique => 'Spades';
+
+  @override
+  String get bonusatoutdouble => 'Double trump';
+
+  @override
+  String get tourdouble => 'Round counts double';
 }

@@ -1243,4 +1243,193 @@ class AppLocalizationsDe extends AppLocalizations {
   String cartesimpossibles(String nom) {
     return 'Unmögliche Kartenzahl für $nom';
   }
+
+  @override
+  String get reglesdujeu => 'Regeln und Varianten';
+
+  @override
+  String get variantes => 'Varianten';
+
+  @override
+  String get reglesavertissementtitre => 'Eure Regeln gehen vor!';
+
+  @override
+  String get reglesavertissement => 'Diese Regeln sind nicht verbindlich: Sie ändern sich je nach Region, Familie und Tisch. Befolgt sie nicht wortwörtlich, sondern spielt nach euren eigenen Regeln. Einigt euch einfach vor dem Start.';
+
+  @override
+  String get reglebut => 'Ziel des Spiels';
+
+  @override
+  String get regledistribution => 'Austeilen';
+
+  @override
+  String get reglederoulement => 'Ablauf';
+
+  @override
+  String get reglevaleurs => 'Kartenwerte';
+
+  @override
+  String get regleencheres => 'Das Bieten';
+
+  @override
+  String get regleblind => 'Der Blind';
+
+  @override
+  String get regleannonces => 'Weisen';
+
+  @override
+  String get reglejassbut => 'Zwei Teams zu zwei Spielern, Partner sitzen sich gegenüber. Das Team, das zuerst das Ziel erreicht (oft 1000 oder 2500 Punkte), gewinnt.';
+
+  @override
+  String get reglejassdistribution => '36 Karten, von der 6 bis zum Ass: 9 pro Spieler, je drei auf einmal. Ein Spieler wählt den Trumpf oder schiebt: Dann wählt der Partner.';
+
+  @override
+  String get reglejassderoulement => 'Gespielt wird im Gegenuhrzeigersinn. Man muss Farbe bekennen, darf aber immer mit Trumpf stechen. Wird Trumpf verlangt und man hat nur den Buur, darf man ihn behalten. Wer den Stich macht, spielt als Nächster aus.';
+
+  @override
+  String get reglevaleurstexte => 'Trumpf: Buur 20, Nell 14, Ass 11, Zehner 10, König 4, Dame 3.\nAndere Farben: Ass 11, Zehner 10, König 4, Dame 3, Bube 2.\nDer Rest zählt 0. Letzter Stich: 5 Punkte. Total pro Runde: 157, oder 257 mit Match (alle Stiche).';
+
+  @override
+  String get regleannoncestexte => '3 Blatt: 20, 4 Blatt: 50, 5 Blatt: 100. Vier Gleiche: 100, vier Neuner: 150, vier Buuren: 200. Nur das Team mit dem höchsten Weis schreibt seine Weise. Die Stöck (König und Dame vom Trumpf) zählt immer 20.';
+
+  @override
+  String get regleappvariantepoints => 'In der App verfügbar: Einstellungen › Regeln › Doppelte Punkte.';
+
+  @override
+  String get variantepiquedouble => 'Schaufel doppelt';
+
+  @override
+  String get variantepiquedoubletexte => 'Ist Schaufel (Schilten) Trumpf, zählen alle Punkte der Runde doppelt, auch die Weise.';
+
+  @override
+  String get variantenoirsdouble => 'Schaufel und Kreuz doppelt';
+
+  @override
+  String get variantenoirsdoubletexte => 'Beide schwarzen Farben zählen doppelt, Herz und Ecken einfach. Häufig bei langen Partien auf 2500 Punkte.';
+
+  @override
+  String get varianteobenabe => 'Obenabe und Undenufe';
+
+  @override
+  String get varianteobenabetexte => 'Ohne Trumpf. Obenabe: Das Ass ist die höchste Karte. Undenufe: Die Reihenfolge ist umgekehrt, die 6 ist die höchste (sie zählt dann oft 11 anstelle des Asses). Die Achter zählen 8 Punkte, das Total bleibt 157. Diese Runden zählen manchmal dreifach.';
+
+  @override
+  String get varianteslalom => 'Slalom';
+
+  @override
+  String get varianteslalomtexte => 'Ohne Trumpf: Obenabe und Undenufe wechseln sich bei jedem Stich ab. Wer wählt, sagt, womit begonnen wird.';
+
+  @override
+  String get variantecoiffeur => 'Coiffeur';
+
+  @override
+  String get variantecoiffeurtexte => 'Jedes Team muss jede Spielart genau einmal spielen: die vier Farben, Obenabe, Undenufe und manchmal Slalom oder einen Joker. Jede Art hat ihren Multiplikator (zum Beispiel 1 bis 8). Das höchste Total gewinnt.';
+
+  @override
+  String get variantedifferentiel => 'Differenzler';
+
+  @override
+  String get variantedifferentieltexte => 'Jeder für sich, ohne Weisen. Der Trumpf wird zufällig bestimmt und jeder sagt seine Punkte voraus. Die Differenz zwischen Ansage und Ergebnis wird notiert: Das kleinste Total gewinnt.';
+
+  @override
+  String get variantesidi => 'Sidi Barrani';
+
+  @override
+  String get variantesiditexte => 'Die Teams bieten abwechselnd eine Punktzahl und einen Trumpf. Das höchste Gebot bestimmt den Trumpf, und dieses Team muss die angesagten Punkte erreichen. Sonst erhält sie das andere Team.';
+
+  @override
+  String get variantemolotow => 'Molotow';
+
+  @override
+  String get variantemolotowtexte => 'Möglichst wenige Punkte machen. Begonnen wird ohne Trumpf: Die erste Karte von jemandem, der nicht Farbe bekennen kann, bestimmt den Trumpf.';
+
+  @override
+  String get reglemisebut => 'Der «König» spielt gegen alle anderen. Er gewinnt, wenn er seine gebotenen Punkte erreicht, bevor die anderen ihr Ziel erreichen, oft 1000 Punkte.';
+
+  @override
+  String get reglemisedistribution => 'Zu dritt: je 10 Karten und 6 in der Mitte (der Stock), davon 3 offen. In den folgenden Runden: je 12 Karten, ohne Stock.';
+
+  @override
+  String get reglemiseencheres => 'Jeder bietet die Punkte, die er in der ganzen Partie machen will, ab 500 oder 550 je nach Tisch. Das höchste Gebot wird König: Er nimmt den Stock, legt gleich viele Karten ab (sie zählen für ihn) und wählt den Trumpf.';
+
+  @override
+  String get reglemisederoulement => 'Der König spielt in der ersten Runde aus. Karten, Weise und Spielweise sind wie beim Jass. Ab der zweiten Runde ist die Farbe der letzten ausgeteilten Karte Trumpf; sie wird allen gezeigt.';
+
+  @override
+  String get variantemisetrois => 'Zu dritt';
+
+  @override
+  String get variantemisetroistexte => 'Die klassische Form: der König allein gegen zwei Spieler.';
+
+  @override
+  String get variantemisecinq => 'Zu fünft, mit einem Partner';
+
+  @override
+  String get variantemisecinqtexte => 'Jeder erhält weniger Karten. Der König nennt eine Karte, die er nicht hat: Wer sie besitzt, wird sein Partner. Gespielt wird dann 2 gegen 3.';
+
+  @override
+  String get variantemisesecret => 'Geheimer Partner';
+
+  @override
+  String get variantemisesecrettexte => 'Der Partner sagt nichts: Man erkennt ihn erst, wenn er die genannte Karte spielt. Der König kann auch die erste Runde allein spielen und die Karte in der zweiten nennen.';
+
+  @override
+  String get variantemiserenoncer => 'Auf eine Runde verzichten';
+
+  @override
+  String get variantemiserenoncertexte => 'Glaubt der König, keinen Stich zu machen, kann er auf die Runde verzichten: Die anderen schreiben 157 Punkte statt eines möglichen Matchs mit 257.';
+
+  @override
+  String get reglepommebut => 'Jeder für sich, mit 2 bis 4 Spielern. Wer zuerst das Ziel erreicht, oft 7 Punkte, gewinnt die Partie.';
+
+  @override
+  String get reglepommedistribution => '9 Karten pro Spieler. Die nächste Karte wird aufgedeckt: Ihre Farbe ist Trumpf. Wer die Trumpf-6 hat, darf sie gegen diese Karte tauschen.';
+
+  @override
+  String get reglepommeblind => 'Ein kleiner Stapel verdeckter Karten. Man darf ihn gegen eigene Karten tauschen, ganz oder gar nicht, ohne ihn vorher anzuschauen.';
+
+  @override
+  String get reglepommepoints => 'Gespielt und gezählt wird wie beim Jass. Der Beste schreibt 1 Punkt. Wer unter 21 bleibt, erhält einen Apfel, der 1 Punkt abzieht.';
+
+  @override
+  String get variantepommedeux => 'Zu zweit';
+
+  @override
+  String get variantepommedeuxtexte => 'Jeder Spieler hat seinen eigenen Blind aus 3 Karten. Er tauscht ihn gegen 3 Handkarten oder behält sein Blatt.';
+
+  @override
+  String get variantepommetrois => 'Zu dritt, mit Passen';
+
+  @override
+  String get variantepommetroistexte => 'Ein einziger Blind für den Tisch. Der Reihe nach nimmt jeder den Blind (und muss dann spielen), spielt mit seinem Blatt oder passt. Die zwei Besten schreiben 1 Punkt; wer allein spielt, schreibt 2. Wer gepasst hat, riskiert keinen Apfel.';
+
+  @override
+  String get variantepommequatre => 'Zu viert';
+
+  @override
+  String get variantepommequatretexte => 'Alle Karten werden verteilt, es gibt keinen Blind. Trumpf ist die letzte Karte, die allen gezeigt wird. Die zwei Besten schreiben 1 Punkt. Haben die drei anderen einen Apfel, schreibt der Beste 2. Häufiges Ziel: 6.';
+
+  @override
+  String get variantetroispommes => 'Drei Äpfel, verloren';
+
+  @override
+  String get variantetroispommestexte => 'Wer den dritten Apfel erhält, verliert die Partie sofort. Die App prüft das nicht: Beendet die Partie über das Menü.';
+
+  @override
+  String get pointsdoubles => 'Doppelte Punkte';
+
+  @override
+  String get pointsdoublesaide => 'Je nach der in der Runde gewählten Trumpffarbe';
+
+  @override
+  String get pointsdoublespiqueettrefle => 'Schaufel, Kreuz';
+
+  @override
+  String get pointsdoublespique => 'Schaufel';
+
+  @override
+  String get bonusatoutdouble => 'Trumpf doppelt';
+
+  @override
+  String get tourdouble => 'Runde zählt doppelt';
 }

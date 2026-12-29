@@ -2355,6 +2355,384 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Impossible number of cards for {nom}'**
   String cartesimpossibles(String nom);
+
+  /// No description provided for @reglesdujeu.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules and variants'**
+  String get reglesdujeu;
+
+  /// No description provided for @variantes.
+  ///
+  /// In en, this message translates to:
+  /// **'Variants'**
+  String get variantes;
+
+  /// No description provided for @reglesavertissementtitre.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rules come first!'**
+  String get reglesavertissementtitre;
+
+  /// No description provided for @reglesavertissement.
+  ///
+  /// In en, this message translates to:
+  /// **'These rules are not set in stone: they change from region to region, family to family and table to table. Don\'t follow them to the letter, play by your own rules instead. Just agree on them before you start.'**
+  String get reglesavertissement;
+
+  /// No description provided for @reglebut.
+  ///
+  /// In en, this message translates to:
+  /// **'Aim of the game'**
+  String get reglebut;
+
+  /// No description provided for @regledistribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Dealing'**
+  String get regledistribution;
+
+  /// No description provided for @reglederoulement.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get reglederoulement;
+
+  /// No description provided for @reglevaleurs.
+  ///
+  /// In en, this message translates to:
+  /// **'Card values'**
+  String get reglevaleurs;
+
+  /// No description provided for @regleencheres.
+  ///
+  /// In en, this message translates to:
+  /// **'The bidding'**
+  String get regleencheres;
+
+  /// No description provided for @regleblind.
+  ///
+  /// In en, this message translates to:
+  /// **'The blind'**
+  String get regleblind;
+
+  /// No description provided for @regleannonces.
+  ///
+  /// In en, this message translates to:
+  /// **'Melds'**
+  String get regleannonces;
+
+  /// No description provided for @reglejassbut.
+  ///
+  /// In en, this message translates to:
+  /// **'Two teams of two players, partners facing each other. The first team to reach the target (often 1000 or 2500 points) wins.'**
+  String get reglejassbut;
+
+  /// No description provided for @reglejassdistribution.
+  ///
+  /// In en, this message translates to:
+  /// **'36 cards, from 6 to ace: 9 per player, dealt three at a time. One player chooses trump, or passes the choice on to their partner (“schieben”).'**
+  String get reglejassdistribution;
+
+  /// No description provided for @reglejassderoulement.
+  ///
+  /// In en, this message translates to:
+  /// **'Play goes anticlockwise. You must follow suit, but you may always play a trump instead. If trump is led and your only trump is the jack, you may keep it. The winner of the trick leads next.'**
+  String get reglejassderoulement;
+
+  /// No description provided for @reglevaleurstexte.
+  ///
+  /// In en, this message translates to:
+  /// **'Trump: jack 20, nine (nell) 14, ace 11, ten 10, king 4, queen 3.\nOther suits: ace 11, ten 10, king 4, queen 3, jack 2.\nEverything else is worth 0. Last trick: 5 points. Total per round: 157, or 257 with a match (all tricks).'**
+  String get reglevaleurstexte;
+
+  /// No description provided for @regleannoncestexte.
+  ///
+  /// In en, this message translates to:
+  /// **'Run of 3 cards: 20, of 4: 50, of 5: 100. Four of a kind: 100, four nines: 150, four jacks: 200. Only the team with the highest meld scores its melds. The stöck (king and queen of trump) is always worth 20.'**
+  String get regleannoncestexte;
+
+  /// No description provided for @regleappvariantepoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Available in the app: Settings › Rules › Doubled points.'**
+  String get regleappvariantepoints;
+
+  /// No description provided for @variantepiquedouble.
+  ///
+  /// In en, this message translates to:
+  /// **'Double spades'**
+  String get variantepiquedouble;
+
+  /// No description provided for @variantepiquedoubletexte.
+  ///
+  /// In en, this message translates to:
+  /// **'When spades (shields) are trump, all points of the round count double, melds included.'**
+  String get variantepiquedoubletexte;
+
+  /// No description provided for @variantenoirsdouble.
+  ///
+  /// In en, this message translates to:
+  /// **'Double spades and clubs'**
+  String get variantenoirsdouble;
+
+  /// No description provided for @variantenoirsdoubletexte.
+  ///
+  /// In en, this message translates to:
+  /// **'Both black suits count double, hearts and diamonds count once. Common in long games to 2500 points.'**
+  String get variantenoirsdoubletexte;
+
+  /// No description provided for @varianteobenabe.
+  ///
+  /// In en, this message translates to:
+  /// **'Obenabe and Undenufe'**
+  String get varianteobenabe;
+
+  /// No description provided for @varianteobenabetexte.
+  ///
+  /// In en, this message translates to:
+  /// **'No trump. Obenabe: the ace is the highest card. Undenufe: the order is reversed and the 6 is the highest (it is then often worth 11 instead of the ace). Eights are worth 8 points, the total stays 157. These rounds sometimes count triple.'**
+  String get varianteobenabetexte;
+
+  /// No description provided for @varianteslalom.
+  ///
+  /// In en, this message translates to:
+  /// **'Slalom'**
+  String get varianteslalom;
+
+  /// No description provided for @varianteslalomtexte.
+  ///
+  /// In en, this message translates to:
+  /// **'No trump: Obenabe and Undenufe alternate with every trick. Whoever chooses says which one comes first.'**
+  String get varianteslalomtexte;
+
+  /// No description provided for @variantecoiffeur.
+  ///
+  /// In en, this message translates to:
+  /// **'Coiffeur'**
+  String get variantecoiffeur;
+
+  /// No description provided for @variantecoiffeurtexte.
+  ///
+  /// In en, this message translates to:
+  /// **'Each team must play every type of round exactly once: the four suits, Obenabe, Undenufe and sometimes Slalom or a joker. Each type has its own multiplier (for example 1 to 8). The best total wins.'**
+  String get variantecoiffeurtexte;
+
+  /// No description provided for @variantedifferentiel.
+  ///
+  /// In en, this message translates to:
+  /// **'Differenzler'**
+  String get variantedifferentiel;
+
+  /// No description provided for @variantedifferentieltexte.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone plays alone, without melds. Trump is drawn at random and each player predicts their points. The gap between prediction and result is written down: the lowest total wins.'**
+  String get variantedifferentieltexte;
+
+  /// No description provided for @variantesidi.
+  ///
+  /// In en, this message translates to:
+  /// **'Sidi Barrani'**
+  String get variantesidi;
+
+  /// No description provided for @variantesiditexte.
+  ///
+  /// In en, this message translates to:
+  /// **'Teams take turns bidding a number of points and a trump. The highest bid sets trump, and that team must reach the points it announced. If not, the other team gets them.'**
+  String get variantesiditexte;
+
+  /// No description provided for @variantemolotow.
+  ///
+  /// In en, this message translates to:
+  /// **'Molotow'**
+  String get variantemolotow;
+
+  /// No description provided for @variantemolotowtexte.
+  ///
+  /// In en, this message translates to:
+  /// **'Score as few points as possible. Play starts without trump: the first card played by someone who cannot follow suit sets the trump.'**
+  String get variantemolotowtexte;
+
+  /// No description provided for @reglemisebut.
+  ///
+  /// In en, this message translates to:
+  /// **'The “king” plays against everyone else. The king wins by reaching the points they bid before the others reach their own target, often 1000 points.'**
+  String get reglemisebut;
+
+  /// No description provided for @reglemisedistribution.
+  ///
+  /// In en, this message translates to:
+  /// **'With three players: 10 cards each and 6 in the middle (the stock), 3 of them face up. In later rounds: 12 cards each, no stock.'**
+  String get reglemisedistribution;
+
+  /// No description provided for @reglemiseencheres.
+  ///
+  /// In en, this message translates to:
+  /// **'Each player bids the points they expect to make over the whole game, starting at 500 or 550 depending on the table. The highest bidder becomes king: they take the stock, discard as many cards (which count for them) and choose trump.'**
+  String get reglemiseencheres;
+
+  /// No description provided for @reglemisederoulement.
+  ///
+  /// In en, this message translates to:
+  /// **'The king leads to the first round. Cards, melds and play are the same as in Jass. From the second round on, trump is the suit of the last card dealt, shown to everyone.'**
+  String get reglemisederoulement;
+
+  /// No description provided for @variantemisetrois.
+  ///
+  /// In en, this message translates to:
+  /// **'With three players'**
+  String get variantemisetrois;
+
+  /// No description provided for @variantemisetroistexte.
+  ///
+  /// In en, this message translates to:
+  /// **'The classic form: the king alone against two players.'**
+  String get variantemisetroistexte;
+
+  /// No description provided for @variantemisecinq.
+  ///
+  /// In en, this message translates to:
+  /// **'With five players and a partner'**
+  String get variantemisecinq;
+
+  /// No description provided for @variantemisecinqtexte.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone gets fewer cards. The king names a card they don\'t have: whoever holds it becomes their partner. It is then 2 against 3.'**
+  String get variantemisecinqtexte;
+
+  /// No description provided for @variantemisesecret.
+  ///
+  /// In en, this message translates to:
+  /// **'Secret partner'**
+  String get variantemisesecret;
+
+  /// No description provided for @variantemisesecrettexte.
+  ///
+  /// In en, this message translates to:
+  /// **'The partner says nothing: they are revealed when they play the named card. The king may also play the first round alone and name the card in the second.'**
+  String get variantemisesecrettexte;
+
+  /// No description provided for @variantemiserenoncer.
+  ///
+  /// In en, this message translates to:
+  /// **'Giving up a round'**
+  String get variantemiserenoncer;
+
+  /// No description provided for @variantemiserenoncertexte.
+  ///
+  /// In en, this message translates to:
+  /// **'If the king expects to win no trick, they may give up the round: the others score 157 points instead of a possible 257 match.'**
+  String get variantemiserenoncertexte;
+
+  /// No description provided for @reglepommebut.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone plays alone, with 2 to 4 players. The first to reach the target, often 7 points, wins the game.'**
+  String get reglepommebut;
+
+  /// No description provided for @reglepommedistribution.
+  ///
+  /// In en, this message translates to:
+  /// **'9 cards per player. The next card is turned over: its suit is trump. Whoever holds the 6 of trump may swap it for that card.'**
+  String get reglepommedistribution;
+
+  /// No description provided for @reglepommeblind.
+  ///
+  /// In en, this message translates to:
+  /// **'A small pile of face-down cards. You may swap it for cards of your own, all or nothing, without looking at it first.'**
+  String get reglepommeblind;
+
+  /// No description provided for @reglepommepoints.
+  ///
+  /// In en, this message translates to:
+  /// **'The round is played and counted as in Jass. The best player scores 1 point. Anyone below 21 gets an apple, which takes away 1 point.'**
+  String get reglepommepoints;
+
+  /// No description provided for @variantepommedeux.
+  ///
+  /// In en, this message translates to:
+  /// **'With two players'**
+  String get variantepommedeux;
+
+  /// No description provided for @variantepommedeuxtexte.
+  ///
+  /// In en, this message translates to:
+  /// **'Each player has their own blind of 3 cards. They swap it for 3 cards from their hand or keep their hand.'**
+  String get variantepommedeuxtexte;
+
+  /// No description provided for @variantepommetrois.
+  ///
+  /// In en, this message translates to:
+  /// **'With three players, passing allowed'**
+  String get variantepommetrois;
+
+  /// No description provided for @variantepommetroistexte.
+  ///
+  /// In en, this message translates to:
+  /// **'One blind for the whole table. In turn, each player takes the blind (and must then play), plays their hand or passes. The two best score 1 point; someone playing alone scores 2. Those who passed cannot get an apple.'**
+  String get variantepommetroistexte;
+
+  /// No description provided for @variantepommequatre.
+  ///
+  /// In en, this message translates to:
+  /// **'With four players'**
+  String get variantepommequatre;
+
+  /// No description provided for @variantepommequatretexte.
+  ///
+  /// In en, this message translates to:
+  /// **'All cards are dealt, so there is no blind. Trump is the last card, shown to everyone. The two best score 1 point. If the other three get apples, the best scores 2. Common target: 6.'**
+  String get variantepommequatretexte;
+
+  /// No description provided for @variantetroispommes.
+  ///
+  /// In en, this message translates to:
+  /// **'Three apples and you lose'**
+  String get variantetroispommes;
+
+  /// No description provided for @variantetroispommestexte.
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever gets a third apple loses the game at once. The app does not check this: end the game from the menu.'**
+  String get variantetroispommestexte;
+
+  /// No description provided for @pointsdoubles.
+  ///
+  /// In en, this message translates to:
+  /// **'Doubled points'**
+  String get pointsdoubles;
+
+  /// No description provided for @pointsdoublesaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Depends on the trump suit selected during the round'**
+  String get pointsdoublesaide;
+
+  /// No description provided for @pointsdoublespiqueettrefle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spades, clubs'**
+  String get pointsdoublespiqueettrefle;
+
+  /// No description provided for @pointsdoublespique.
+  ///
+  /// In en, this message translates to:
+  /// **'Spades'**
+  String get pointsdoublespique;
+
+  /// No description provided for @bonusatoutdouble.
+  ///
+  /// In en, this message translates to:
+  /// **'Double trump'**
+  String get bonusatoutdouble;
+
+  /// No description provided for @tourdouble.
+  ///
+  /// In en, this message translates to:
+  /// **'Round counts double'**
+  String get tourdouble;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -1245,4 +1245,193 @@ class AppLocalizationsRm extends AppLocalizations {
   String cartesimpossibles(String nom) {
     return 'Dumber da cartas nunpussaivel per $nom';
   }
+
+  @override
+  String get reglesdujeu => 'Reglas e variantas';
+
+  @override
+  String get variantes => 'Variantas';
+
+  @override
+  String get reglesavertissementtitre => 'Vossas reglas van avant!';
+
+  @override
+  String get reglesavertissement => 'Questas reglas n\'èn betg definitivas: ellas midan tut tenor regiun, famiglia e maisa. Na las suandai betg pled per pled, giugai plitost cun vossas atgnas reglas. As cunvegni simplamain avant che cumenzar.';
+
+  @override
+  String get reglebut => 'Finamira dal gieu';
+
+  @override
+  String get regledistribution => 'Distribuziun';
+
+  @override
+  String get reglederoulement => 'Andament';
+
+  @override
+  String get reglevaleurs => 'Valur da las cartas';
+
+  @override
+  String get regleencheres => 'L\'offerta';
+
+  @override
+  String get regleblind => 'Il blind';
+
+  @override
+  String get regleannonces => 'Annunzias';
+
+  @override
+  String get reglejassbut => 'Duas equipas da dus giugaders, ils partenaris sesan visavi. L\'equipa che cuntanscha l\'emprim la finamira (savens 1000 u 2500 puncts) gudogna.';
+
+  @override
+  String get reglejassdistribution => '36 cartas, dal 6 a l\'ass: 9 per giugader, repartidas trais a la giada. In giugader tscherna il trumf u surlascha la tscherna a ses partenari.';
+
+  @override
+  String get reglejassderoulement => 'Ins gioga cunter il senn da l\'ura. Ins sto suandar la colur dumandada, ma ins po adina tagliar cun in trumf. Sch\'il trumf è dumandà ed ins ha mo il pur, dastg\'ins tegnair el. Tgi che gudogna il stitg cumenza il proxim.';
+
+  @override
+  String get reglevaleurstexte => 'Trumf: pur 20, nov (nell) 14, ass 11, diesch 10, retg 4, dama 3.\nAutras colurs: ass 11, diesch 10, retg 4, dama 3, pur 2.\nIl rest vala 0. Ultim stitg: 5 puncts. Total d\'ina runda: 157, u 257 cun il match (tut ils stitgs).';
+
+  @override
+  String get regleannoncestexte => 'Seria da 3 cartas: 20, da 4: 50, da 5: 100. Quatter medemas: 100, quatter novs: 150, quatter purs: 200. Mo l\'equipa cun l\'annunzia pli auta scriva las sias. Il stöck (retg e dama da trumf) vala adina 20.';
+
+  @override
+  String get regleappvariantepoints => 'Disponibel en l\'app: Parameters › Reglas › Puncts dublads.';
+
+  @override
+  String get variantepiquedouble => 'Pic dubel';
+
+  @override
+  String get variantepiquedoubletexte => 'Sch\'il trumf è pic (scuts), dumbran tut ils puncts da la runda dubel, era las annunzias.';
+
+  @override
+  String get variantenoirsdouble => 'Pic e trefla dubel';
+
+  @override
+  String get variantenoirsdoubletexte => 'Las duas colurs nairas dumbran dubel, cor e carro dumbran simpel. Frequent en partidas lungas sin 2500 puncts.';
+
+  @override
+  String get varianteobenabe => 'Obenabe ed Undenufe';
+
+  @override
+  String get varianteobenabetexte => 'Senza trumf. Obenabe: l\'ass è la carta pli auta. Undenufe: l\'urden è invertì ed il 6 è la carta pli auta (el vala lura savens 11 empè da l\'ass). Ils otgs valan 8 puncts, il total resta 157. Questas rundas dumbran mintgatant trais giadas.';
+
+  @override
+  String get varianteslalom => 'Slalom';
+
+  @override
+  String get varianteslalomtexte => 'Senza trumf: Obenabe ed Undenufe sa midan giu tar mintga stitg. Tgi che tscherna di cun tge ch\'ins cumenza.';
+
+  @override
+  String get variantecoiffeur => 'Coiffeur';
+
+  @override
+  String get variantecoiffeurtexte => 'Mintga equipa sto giugar mintga tip da runda ina suletta giada: las quatter colurs, Obenabe, Undenufe e mintgatant Slalom u in joker. Mintga tip ha ses multiplicatur (per exempel da 1 a 8). Il meglier total gudogna.';
+
+  @override
+  String get variantedifferentiel => 'Differenzler';
+
+  @override
+  String get variantedifferentieltexte => 'Mintgin per sasez, senza annunzias. Il trumf vegn tratg a cas e mintgin predi ses puncts. La differenza tranter la predicziun ed il resultat vegn notada: il pli pitschen total gudogna.';
+
+  @override
+  String get variantesidi => 'Sidi Barrani';
+
+  @override
+  String get variantesiditexte => 'Las equipas offran in suenter l\'auter in dumber da puncts ed in trumf. L\'offerta pli auta fixescha il trumf, e quell\'equipa sto cuntanscher ils puncts annunziads. Uschiglio survegn l\'autra equipa els.';
+
+  @override
+  String get variantemolotow => 'Molotow';
+
+  @override
+  String get variantemolotowtexte => 'Ins sto far uschè paucs puncts sco pussaivel. Ins cumenza senza trumf: l\'emprima carta da tgi che na po betg suandar la colur fixescha il trumf.';
+
+  @override
+  String get reglemisebut => 'Il «retg» gioga cunter tut ils auters. El gudogna, sch\'el cuntanscha ils puncts ch\'el ha offert avant ch\'ils auters cuntanschian lur finamira, savens 1000 puncts.';
+
+  @override
+  String get reglemisedistribution => 'En trais: 10 cartas per in e 6 amez (il stock), da quellas 3 avertas. En las rundas suandantas: 12 cartas per in, senza stock.';
+
+  @override
+  String get reglemiseencheres => 'Mintgin offra ils puncts ch\'el pensa da far en l\'entira partida, a partir da 500 u 550 tut tenor maisa. L\'offerta pli auta daventa retg: el prenda il stock, metta davent tuttina bleras cartas (ellas dumbran per el) e tscherna il trumf.';
+
+  @override
+  String get reglemisederoulement => 'Il retg gioga l\'emprima carta da l\'emprima runda. Las cartas, las annunzias e la moda da giugar èn quellas dal Jass. A partir da la segunda runda è il trumf la colur da l\'ultima carta repartida, mussada a tuts.';
+
+  @override
+  String get variantemisetrois => 'En trais';
+
+  @override
+  String get variantemisetroistexte => 'La furma classica: il retg sulet cunter dus giugaders.';
+
+  @override
+  String get variantemisecinq => 'En tschintg, cun in partenari';
+
+  @override
+  String get variantemisecinqtexte => 'Mintgin survegn pli paucas cartas. Il retg numna ina carta ch\'el n\'ha betg: tgi che la posseda daventa ses partenari. Ins gioga lura 2 cunter 3.';
+
+  @override
+  String get variantemisesecret => 'Partenari secret';
+
+  @override
+  String get variantemisesecrettexte => 'Il partenari na di nagut: ins al scuvra pir cur ch\'el gioga la carta numnada. Il retg po era giugar l\'emprima runda sulet e numnar sia carta en la segunda.';
+
+  @override
+  String get variantemiserenoncer => 'Renunziar ad ina runda';
+
+  @override
+  String get variantemiserenoncertexte => 'Sch\'il retg pensa da far nagin stitg, po el renunziar a la runda: ils auters scrivan 157 puncts empè d\'in pussaivel match cun 257.';
+
+  @override
+  String get reglepommebut => 'Mintgin per sasez, cun 2 fin 4 giugaders. Tgi che cuntanscha l\'emprim la finamira, savens 7 puncts, gudogna la partida.';
+
+  @override
+  String get reglepommedistribution => '9 cartas per giugader. La proxima carta vegn vieuta: sia colur è il trumf. Tgi che ha il 6 da trumf dastga barattar el cunter questa carta.';
+
+  @override
+  String get reglepommeblind => 'In pitschen fasch da cartas cuvertas. Ins po barattar el cunter atgnas cartas, tut u nagut, senza guardar el ordavant.';
+
+  @override
+  String get reglepommepoints => 'La runda vegn giugada e dumbrada sco tar il Jass. Il meglier scriva 1 punct. Tgi che fa damain che 21 survegn in pom, che prenda davent 1 punct.';
+
+  @override
+  String get variantepommedeux => 'En dus';
+
+  @override
+  String get variantepommedeuxtexte => 'Mintga giugader ha ses agen blind da 3 cartas. El baratta el cunter 3 cartas da ses maun u tegna ses gieu.';
+
+  @override
+  String get variantepommetrois => 'En trais, cun passar';
+
+  @override
+  String get variantepommetroistexte => 'In sulet blind per la maisa. In suenter l\'auter prenda il blind (e sto lura giugar), gioga cun ses maun u passa. Ils dus megliers scrivan 1 punct; tgi che gioga sulet scriva 2. Tgi che ha passà na ristga nagin pom.';
+
+  @override
+  String get variantepommequatre => 'En quatter';
+
+  @override
+  String get variantepommequatretexte => 'Tut las cartas vegnan repartidas, i na dat nagin blind. Il trumf è l\'ultima carta, mussada a tuts. Ils dus megliers scrivan 1 punct. Sch\'ils trais auters han in pom, scriva il meglier 2. Finamira frequenta: 6.';
+
+  @override
+  String get variantetroispommes => 'Trais poms, pers';
+
+  @override
+  String get variantetroispommestexte => 'Tgi che survegn il terz pom perda immediat la partida. L\'app na controllescha betg quai: terminai la partida en il menu.';
+
+  @override
+  String get pointsdoubles => 'Puncts dublads';
+
+  @override
+  String get pointsdoublesaide => 'Tut tenor la colur d\'atout tschernida durant la runda';
+
+  @override
+  String get pointsdoublespiqueettrefle => 'Pic, trefla';
+
+  @override
+  String get pointsdoublespique => 'Pic';
+
+  @override
+  String get bonusatoutdouble => 'Trumf dubel';
+
+  @override
+  String get tourdouble => 'Runda dumbra dubel';
 }

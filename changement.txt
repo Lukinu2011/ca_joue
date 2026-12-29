@@ -59,3 +59,5 @@
 29.12.2026 23:20 - Nettoyage : code, textes, paquets et test vide inutilisés retirés ; l'IA envoie le projet sur Git après chaque tâche
 29.12.2026 23:28 - Comptage avancé : les cartes d'une équipe ou d'un joueur doivent être un multiple du nombre de joueurs pour valider ; le bouton « Reste » s'appelle « Tout » tant qu'aucune carte n'est distribuée
 29.12.2026 23:38 - Messages d'erreur : « Nombre de cartes impossible pour … » et « Atout non sélectionné », en rouge dans le comptage avancé
+30.12.2026 00:14 - Jass, Mise et Pomme : page « Règles et variantes » (icône livre en préparation, menu en partie), avec un avertissement : ces règles ne sont pas à suivre à la lettre, chaque table garde les siennes
+30.12.2026 00:14 - Jass et Mise : variante « Points doublés » dans les paramètres (Pique, ou Pique et trèfle), le pli et les annonces du tour comptent double ; désactivée par défaut

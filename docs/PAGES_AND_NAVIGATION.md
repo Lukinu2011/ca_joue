@@ -13,6 +13,8 @@ MyApp (main.dart)
    ├─ Page_Autres_Jeux_Selection ──> Page_Mise_setup ──> Page_Mise_game
    ├─ Page_Statistiques
    └─ Page_Compte          (aussi ouverte depuis les 3 pages de préparation)
+
+Page_Regles : ouverte depuis les 3 pages de préparation et les 3 parties
 ```
 
 ## Écrans
@@ -29,6 +31,7 @@ MyApp (main.dart)
 | `Page_Pomme_game` | Compter points et pommes | joueurs, historique, classement | en cours, terminée, fin manuelle |
 | `Page_Comptage` (`commun/`) | Comptage avancé : répartir les cartes, toutes ou en partie | `Comptage` de la partie (en mémoire, vidé à la fin du tour) | atout, cartes restantes, plis incomplets (cartes pas multiples du nombre de joueurs : validation bloquée), dernier pli, match |
 | `Page_Statistiques` | Statistiques et parties enregistrées | Hive `comptes_box`, `parties_box` | vue parties / joueurs, mode, tri, recherche, filtres |
+| `Page_Regles` | Règles et variantes d'un jeu, avec l'avertissement « Vos règles avant tout ! » | textes de `models/regles_jeu.dart` | lecture seule, variantes dépliables |
 | `Page_Compte` | Créer, modifier, supprimer des joueurs | Hive `comptes_box` | chargement, recherche, liste vide |
 | `Page_Parametre` | Partie « Affichage » : thème (« Système » : couleurs d'Android 12+), langue, retour haptique, menus Commun, Jass, Mise ; partie « Règles » : menus Commun, Jass, Mise, Pomme ; puis Ramasse 36 | Hive `settings_box` | thème choisi, interrupteurs |
 | `Page_Theme_Personnalise` | Créer ou modifier un thème | palette de travail | aperçu en direct |
@@ -44,6 +47,7 @@ MyApp (main.dart)
 | Setup (×3) | Partie | « Commencer » (mémorise d'abord la configuration) | voir ci-dessous, `ouvrirchargementauto: false` | au retour : revérifie les sauvegardes |
 | Setup (×3) | Partie | « Charger » (bloc Partie) | mêmes champs, `ouvrirchargementauto: true` | idem |
 | Setup (×3) | `Page_Compte` | feuille de choix › « Ajouter un joueur » | `ouvrirCreationAuto: true` | au retour : recharge les comptes |
+| Setup (×3), partie (×3) | `Page_Regles` | icône livre de la barre ; menu › « Règles et variantes » | `mode` | aucun |
 | Partie (×3) | `Page_Comptage` | icône calculatrice, à côté des couleurs | `comptage`, `participants`, `atout`, `onAtout`, `nbJoueurs`, `pomme` | `true` : points repris dans la saisie (Jass, Mise) ; Pomme : point au meilleur, pomme sous 21, tour terminé |
 | Partie | Setup (remplacement) | « Annuler » dans le chargement ouvert automatiquement | aucun | `pushReplacement` |
 | Partie | Accueil | « Quitter », « Sauvegarder et quitter », « Revenir à l'accueil » | aucun | `popUntil(isFirst)` |
@@ -88,12 +92,13 @@ MyApp (main.dart)
 | Stockage | Clés |
 |---|---|
 | Hive | `comptes_box`, `parties_box`, `settings_box` |
-| Affichage (dans `settings_box`) | `disposition_<mode>` (`normal` par défaut, `faceAFace`, `memeSens` ; sinon ancien `faceAFace_<mode>`, bool), `barres_<mode>`, `atout_<mode>` (`jass`, `mise`) ; `objectifBase_<mode>` ; Pomme : `suiviBlind` (`auto` par défaut) ; communs : `atoutObligatoire` (bool), `cartesAllemandes` (bool), `tailleCartes` (`ecran` par défaut, `petite`, `moyenne`, `grande`), `saisieObjectif`, `joueursVisibles`, `affichageNomsJoueurs`, `affichageNomsEquipes` (`actif`, `desactive`, `auto`) |
+| Affichage (dans `settings_box`) | `disposition_<mode>` (`normal` par défaut, `faceAFace`, `memeSens` ; sinon ancien `faceAFace_<mode>`, bool), `barres_<mode>`, `atout_<mode>` (`jass`, `mise`) ; `objectifBase_<mode>` ; `pointsDoubles_<mode>` (`aucun` par défaut, `pique`, `piqueEtTrefle`) ; Pomme : `suiviBlind` (`auto` par défaut) ; communs : `atoutObligatoire` (bool), `cartesAllemandes` (bool), `tailleCartes` (`ecran` par défaut, `petite`, `moyenne`, `grande`), `saisieObjectif`, `joueursVisibles`, `affichageNomsJoueurs`, `affichageNomsEquipes` (`actif`, `desactive`, `auto`) |
 | Ramasse 36 (dans `settings_box`) | `chute_<réglage>` (entiers) : `cartes` (0 à 36) ; en % : `poidsBoutons`, `poidsCartes`, `gravite`, `rebond`, `secousses`, `impulsion` |
 | Retour haptique (dans `settings_box`) | `retourHaptique` (bool, désactivé par défaut) |
 | Parties Jass / Mise | `<mode>_saved_games_index`, `<mode>_auto_save`, `<mode>_save_<nom>` |
 | Parties Pomme | `sauvegarde_partie_pomme`, `sauvegarde_auto_pomme`, `pomme_save_<nom>` |
 | Champs JSON de l'atout | partie : `atout` (`depart`, `antiHoraire`) ; pli : `atoutPar` (id du joueur), `atoutEquipe` (1 ou 2) ; configuration : `atoutAntiHoraire` |
 | Champs JSON de la couleur d'atout | `couleurAtout` (`pique`, `coeur`, `trefle`, `carreau`, quel que soit le jeu de cartes affiché) : partie en cours (tour actuel), pli (Jass, Mise, aussi dans `parties_box`), ligne `tour` (Pomme) |
+| Points doublés (Jass, Mise) | entrée d'historique de type `special`, description `Atout double`, placée juste avant le pli (annulée avec lui) |
 | Champs JSON de la blind (Pomme) | partie : `suiviBlind`, `blind`, `blindAntiHoraire`, ligne d'historique `{'type': 'tour', 'avant', 'cartes'}` (`cartes` : points du comptage avancé par joueur, facultatif), action `comptage: true` (ajoutée par le comptage, annulée avec le tour) ; configuration : `suiviBlind` (absent = selon le nombre de joueurs), `blindAntiHoraire` |
 | Configurations | `<mode>_config_saves_index`, `<mode>_config_auto_save`, `<mode>_config_save_<nom>` |

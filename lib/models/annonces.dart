@@ -27,6 +27,9 @@ abstract final class Annonces {
   static const String match = 'Match';
   static const String special = 'Special';
 
+  /// Points ajoutés quand la couleur d'atout compte double (variante).
+  static const String atoutDouble = 'Atout double';
+
   static const double pointsStock = 20;
 
   static const List<String> suites = [troisCartes, cinquante, cent];
@@ -77,5 +80,6 @@ String libelleAnnonce(AppLocalizations l, String cle) => switch (cle) {
   Annonces.stock => l.annoncestock,
   Annonces.match => l.annoncematch,
   Annonces.special => l.pointsspecial,
+  Annonces.atoutDouble => l.bonusatoutdouble,
   _ => cle,
 };

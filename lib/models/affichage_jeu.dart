@@ -10,6 +10,7 @@
 ///  - AffichageJeu.nomsEquipes / nomsJoueurs : affichés, cachés ou auto.
 ///  - AffichageJeu.objectifBase() : objectif quand il est laissé vide.
 ///  - AffichageJeu.atoutObligatoire : choisir l'atout avant de valider.
+///  - AffichageJeu.pointsDoubles() : variante, tours comptés double.
 ///  - AffichageJeu.saisieObjectif : objectif demandé au lancement.
 ///  - AffichageJeu.cartesAllemandes : symboles des couleurs d'atout.
 ///  - AffichageJeu.tailleCartes : cartes du comptage avancé.
@@ -22,6 +23,8 @@ library;
 
 import 'package:hive_flutter/hive_flutter.dart';
 
+import 'couleur_carte.dart';
+
 /// auto : affiché seulement s'il est défini.
 enum AffichageNom { actif, desactive, auto }
 
@@ -31,6 +34,17 @@ enum TailleCartes { ecran, petite, moyenne, grande }
 /// Écran de jeu Jass / Mise. faceAFace et memeSens : une moitié par équipe,
 /// celle du haut étant retournée en face à face. Noms enregistrés.
 enum Disposition { normal, faceAFace, memeSens }
+
+/// Variante Jass / Mise : couleurs d'atout qui comptent double. Noms
+/// enregistrés.
+enum PointsDoubles {
+  aucun([]),
+  pique([CouleurCarte.pique]),
+  piqueEtTrefle([CouleurCarte.pique, CouleurCarte.trefle]);
+
+  final List<CouleurCarte> couleurs;
+  const PointsDoubles(this.couleurs);
+}
 
 abstract final class AffichageJeu {
   static Box get _box => Hive.box('settings_box');
@@ -63,6 +77,14 @@ abstract final class AffichageJeu {
       _box.get('atoutObligatoire', defaultValue: false) == true;
   static Future<void> definirAtoutObligatoire(bool valeur) =>
       _box.put('atoutObligatoire', valeur);
+
+  static PointsDoubles pointsDoubles(String mode) =>
+      PointsDoubles.values.firstWhere(
+        (v) => v.name == _box.get('pointsDoubles_$mode'),
+        orElse: () => PointsDoubles.aucun,
+      );
+  static Future<void> definirPointsDoubles(String mode, PointsDoubles valeur) =>
+      _box.put('pointsDoubles_$mode', valeur.name);
 
   static AffichageNom _nom(
     String cle, {

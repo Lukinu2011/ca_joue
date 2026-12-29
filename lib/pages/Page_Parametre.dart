@@ -426,6 +426,34 @@ class _Page_ParametreState extends State<Page_Parametre> {
     }),
   );
 
+  /// Variante : tours comptés double selon la couleur d'atout.
+  Widget _buildPointsDoubles(String mode) => ListTile(
+    leading: const Icon(Icons.looks_two),
+    title: Text(context.l10n.pointsdoubles, style: AppTypography.body),
+    subtitle: Text(
+      context.l10n.pointsdoublesaide,
+      style: AppTypography.caption,
+    ),
+    trailing: DropdownButton<PointsDoubles>(
+      value: AffichageJeu.pointsDoubles(mode),
+      items: [
+        for (final v in PointsDoubles.values)
+          DropdownMenuItem(
+            value: v,
+            child: Text(switch (v) {
+              PointsDoubles.aucun => context.l10n.desactive,
+              PointsDoubles.pique => context.l10n.pointsdoublespique,
+              PointsDoubles.piqueEtTrefle =>
+                context.l10n.pointsdoublespiqueettrefle,
+            }),
+          ),
+      ],
+      onChanged: (v) => setState(() {
+        if (v != null) AffichageJeu.definirPointsDoubles(mode, v);
+      }),
+    ),
+  );
+
   Widget _buildJoueursVisibles() => ListTile(
     leading: const Icon(Icons.format_list_bulleted),
     title: Text(context.l10n.joueursvisibles, style: AppTypography.body),
@@ -733,6 +761,7 @@ class _Page_ParametreState extends State<Page_Parametre> {
   List<Widget> _buildReglesEquipes(String mode) => [
     _buildAtout(mode),
     _buildObjectifBase(mode),
+    _buildPointsDoubles(mode),
   ];
 
   Widget _buildTitre(String titre) => Padding(

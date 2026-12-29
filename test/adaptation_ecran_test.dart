@@ -16,6 +16,7 @@ import 'package:ca_joue/l10n/l10n_ext.dart';
 import 'package:ca_joue/main.dart';
 import 'package:ca_joue/models/reglage_chute.dart';
 import 'package:ca_joue/pages/Page_Autres_Jeux_Selection.dart';
+import 'package:ca_joue/pages/Page_Regles.dart';
 import 'package:ca_joue/pages/Page_Statistique.dart';
 import 'package:ca_joue/pages/Page_compte.dart';
 import 'package:ca_joue/pages/jass/Page_Jass_game.dart';
@@ -56,6 +57,8 @@ final Map<String, Widget Function()> pages = {
       {'id': 'invite_4', 'nom': 'Jo'},
     ],
   ),
+  for (final m in ['jass', 'mise', 'pomme'])
+    'regles_$m': () => Page_Regles(mode: m),
   'stats': () => const Page_Statistiques(),
   'joueurs': () => const Page_Compte(),
 };

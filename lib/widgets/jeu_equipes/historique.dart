@@ -227,7 +227,7 @@ class CarteTour extends StatelessWidget {
       ptsEquipe1: action.ptsEquipe1,
       ptsEquipe2: action.ptsEquipe2,
     );
-    final titre = action.type == TypeGain.special || detail.isEmpty
+    final titre = detail.isEmpty || detail == Annonces.special
         ? base
         : '$base (${aRebours ? l.matcharebours : libelleAnnonce(l, detail)})';
     final pli = action.type == TypeGain.plie;
