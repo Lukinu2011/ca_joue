@@ -178,5 +178,7 @@ class _Page_Pomme_setupState extends EtatConfigPartie<Page_Pomme_setup> {
     construireActionsPartie(),
     espace,
     construireActionsConfig(),
+    espace,
+    construireChoixVariante(),
   ];
 }

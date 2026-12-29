@@ -133,6 +133,7 @@ class PartieEnregistree {
   final String nom;
   final int objectif;
   final int objectif2; // Mise : objectif de l'équipe 2 (0 = identique à objectif)
+  final String variante; // voir models/variante.dart
   final bool finManuelle; // partie terminée depuis le menu (gagnant aux points)
 
   // Jass / Mise
@@ -150,6 +151,7 @@ class PartieEnregistree {
     required this.objectif,
     this.objectif2 = 0,
     this.finManuelle = false,
+    this.variante = 'classique',
     this.nom = '',
     this.equipe1 = const [],
     this.equipe2 = const [],
@@ -170,6 +172,7 @@ class PartieEnregistree {
     'objectif': objectif,
     'objectif2': objectif2,
     'finManuelle': finManuelle,
+    if (variante != 'classique') 'variante': variante,
     'equipe1': equipe1.map((j) => j.toMap()).toList(),
     'equipe2': equipe2.map((j) => j.toMap()).toList(),
     'historique': historique.map((e) => e.toMap()).toList(),
@@ -198,6 +201,7 @@ class PartieEnregistree {
       objectif: map['objectif'] ?? 0,
       objectif2: map['objectif2'] ?? 0,
       finManuelle: map['finManuelle'] ?? false,
+      variante: map['variante'] ?? 'classique',
       equipe1: lireEquipe('equipe1', 'joueursEquipe1'),
       equipe2: lireEquipe('equipe2', 'joueursEquipe2'),
       historique:

@@ -27,12 +27,15 @@ import '../../l10n/l10n_ext.dart';
 import '../../main.dart';
 import '../../models/comptage_cartes.dart';
 import '../../models/couleur_carte.dart';
+import '../../models/affichage_jeu.dart';
 import '../../models/ordre_blind.dart';
+import '../../models/variante.dart';
 import '../../partie_enregistree.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_typography.dart';
 import '../../widgets/barre_app.dart';
 import '../Page_Regles.dart';
+import '../../widgets/choix_variante.dart';
 import '../../widgets/confirmation.dart';
 import '../../widgets/couleurs_cartes.dart';
 import '../../widgets/jeu_equipes/ordre_atout.dart';
@@ -90,6 +93,7 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
   late bool _suiviBlind = widget.suiviBlind;
   late String? _blind = widget.blind; // clé du joueur désigné
   late bool _antiHoraire = widget.blindAntiHoraire;
+  late Variante _variante = AffichageJeu.variante('pomme');
   CouleurCarte? _couleurAtout; // tour en cours, null : pas indiquée
   final Comptage _comptage = Comptage(); // cartes du tour en cours
 
@@ -343,6 +347,7 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
     if (_suiviBlind) 'suiviBlind': true,
     'blind': ?_blind,
     'couleurAtout': ?_couleurAtout?.name,
+    if (_variante != Variante.classique) 'variante': _variante.name,
     if (_antiHoraire) 'blindAntiHoraire': true,
     'dateModification': horodatage(),
   };
@@ -424,6 +429,7 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
         _suiviBlind = gameData['suiviBlind'] == true;
         _blind = gameData['blind']?.toString();
         _couleurAtout = CouleurCarte.depuis(gameData['couleurAtout']);
+        _variante = Variante.depuis('pomme', gameData['variante']);
         _comptage.effacer();
         _antiHoraire = gameData['blindAntiHoraire'] == true;
         _majClassement();
@@ -479,6 +485,7 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
         nom: _nompartie,
         objectif: int.tryParse(_objectif) ?? 7,
         joueursPomme: joueurs,
+        variante: _variante.name,
       ),
     );
   }
@@ -841,6 +848,7 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
     child: Column(
       children: [
         _buildObjectif(),
+        RappelVariante(_variante),
         const Divider(height: AppSpacing.md),
         ChoixCouleur(
           choisie: _couleurAtout,

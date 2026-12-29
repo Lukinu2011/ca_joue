@@ -718,7 +718,6 @@
   "reglejassderoulement": "Gespielt wird im Gegenuhrzeigersinn. Man muss Farbe bekennen, darf aber immer mit Trumpf stechen. Wird Trumpf verlangt und man hat nur den Buur, darf man ihn behalten. Wer den Stich macht, spielt als Nächster aus.",
   "reglevaleurstexte": "Trumpf: Buur 20, Nell 14, Ass 11, Zehner 10, König 4, Dame 3.\nAndere Farben: Ass 11, Zehner 10, König 4, Dame 3, Bube 2.\nDer Rest zählt 0. Letzter Stich: 5 Punkte. Total pro Runde: 157, oder 257 mit Match (alle Stiche).",
   "regleannoncestexte": "3 Blatt: 20, 4 Blatt: 50, 5 Blatt: 100. Vier Gleiche: 100, vier Neuner: 150, vier Buuren: 200. Nur das Team mit dem höchsten Weis schreibt seine Weise. Die Stöck (König und Dame vom Trumpf) zählt immer 20.",
-  "regleappvariantepoints": "In der App verfügbar: Einstellungen › Regeln › Doppelte Punkte.",
   "variantepiquedouble": "Schaufel doppelt",
   "variantepiquedoubletexte": "Ist Schaufel (Schilten) Trumpf, zählen alle Punkte der Runde doppelt, auch die Weise.",
   "variantenoirsdouble": "Schaufel und Kreuz doppelt",
@@ -758,11 +757,12 @@
   "variantepommequatre": "Zu viert",
   "variantepommequatretexte": "Alle Karten werden verteilt, es gibt keinen Blind. Trumpf ist die letzte Karte, die allen gezeigt wird. Die zwei Besten schreiben 1 Punkt. Haben die drei anderen einen Apfel, schreibt der Beste 2. Häufiges Ziel: 6.",
   "variantetroispommes": "Drei Äpfel, verloren",
-  "variantetroispommestexte": "Wer den dritten Apfel erhält, verliert die Partie sofort. Die App prüft das nicht: Beendet die Partie über das Menü.",
-  "pointsdoubles": "Doppelte Punkte",
-  "pointsdoublesaide": "Je nach der in der Runde gewählten Trumpffarbe",
-  "pointsdoublespiqueettrefle": "Schaufel, Kreuz",
-  "pointsdoublespique": "Schaufel",
   "bonusatoutdouble": "Trumpf doppelt",
-  "tourdouble": "Runde zählt doppelt"
+  "tourdouble": "Runde zählt doppelt",
+  "variante": "Variante",
+  "varianteclassique": "Klassisch",
+  "varianteclassiquetexte": "Das übliche Spiel, ohne Variante.",
+  "variantecomptee": "Die App rechnet diese Variante: Wählt in jeder Runde die Trumpffarbe.",
+  "variantenoncomptee": "Die App ändert die Punktezählung nicht: Wendet diese Variante selbst an.",
+  "variantetroispommestexte": "Wer den dritten Apfel erhält, verliert sofort. Beendet die Partie dann über das Menü."
 }

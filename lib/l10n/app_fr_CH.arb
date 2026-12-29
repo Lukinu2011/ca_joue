@@ -718,7 +718,6 @@
   "reglejassderoulement": "On joue dans le sens inverse des aiguilles d'une montre. Il faut suivre la couleur demandée, mais on peut toujours couper avec un atout. Si l'atout est demandé et qu'on n'a que le valet, on peut le garder. Le gagnant du pli rejoue.",
   "reglevaleurstexte": "Atout : valet 20, neuf (nell) 14, as 11, dix 10, roi 4, dame 3.\nAutres couleurs : as 11, dix 10, roi 4, dame 3, valet 2.\nLe reste vaut 0. Dernier pli : 5 points. Total d'un tour : 157, ou 257 avec le match (tous les plis).",
   "regleannoncestexte": "Suite de 3 cartes : 20, de 4 : 50, de 5 : 100. Carré : 100, carré de neuf : 150, carré de valets : 200. Seule l'équipe avec la plus grosse annonce marque les siennes. Le stöck (roi et dame d'atout) vaut toujours 20.",
-  "regleappvariantepoints": "Disponible dans l'app : Paramètres › Règles › Points doublés.",
   "variantepiquedouble": "Pique double",
   "variantepiquedoubletexte": "Quand l'atout est pique (écussons), tous les points du tour comptent double, annonces comprises.",
   "variantenoirsdouble": "Pique et trèfle double",
@@ -758,11 +757,12 @@
   "variantepommequatre": "À quatre",
   "variantepommequatretexte": "Toutes les cartes sont distribuées, il n'y a pas de blind. L'atout est la dernière carte, montrée à tous. Les deux meilleurs marquent 1 point. Si les trois autres sont pommes, le meilleur en marque 2. Objectif fréquent : 6.",
   "variantetroispommes": "Trois pommes, perdu",
-  "variantetroispommestexte": "Celui qui reçoit sa troisième pomme perd tout de suite la partie. L'app ne le vérifie pas : terminez la partie depuis le menu.",
-  "pointsdoubles": "Points doublés",
-  "pointsdoublesaide": "Selon la couleur d'atout indiquée pendant le tour",
-  "pointsdoublespiqueettrefle": "Pique, trèfle",
-  "pointsdoublespique": "Pique",
   "bonusatoutdouble": "Atout double",
-  "tourdouble": "Tour compté double"
+  "tourdouble": "Tour compté double",
+  "variante": "Variante",
+  "varianteclassique": "Classique",
+  "varianteclassiquetexte": "Le jeu habituel, sans variante.",
+  "variantecomptee": "L'app calcule cette variante : indiquez la couleur d'atout à chaque tour.",
+  "variantenoncomptee": "L'app ne change pas le calcul des points : appliquez cette variante vous-mêmes.",
+  "variantetroispommestexte": "Celui qui reçoit sa troisième pomme perd tout de suite. Terminez alors la partie depuis le menu."
 }

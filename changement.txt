@@ -61,3 +61,5 @@
 29.12.2026 23:38 - Messages d'erreur : « Nombre de cartes impossible pour … » et « Atout non sélectionné », en rouge dans le comptage avancé
 30.12.2026 00:14 - Jass, Mise et Pomme : page « Règles et variantes » (icône livre en préparation, menu en partie), avec un avertissement : ces règles ne sont pas à suivre à la lettre, chaque table garde les siennes
 30.12.2026 00:14 - Jass et Mise : variante « Points doublés » dans les paramètres (Pique, ou Pique et trèfle), le pli et les annonces du tour comptent double ; désactivée par défaut
+30.12.2026 00:24 - Préparation Jass, Mise et Pomme : sélecteur de variante sous les boutons, avec explication ; la variante est gardée avec la partie et la configuration, et affichée en partie
+30.12.2026 00:24 - Paramètres : « Points doublés » retiré, remplacé par les variantes « Pique double » et « Pique et trèfle double » du sélecteur

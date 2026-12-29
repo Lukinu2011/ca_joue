@@ -1293,9 +1293,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get regleannoncestexte => '3 Blatt: 20, 4 Blatt: 50, 5 Blatt: 100. Vier Gleiche: 100, vier Neuner: 150, vier Buuren: 200. Nur das Team mit dem höchsten Weis schreibt seine Weise. Die Stöck (König und Dame vom Trumpf) zählt immer 20.';
 
   @override
-  String get regleappvariantepoints => 'In der App verfügbar: Einstellungen › Regeln › Doppelte Punkte.';
-
-  @override
   String get variantepiquedouble => 'Schaufel doppelt';
 
   @override
@@ -1413,23 +1410,26 @@ class AppLocalizationsDe extends AppLocalizations {
   String get variantetroispommes => 'Drei Äpfel, verloren';
 
   @override
-  String get variantetroispommestexte => 'Wer den dritten Apfel erhält, verliert die Partie sofort. Die App prüft das nicht: Beendet die Partie über das Menü.';
-
-  @override
-  String get pointsdoubles => 'Doppelte Punkte';
-
-  @override
-  String get pointsdoublesaide => 'Je nach der in der Runde gewählten Trumpffarbe';
-
-  @override
-  String get pointsdoublespiqueettrefle => 'Schaufel, Kreuz';
-
-  @override
-  String get pointsdoublespique => 'Schaufel';
-
-  @override
   String get bonusatoutdouble => 'Trumpf doppelt';
 
   @override
   String get tourdouble => 'Runde zählt doppelt';
+
+  @override
+  String get variante => 'Variante';
+
+  @override
+  String get varianteclassique => 'Klassisch';
+
+  @override
+  String get varianteclassiquetexte => 'Das übliche Spiel, ohne Variante.';
+
+  @override
+  String get variantecomptee => 'Die App rechnet diese Variante: Wählt in jeder Runde die Trumpffarbe.';
+
+  @override
+  String get variantenoncomptee => 'Die App ändert die Punktezählung nicht: Wendet diese Variante selbst an.';
+
+  @override
+  String get variantetroispommestexte => 'Wer den dritten Apfel erhält, verliert sofort. Beendet die Partie dann über das Menü.';
 }

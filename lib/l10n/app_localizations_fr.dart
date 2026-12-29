@@ -1296,9 +1296,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get regleannoncestexte => 'Suite de 3 cartes : 20, de 4 : 50, de 5 : 100. Carré : 100, carré de neuf : 150, carré de valets : 200. Seule l\'équipe avec la plus grosse annonce marque les siennes. Le stöck (roi et dame d\'atout) vaut toujours 20.';
 
   @override
-  String get regleappvariantepoints => 'Disponible dans l\'app : Paramètres › Règles › Points doublés.';
-
-  @override
   String get variantepiquedouble => 'Pique double';
 
   @override
@@ -1416,25 +1413,28 @@ class AppLocalizationsFr extends AppLocalizations {
   String get variantetroispommes => 'Trois pommes, perdu';
 
   @override
-  String get variantetroispommestexte => 'Celui qui reçoit sa troisième pomme perd tout de suite la partie. L\'app ne le vérifie pas : terminez la partie depuis le menu.';
-
-  @override
-  String get pointsdoubles => 'Points doublés';
-
-  @override
-  String get pointsdoublesaide => 'Selon la couleur d\'atout indiquée pendant le tour';
-
-  @override
-  String get pointsdoublespiqueettrefle => 'Pique, trèfle';
-
-  @override
-  String get pointsdoublespique => 'Pique';
-
-  @override
   String get bonusatoutdouble => 'Atout double';
 
   @override
   String get tourdouble => 'Tour compté double';
+
+  @override
+  String get variante => 'Variante';
+
+  @override
+  String get varianteclassique => 'Classique';
+
+  @override
+  String get varianteclassiquetexte => 'Le jeu habituel, sans variante.';
+
+  @override
+  String get variantecomptee => 'L\'app calcule cette variante : indiquez la couleur d\'atout à chaque tour.';
+
+  @override
+  String get variantenoncomptee => 'L\'app ne change pas le calcul des points : appliquez cette variante vous-mêmes.';
+
+  @override
+  String get variantetroispommestexte => 'Celui qui reçoit sa troisième pomme perd tout de suite. Terminez alors la partie depuis le menu.';
 }
 
 /// The translations for French, as used in Switzerland (`fr_CH`).
@@ -2729,9 +2729,6 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
   String get regleannoncestexte => 'Suite de 3 cartes : 20, de 4 : 50, de 5 : 100. Carré : 100, carré de neuf : 150, carré de valets : 200. Seule l\'équipe avec la plus grosse annonce marque les siennes. Le stöck (roi et dame d\'atout) vaut toujours 20.';
 
   @override
-  String get regleappvariantepoints => 'Disponible dans l\'app : Paramètres › Règles › Points doublés.';
-
-  @override
   String get variantepiquedouble => 'Pique double';
 
   @override
@@ -2849,23 +2846,26 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
   String get variantetroispommes => 'Trois pommes, perdu';
 
   @override
-  String get variantetroispommestexte => 'Celui qui reçoit sa troisième pomme perd tout de suite la partie. L\'app ne le vérifie pas : terminez la partie depuis le menu.';
-
-  @override
-  String get pointsdoubles => 'Points doublés';
-
-  @override
-  String get pointsdoublesaide => 'Selon la couleur d\'atout indiquée pendant le tour';
-
-  @override
-  String get pointsdoublespiqueettrefle => 'Pique, trèfle';
-
-  @override
-  String get pointsdoublespique => 'Pique';
-
-  @override
   String get bonusatoutdouble => 'Atout double';
 
   @override
   String get tourdouble => 'Tour compté double';
+
+  @override
+  String get variante => 'Variante';
+
+  @override
+  String get varianteclassique => 'Classique';
+
+  @override
+  String get varianteclassiquetexte => 'Le jeu habituel, sans variante.';
+
+  @override
+  String get variantecomptee => 'L\'app calcule cette variante : indiquez la couleur d\'atout à chaque tour.';
+
+  @override
+  String get variantenoncomptee => 'L\'app ne change pas le calcul des points : appliquez cette variante vous-mêmes.';
+
+  @override
+  String get variantetroispommestexte => 'Celui qui reçoit sa troisième pomme perd tout de suite. Terminez alors la partie depuis le menu.';
 }

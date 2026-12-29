@@ -718,7 +718,6 @@
   "reglejassderoulement": "Play goes anticlockwise. You must follow suit, but you may always play a trump instead. If trump is led and your only trump is the jack, you may keep it. The winner of the trick leads next.",
   "reglevaleurstexte": "Trump: jack 20, nine (nell) 14, ace 11, ten 10, king 4, queen 3.\nOther suits: ace 11, ten 10, king 4, queen 3, jack 2.\nEverything else is worth 0. Last trick: 5 points. Total per round: 157, or 257 with a match (all tricks).",
   "regleannoncestexte": "Run of 3 cards: 20, of 4: 50, of 5: 100. Four of a kind: 100, four nines: 150, four jacks: 200. Only the team with the highest meld scores its melds. The stöck (king and queen of trump) is always worth 20.",
-  "regleappvariantepoints": "Available in the app: Settings › Rules › Doubled points.",
   "variantepiquedouble": "Double spades",
   "variantepiquedoubletexte": "When spades (shields) are trump, all points of the round count double, melds included.",
   "variantenoirsdouble": "Double spades and clubs",
@@ -758,11 +757,12 @@
   "variantepommequatre": "With four players",
   "variantepommequatretexte": "All cards are dealt, so there is no blind. Trump is the last card, shown to everyone. The two best score 1 point. If the other three get apples, the best scores 2. Common target: 6.",
   "variantetroispommes": "Three apples and you lose",
-  "variantetroispommestexte": "Whoever gets a third apple loses the game at once. The app does not check this: end the game from the menu.",
-  "pointsdoubles": "Doubled points",
-  "pointsdoublesaide": "Depends on the trump suit selected during the round",
-  "pointsdoublespiqueettrefle": "Spades, clubs",
-  "pointsdoublespique": "Spades",
   "bonusatoutdouble": "Double trump",
-  "tourdouble": "Round counts double"
+  "tourdouble": "Round counts double",
+  "variante": "Variant",
+  "varianteclassique": "Classic",
+  "varianteclassiquetexte": "The usual game, no variant.",
+  "variantecomptee": "The app scores this variant: select the trump suit in every round.",
+  "variantenoncomptee": "The app does not change the scoring: apply this variant yourselves.",
+  "variantetroispommestexte": "Whoever gets a third apple loses at once. End the game from the menu when it happens."
 }

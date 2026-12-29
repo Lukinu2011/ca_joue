@@ -7,6 +7,7 @@
 ///  - Chargement d'une partie de Pomme : aperçu.
 ///  - Thèmes : un nouveau thème part de celui qui est utilisé.
 ///  - Couleur d'atout : boutons, historique, sauvegarde, statistiques.
+///  - Variantes : sélecteur, partie enregistrée et rechargée.
 ///  - Points doublés : bonus, annulation ; règles ouvertes depuis la partie.
 ///  - Comptage avancé (cartes, match, reste) et historique de la Pomme.
 ///  - CAPTURES=/dossier dans l'environnement : enregistre aussi des images.
@@ -17,11 +18,13 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:ca_joue/l10n/l10n_ext.dart';
 import 'package:ca_joue/main.dart';
 import 'package:ca_joue/models/affichage_jeu.dart';
 import 'package:ca_joue/models/comptage_cartes.dart';
 import 'package:ca_joue/models/couleur_carte.dart';
 import 'package:ca_joue/models/ordre_atout.dart';
+import 'package:ca_joue/models/variante.dart';
 import 'package:ca_joue/pages/Page_Parametre.dart';
 import 'package:ca_joue/pages/Page_Statistique.dart';
 import 'package:ca_joue/pages/Page_Theme_Personnalise.dart';
@@ -740,10 +743,65 @@ void main() {
     }
   });
 
-  testWidgets('Points doublés et règles du jeu', (tester) async {
-    AffichageJeu.definirPointsDoubles('jass', PointsDoubles.pique);
+  for (final (mode, page, titre) in [
+    ('jass', const Page_Jass_setup(), 'Molotow'),
+    ('mise', const Page_Mise_setup(), 'Partenaire secret'),
+    ('pomme', const Page_Pomme_setup(), 'Trois pommes, perdu'),
+  ]) {
+    testWidgets('Variante choisie sous les boutons : $mode', (tester) async {
+      addTearDown(
+        () => AffichageJeu.definirVariante(mode, Variante.classique),
+      );
+      await ouvrir(tester, page);
+      final liste = find.byType(DropdownButton<Variante>);
+      expect(
+        tester.getTopLeft(liste).dy,
+        greaterThan(tester.getBottomLeft(find.text('Sauvegarder')).dy),
+      );
+      await toucher(tester, liste);
+      await toucher(tester, find.text(titre).last);
+      expect(AffichageJeu.variante(mode).titre(tester.element(liste).l10n), titre);
+      expect(find.textContaining('appliquez cette variante'), findsOneWidget);
+      await capture(tester, 'v2_$mode');
+      expect(tester.takeException(), isNull);
+
+      final dynamic etat = tester.state(find.byWidget(page));
+      final config = etat.donneesConfig('x') as Map<String, dynamic>;
+      AffichageJeu.definirVariante(mode, Variante.classique);
+      etat.appliquerConfiguration(config);
+      await tester.pump(const Duration(seconds: 6)); // message affiché
+      await tester.pumpAndSettle();
+      expect(AffichageJeu.variante(mode).name, config['variante']);
+    });
+  }
+
+  testWidgets('La partie garde sa variante', (tester) async {
+    AffichageJeu.definirVariante('pomme', Variante.troisPommes);
     addTearDown(
-      () => AffichageJeu.definirPointsDoubles('jass', PointsDoubles.aucun),
+      () => AffichageJeu.definirVariante('pomme', Variante.classique),
+    );
+    await ouvrir(
+      tester,
+      Page_Pomme_game(
+        nompartie: 'Test',
+        objectif: '7',
+        joueurs: joueurs(['Anna', 'Bob']),
+      ),
+    );
+    expect(find.text('Trois pommes, perdu'), findsOneWidget);
+    await toucher(tester, find.byTooltip('Pique'));
+    final brut = (await SharedPreferences.getInstance()).getString(
+      'sauvegarde_auto_pomme',
+    )!;
+    expect(jsonDecode(brut)['variante'], 'troisPommes');
+    expect(Variante.depuis('jass', null), Variante.classique);
+    expect(Variante.depuis('jass', 'troisPommes'), Variante.classique);
+  });
+
+  testWidgets('Points doublés et règles du jeu', (tester) async {
+    AffichageJeu.definirVariante('jass', Variante.piqueDouble);
+    addTearDown(
+      () => AffichageJeu.definirVariante('jass', Variante.classique),
     );
     await ouvrir(
       tester,

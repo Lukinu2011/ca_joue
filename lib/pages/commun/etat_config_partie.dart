@@ -8,6 +8,7 @@
 ///  - construireChampNom() / construireChampNombre() / construireChampTexte()
 ///  - construireActionsPartie() : « Commencer » et « Charger ».
 ///  - construireActionsConfig() : « Sauvegarder » et « Charger ».
+///  - construireChoixVariante() : variante du jeu, sous les boutons.
 ///  - build() : barre avec l'accès aux règles du jeu.
 ///
 /// Les sous-classes fournissent les données propres au mode et l'ordre des
@@ -21,9 +22,12 @@ import 'package:flutter/services.dart';
 import '../../compte_joueur.dart';
 import '../../gestionnaire_comptes.dart';
 import '../../l10n/l10n_ext.dart';
+import '../../models/affichage_jeu.dart';
+import '../../models/variante.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_typography.dart';
 import '../../widgets/barre_app.dart';
+import '../../widgets/choix_variante.dart';
 import '../../widgets/joueurs.dart';
 import '../../widgets/messages.dart';
 import '../../widgets/sauvegardes.dart';
@@ -148,6 +152,7 @@ abstract class EtatConfigPartie<T extends StatefulWidget> extends State<T> {
     'nomSauvegarde': nomSauvegarde,
     'nompartie': nomPartie.text.trim(),
     ...donneesSpecifiques(),
+    'variante': AffichageJeu.variante(mode).name,
     'dateModification': horodatage(),
   };
 
@@ -155,6 +160,10 @@ abstract class EtatConfigPartie<T extends StatefulWidget> extends State<T> {
     setState(() {
       nomPartie.text = data['nompartie'] ?? '';
       appliquerSpecifiques(data);
+      // Absente des anciennes configurations : on garde le choix actuel
+      if (data['variante'] case final nom?) {
+        AffichageJeu.definirVariante(mode, Variante.depuis(mode, nom));
+      }
     });
     afficherSucces(context, context.l10n.configurationchargeeavecsucces);
   }
@@ -319,6 +328,14 @@ abstract class EtatConfigPartie<T extends StatefulWidget> extends State<T> {
       Icons.folder,
       _configChargeable ? _chargerConfig : null,
     ),
+  );
+
+  Widget construireChoixVariante() => ChoixVariante(
+    mode: mode,
+    valeur: AffichageJeu.variante(mode),
+    onChoix: (v) => setState(() {
+      AffichageJeu.definirVariante(mode, v);
+    }),
   );
 
   Widget get espace => const SizedBox(height: AppSpacing.sm);

@@ -40,10 +40,12 @@ import '../../models/comptage_cartes.dart';
 import '../../models/couleur_carte.dart';
 import '../../models/entree_point.dart';
 import '../../models/ordre_atout.dart';
+import '../../models/variante.dart';
 import '../../partie_enregistree.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_typography.dart';
 import '../../widgets/barre_app.dart';
+import '../../widgets/choix_variante.dart';
 import '../../widgets/confirmation.dart';
 import '../../widgets/couleurs_cartes.dart';
 import '../../widgets/jeu_equipes/annonces_dialogues.dart';
@@ -123,6 +125,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
   late List<Map<String, String>> _joueurs1;
   late List<Map<String, String>> _joueurs2;
   OrdreAtout? _atout; // null : la partie ne suit pas l'atout
+  late Variante _variante = AffichageJeu.variante(mode); // de cette partie
   CouleurCarte? _couleurAtout; // tour en cours, null : pas indiquée
   final Comptage _comptage = Comptage(); // cartes du tour en cours
 
@@ -353,9 +356,8 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
     _autoSauvegarder();
   }
 
-  /// Variante « Points doublés » : l'atout du tour compte double.
-  bool get _tourDouble =>
-      AffichageJeu.pointsDoubles(mode).couleurs.contains(_couleurAtout);
+  /// Selon la variante, l'atout du tour compte double.
+  bool get _tourDouble => _variante.doubles.contains(_couleurAtout);
 
   /// Points à ajouter pour doubler le tour : le pli et les annonces, pas les
   /// points spéciaux. Enregistrés à part, les totaux restent de simples sommes.
@@ -560,6 +562,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
     'joueurequipe2': _joueurs2,
     if (_atout != null) 'atout': _atout!.toJson(),
     'couleurAtout': ?_couleurAtout?.name,
+    if (_variante != Variante.classique) 'variante': _variante.name,
     'scoreEquipe1': _total1,
     'scoreEquipe2': _total2,
     'historique': _historique.map((e) => e.toJson()).toList(),
@@ -623,6 +626,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
         _panneaux.clear();
         _atout = OrdreAtout.fromJson(data['atout']);
         _couleurAtout = CouleurCarte.depuis(data['couleurAtout']);
+        _variante = Variante.depuis(mode, data['variante']);
         _comptage.effacer();
         _nompartie = data['nompartie'] ?? _nompartie;
         appliquerObjectif(data);
@@ -667,6 +671,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
         objectif: int.tryParse(texteObjectif1) ?? 1000,
         objectif2: objectifsSepares ? int.tryParse(texteObjectif2) ?? 1000 : 0,
         finManuelle: _finManuelle,
+        variante: _variante.name,
         equipe1: joueurs(_joueurs1),
         equipe2: joueurs(_joueurs2),
         historique: [
@@ -1024,6 +1029,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
                       child: Column(
                         children: [
                           petit,
+                          RappelVariante(_variante),
                           _buildObjectif(),
                           _buildScores(),
                           petit,

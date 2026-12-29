@@ -718,7 +718,6 @@
   "reglejassderoulement": "Ins gioga cunter il senn da l'ura. Ins sto suandar la colur dumandada, ma ins po adina tagliar cun in trumf. Sch'il trumf è dumandà ed ins ha mo il pur, dastg'ins tegnair el. Tgi che gudogna il stitg cumenza il proxim.",
   "reglevaleurstexte": "Trumf: pur 20, nov (nell) 14, ass 11, diesch 10, retg 4, dama 3.\nAutras colurs: ass 11, diesch 10, retg 4, dama 3, pur 2.\nIl rest vala 0. Ultim stitg: 5 puncts. Total d'ina runda: 157, u 257 cun il match (tut ils stitgs).",
   "regleannoncestexte": "Seria da 3 cartas: 20, da 4: 50, da 5: 100. Quatter medemas: 100, quatter novs: 150, quatter purs: 200. Mo l'equipa cun l'annunzia pli auta scriva las sias. Il stöck (retg e dama da trumf) vala adina 20.",
-  "regleappvariantepoints": "Disponibel en l'app: Parameters › Reglas › Puncts dublads.",
   "variantepiquedouble": "Pic dubel",
   "variantepiquedoubletexte": "Sch'il trumf è pic (scuts), dumbran tut ils puncts da la runda dubel, era las annunzias.",
   "variantenoirsdouble": "Pic e trefla dubel",
@@ -758,11 +757,12 @@
   "variantepommequatre": "En quatter",
   "variantepommequatretexte": "Tut las cartas vegnan repartidas, i na dat nagin blind. Il trumf è l'ultima carta, mussada a tuts. Ils dus megliers scrivan 1 punct. Sch'ils trais auters han in pom, scriva il meglier 2. Finamira frequenta: 6.",
   "variantetroispommes": "Trais poms, pers",
-  "variantetroispommestexte": "Tgi che survegn il terz pom perda immediat la partida. L'app na controllescha betg quai: terminai la partida en il menu.",
-  "pointsdoubles": "Puncts dublads",
-  "pointsdoublesaide": "Tut tenor la colur d'atout tschernida durant la runda",
-  "pointsdoublespiqueettrefle": "Pic, trefla",
-  "pointsdoublespique": "Pic",
   "bonusatoutdouble": "Trumf dubel",
-  "tourdouble": "Runda dumbra dubel"
+  "tourdouble": "Runda dumbra dubel",
+  "variante": "Varianta",
+  "varianteclassique": "Classic",
+  "varianteclassiquetexte": "Il gieu usità, senza varianta.",
+  "variantecomptee": "L'app quinta questa varianta: tschernì la colur d'atout en mintga runda.",
+  "variantenoncomptee": "L'app na mida betg il quint dals puncts: applitgai sezs questa varianta.",
+  "variantetroispommestexte": "Tgi che survegn il terz pom perda immediat. Terminai lura la partida en il menu."
 }

@@ -2452,12 +2452,6 @@ abstract class AppLocalizations {
   /// **'Run of 3 cards: 20, of 4: 50, of 5: 100. Four of a kind: 100, four nines: 150, four jacks: 200. Only the team with the highest meld scores its melds. The stöck (king and queen of trump) is always worth 20.'**
   String get regleannoncestexte;
 
-  /// No description provided for @regleappvariantepoints.
-  ///
-  /// In en, this message translates to:
-  /// **'Available in the app: Settings › Rules › Doubled points.'**
-  String get regleappvariantepoints;
-
   /// No description provided for @variantepiquedouble.
   ///
   /// In en, this message translates to:
@@ -2692,36 +2686,6 @@ abstract class AppLocalizations {
   /// **'Three apples and you lose'**
   String get variantetroispommes;
 
-  /// No description provided for @variantetroispommestexte.
-  ///
-  /// In en, this message translates to:
-  /// **'Whoever gets a third apple loses the game at once. The app does not check this: end the game from the menu.'**
-  String get variantetroispommestexte;
-
-  /// No description provided for @pointsdoubles.
-  ///
-  /// In en, this message translates to:
-  /// **'Doubled points'**
-  String get pointsdoubles;
-
-  /// No description provided for @pointsdoublesaide.
-  ///
-  /// In en, this message translates to:
-  /// **'Depends on the trump suit selected during the round'**
-  String get pointsdoublesaide;
-
-  /// No description provided for @pointsdoublespiqueettrefle.
-  ///
-  /// In en, this message translates to:
-  /// **'Spades, clubs'**
-  String get pointsdoublespiqueettrefle;
-
-  /// No description provided for @pointsdoublespique.
-  ///
-  /// In en, this message translates to:
-  /// **'Spades'**
-  String get pointsdoublespique;
-
   /// No description provided for @bonusatoutdouble.
   ///
   /// In en, this message translates to:
@@ -2733,6 +2697,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Round counts double'**
   String get tourdouble;
+
+  /// No description provided for @variante.
+  ///
+  /// In en, this message translates to:
+  /// **'Variant'**
+  String get variante;
+
+  /// No description provided for @varianteclassique.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get varianteclassique;
+
+  /// No description provided for @varianteclassiquetexte.
+  ///
+  /// In en, this message translates to:
+  /// **'The usual game, no variant.'**
+  String get varianteclassiquetexte;
+
+  /// No description provided for @variantecomptee.
+  ///
+  /// In en, this message translates to:
+  /// **'The app scores this variant: select the trump suit in every round.'**
+  String get variantecomptee;
+
+  /// No description provided for @variantenoncomptee.
+  ///
+  /// In en, this message translates to:
+  /// **'The app does not change the scoring: apply this variant yourselves.'**
+  String get variantenoncomptee;
+
+  /// No description provided for @variantetroispommestexte.
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever gets a third apple loses at once. End the game from the menu when it happens.'**
+  String get variantetroispommestexte;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

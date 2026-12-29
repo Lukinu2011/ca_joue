@@ -1295,9 +1295,6 @@ class AppLocalizationsRm extends AppLocalizations {
   String get regleannoncestexte => 'Seria da 3 cartas: 20, da 4: 50, da 5: 100. Quatter medemas: 100, quatter novs: 150, quatter purs: 200. Mo l\'equipa cun l\'annunzia pli auta scriva las sias. Il stöck (retg e dama da trumf) vala adina 20.';
 
   @override
-  String get regleappvariantepoints => 'Disponibel en l\'app: Parameters › Reglas › Puncts dublads.';
-
-  @override
   String get variantepiquedouble => 'Pic dubel';
 
   @override
@@ -1415,23 +1412,26 @@ class AppLocalizationsRm extends AppLocalizations {
   String get variantetroispommes => 'Trais poms, pers';
 
   @override
-  String get variantetroispommestexte => 'Tgi che survegn il terz pom perda immediat la partida. L\'app na controllescha betg quai: terminai la partida en il menu.';
-
-  @override
-  String get pointsdoubles => 'Puncts dublads';
-
-  @override
-  String get pointsdoublesaide => 'Tut tenor la colur d\'atout tschernida durant la runda';
-
-  @override
-  String get pointsdoublespiqueettrefle => 'Pic, trefla';
-
-  @override
-  String get pointsdoublespique => 'Pic';
-
-  @override
   String get bonusatoutdouble => 'Trumf dubel';
 
   @override
   String get tourdouble => 'Runda dumbra dubel';
+
+  @override
+  String get variante => 'Varianta';
+
+  @override
+  String get varianteclassique => 'Classic';
+
+  @override
+  String get varianteclassiquetexte => 'Il gieu usità, senza varianta.';
+
+  @override
+  String get variantecomptee => 'L\'app quinta questa varianta: tschernì la colur d\'atout en mintga runda.';
+
+  @override
+  String get variantenoncomptee => 'L\'app na mida betg il quint dals puncts: applitgai sezs questa varianta.';
+
+  @override
+  String get variantetroispommestexte => 'Tgi che survegn il terz pom perda immediat. Terminai lura la partida en il menu.';
 }

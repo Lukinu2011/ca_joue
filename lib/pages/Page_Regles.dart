@@ -7,7 +7,7 @@
 ///  - _buildAvertissement() : ces règles ne sont pas à suivre à la lettre.
 ///  - build() : ORDRE des parties.
 ///
-/// Textes : models/regles_jeu.dart.
+/// Textes : models/regles_jeu.dart et models/variante.dart.
 /// ============================================================================
 library;
 
@@ -15,6 +15,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n/l10n_ext.dart';
 import '../models/regles_jeu.dart';
+import '../models/variante.dart';
 import '../theme/app_dimensions.dart';
 import '../theme/app_typography.dart';
 import '../widgets/barre_app.dart';
@@ -85,12 +86,12 @@ class Page_Regles extends StatelessWidget {
     ),
   );
 
-  Widget _buildVariante(TexteRegle variante) => Card(
+  Widget _buildVariante(AppLocalizations l, Variante variante) => Card(
     clipBehavior: Clip.antiAlias,
     margin: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
     child: ExpansionTile(
       shape: const Border(),
-      title: Text(variante.titre, style: AppTypography.subtitle),
+      title: Text(variante.titre(l), style: AppTypography.subtitle),
       expandedCrossAxisAlignment: CrossAxisAlignment.start,
       childrenPadding: const EdgeInsets.fromLTRB(
         AppSpacing.lg,
@@ -98,7 +99,7 @@ class Page_Regles extends StatelessWidget {
         AppSpacing.lg,
         AppSpacing.lg,
       ),
-      children: [Text(variante.texte, style: AppTypography.body)],
+      children: [Text(variante.texte(l), style: AppTypography.body)],
     ),
   );
 
@@ -117,7 +118,7 @@ class Page_Regles extends StatelessWidget {
             _buildTitre(l.regles),
             for (final r in jeu.regles) _buildRegle(r),
             _buildTitre(l.variantes),
-            for (final v in jeu.variantes) _buildVariante(v),
+            for (final v in Variante.pour(mode).skip(1)) _buildVariante(l, v),
           ],
         ),
       ),

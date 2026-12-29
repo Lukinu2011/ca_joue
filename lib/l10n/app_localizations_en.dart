@@ -1293,9 +1293,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get regleannoncestexte => 'Run of 3 cards: 20, of 4: 50, of 5: 100. Four of a kind: 100, four nines: 150, four jacks: 200. Only the team with the highest meld scores its melds. The stöck (king and queen of trump) is always worth 20.';
 
   @override
-  String get regleappvariantepoints => 'Available in the app: Settings › Rules › Doubled points.';
-
-  @override
   String get variantepiquedouble => 'Double spades';
 
   @override
@@ -1413,23 +1410,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get variantetroispommes => 'Three apples and you lose';
 
   @override
-  String get variantetroispommestexte => 'Whoever gets a third apple loses the game at once. The app does not check this: end the game from the menu.';
-
-  @override
-  String get pointsdoubles => 'Doubled points';
-
-  @override
-  String get pointsdoublesaide => 'Depends on the trump suit selected during the round';
-
-  @override
-  String get pointsdoublespiqueettrefle => 'Spades, clubs';
-
-  @override
-  String get pointsdoublespique => 'Spades';
-
-  @override
   String get bonusatoutdouble => 'Double trump';
 
   @override
   String get tourdouble => 'Round counts double';
+
+  @override
+  String get variante => 'Variant';
+
+  @override
+  String get varianteclassique => 'Classic';
+
+  @override
+  String get varianteclassiquetexte => 'The usual game, no variant.';
+
+  @override
+  String get variantecomptee => 'The app scores this variant: select the trump suit in every round.';
+
+  @override
+  String get variantenoncomptee => 'The app does not change the scoring: apply this variant yourselves.';
+
+  @override
+  String get variantetroispommestexte => 'Whoever gets a third apple loses at once. End the game from the menu when it happens.';
 }

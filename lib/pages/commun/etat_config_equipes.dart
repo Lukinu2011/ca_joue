@@ -348,5 +348,7 @@ abstract class EtatConfigEquipes<T extends StatefulWidget>
     construireActionsPartie(),
     espace,
     construireActionsConfig(),
+    espace,
+    construireChoixVariante(),
   ];
 }
