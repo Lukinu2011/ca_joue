@@ -1,0 +1,284 @@
+/// ============================================================================
+/// saisie.dart — Éléments d'action de l'écran de jeu Jass / Mise.
+///
+/// Contenu principal :
+///  - CarteEquipe : nom et joueurs (carte qui se déplie), atout dessous.
+///  - ChampPoints : saisie des points de plis.
+///  - BoutonValider : valide les points saisis.
+///  - ZoneAnnonces : un bouton d'annonce par équipe.
+///  - BoutonHistorique : ouvre le panneau latéral.
+/// ============================================================================
+library;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../../l10n/l10n_ext.dart';
+import '../../theme/app_colors.dart';
+import '../../theme/app_dimensions.dart';
+import '../../theme/app_theme.dart';
+import '../../theme/app_typography.dart';
+import 'ordre_atout.dart';
+
+/// Une seule carte : elle s'agrandit pour montrer les joueurs sous le nom de
+/// l'équipe. Le joueur qui doit faire atout est dessous, hors de la carte.
+class CarteEquipe extends StatefulWidget {
+  final int equipe;
+  final String? nom; // null : caché
+  final List<String>? joueurs; // null : cachés
+  final bool suiviAtout;
+  final String? joueurAtout; // joueur de l'équipe qui doit faire atout
+
+  const CarteEquipe({
+    super.key,
+    required this.equipe,
+    required this.nom,
+    required this.joueurs,
+    this.suiviAtout = false,
+    this.joueurAtout,
+  });
+
+  @override
+  State<CarteEquipe> createState() => _CarteEquipeState();
+}
+
+class _CarteEquipeState extends State<CarteEquipe> {
+  static const Duration _dureeOuverture = Duration(milliseconds: 250);
+  bool _ouvert = false;
+
+  bool get _depliable => widget.joueurs != null;
+  bool get _deplie => _ouvert && _depliable;
+
+  Alignment get _cote =>
+      widget.equipe == 1 ? Alignment.centerLeft : Alignment.centerRight;
+
+  // Animations réduites dans le téléphone : ouverture immédiate
+  Duration get _duree =>
+      MediaQuery.disableAnimationsOf(context) ? Duration.zero : _dureeOuverture;
+
+  void _fermer() {
+    if (_ouvert) setState(() => _ouvert = false);
+  }
+
+  Widget _buildTitre() => FittedBox(
+    fit: BoxFit.scaleDown,
+    alignment: _cote,
+    child: Text(
+      widget.nom ?? context.l10n.joueurs,
+      style: AppTypography.subtitle,
+    ),
+  );
+
+  Widget _buildFleche() => AnimatedRotation(
+    turns: _deplie ? 0.5 : 0,
+    duration: _duree,
+    child: const Icon(Icons.expand_more, size: AppIconSize.lg),
+  );
+
+  Widget _buildEntete() => Row(
+    children: [
+      if (_depliable && widget.equipe == 2) _buildFleche(),
+      Expanded(child: _buildTitre()),
+      if (_depliable && widget.equipe == 1) _buildFleche(),
+    ],
+  );
+
+  Widget _buildListe() {
+    final joueurs = widget.joueurs!;
+    return ClipRect(
+      child: AnimatedAlign(
+        alignment: Alignment.topCenter,
+        heightFactor: _deplie ? 1 : 0,
+        duration: _duree,
+        curve: Curves.easeInOutCubic,
+        child: ExcludeSemantics(
+          excluding: !_deplie,
+          child: Container(
+            width: double.infinity,
+            padding: const EdgeInsets.only(top: AppSpacing.xs),
+            child: Text(
+              joueurs.isEmpty ? context.l10n.aucunjoueur : joueurs.join('\n'),
+              textAlign: widget.equipe == 1 ? TextAlign.left : TextAlign.right,
+              style: AppTypography.body,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCarte() => TapRegion(
+    onTapOutside: (_) => _fermer(),
+    child: Material(
+      elevation: AppElevation.carte,
+      shape: widget.equipe == 1
+          ? AppRadius.carteEquipe1
+          : AppRadius.carteEquipe2,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: _depliable ? () => setState(() => _ouvert = !_ouvert) : null,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.lg,
+            vertical: AppSpacing.md,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [_buildEntete(), if (_depliable) _buildListe()],
+          ),
+        ),
+      ),
+    ),
+  );
+
+  Widget _buildAtout() => Padding(
+    padding: const EdgeInsets.only(
+      top: AppSpacing.sm,
+      left: AppSpacing.sm,
+      right: AppSpacing.sm,
+    ),
+    child: EmplacementAtout(nom: widget.joueurAtout, alignement: _cote),
+  );
+
+  @override
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      if (widget.nom != null || _depliable) _buildCarte(),
+      if (widget.suiviAtout) _buildAtout(),
+    ],
+  );
+}
+
+class ChampPoints extends StatelessWidget {
+  final TextEditingController controleur;
+  final bool invalide;
+  final ValueChanged<String> onChanged;
+  final String? libelle;
+
+  const ChampPoints({
+    super.key,
+    required this.controleur,
+    required this.invalide,
+    required this.onChanged,
+    this.libelle,
+  });
+
+  OutlineInputBorder _bordure(Color couleur, double largeur) =>
+      OutlineInputBorder(
+        borderSide: BorderSide(color: couleur, width: largeur),
+        borderRadius: BorderRadius.circular(AppRadius.md),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final contour = Theme.of(context).colorScheme.outline;
+    return TextFormField(
+      controller: controleur,
+      keyboardType: TextInputType.number,
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+      maxLength: 3,
+      buildCounter:
+          (context, {required currentLength, required isFocused, maxLength}) =>
+              null,
+      style: AppTypography.body,
+      onChanged: onChanged,
+      decoration: InputDecoration(
+        isDense: true,
+        filled: true,
+        fillColor: AppColors.voileChamp,
+        contentPadding: const EdgeInsets.all(AppSpacing.md),
+        labelText: libelle ?? context.l10n.pointsdesplies,
+        suffixText: context.l10n.pts,
+        errorText: invalide ? context.l10n.invalide : null,
+        enabledBorder: _bordure(contour, 1),
+        focusedBorder: _bordure(contour, 2),
+        errorBorder: _bordure(AppColors.danger, 2),
+        focusedErrorBorder: _bordure(AppColors.danger, 2),
+      ),
+    );
+  }
+}
+
+class BoutonValider extends StatelessWidget {
+  final bool actif;
+  final VoidCallback onPressed;
+
+  const BoutonValider({
+    super.key,
+    required this.actif,
+    required this.onPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: MediaQuery.sizeOf(context).width * 0.7,
+    height: 44,
+    child: ElevatedButton.icon(
+      onPressed: actif ? onPressed : null,
+      style: context.boutons.validerPoints,
+      icon: const Icon(Icons.add_circle_outline, size: AppIconSize.md),
+      label: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          actif
+              ? context.l10n.validerlespoints
+              : context.l10n.valeurnulleouinvalide,
+          style: AppTypography.button,
+        ),
+      ),
+    ),
+  );
+}
+
+class ZoneAnnonces extends StatelessWidget {
+  final ValueChanged<int> onAnnonce;
+
+  const ZoneAnnonces({super.key, required this.onAnnonce});
+
+  Widget _buildBouton(BuildContext context, int equipe) => Expanded(
+    child: ElevatedButton(
+      onPressed: () => onAnnonce(equipe),
+      style: context.boutons.annonce.merge(
+        ElevatedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+      ),
+      child: FittedBox(
+        child: Text(context.l10n.annonces, style: AppTypography.button),
+      ),
+    ),
+  );
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      Text(context.l10n.annonces, style: AppTypography.title),
+      const SizedBox(height: AppSpacing.sm),
+      Row(
+        children: [
+          _buildBouton(context, 1),
+          const SizedBox(width: AppSpacing.lg),
+          _buildBouton(context, 2),
+        ],
+      ),
+    ],
+  );
+}
+
+class BoutonHistorique extends StatelessWidget {
+  final VoidCallback onPressed;
+
+  const BoutonHistorique({super.key, required this.onPressed});
+
+  @override
+  Widget build(BuildContext context) => Container(
+    height: 44,
+    width: double.infinity,
+    color: AppColors.noir.withValues(alpha: 0.09),
+    child: ElevatedButton.icon(
+      onPressed: onPressed,
+      style: context.boutons.transparent,
+      icon: const Icon(Icons.history_edu, size: AppIconSize.lg),
+      label: Text(context.l10n.historique, style: AppTypography.subtitle),
+    ),
+  );
+}

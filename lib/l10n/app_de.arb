@@ -1,0 +1,696 @@
+{
+  "@@locale": "de",
+  "apptitre": "Spielst du?",
+  "themeclair": "Helles Design",
+  "themeSombre": "Dunkles Design",
+  "acceuil": "Start",
+  "jasssetup": "Jass-Einstellungen",
+  "misesetup": "Mise-Einstellungen",
+  "pommesetup": "Pomme-Einstellungen",
+  "nompartie": "Name der Partie",
+  "nouvellepartie": "Neue Partie",
+  "nomequipe1": "Name Team 1",
+  "equipe1": "Team 1",
+  "nomequipe2": "Name Team 2",
+  "equipe2": "Team 2",
+  "jass": "Jass",
+  "mise": "Mise",
+  "pomme": "Pomme",
+  "parametres": "Einstellungen",
+  "langue": "Sprache",
+  "joueurs": "Spieler",
+  "statistique": "Statistik",
+  "pts": "Pkt.",
+  "objectif": "Ziel",
+  "melanger": "Mischen",
+  "melangerlesequipes": "Teams mischen",
+  "ajouter": "Hinzufügen",
+  "invite": "Gast",
+  "prenom": "Vorname",
+  "nomdelinvite": "Name des Gasts",
+  "ajouteruninvite": "Gast hinzufügen",
+  "ajouterunnouveaujoueur": "Neuen Spieler hinzufügen",
+  "choisissezunjoueur": "Spieler wählen",
+  "aucunjoueurcreepourlemoment": "Noch kein Konto erstellt.",
+  "annuler": "Abbrechen",
+  "cechampsnepeutpasetrevide": "Dieses Feld darf nicht leer sein.",
+  "nom": "Name",
+  "supprimer": "Löschen",
+  "etesvoussurdevouloirsupprimer": "Möchtest du wirklich löschen:",
+  "delalistedesjoueurcetteactionestirreversible": "aus der Spielerliste? Dies kann nicht rückgängig gemacht werden.",
+  "supprimerlejoueur": "Spieler löschen",
+  "ajouterunjoueur": "Spieler hinzufügen",
+  "modifierunjoueur": "Spieler bearbeiten",
+  "joueursequipe": "Spieler Team",
+  "commencer": "Starten",
+  "partiedejass": "Jass-Partie",
+  "sauvegarderlapartie": "Partie speichern",
+  "choisissezunnompourvotresauvegarde": "Wähle einen Namen für den Spielstand:",
+  "nomdelasauvegarde": "Name des Spielstands",
+  "lenomdelasauvegardeexistedeja": "Dieser Name existiert bereits",
+  "unesauvegardenommee": "Ein Spielstand namens",
+  "existedeja": "existiert bereits.",
+  "quesouhaitezvousfaire": "Was möchtest du tun?",
+  "remplacer": "Ersetzen",
+  "sauvegarder": "Speichern",
+  "partie": "Partie",
+  "sauvegardee": "gespeichert!",
+  "erreurdesauvegarde": "Fehler beim Speichern:",
+  "chargerunepartie": "Partie laden",
+  "aucunesauvegardedisponible": "Kein Spielstand vorhanden.",
+  "sauvegardeautomatique": "Automatische Speicherung",
+  "aucunjoueur": "Kein Spieler",
+  "score": "Spielstand",
+  "charger": "Laden",
+  "partiechargeeavecsucces": "Partie geladen!",
+  "erreurlorsdelapplication": "Fehler beim Anwenden: ",
+  "findelapartie": "Partie beendet!",
+  "egalite": "Unentschieden!",
+  "afiniavec": " endete mit ",
+  "et": "und",
+  "lequipe": "Das Team",
+  "aremportelapartie": "hat die Partie gewonnen!",
+  "reveniralacceuil": "Zur Startseite",
+  "annulerladerniereaction": "Letzte Aktion rückgängig",
+  "voirleresumer": "Zusammenfassung ansehen",
+  "revenirautourn": "Zurück zu Runde ",
+  "touteslesactionsettoursenregistresapresletourn": "Alle Aktionen und Runden nach Runde ",
+  "serontannulesdefinitivement": "werden endgültig rückgängig gemacht",
+  "revenir": "Zurück",
+  "quitterlapartiesanssauvegarder": "Ohne Speichern beenden",
+  "etesvoussurdevouloirquitterlapartiesanslasauvegarder": "Möchtest du wirklich ohne Speichern beenden?",
+  "quitter": "Verlassen",
+  "historiquedelapartie": "Spielverlauf",
+  "repartitiondespoints": "Punkteverteilung",
+  "plies": "Stiche",
+  "annonces": "Weise",
+  "aucunpointenregistre": "Keine Punkte erfasst",
+  "tourn": "Runde ",
+  "reveniracetour": "Zu dieser Runde zurück",
+  "quitterlapartieetsauvegarder": "Speichern und verlassen",
+  "obj": "Ziel",
+  "invalide": "Ungültig",
+  "validerlespoints": "Punkte bestätigen",
+  "valeurnulleouinvalide": "Leerer oder ungültiger Wert",
+  "historique": "Verlauf",
+  "revanche": "Revanche",
+  "configuration": "Konfiguration",
+  "sauvegarderlaconfiguration": "Konfiguration speichern",
+  "choisissezunnompourvotreconfiguration": "Wähle einen Namen für die Konfiguration",
+  "chargeruneconfiguration": "Konfiguration laden",
+  "sansnom": "Ohne Namen",
+  "configurationchargeeavecsucces": "Konfiguration geladen!",
+  "cejoueurexistedeja": "Dieser Spieler existiert bereits!",
+  "victoires": "Siege",
+  "pointstotal": "Punkte total",
+  "parties": "Partien",
+  "ratiodevictoire": "Siegquote",
+  "ratioplie": "Stichquote",
+  "ratioannonce": "Weisquote",
+  "aucunjoueurenregistre": "Keine erfassten Spieler",
+  "nuls": "Unentschieden",
+  "defaites": "Niederlagen",
+  "pointdesannonces": "Weispunkte",
+  "pointsdesplies": "Stichpunkte",
+  "point": "Punkt",
+  "moyennedepoint": "Punkteschnitt",
+  "partiedemise": "Mise-Partie",
+  "statistiques": "Statistiken",
+  "partiedepomme": "Pomme-Partie",
+  "total": "Total",
+  "activersilesdeuxequipesdepassentlobjectifenmemetempsellessontegaliteespeutimportelescoredesactiversilesdeuxequipesdepassentlobjectifenmemetempslequipeaveclescoreleplushautgagnesilesdeuxequipesdepassentlobjectifaveclememescorealorsilyaegalite": "Ein: Überschreiten beide Teams das Ziel gleichzeitig, steht es unentschieden, egal wie hoch der Spielstand ist.\n\nAus: Überschreiten beide Teams das Ziel gleichzeitig, gewinnt das Team mit dem höheren Spielstand.\nBei gleichem Spielstand ist es unentschieden.",
+  "egalitealobjectif": "Unentschieden beim Ziel",
+  "actionsjouees": "Gespielte Aktionen: {n}",
+  "@actionsjouees": {
+    "description": "Paramètres : n",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ajouteruntheme": "Design hinzufügen",
+  "ajouteruneannonce": "Weis hinzufügen",
+  "annonce": "Weis",
+  "annoncecent": "Hundert",
+  "annoncecentas": "Vier Asse",
+  "annoncecentcinquantenells": "Hundertfünfzig Nell",
+  "annoncecentdames": "Vier Damen",
+  "annoncecentdix": "Vier Zehner",
+  "annoncecentrois": "Vier Könige",
+  "annoncecinquante": "Fünfzig",
+  "annonceconflitmessage": "{nom} hat in dieser Runde bereits einen Weis von {points} Pkt.\n\n«{annonce}» ist gleich hoch oder höher.\nWas möchtest du tun?",
+  "@annonceconflitmessage": {
+    "description": "Paramètres : nom, points, annonce",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      },
+      "points": {
+        "type": "int"
+      },
+      "annonce": {
+        "type": "String"
+      }
+    }
+  },
+  "annoncedejapresente": "Weis bereits vorhanden",
+  "annoncedeuxcentsbuurs": "Zweihundert Buur",
+  "annoncematch": "Match",
+  "annoncepointsspeciaux": "Weis / Sonderpunkte",
+  "annoncestock": "Stöck",
+  "annoncetroiscartes": "Dreiblatt",
+  "annoncesbloquees": "Weise unter {points} Pkt. gesperrt (Weis des anderen Teams in dieser Runde)",
+  "@annoncesbloquees": {
+    "description": "Paramètres : points",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "apercu": "Vorschau",
+  "apercuautre": "Andere",
+  "apercubordure": "Rahmen",
+  "apercubouton": "Knopf",
+  "apercuchoisi": "Gewählt",
+  "appliquer": "Anwenden",
+  "aucunjoueurcoche": "Kein Spieler angekreuzt: alle werden angezeigt.",
+  "aucunjoueurdansparties": "Keine Spieler in den Partien.",
+  "aucunjoueurtrouve": "Kein Spieler gefunden",
+  "aucunepartie": "Keine Partien.",
+  "aucunepartieenregistree": "Keine gespeicherten Partien.",
+  "autoaccent": "Automatisch (Akzentfarbe)",
+  "autogris": "Automatisch (grau)",
+  "autooppose": "Automatisch (Gegenfarbe zum Akzent)",
+  "autresjeux": "Weitere Spiele",
+  "ramasse36": "36 aufheben",
+  "chutecartes": "Anzahl Karten",
+  "chutepoidsboutons": "Gewicht der Knöpfe",
+  "chutepoidscartes": "Gewicht der Karten",
+  "chutepoidsaide": "Ein schweres Element stösst andere stärker weg, fällt aber nicht schneller.",
+  "chutegravite": "Schwerkraft",
+  "chuterebond": "Rückprall",
+  "chutesecousses": "Stärke des Schüttelns",
+  "chuteimpulsion": "Stärke des Impulses",
+  "chuteimpulsionaide": "Wenn der Knopf während des Falls erneut gedrückt wird.",
+  "avant": "Vorher",
+  "barreduhaut": "Obere Leiste",
+  "bordures": "Rahmen",
+  "boutonsetcartes": "Knöpfe und Karten",
+  "cacher": "Ausblenden",
+  "cacherinvites": "Gäste ausblenden",
+  "carre": "Vier Gleiche",
+  "cercleadversaire": "Ring des Gegners",
+  "cercleequipe": "Ring des Teams",
+  "choisir": "Wählen",
+  "choisirnomconfiguration": "Wähle einen Namen für deine Konfiguration:",
+  "classementpommeaide": "Ein: Erreicht ein Spieler das Ziel, geht die Partie weiter und er erhält einen Rang. Die Partie endet, wenn nur noch ein Spieler das Ziel nicht erreicht hat.\n\nAus: Sobald ein Spieler das Ziel erreicht, erscheint das Siegfenster mit einem Knopf, um bis zum nächsten Spieler weiterzuspielen. Bleibt nur ein Spieler übrig, ist die Partie sofort beendet.",
+  "classementpommetitre": "Pomme-Rangliste",
+  "codehexadecimal": "Hex-Code",
+  "configurationsauvegardee": "Konfiguration «{nom}» gespeichert!",
+  "@configurationsauvegardee": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "continuerlapartie": "Weiterspielen",
+  "continuerquandmeme": "Trotzdem fortfahren",
+  "couleurpersonnalisee": "Benutzerdefiniert",
+  "courtbuurs": "200 Buur",
+  "courtcentas": "100 Asse",
+  "courtcentdames": "100 Damen",
+  "courtcentdix": "100 Zehner",
+  "courtcentrois": "100 Könige",
+  "courtnells": "150 Nell",
+  "courttroiscartes": "3 Blatt",
+  "date": "Datum",
+  "detailsdesannonces": "Details der Weise:",
+  "detailsdesplis": "Details der Stiche:",
+  "effacer": "Löschen",
+  "egalitecourt": "Unentschieden",
+  "elementselectionne": "Ausgewähltes Element",
+  "enregistrer": "Speichern",
+  "equipe": "Team",
+  "equipegagne": "Team {nom} hat die Partie gewonnen!",
+  "@equipegagne": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "equipenumero": "Team {numero}",
+  "@equipenumero": {
+    "description": "Paramètres : numero",
+    "placeholders": {
+      "numero": {
+        "type": "int"
+      }
+    }
+  },
+  "erreurhex": "6 Zeichen (0-9, A-F)",
+  "erreursauvegardedetail": "Fehler beim Speichern: {detail}",
+  "@erreursauvegardedetail": {
+    "description": "Paramètres : detail",
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "exemplehex": "Beispiel: 1E88E5 (blau), FFFFFF (weiss), 000000 (schwarz)",
+  "filtrerjoueurs": "Spieler filtern",
+  "filtrerparties": "Partien filtern",
+  "filtrerpartiesnombre": "Partien filtern ({n})",
+  "@filtrerpartiesnombre": {
+    "description": "Paramètres : n",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "filtresnombre": "Filter ({n})",
+  "@filtresnombre": {
+    "description": "Paramètres : n",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "fonddescercles": "Ringhintergrund",
+  "fonddespages": "Seitenhintergrund",
+  "identifiantdate": "Datums-ID: {id}",
+  "@identifiantdate": {
+    "description": "Paramètres : id",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "invites": "Gäste",
+  "invitesaffiches": "Gäste angezeigt",
+  "invitescaches": "Gäste ausgeblendet",
+  "invitesseulement": "Nur Gäste",
+  "joueur": "Spieler",
+  "joueurgagne": "{nom} hat die Partie gewonnen!",
+  "@joueurgagne": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "joueursupprime": "Gelöschter Spieler",
+  "joueurschoisistitre": "Ausgewählte Spieler",
+  "joueursequipenumero": "Spieler Team {numero}",
+  "@joueursequipenumero": {
+    "description": "Paramètres : numero",
+    "placeholders": {
+      "numero": {
+        "type": "int"
+      }
+    }
+  },
+  "joueurspresents": "Anwesende Spieler ({n})",
+  "@joueurspresents": {
+    "description": "Paramètres : n",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "joueurspresentsaide": "Partien mit allen angekreuzten Spielern",
+  "matchs": "Matche",
+  "memesibloquee": "Auch wenn er gesperrt ist",
+  "menu": "Menü",
+  "modifier": "Ändern",
+  "modifiertheme": "Design bearbeiten",
+  "montheme": "Mein Design",
+  "net": "Netto",
+  "nomdutheme": "Name des Designs",
+  "nombreparties": "{n, plural, =1{1 Partie} other{{n} Partien}}",
+  "@nombreparties": {
+    "description": "Paramètres : n",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "nombretours": "{n, plural, =1{1 Runde} other{{n} Runden}}",
+  "@nombretours": {
+    "description": "Paramètres : n",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "nouveautheme": "Neues Design",
+  "objectifatteint": "{nom} hat das Ziel erreicht ({place}. Platz)",
+  "@objectifatteint": {
+    "description": "Paramètres : nom, place",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      },
+      "place": {
+        "type": "int"
+      }
+    }
+  },
+  "ok": "OK",
+  "ongletcarre": "Quadrat",
+  "onglethex": "Hex",
+  "ongletrvb": "RGB",
+  "partiesauvegardee": "Partie «{nom}» gespeichert!",
+  "@partiesauvegardee": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "partiesupprimee": "Partie gelöscht",
+  "partietermineeentete": "Partie beendet: {nom} liegt vorne",
+  "@partietermineeentete": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "partieschoisiesaide": "Nur diese Partien anzeigen oder ausblenden",
+  "partieschoisiestitre": "Ausgewählte Partien ({n})",
+  "@partieschoisiestitre": {
+    "description": "Paramètres : n",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "plis": "Stiche",
+  "plisavecmatchs": "Stiche mit Match",
+  "plissansmatchs": "Stiche ohne Match",
+  "points": "Punkte",
+  "pointsdesplis": "Stichpunkte",
+  "pointsetpommes": "{points} Pkt. · {pommes} Äpfel",
+  "@pointsetpommes": {
+    "description": "Paramètres : points, pommes",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "pommes": {
+        "type": "int"
+      }
+    }
+  },
+  "pointsnet": "Nettopunkte",
+  "pointsspecial": "Spezial",
+  "pointsspeciaux": "Sonderpunkte",
+  "pointsspeciauxdetail": "Eigene Punkte für nur ein Team",
+  "pointsspeciauxexplication": "Punkte nur für ein Team (Art: spezial).",
+  "pommes": "Äpfel",
+  "pourcentfrequence": "% Häuf.",
+  "quantite": "Anz.",
+  "ratiopommes": "Apfelquote",
+  "rechercherjoueur": "Spieler suchen",
+  "rechercherpartie": "Partie suchen",
+  "reinitialiser": "Zurücksetzen",
+  "reinitialisercouleurs": "Farben zurücksetzen",
+  "reprendrelapartie": "Partie fortsetzen",
+  "retirerannoncede": "Weis von {nom} entfernen",
+  "@retirerannoncede": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "revenirautourmessage": "Alle Aktionen und Runden nach Runde {numero} werden endgültig rückgängig gemacht.",
+  "@revenirautourmessage": {
+    "description": "Paramètres : numero",
+    "placeholders": {
+      "numero": {
+        "type": "int"
+      }
+    }
+  },
+  "revenirautourtitre": "Zurück zu Runde {numero}?",
+  "@revenirautourtitre": {
+    "description": "Paramètres : numero",
+    "placeholders": {
+      "numero": {
+        "type": "int"
+      }
+    }
+  },
+  "sauvegardeexistemessage": "Ein Spielstand «{nom}» existiert bereits.\n\nWas möchtest du tun?",
+  "@sauvegardeexistemessage": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "sauvegardersous": "Als «{nom}» speichern",
+  "@sauvegardersous": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "seulementinvites": "Nur Gäste",
+  "speciaux": "Spezial",
+  "statistiqueglobalejoueur": "Gesamtstatistik der Partien des Spielers:",
+  "statistiquesdelapartie": "Partiestatistik",
+  "statistiquesglobales": "Gesamtstatistik",
+  "suite": "Folge",
+  "supprimerjoueurmessage": "Möchtest du «{nom}» wirklich aus der Spielerliste löschen? Dies kann nicht rückgängig gemacht werden.",
+  "@supprimerjoueurmessage": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "supprimerlapartie": "Partie löschen",
+  "supprimerletheme": "Design löschen",
+  "supprimerpartiemessage": "«{titre}» vom {date} löschen?\n\nDie Spielerstatistiken werden neu berechnet. Dies kann nicht rückgängig gemacht werden.",
+  "@supprimerpartiemessage": {
+    "description": "Paramètres : titre, date",
+    "placeholders": {
+      "titre": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "supprimerthememessage": "Design «{nom}» löschen?",
+  "@supprimerthememessage": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "terminer": "Beenden",
+  "terminerequipesmessage": "Partie jetzt beenden?\n\nDas Team mit den meisten Punkten gewinnt. Bei Punktegleichheit ist es unentschieden.",
+  "terminerlapartie": "Partie beenden",
+  "terminerpommemessage": "Partie jetzt beenden?\n\nRangliste: zuerst die Spieler, die das Ziel erreicht haben (in Reihenfolge), dann die übrigen nach Punkten.",
+  "texteeticones": "Text und Symbole",
+  "theme": "Design",
+  "themebordeaux": "Bordeaux",
+  "themenoir": "Schwarz",
+  "themenumero": "Design {numero}",
+  "@themenumero": {
+    "description": "Paramètres : numero",
+    "placeholders": {
+      "numero": {
+        "type": "int"
+      }
+    }
+  },
+  "themeocean": "Ozean",
+  "themepersonnalise": "Benutzerdefiniert",
+  "themesepia": "Sepia",
+  "themesysteme": "System",
+  "themetapis": "Grüner Teppich",
+  "themeviolet": "Violett",
+  "totalpointspommes": "Total: {points} Punkte, {pommes} Äpfel",
+  "@totalpointspommes": {
+    "description": "Paramètres : points, pommes",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "pommes": {
+        "type": "int"
+      }
+    }
+  },
+  "totalpts": "Total Pkt.",
+  "toursjoues": "Gespielte Runden: {n}",
+  "@toursjoues": {
+    "description": "Paramètres : n",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tous": "Alle",
+  "valider": "Bestätigen",
+  "victoireequipe": "Sieg Team {numero}",
+  "@victoireequipe": {
+    "description": "Paramètres : numero",
+    "placeholders": {
+      "numero": {
+        "type": "int"
+      }
+    }
+  },
+  "voirseulement": "Nur anzeigen",
+  "modefaceaface": "Gegenüber-Modus",
+  "modefaceafaceaide": "Ein Team oben und das andere unten, gespiegelt. Lege das Telefon in die Mitte des Tisches.",
+  "affichagedespoints": "Punkteanzeige",
+  "affichagecercles": "Kreise",
+  "affichagebarres": "Striche",
+  "pointsavecbarres": "Punkte als Striche",
+  "ajouterlespoints": "Punkte hinzufügen",
+  "retourner": "Umdrehen",
+  "communjassmise": "Gilt für Jass und Mise",
+  "suividelatout": "Trumpf-Anzeige",
+  "horaire": "Im Uhrzeigersinn",
+  "antihoraire": "Gegen den Uhrzeigersinn",
+  "changerdequipe": "Team wechseln",
+  "toucherdeuxjoueurs": "Tippe auf zwei Spieler, um sie zu tauschen.",
+  "quifaitatoutenpremier": "Wer macht zuerst Trumpf?",
+  "faitatout": "{nom} macht Trumpf",
+  "@faitatout": {
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "nombredejoueurs": "Anzahl Spieler",
+  "nombredejoueursjass": "Die Teams haben nicht gleich viele Spieler: Die Trumpf-Anzeige ist in dieser Partie ausgeschaltet. «Ergänzen» fügt dem unvollständigen Team Gäste hinzu.",
+  "nombredejoueursmise": "Bei der Mise braucht ein Team genau einen Spieler mehr als das andere: Die Trumpf-Anzeige ist in dieser Partie ausgeschaltet. «Ergänzen» fügt die fehlenden Gäste hinzu.",
+  "continuer": "Fortfahren",
+  "completer": "Ergänzen",
+  "equipesetatout": "Teams und Trumpf",
+  "deplacer": "Verschieben",
+  "atout": "Trumpf",
+  "toucherjoueuratout": "Tippe auf die Person, die Trumpf macht.",
+  "quiafaitatout": "Wer Trumpf gemacht hat",
+  "matcharebours": "Kontermatch",
+  "commun": "Gemeinsam",
+  "joueursvisibles": "Sichtbare Spieler",
+  "joueursvisiblesaide": "Anzahl Spieler, die in den Vorbereitungslisten ohne Scrollen sichtbar sind.",
+  "affichernomsjoueurs": "Spielernamen",
+  "affichernomsequipes": "Teamnamen",
+  "affichagenomaide": "Auto: nur angezeigt, wenn definiert.",
+  "active": "Ein",
+  "desactive": "Aus",
+  "auto": "Auto",
+  "affichage": "Anzeige",
+  "joueuratout": "Wer Trumpf macht",
+  "autorose": "Automatisch (pink)",
+  "objectifbase": "Standardziel",
+  "objectifbaseaide": "Wird verwendet, wenn das Ziel leer ist.",
+  "saisieobjectif": "Ziel beim Start",
+  "saisieobjectifaide": "Auto: nur gefragt, wenn es nicht ausgefüllt wurde. Bei der Mise braucht das kleinere Team immer ein Ziel.",
+  "obligatoire": "Pflichtfeld",
+  "fermer": "Schliessen",
+  "suividelatoutaidejass": "Hebt hervor, wer Trumpf machen muss; das wechselt jede Runde. Beide Teams brauchen gleich viele Spieler.",
+  "suividelatoutaidemise": "Hebt hervor, wer Trumpf machen muss; das wechselt jede Runde. Ein Team braucht genau einen Spieler mehr als das andere.",
+  "changerlesequipes": "Teams ändern",
+  "joueursminimumjass": "Für einen Jass braucht es mindestens 4 Spieler. «Ergänzen» fügt die fehlenden Gäste hinzu.",
+  "joueursminimummise": "Für eine Mise braucht es mindestens 3 Spieler. «Ergänzen» fügt die fehlenden Gäste hinzu.",
+  "continuersanssuivi": "«Fortfahren» startet die Partie ohne Trumpf-Anzeige.",
+  "toucherplacelibre": "Tippe auf einen Spieler, dann auf einen anderen Spieler oder einen freien Platz.",
+  "blind": "Blind",
+  "suividelablind": "Blind-Anzeige",
+  "suividelablindaide": "Hebt hervor, wer den Blind nehmen darf. Auto: an mit 2 oder 3 Spielern, aus ab 4 Spielern.",
+  "ordreetblind": "Reihenfolge und Blind",
+  "toucherjoueurblind": "Tippe auf die Person, die den Blind nehmen darf.",
+  "peutprendreblind": "{nom} darf den Blind nehmen",
+  "@peutprendreblind": {
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "toursuivant": "Nächste Runde",
+  "cartes": "Karten",
+  "cartesaide": "Symbole der Farbknöpfe während der Partie.",
+  "cartesromandes": "Französische",
+  "cartesallemandes": "Deutsche",
+  "cartecoeur": "Herz",
+  "cartecarreau": "Ecken",
+  "cartepique": "Schaufel",
+  "cartetrefle": "Kreuz",
+  "carteroses": "Rosen",
+  "cartegrelots": "Schellen",
+  "carteecussons": "Schilten",
+  "carteglands": "Eicheln",
+  "couleurdebase": "Grundfarbe des Designs",
+  "remettrecouleurdebase": "Grundfarbe wiederherstellen",
+  "comptageavance": "Karten zählen",
+  "lettrescartes": "BDKA",
+  "restedescartes": "Rest",
+  "dernierpli": "Letzter Stich +5",
+  "cartesrestantes": "{n, plural, =1{Noch 1 Karte verteilen} other{Noch {n} Karten verteilen}}",
+  "@cartesrestantes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "choisiratout": "Trumpf wählen",
+  "quidernierpli": "Wer hat den letzten Stich gemacht?",
+  "comptagetermine": "Alle Karten sind gezählt",
+  "utiliserpoints": "Diese Punkte übernehmen",
+  "nombrecartes": "{n, plural, =1{1 Karte} other{{n} Karten}}",
+  "@nombrecartes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "egalitecomptage": "Gleichstand: Wer bekommt den Punkt?",
+  "retourhaptique": "Haptisches Feedback",
+  "retourhaptiqueaide": "Das Telefon vibriert leicht, wenn man auf eine Taste drückt. Die Vibration bei Berührung muss auch in den Einstellungen des Telefons aktiviert sein.",
+  "taillecartes": "Kartengrösse",
+  "taillecartesaide": "Auf der Seite «Karten zählen».",
+  "tailleecran": "Bildschirm",
+  "taillepetite": "Klein",
+  "taillemoyenne": "Mittel",
+  "taillegrande": "Gross"
+}

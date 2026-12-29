@@ -1,0 +1,696 @@
+{
+  "@@locale": "rm",
+  "apptitre": "Giogas?",
+  "themeclair": "Tema cler",
+  "themeSombre": "Tema stgir",
+  "acceuil": "Pagina principala",
+  "jasssetup": "Configuraziun dal jass",
+  "misesetup": "Configuraziun da la Mise",
+  "pommesetup": "Configuraziun da la Pomme",
+  "nompartie": "Num da la partida",
+  "nouvellepartie": "Nova partida",
+  "nomequipe1": "Num da l'equipa 1",
+  "equipe1": "Equipa 1",
+  "nomequipe2": "Num da l'equipa 2",
+  "equipe2": "Equipa 2",
+  "jass": "Jass",
+  "mise": "Mise",
+  "pomme": "Pomme",
+  "parametres": "Parameters",
+  "langue": "Lingua",
+  "joueurs": "Giugaders",
+  "statistique": "Statistica",
+  "pts": "pts",
+  "objectif": "Finamira",
+  "melanger": "Maschadar",
+  "melangerlesequipes": "Maschadar las equipas",
+  "ajouter": "Agiuntar",
+  "invite": "Giast",
+  "prenom": "Prenum",
+  "nomdelinvite": "Num dal giast",
+  "ajouteruninvite": "Agiuntar in giast",
+  "ajouterunnouveaujoueur": "Agiuntar in nov giugader",
+  "choisissezunjoueur": "Tscherna in giugader",
+  "aucunjoueurcreepourlemoment": "Anc nagin conto creà.",
+  "annuler": "Interrumper",
+  "cechampsnepeutpasetrevide": "Quest champ na dastga betg esser vid.",
+  "nom": "Num",
+  "supprimer": "Stizzar",
+  "etesvoussurdevouloirsupprimer": "Vuls ti propi stizzar",
+  "delalistedesjoueurcetteactionestirreversible": "da la glista dals giugaders? Questa acziun na po betg vegnir revocada.",
+  "supprimerlejoueur": "Stizzar il giugader",
+  "ajouterunjoueur": "Agiuntar in giugader",
+  "modifierunjoueur": "Modifitgar in giugader",
+  "joueursequipe": "Giugaders equipa",
+  "commencer": "Cumenzar",
+  "partiedejass": "Partida da jass",
+  "sauvegarderlapartie": "Memorisar la partida",
+  "choisissezunnompourvotresauvegarde": "Tscherna in num per la memorisaziun:",
+  "nomdelasauvegarde": "Num da la memorisaziun",
+  "lenomdelasauvegardeexistedeja": "il num da la memorisaziun exista gia",
+  "unesauvegardenommee": "Ina memorisaziun cun il num",
+  "existedeja": "exista gia.",
+  "quesouhaitezvousfaire": "Tge vuls ti far?",
+  "remplacer": "Remplazzar",
+  "sauvegarder": "Memorisar",
+  "partie": "Partida",
+  "sauvegardee": "memorisada!",
+  "erreurdesauvegarde": "Errur da memorisaziun:",
+  "chargerunepartie": "Chargiar ina partida",
+  "aucunesauvegardedisponible": "Nagina memorisaziun disponibla.",
+  "sauvegardeautomatique": "Memorisaziun automatica",
+  "aucunjoueur": "Nagin giugader",
+  "score": "Puncts",
+  "charger": "Chargiar",
+  "partiechargeeavecsucces": "Chargià la partida cun success!",
+  "erreurlorsdelapplication": "Errur cun applitgar: ",
+  "findelapartie": "Fin da la partida!",
+  "egalite": "Pareglia! ",
+  "afiniavec": " ha terminà cun ",
+  "et": "e",
+  "lequipe": "L'equipa",
+  "aremportelapartie": "ha gudagnà la partida!",
+  "reveniralacceuil": "Turnar a la pagina principala",
+  "annulerladerniereaction": "Annullar l'ultima acziun",
+  "voirleresumer": "Mussar la resumaziun",
+  "revenirautourn": "Turnar a la runda nr. ",
+  "touteslesactionsettoursenregistresapresletourn": "Tut las acziuns e rundas registradas suenter la runda nr. ",
+  "serontannulesdefinitivement": "vegnan annulladas definitivamain",
+  "revenir": "Turnar",
+  "quitterlapartiesanssauvegarder": "Bandunar la partida senza memorisar",
+  "etesvoussurdevouloirquitterlapartiesanslasauvegarder": "Vuls ti propi bandunar la partida senza la memorisar?",
+  "quitter": "Bandunar",
+  "historiquedelapartie": "Cronologia da la partida",
+  "repartitiondespoints": "Repartiziun dals puncts",
+  "plies": "stitgs",
+  "annonces": "Annunzias",
+  "aucunpointenregistre": "Nagins puncts registrads",
+  "tourn": "Runda nr. ",
+  "reveniracetour": "Turnar a questa runda",
+  "quitterlapartieetsauvegarder": "Bandunar la partida e memorisar",
+  "obj": "Fin.",
+  "invalide": "Nunvalid",
+  "validerlespoints": "Confermar ils puncts",
+  "valeurnulleouinvalide": "Valur nulla u nunvalida",
+  "historique": "Cronologia",
+  "revanche": "Revanscha",
+  "configuration": "Configuraziun",
+  "sauvegarderlaconfiguration": "Memorisar la configuraziun",
+  "choisissezunnompourvotreconfiguration": "Tscherna in num per la configuraziun",
+  "chargeruneconfiguration": "Chargiar ina configuraziun",
+  "sansnom": "Senza num",
+  "configurationchargeeavecsucces": "Chargià la configuraziun cun success!",
+  "cejoueurexistedeja": "Quest giugader exista gia!",
+  "victoires": "Victorias",
+  "pointstotal": "Total dals puncts",
+  "parties": "Partidas",
+  "ratiodevictoire": "Quota da victorias",
+  "ratioplie": "Quota da stitgs",
+  "ratioannonce": "Quota d'annunzias",
+  "aucunjoueurenregistre": "Nagin giugader registrà",
+  "nuls": "Pareglias",
+  "defaites": "Sconfittas",
+  "pointdesannonces": "Puncts da las annunzias",
+  "pointsdesplies": "Puncts dals stitgs",
+  "point": "Punct",
+  "moyennedepoint": "Media dals puncts",
+  "partiedemise": "Partida da Mise",
+  "statistiques": "Statisticas",
+  "partiedepomme": "Partida da Pomme",
+  "total": "Total",
+  "activersilesdeuxequipesdepassentlobjectifenmemetempsellessontegaliteespeutimportelescoredesactiversilesdeuxequipesdepassentlobjectifenmemetempslequipeaveclescoreleplushautgagnesilesdeuxequipesdepassentlobjectifaveclememescorealorsilyaegalite": "Activà: sche las duas equipas surpassan la finamira a medem temp, datti ina pareglia, independentamain dals puncts.\n\nDeactivà: sche las duas equipas surpassan la finamira a medem temp, gudogna l'equipa cun dapli puncts.\nSche las duas equipas surpassan la finamira cun ils medems puncts, datti ina pareglia.",
+  "egalitealobjectif": "Pareglia tar la finamira",
+  "actionsjouees": "Acziuns giugadas: {n}",
+  "@actionsjouees": {
+    "description": "Paramètres : n",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ajouteruntheme": "Agiuntar in tema",
+  "ajouteruneannonce": "Agiuntar in'annunzia",
+  "annonce": "Annunzia",
+  "annoncecent": "Tschient",
+  "annoncecentas": "Tschient ils ass",
+  "annoncecentcinquantenells": "Tschientetschuncanta ils nells",
+  "annoncecentdames": "Tschient las damas",
+  "annoncecentdix": "Tschient ils diesch",
+  "annoncecentrois": "Tschient ils retgs",
+  "annoncecinquante": "Tschuncanta",
+  "annonceconflitmessage": "{nom} ha gia in'annunzia da {points} pts en questa runda.\n\n«{annonce}» ha la medema valur u ina valur pli auta.\nTge vuls ti far?",
+  "@annonceconflitmessage": {
+    "description": "Paramètres : nom, points, annonce",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      },
+      "points": {
+        "type": "int"
+      },
+      "annonce": {
+        "type": "String"
+      }
+    }
+  },
+  "annoncedejapresente": "Annunzia gia avant maun",
+  "annoncedeuxcentsbuurs": "Dutschient ils buurs",
+  "annoncematch": "Match",
+  "annoncepointsspeciaux": "Annunzia / puncts spezials",
+  "annoncestock": "Stöck",
+  "annoncetroiscartes": "Trais cartas",
+  "annoncesbloquees": "Annunzias sut {points} pts bloccadas (annunzia da l'autra equipa en questa runda)",
+  "@annoncesbloquees": {
+    "description": "Paramètres : points",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "apercu": "Prevista",
+  "apercuautre": "Auter",
+  "apercubordure": "Bordura",
+  "apercubouton": "Buttun",
+  "apercuchoisi": "Tschernì",
+  "appliquer": "Applitgar",
+  "aucunjoueurcoche": "Nagin giugader marcà: tuts vegnan mussads.",
+  "aucunjoueurdansparties": "Nagin giugader en las partidas.",
+  "aucunjoueurtrouve": "Chattà nagin giugader",
+  "aucunepartie": "Nagina partida.",
+  "aucunepartieenregistree": "Nagina partida registrada.",
+  "autoaccent": "Automatic (colur d'accent)",
+  "autogris": "Automatic (grisch)",
+  "autooppose": "Automatic (cuntrari da l'accent)",
+  "autresjeux": "Auters gieus",
+  "ramasse36": "Rimna 36",
+  "chutecartes": "Dumber da cartas",
+  "chutepoidsboutons": "Pais dals buttuns",
+  "chutepoidscartes": "Pais da las cartas",
+  "chutepoidsaide": "In element pesant stauscha ils auters pli ferm, ma na croda betg pli svelt.",
+  "chutegravite": "Gravitad",
+  "chuterebond": "Rebat",
+  "chutesecousses": "Forza dal scurlattar",
+  "chuteimpulsion": "Forza da l'impuls",
+  "chuteimpulsionaide": "Cur ch'ins smatga danovamain il buttun durant la crudada.",
+  "avant": "Avant",
+  "barreduhaut": "Travet sura",
+  "bordures": "Borduras",
+  "boutonsetcartes": "Buttuns e cartas",
+  "cacher": "Zuppentar",
+  "cacherinvites": "Zuppentar ils giasts",
+  "carre": "Quadrat",
+  "cercleadversaire": "Rintg da l'adversari",
+  "cercleequipe": "Rintg da l'equipa",
+  "choisir": "Tscherner",
+  "choisirnomconfiguration": "Tscherna in num per la configuraziun:",
+  "classementpommeaide": "Activà: cura ch'in giugader cuntanscha la finamira, cuntinuescha la partida ed el survegn in plaz en la classificaziun. La partida finescha cura ch'i resta mo pli in giugader che n'ha betg cuntanschì la finamira.\n\nDeactivà: uschespert ch'in giugader cuntanscha la finamira, s'avra la fanestra da victoria cun in buttun per cuntinuar fin al proxim giugader che finescha. Sch'i resta mo in giugader en gieu, è la partida directamain terminada.",
+  "classementpommetitre": "Classificaziun Pomme",
+  "codehexadecimal": "Code hexadecimal",
+  "configurationsauvegardee": "Memorisà la configuraziun «{nom}»!",
+  "@configurationsauvegardee": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "continuerlapartie": "Cuntinuar la partida",
+  "continuerquandmeme": "Tuttina cuntinuar",
+  "couleurpersonnalisee": "Persunalisada",
+  "courtbuurs": "200 buurs",
+  "courtcentas": "100 ass",
+  "courtcentdames": "100 damas",
+  "courtcentdix": "100 diesch",
+  "courtcentrois": "100 retgs",
+  "courtnells": "150 nells",
+  "courttroiscartes": "3 cartas",
+  "date": "Data",
+  "detailsdesannonces": "Detagls da las annunzias:",
+  "detailsdesplis": "Detagls dals stitgs:",
+  "effacer": "Stizzar",
+  "egalitecourt": "Pareglia",
+  "elementselectionne": "Element tschernì",
+  "enregistrer": "Memorisar",
+  "equipe": "Equipa",
+  "equipegagne": "L'equipa {nom} ha gudagnà la partida!",
+  "@equipegagne": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "equipenumero": "Equipa {numero}",
+  "@equipenumero": {
+    "description": "Paramètres : numero",
+    "placeholders": {
+      "numero": {
+        "type": "int"
+      }
+    }
+  },
+  "erreurhex": "6 caracters (0-9, A-F)",
+  "erreursauvegardedetail": "Errur da memorisaziun: {detail}",
+  "@erreursauvegardedetail": {
+    "description": "Paramètres : detail",
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "exemplehex": "Exempel: 1E88E5 (blau), FFFFFF (alv), 000000 (nair)",
+  "filtrerjoueurs": "Filtrar ils giugaders",
+  "filtrerparties": "Filtrar las partidas",
+  "filtrerpartiesnombre": "Filtrar las partidas ({n})",
+  "@filtrerpartiesnombre": {
+    "description": "Paramètres : n",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "filtresnombre": "Filters ({n})",
+  "@filtresnombre": {
+    "description": "Paramètres : n",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "fonddescercles": "Fund dals rintgs",
+  "fonddespages": "Fund da las paginas",
+  "identifiantdate": "Identificaziun da la data: {id}",
+  "@identifiantdate": {
+    "description": "Paramètres : id",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "invites": "Giasts",
+  "invitesaffiches": "Giasts mussads",
+  "invitescaches": "Giasts zuppentads",
+  "invitesseulement": "Mo giasts",
+  "joueur": "Giugader",
+  "joueurgagne": "{nom} ha gudagnà la partida!",
+  "@joueurgagne": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "joueursupprime": "Stizzà il giugader",
+  "joueurschoisistitre": "Giugaders tschernids",
+  "joueursequipenumero": "Giugaders equipa {numero}",
+  "@joueursequipenumero": {
+    "description": "Paramètres : numero",
+    "placeholders": {
+      "numero": {
+        "type": "int"
+      }
+    }
+  },
+  "joueurspresents": "Giugaders preschents ({n})",
+  "@joueurspresents": {
+    "description": "Paramètres : n",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "joueurspresentsaide": "Partidas cun tut ils giugaders marcads",
+  "matchs": "Matchs",
+  "memesibloquee": "Era sch'ella è bloccada",
+  "menu": "Menu",
+  "modifier": "Modifitgar",
+  "modifiertheme": "Modifitgar il tema",
+  "montheme": "Mes tema",
+  "net": "Net",
+  "nomdutheme": "Num dal tema",
+  "nombreparties": "{n, plural, =0{0 partidas} =1{1 partida} other{{n} partidas}}",
+  "@nombreparties": {
+    "description": "Paramètres : n",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "nombretours": "{n, plural, =0{0 rundas} =1{1 runda} other{{n} rundas}}",
+  "@nombretours": {
+    "description": "Paramètres : n",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "nouveautheme": "Nov tema",
+  "objectifatteint": "{nom} ha cuntanschì la finamira ({place}.)",
+  "@objectifatteint": {
+    "description": "Paramètres : nom, place",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      },
+      "place": {
+        "type": "int"
+      }
+    }
+  },
+  "ok": "OK",
+  "ongletcarre": "Quadrat",
+  "onglethex": "Hex",
+  "ongletrvb": "RGB",
+  "partiesauvegardee": "Memorisà la partida «{nom}»!",
+  "@partiesauvegardee": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "partiesupprimee": "Stizzà la partida",
+  "partietermineeentete": "Partida terminada: {nom} è a la testa",
+  "@partietermineeentete": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "partieschoisiesaide": "Mussar mo questas partidas u las zuppentar",
+  "partieschoisiestitre": "Partidas tschernidas ({n})",
+  "@partieschoisiestitre": {
+    "description": "Paramètres : n",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "plis": "Stitgs",
+  "plisavecmatchs": "Stitgs cun matchs",
+  "plissansmatchs": "Stitgs senza matchs",
+  "points": "Puncts",
+  "pointsdesplis": "Puncts dals stitgs",
+  "pointsetpommes": "{points} pts · {pommes} poms",
+  "@pointsetpommes": {
+    "description": "Paramètres : points, pommes",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "pommes": {
+        "type": "int"
+      }
+    }
+  },
+  "pointsnet": "Puncts nets",
+  "pointsspecial": "Spezial",
+  "pointsspeciaux": "Puncts spezials",
+  "pointsspeciauxdetail": "Puncts persunalisads per mo ina equipa",
+  "pointsspeciauxexplication": "Puncts agiuntads a mo ina equipa (tip da gudogn: spezial).",
+  "pommes": "Poms",
+  "pourcentfrequence": "% Freq.",
+  "quantite": "Quant.",
+  "ratiopommes": "Quota da poms",
+  "rechercherjoueur": "Tschertgar in giugader",
+  "rechercherpartie": "Tschertgar ina partida",
+  "reinitialiser": "Reinizialisar",
+  "reinitialisercouleurs": "Reinizialisar las colurs",
+  "reprendrelapartie": "Reprender la partida",
+  "retirerannoncede": "Retrair l'annunzia da {nom}",
+  "@retirerannoncede": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "revenirautourmessage": "Tut las acziuns e rundas registradas suenter la runda nr. {numero} vegnan annulladas definitivamain.",
+  "@revenirautourmessage": {
+    "description": "Paramètres : numero",
+    "placeholders": {
+      "numero": {
+        "type": "int"
+      }
+    }
+  },
+  "revenirautourtitre": "Turnar a la runda nr. {numero}?",
+  "@revenirautourtitre": {
+    "description": "Paramètres : numero",
+    "placeholders": {
+      "numero": {
+        "type": "int"
+      }
+    }
+  },
+  "sauvegardeexistemessage": "Ina memorisaziun cun il num «{nom}» exista gia.\n\nTge vuls ti far?",
+  "@sauvegardeexistemessage": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "sauvegardersous": "Memorisar «{nom}»",
+  "@sauvegardersous": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "seulementinvites": "Mo ils giasts",
+  "speciaux": "Spezials",
+  "statistiqueglobalejoueur": "Statisticas globalas da las partidas dal giugader:",
+  "statistiquesdelapartie": "Statisticas da la partida",
+  "statistiquesglobales": "Statisticas globalas",
+  "suite": "Vinavant",
+  "supprimerjoueurmessage": "Vuls ti propi stizzar «{nom}» da la glista dals giugaders? Questa acziun na po betg vegnir revocada.",
+  "@supprimerjoueurmessage": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "supprimerlapartie": "Stizzar la partida",
+  "supprimerletheme": "Stizzar il tema",
+  "supprimerpartiemessage": "Stizzar «{titre}» dals {date}?\n\nLas statisticas dals giugaders vegnan calculadas da nov. Questa acziun na po betg vegnir revocada.",
+  "@supprimerpartiemessage": {
+    "description": "Paramètres : titre, date",
+    "placeholders": {
+      "titre": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "supprimerthememessage": "Stizzar il tema «{nom}»?",
+  "@supprimerthememessage": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "terminer": "Terminar",
+  "terminerequipesmessage": "Terminar ussa la partida?\n\nL'equipa cun dapli puncts gudogna. Cun ils medems puncts datti ina pareglia.",
+  "terminerlapartie": "Terminar la partida",
+  "terminerpommemessage": "Terminar ussa la partida?\n\nLa classificaziun vegn fatga: l'emprim ils giugaders che han cuntanschì la finamira (en la successiun), lura ils auters tenor lur puncts.",
+  "texteeticones": "Text ed icons",
+  "theme": "Tema",
+  "themebordeaux": "Bordeaux",
+  "themenoir": "Nair",
+  "themenumero": "Tema {numero}",
+  "@themenumero": {
+    "description": "Paramètres : numero",
+    "placeholders": {
+      "numero": {
+        "type": "int"
+      }
+    }
+  },
+  "themeocean": "Ocean",
+  "themepersonnalise": "Persunalisà",
+  "themesepia": "Sepia",
+  "themesysteme": "Sistem",
+  "themetapis": "Tarpun verd",
+  "themeviolet": "Violet",
+  "totalpointspommes": "Total: {points} puncts, {pommes} poms",
+  "@totalpointspommes": {
+    "description": "Paramètres : points, pommes",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "pommes": {
+        "type": "int"
+      }
+    }
+  },
+  "totalpts": "Total pts",
+  "toursjoues": "Rundas giugadas: {n}",
+  "@toursjoues": {
+    "description": "Paramètres : n",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tous": "Tuts",
+  "valider": "Confermar",
+  "victoireequipe": "Victoria equipa {numero}",
+  "@victoireequipe": {
+    "description": "Paramètres : numero",
+    "placeholders": {
+      "numero": {
+        "type": "int"
+      }
+    }
+  },
+  "voirseulement": "Mussar mo",
+  "modefaceaface": "Modus fatscha a fatscha",
+  "modefaceafaceaide": "Ina equipa sura e l'autra sut, sco en il spievel. Metta il telefon amez la maisa.",
+  "affichagedespoints": "Visualisaziun dals puncts",
+  "affichagecercles": "Rintgs",
+  "affichagebarres": "Travs",
+  "pointsavecbarres": "Puncts cun travs",
+  "ajouterlespoints": "Agiuntar ils puncts",
+  "retourner": "Volver",
+  "communjassmise": "Cuminaivel per Jass e Mise",
+  "suividelatout": "Survista dal trumf",
+  "horaire": "En il senn da l'ura",
+  "antihoraire": "Cunter il senn da l'ura",
+  "changerdequipe": "Midar equipa",
+  "toucherdeuxjoueurs": "Tutgai dus giugaders per als barattar.",
+  "quifaitatoutenpremier": "Tgi fa l'emprim trumf?",
+  "faitatout": "{nom} fa trumf",
+  "@faitatout": {
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "nombredejoueurs": "Dumber da giugaders",
+  "nombredejoueursjass": "Las equipas n'han betg il medem dumber da giugaders: la survista dal trumf vegn deactivada per questa partida. «Cumplettar» agiunta giasts a l'equipa incumpletta.",
+  "nombredejoueursmise": "Tar la Mise sto in'equipa avair exact in giugader dapli che l'autra: la survista dal trumf vegn deactivada per questa partida. «Cumplettar» agiunta ils giasts che mancan.",
+  "continuer": "Cuntinuar",
+  "completer": "Cumplettar",
+  "equipesetatout": "Equipas e trumf",
+  "deplacer": "Spustar",
+  "atout": "Trumf",
+  "toucherjoueuratout": "Tutgai il giugader che fa trumf.",
+  "quiafaitatout": "Tgi che ha fatg trumf",
+  "matcharebours": "Cuntermatch",
+  "commun": "Cuminaivel",
+  "joueursvisibles": "Giugaders visibels",
+  "joueursvisiblesaide": "Dumber da giugaders mussads senza scrollar en las glistas da preparaziun.",
+  "affichernomsjoueurs": "Nums dals giugaders",
+  "affichernomsequipes": "Nums da las equipas",
+  "affichagenomaide": "Auto: mussà mo sch'el è definì.",
+  "active": "Activà",
+  "desactive": "Deactivà",
+  "auto": "Auto",
+  "affichage": "Visualisaziun",
+  "joueuratout": "Giugader che fa trumf",
+  "autorose": "Automatic (rosa)",
+  "objectifbase": "Finamira da basa",
+  "objectifbaseaide": "Duvrada sch'la finamira è vida.",
+  "saisieobjectif": "Finamira al cumenzament",
+  "saisieobjectifaide": "Auto: dumandà mo sch'ella n'è betg emplenida. Tar la Mise sto l'equipa cun main giugaders adina avair ina finamira.",
+  "obligatoire": "Obligatoric",
+  "fermer": "Serrar",
+  "suividelatoutaidejass": "Mussa tgi che sto far trumf; quai mida mintga runda. Omaduas equipas ston avair il medem dumber da giugaders.",
+  "suividelatoutaidemise": "Mussa tgi che sto far trumf; quai mida mintga runda. In'equipa sto avair exact in giugader dapli che l'autra.",
+  "changerlesequipes": "Midar las equipas",
+  "joueursminimumjass": "Per in Jass dovri almain 4 giugaders. «Cumplettar» agiunta ils giasts che mancan.",
+  "joueursminimummise": "Per ina Mise dovri almain 3 giugaders. «Cumplettar» agiunta ils giasts che mancan.",
+  "continuersanssuivi": "«Cuntinuar» cumenza la partida senza la survista dal trumf.",
+  "toucherplacelibre": "Tutgai in giugader, lura in auter giugader u ina plazza libra.",
+  "blind": "Blind",
+  "suividelablind": "Survista dal blind",
+  "suividelablindaide": "Mussa tgi che po prender il blind. Auto: activà cun 2 u 3 giugaders, deactivà a partir da 4.",
+  "ordreetblind": "Successiun e blind",
+  "toucherjoueurblind": "Tutgai il giugader che po prender il blind.",
+  "peutprendreblind": "{nom} po prender il blind",
+  "@peutprendreblind": {
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "toursuivant": "Proxima runda",
+  "cartes": "Cartas",
+  "cartesaide": "Simbols dals buttuns da colur durant la partida.",
+  "cartesromandes": "Franzosas",
+  "cartesallemandes": "Tudestgas",
+  "cartecoeur": "Cor",
+  "cartecarreau": "Quader",
+  "cartepique": "Pala",
+  "cartetrefle": "Crusch",
+  "carteroses": "Rosas",
+  "cartegrelots": "Brunsinas",
+  "carteecussons": "Scuts",
+  "carteglands": "Glandas",
+  "couleurdebase": "Colur da basa dal tema",
+  "remettrecouleurdebase": "Restituir la colur da basa",
+  "comptageavance": "Dumbraziun avanzada",
+  "lettrescartes": "BDRA",
+  "restedescartes": "Rest",
+  "dernierpli": "Ultim stitg +5",
+  "cartesrestantes": "{n, plural, =1{Anc 1 carta da reparter} other{Anc {n} cartas da reparter}}",
+  "@cartesrestantes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "choisiratout": "Tscherni il trumf",
+  "quidernierpli": "Tgi ha fatg l'ultim stitg?",
+  "comptagetermine": "Tut las cartas èn dumbradas",
+  "utiliserpoints": "Utilisar quests puncts",
+  "nombrecartes": "{n, plural, =1{1 carta} other{{n} cartas}}",
+  "@nombrecartes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "egalitecomptage": "Egualitad: tgi gudogna il punct?",
+  "retourhaptique": "Resun haptic",
+  "retourhaptiqueaide": "Il telefon vibrescha levamain cur ch'ins smatga in buttun. La vibraziun tar il tutgar sto er esser activada en ils parameters dal telefon.",
+  "taillecartes": "Grondezza da las cartas",
+  "taillecartesaide": "En la dumbraziun avanzada.",
+  "tailleecran": "Visur",
+  "taillepetite": "Pitschna",
+  "taillemoyenne": "Mesauna",
+  "taillegrande": "Gronda"
+}

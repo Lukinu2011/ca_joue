@@ -1,0 +1,53 @@
+26.12.2026 22:27 - Traduction complète de l'application en romanche (le fichier contenait du français)
+26.12.2026 22:27 - Ajout des 178 textes manquants en français suisse, copiés du français
+26.12.2026 22:27 - Regroupement de toutes les couleurs hors thème dans app_colors.dart, sans changement visuel
+26.12.2026 22:27 - Création du skill regles-noteapp, ancien document de règles marqué obsolète, CLAUDE.md mis à jour
+27.12.2026 18:45 - Jass et Mise : puce sur le joueur qui doit faire atout, il change à chaque tour
+27.12.2026 18:45 - Préparation Jass et Mise : ordre de passage de l'atout (table ou liste avec flèches), sens et changement d'équipe
+27.12.2026 18:45 - Lancement Jass et Mise : fenêtre si le nombre de joueurs ne convient pas, puis choix du premier joueur à faire atout
+27.12.2026 18:45 - Suivi de l'atout activable dans les paramètres et le menu de partie, ordre modifiable en cours de partie
+27.12.2026 18:45 - Le joueur qui a fait atout est enregistré avec chaque pli
+27.12.2026 19:32 - Jass et Mise : joueurs, équipes et ordre de l'atout réunis dans une fenêtre avec une table ; ajout des joueurs sur la table, équipes remplies automatiquement, bouton Mélanger
+27.12.2026 19:32 - Suppression de la vue liste avec flèches ; le joueur qui fait atout se choisit directement sur la table
+27.12.2026 19:32 - En partie, la même fenêtre s'ouvre depuis le menu, sans ajout ni suppression de joueurs
+27.12.2026 19:32 - Historique et statistiques : qui a fait atout à chaque tour, et « Match à rebours »
+27.12.2026 19:32 - Cartes d'équipe de hauteur fixe, la liste des joueurs s'ouvre par-dessus la page
+27.12.2026 19:32 - Listes de joueurs plus compactes ; paramètres communs : joueurs visibles, nom des joueurs, nom des équipes
+28.12.2026 11:20 - Table des joueurs : les joueurs déplacés glissent vers leur nouvelle place avec un contour vert ; cadenas et mélange en icônes au-dessus des équipes, plus d'espace autour de Déplacer / Atout
+28.12.2026 11:42 - Table des joueurs : cadenas fermé, le mélange garde les équipes et change seulement les places ; le joueur qui fait atout ne se choisit plus en préparation, seulement au lancement et en partie
+28.12.2026 11:52 - Menu de partie Jass et Mise : options d'affichage regroupées dans un sous-menu « Affichage »
+28.12.2026 11:52 - Thème personnalisé : couleur du joueur qui fait atout, avec aperçu ; rose par défaut
+28.12.2026 12:36 - Mise : fenêtre au lancement si une équipe n'a pas exactement un joueur de plus que l'autre
+28.12.2026 12:36 - Lancement Jass et Mise : objectif modifiable dans la fenêtre de l'atout ; en Mise, obligatoire pour l'équipe avec le moins de joueurs
+28.12.2026 12:36 - Paramètres : objectif de base (Jass, Mise) et objectif au lancement (activé, désactivé, auto)
+28.12.2026 12:36 - Chargement Jass et Mise : toucher une partie ouvre un aperçu (scores, objectif, table, historique)
+28.12.2026 12:36 - Mélange avec cadenas ouvert : la taille des équipes est gardée si l'écart est d'un joueur au plus
+28.12.2026 15:07 - Interface mise à l'échelle selon l'écran (référence 360x760) : plus rien de coupé sur petit téléphone, textes agrandis sur tablette
+28.12.2026 15:07 - Préparation et paramètres : les libellés trop longs rétrécissent au lieu d'être coupés
+28.12.2026 15:07 - Test automatique : les pages sont ouvertes sur cinq tailles d'écran, en français et en allemand
+28.12.2026 17:11 - Jass et Mise : la carte de l'équipe s'agrandit avec une animation pour montrer les joueurs, au lieu d'ouvrir un carré séparé
+28.12.2026 17:11 - Jass et Mise : le nom du joueur qui doit faire atout est sous la carte de l'équipe, hors du déroulant
+28.12.2026 17:40 - Listes de joueurs : chaque joueur est une étiquette en relief
+28.12.2026 17:40 - Pomme : suivi de la blind (ordre, sens, premier joueur, bouton « Tour suivant »), activé de base avec 2 ou 3 joueurs ; interrupteur en préparation et en partie, réglage dans les paramètres
+28.12.2026 17:40 - Lancement avec suivi de l'atout : l'app propose de compléter à moins de 4 joueurs au Jass et à moins de 3 à la Mise
+28.12.2026 17:40 - Lancement : bouton « Changer les équipes » quand déplacer des joueurs suffit ; dans la table, cadenas ouvert, un joueur peut rejoindre une place libre de l'autre équipe
+28.12.2026 17:40 - Paramètres : l'explication du suivi de l'atout est propre au Jass ou à la Mise
+28.12.2026 17:51 - Chargement Pomme : toucher une partie ouvre un aperçu (classement, objectif, table, historique), comme au Jass et à la Mise
+28.12.2026 17:51 - Nouveau thème de base « Violet » (les couleurs proposées avant pour un thème personnalisé)
+28.12.2026 17:51 - Thème personnalisé : un nouveau thème part des couleurs exactes du thème utilisé ; « Réinitialiser » revient à ces couleurs, ou à la version enregistrée d'un thème modifié
+28.12.2026 18:05 - Jass, Mise et Pomme : quatre boutons pour indiquer la couleur d'atout du tour, visible dans l'historique et l'aperçu ; au Jass et à la Mise, aussi dans les statistiques
+28.12.2026 18:05 - Paramètres communs : symboles des cartes romandes ou allemandes
+28.12.2026 18:05 - Thème personnalisé : la baguette magique est remplacée par un bouton qui remet la couleur de base, pour chaque couleur modifiée
+28.12.2026 18:50 - Pomme : bouton « Historique » pendant la partie, avec les tours, la blind et la couleur d'atout
+28.12.2026 18:50 - Jass, Mise et Pomme : comptage avancé (icône calculatrice), 36 cartes à distribuer, points calculés selon l'atout, bouton « Reste », dernier pli et match
+28.12.2026 19:01 - Comptage avancé : vraies images pour les figures (valet, dame, roi ; Under, Ober, König et bannière en cartes allemandes), sources et licences dans assets/LICENCES_CARTES.txt
+28.12.2026 19:13 - Comptage avancé : plus de lettre sous les images, valeur à la même hauteur et à la même taille sur toutes les cartes
+28.12.2026 19:13 - Pomme : le comptage avancé donne 1 point au meilleur et une pomme aux joueurs sous 21 points, puis termine le tour ; une seule annulation retire tout
+29.12.2026 17:51 - Autres jeux : bouton « Ramasse 36 », les boutons tombent selon l'inclinaison du téléphone, se cognent et se lancent au doigt ; quitter la page remet tout en place
+29.12.2026 18:03 - Ramasse 36 : un nouvel appui pendant la chute projette les boutons dans tous les sens ; secouer ou tourner d'un coup le téléphone les fait bouger (accéléromètre et gyroscope)
+29.12.2026 18:08 - Autres jeux : boutons en haut de la page ; Ramasse 36 fait aussi tomber 6 cartes au hasard depuis le dessous de la barre ; les boutons se remettent en place au retour de la Mise
+29.12.2026 18:12 - Paramètres : option « Retour haptique », vibration légère à chaque appui sur un bouton (désactivée par défaut)
+29.12.2026 18:12 - Thème « Système » : reprend les couleurs d'Android (12 et plus), en clair et en sombre
+29.12.2026 18:12 - Cercles de score : la couleur de l'adversaire est une nuance de celle de l'équipe, au lieu d'une couleur opposée, dans tous les thèmes
+29.12.2026 18:19 - Ramasse 36 : cartes deux fois plus petites, jusqu'à 36 ; paramètres pour le nombre de cartes, le poids des boutons et des cartes, la gravité, le rebond, les secousses et l'impulsion
+29.12.2026 18:19 - Comptage avancé : les cartes remplissent la place libre de l'écran ; paramètre « Taille des cartes » (Écran, Petite, Moyenne, Grande) dans Commun

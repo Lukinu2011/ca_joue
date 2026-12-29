@@ -1,0 +1,918 @@
+/// ============================================================================
+/// lancement_et_blind_test.dart — Lancement des parties et suivi de la blind.
+///
+/// Contenu principal :
+///  - Jass / Mise : joueurs manquants, « Compléter », « Changer les équipes ».
+///  - Pomme : interrupteur, ordre, « Tour suivant », annulation, sauvegarde.
+///  - Chargement d'une partie de Pomme : aperçu.
+///  - Thèmes : un nouveau thème part de celui qui est utilisé.
+///  - Couleur d'atout : boutons, historique, sauvegarde, statistiques.
+///  - Comptage avancé (cartes, match, reste) et historique de la Pomme.
+///  - CAPTURES=/dossier dans l'environnement : enregistre aussi des images.
+/// ============================================================================
+library;
+
+import 'dart:convert';
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:ca_joue/main.dart';
+import 'package:ca_joue/models/affichage_jeu.dart';
+import 'package:ca_joue/models/comptage_cartes.dart';
+import 'package:ca_joue/models/couleur_carte.dart';
+import 'package:ca_joue/models/ordre_atout.dart';
+import 'package:ca_joue/pages/Page_Parametre.dart';
+import 'package:ca_joue/pages/Page_Statistique.dart';
+import 'package:ca_joue/pages/Page_Theme_Personnalise.dart';
+import 'package:ca_joue/pages/commun/Page_Comptage.dart';
+import 'package:ca_joue/pages/jass/Page_Jass_game.dart';
+import 'package:ca_joue/pages/jass/Page_Jass_setup.dart';
+import 'package:ca_joue/pages/mise/Page_Mise_setup.dart';
+import 'package:ca_joue/pages/pomme/Page_Pomme_game.dart';
+import 'package:ca_joue/pages/pomme/Page_Pomme_setup.dart';
+import 'package:ca_joue/partie_enregistree.dart';
+import 'package:ca_joue/widgets/couleurs_cartes.dart';
+import 'package:ca_joue/widgets/jeu_equipes/ordre_atout.dart';
+import 'package:ca_joue/widgets/jeu_equipes/table_joueurs.dart';
+import 'package:ca_joue/widgets/pomme/carte_joueur.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'adaptation_ecran_test.dart' show chargerPolices;
+
+List<Map<String, String>> joueurs(List<String> noms) => [
+  for (final n in noms) {'id': 'invite_$n', 'nom': n},
+];
+
+Future<void> capture(WidgetTester tester, String nom) async {
+  final sortie = Platform.environment['CAPTURES'];
+  if (sortie == null) return;
+  final zone = tester.renderObject<RenderRepaintBoundary>(
+    find.byType(RepaintBoundary).first,
+  );
+  await tester.runAsync(() async {
+    final image = await zone.toImage(pixelRatio: 2);
+    final png = await image.toByteData(format: ui.ImageByteFormat.png);
+    File('$sortie/$nom.png').writeAsBytesSync(png!.buffer.asUint8List());
+  });
+}
+
+void main() {
+  setUpAll(() async {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMessageHandler(
+          'dev.flutter.pigeon.wakelock_plus_platform_interface'
+          '.WakelockPlusApi.toggle',
+          (_) async => const StandardMessageCodec().encodeMessage([null]),
+        );
+    await chargerPolices();
+    // En mémoire : aucune écriture sur le disque
+    for (final b in ['comptes_box', 'parties_box', 'settings_box']) {
+      await Hive.openBox(b, bytes: Uint8List(0));
+    }
+    await Hive.box('settings_box').put('languageCode', 'fr');
+  });
+  tearDownAll(Hive.close);
+
+  Future<void> ouvrir(WidgetTester tester, Widget page) async {
+    SharedPreferences.setMockInitialValues({});
+    tester.view
+      ..devicePixelRatio = 1
+      ..physicalSize = const Size(360, 640);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(RepaintBoundary(child: const MyApp()));
+    await tester.pumpAndSettle();
+    tester
+        .state<NavigatorState>(find.byType(Navigator))
+        .push(MaterialPageRoute(builder: (_) => page));
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> toucher(WidgetTester tester, Finder cible) async {
+    await tester.ensureVisible(cible);
+    await tester.pumpAndSettle();
+    await tester.tap(cible, warnIfMissed: false);
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> lancer(
+    WidgetTester tester,
+    Type page,
+    Map<String, dynamic> config,
+  ) async {
+    final dynamic etat = tester.state(find.byType(page));
+    etat.appliquerConfiguration(config);
+    await tester.pump(const Duration(seconds: 6)); // message affiché
+    await tester.pumpAndSettle();
+    await toucher(tester, find.text('Commencer'));
+  }
+
+  test('Nombre de joueurs', () {
+    expect(OrdreAtout.nombreInvalide('jass', 0, 0), isTrue);
+    expect(OrdreAtout.nombreInvalide('jass', 1, 1), isTrue);
+    expect(OrdreAtout.nombreInvalide('jass', 2, 2), isFalse);
+    expect(OrdreAtout.nombreInvalide('mise', 1, 1), isTrue);
+    expect(OrdreAtout.nombreInvalide('mise', 2, 1), isFalse);
+    expect(OrdreAtout.equipesAChanger('jass', 3, 1), isTrue);
+    expect(OrdreAtout.equipesAChanger('jass', 3, 2), isFalse);
+    expect(OrdreAtout.equipesAChanger('mise', 4, 1), isTrue);
+  });
+
+  testWidgets('Jass : moins de 4 joueurs, compléter', (tester) async {
+    await ouvrir(tester, const Page_Jass_setup());
+    await lancer(tester, Page_Jass_setup, {
+      'joueurequipe1': joueurs(['Anna', 'Bob']),
+      'joueurequipe2': joueurs(['Carl']),
+    });
+    expect(find.textContaining('au moins 4 joueurs'), findsOneWidget);
+    expect(find.text('Changer les équipes'), findsNothing);
+    await capture(tester, 'a1_moins');
+    await toucher(tester, find.text('Compléter'));
+    expect(find.byType(SiegeJoueur), findsNWidgets(4));
+  });
+
+  testWidgets('Mise : moins de 3 joueurs, compléter', (tester) async {
+    await ouvrir(tester, const Page_Mise_setup());
+    await lancer(tester, Page_Mise_setup, <String, dynamic>{});
+    expect(find.textContaining('au moins 3 joueurs'), findsOneWidget);
+    await toucher(tester, find.text('Compléter'));
+    expect(find.byType(SiegeJoueur), findsNWidgets(3));
+  });
+
+  testWidgets('Jass 3 contre 1 : changer les équipes', (tester) async {
+    await ouvrir(tester, const Page_Jass_setup());
+    await lancer(tester, Page_Jass_setup, {
+      'joueurequipe1': joueurs(['Anna', 'Bob', 'Carl']),
+      'joueurequipe2': joueurs(['Dora']),
+    });
+    await capture(tester, 'a2_pair');
+    await toucher(tester, find.text('Changer les équipes'));
+    await toucher(tester, find.widgetWithText(SiegeJoueur, 'Bob'));
+    await capture(tester, 'a3_table');
+    await toucher(
+      tester,
+      find
+          .descendant(
+            of: find.byType(DispositionTable),
+            matching: find.byIcon(Icons.swap_horiz),
+          )
+          .first,
+    );
+    await capture(tester, 'a4_apres');
+    await toucher(tester, find.text('Valider'));
+    // Équipes correctes : la fenêtre de l'atout s'ouvre directement
+    expect(find.text('Qui fait atout en premier ?'), findsOneWidget);
+    expect(find.byType(SiegeJoueur), findsNWidgets(4));
+  });
+
+  testWidgets('Pomme : suivi de la blind', (tester) async {
+    await ouvrir(tester, const Page_Pomme_setup());
+    final dynamic setup = tester.state(find.byType(Page_Pomme_setup));
+    bool actif() =>
+        tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value;
+    setup.appliquerConfiguration({
+      'joueur': joueurs(['Anna', 'Bob', 'Carl', 'Dora']),
+    });
+    await tester.pumpAndSettle();
+    expect(actif(), isFalse);
+    setup.appliquerConfiguration({
+      'objectif': '2',
+      'joueur': joueurs(['Anna', 'Bob', 'Carl']),
+    });
+    await tester.pump(const Duration(seconds: 12));
+    await tester.pumpAndSettle();
+    expect(actif(), isTrue);
+    await capture(tester, 'b1_setup');
+    await toucher(tester, find.text('Commencer'));
+    await toucher(tester, find.widgetWithText(SiegeJoueur, 'Bob'));
+    await capture(tester, 'b2_ordre');
+    await toucher(tester, find.text('Valider'));
+
+    String? blind() => tester
+        .widgetList<CarteJoueurPomme>(find.byType(CarteJoueurPomme))
+        .where((c) => c.blind)
+        .firstOrNull
+        ?.nom;
+    expect(blind(), 'Bob');
+    await capture(tester, 'b3_partie');
+    await toucher(tester, find.text('Tour suivant'));
+    expect(blind(), 'Carl');
+    await toucher(tester, find.text('Tour suivant'));
+    expect(blind(), 'Anna');
+
+    Future<void> menu(String libelle) async {
+      await toucher(tester, find.byIcon(Icons.menu));
+      if (find.text(libelle).hitTestable().evaluate().isEmpty) {
+        await toucher(tester, find.text('Affichage'));
+        await capture(tester, 'b4_menu');
+      }
+      await toucher(tester, find.text(libelle));
+    }
+
+    await menu('Annuler la dernière action');
+    expect(blind(), 'Carl');
+
+    // Carl atteint l'objectif : il passe son tour
+    final plus = find.descendant(
+      of: find.widgetWithText(CarteJoueurPomme, 'Carl'),
+      matching: find.byIcon(Icons.add_circle_outline),
+    );
+    await toucher(tester, plus);
+    await toucher(tester, plus);
+    await toucher(tester, find.text('Continuer la partie'));
+    expect(blind(), 'Anna');
+
+    final prefs = await SharedPreferences.getInstance();
+    final sauvegarde =
+        jsonDecode(prefs.getString('sauvegarde_auto_pomme')!) as Map;
+    expect(sauvegarde['suiviBlind'], isTrue);
+    expect(sauvegarde['blind'], 'invite_Carl');
+
+    await menu('Suivi de la blind');
+    expect(blind(), isNull);
+    expect(find.text('Tour suivant'), findsNothing);
+    expect(find.byType(PuceAtout), findsNothing);
+  });
+
+  testWidgets('Paramètres : explication propre à chaque jeu', (tester) async {
+    await ouvrir(tester, const SizedBox());
+    tester.state<NavigatorState>(find.byType(Navigator)).pop();
+    await tester.pumpAndSettle();
+    await toucher(tester, find.byIcon(Icons.settings));
+    for (final (jeu, texte) in [
+      ('Jass', 'le même nombre de joueurs'),
+      ('Mise', 'exactement un joueur de plus'),
+    ]) {
+      await toucher(tester, find.text(jeu));
+      await toucher(
+        tester,
+        find.descendant(
+          of: find.widgetWithText(SwitchListTile, "Suivi de l'atout"),
+          matching: find.byIcon(Icons.info_outline),
+        ),
+      );
+      expect(find.textContaining(texte), findsOneWidget);
+      await tester.tapAt(const Offset(5, 5));
+      await tester.pumpAndSettle();
+      await toucher(tester, find.text(jeu));
+    }
+    await toucher(tester, find.text('Pomme'));
+    await tester.ensureVisible(find.text('Suivi de la blind'));
+    await tester.pumpAndSettle();
+    await capture(tester, 'c1_param');
+    expect(find.byType(Page_Parametre), findsOneWidget);
+  });
+
+  testWidgets('Pomme : aperçu avant de charger', (tester) async {
+    await ouvrir(tester, const SizedBox());
+    Map<String, Object> joueur(String nom, double point, double pomme) => {
+      'id': 'invite_$nom',
+      'nom': nom,
+      'point': point,
+      'pomme': pomme,
+    };
+    Map<String, Object> action(String nom, String type) => {
+      'joueur': nom,
+      'type': type,
+      'valeur': 1.0,
+    };
+    final partie = {
+      'nompartie': 'Vendredi',
+      'objectif': '7',
+      'dateModification': '28/12/2026 18:00:00',
+      'listejoueur': [
+        joueur('Anna', 1, 1),
+        joueur('Bob', 2, 0),
+        joueur('Carl', 0, 0),
+      ],
+      'historique': [
+        action('Bob', 'point'),
+        action('Anna', 'pomme'),
+        {'type': 'tour', 'avant': 'invite_Anna'},
+        action('Bob', 'point'),
+        action('Anna', 'point'),
+      ],
+    };
+    SharedPreferences.setMockInitialValues({
+      'sauvegarde_auto_pomme': jsonEncode({
+        ...partie,
+        'suiviBlind': true,
+        'blind': 'invite_Bob',
+      }),
+      'sauvegarde_partie_pomme': ['Ancienne'],
+      // Partie d'avant la blind : ni tours, ni classement
+      'pomme_save_Ancienne': jsonEncode({
+        ...partie,
+        'nomSauvegarde': 'Ancienne',
+        'historique': [action('Bob', 'point'), action('Anna', 'pomme')],
+      }),
+    });
+    tester
+        .state<NavigatorState>(find.byType(Navigator))
+        .push(
+          MaterialPageRoute(
+            builder: (_) => const Page_Pomme_game(
+              nompartie: '',
+              objectif: '',
+              joueurs: [],
+              ouvrirchargementauto: true,
+            ),
+          ),
+        );
+    await tester.pumpAndSettle();
+    await capture(tester, 'd1_liste');
+
+    await toucher(tester, find.text('Sauvegarde automatique'));
+    expect(find.text('Vendredi'), findsOneWidget);
+    expect(
+      tester
+          .widgetList<SiegeJoueur>(find.byType(SiegeJoueur))
+          .where((s) => s.atout)
+          .single
+          .nom,
+      'Bob',
+    );
+    await toucher(tester, find.text('Tour n°1'));
+    expect(find.text('Blind: Anna'), findsOneWidget);
+    await capture(tester, 'd2_apercu');
+    await toucher(tester, find.text('Fermer'));
+
+    await toucher(tester, find.text('Ancienne'));
+    expect(find.textContaining('Tour n°'), findsNothing);
+    await capture(tester, 'd3_ancienne');
+    await toucher(tester, find.text('Fermer'));
+
+    await toucher(tester, find.text('Charger').first);
+    expect(find.byType(CarteJoueurPomme), findsNWidgets(3));
+  });
+
+  test('Thème copié : aucune nuance perdue', () {
+    for (final palette in palettesThemes.values) {
+      final copie = PaletteTheme.depuisMap(palette.versMap());
+      expect(copie.versMap(), palette.versMap());
+    }
+    // Thème d'avant : les nuances absentes sont déduites
+    final ancien = palettesThemes[ThemeApp.ocean]!.versMap()
+      ..removeWhere(
+        (c, _) => ['primary', 'surface', 'ombres', 'texteAccent'].contains(c),
+      );
+    expect(PaletteTheme.depuisMap(ancien).primary, const Color(0xFF0B2E4F));
+  });
+
+  testWidgets('Nouveau thème : part du thème utilisé', (tester) async {
+    await ouvrir(tester, const SizedBox());
+    tester.state<NavigatorState>(find.byType(Navigator)).pop();
+    await tester.pumpAndSettle();
+    await toucher(tester, find.byIcon(Icons.settings));
+
+    Future<void> choisir(String nom) async {
+      await toucher(tester, find.byType(DropdownButton<String>).first);
+      await toucher(tester, find.text(nom).last);
+    }
+
+    Color fond() => Theme.of(
+      tester.element(find.byType(ListView).first),
+    ).scaffoldBackgroundColor;
+
+    await choisir('Violet');
+    await capture(tester, 'e1_violet');
+    final violet = palettesThemes[ThemeApp.violet]!;
+    expect(fond(), violet.fond);
+    await choisir('Océan');
+    await choisir('Ajouter un thème');
+    await capture(tester, 'e2_editeur');
+    await tester.scrollUntilVisible(
+      find.text('Enregistrer'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('Enregistrer'));
+    await tester.pumpAndSettle();
+    expect(find.text('Paramètres'), findsOneWidget);
+    expect(
+      themesPerso.value.single.palette.versMap(),
+      palettesThemes[ThemeApp.ocean]!.versMap(),
+    );
+  });
+
+  group("Couleur d'atout", () {
+    Finder bouton(CouleurCarte c) => find.descendant(
+      of: find.byType(ChoixCouleur),
+      matching: find.byWidgetPredicate(
+        (w) => w is SymboleCouleur && w.couleur == c,
+      ),
+    );
+    CouleurCarte? choisie(WidgetTester tester) =>
+        tester.widget<ChoixCouleur>(find.byType(ChoixCouleur)).choisie;
+    Future<Map> sauvegarde(String cle) async =>
+        jsonDecode((await SharedPreferences.getInstance()).getString(cle)!)
+            as Map;
+
+    testWidgets('Jass', (tester) async {
+      await ouvrir(
+        tester,
+        Page_Jass_game(
+          nompartie: 'Test',
+          objectif: '1000',
+          nomequipe1: '',
+          nomequipe2: '',
+          joueurequipe1: joueurs(['Anna', 'Bob']),
+          joueurequipe2: joueurs(['Carl', 'Dora']),
+          atout: const OrdreAtout(depart: 0),
+        ),
+      );
+      await toucher(tester, bouton(CouleurCarte.coeur));
+      expect(choisie(tester), CouleurCarte.coeur);
+      await toucher(tester, bouton(CouleurCarte.coeur));
+      expect(choisie(tester), isNull);
+      await toucher(tester, bouton(CouleurCarte.pique));
+      await capture(tester, 'f1_jass');
+      expect((await sauvegarde('jass_auto_save'))['couleurAtout'], 'pique');
+
+      await tester.enterText(find.byType(TextField).first, '100');
+      await tester.pumpAndSettle();
+      await toucher(tester, find.text('Valider les points'));
+      expect(choisie(tester), isNull);
+      final apres = await sauvegarde('jass_auto_save');
+      expect(apres.containsKey('couleurAtout'), isFalse);
+      expect((apres['historique'] as List).last['couleurAtout'], 'pique');
+
+      await toucher(tester, find.text('Historique'));
+      expect(find.byType(PastilleCouleur), findsOneWidget);
+      await capture(tester, 'f2_historique');
+      await tester.tapAt(const Offset(355, 300));
+      await tester.pumpAndSettle();
+
+      await toucher(tester, find.byIcon(Icons.menu));
+      await toucher(tester, find.text('Annuler la dernière action'));
+      expect(choisie(tester), CouleurCarte.pique);
+    });
+
+    testWidgets('Face à face et cartes allemandes', (tester) async {
+      AffichageJeu.definirFaceAFace('jass', true);
+      AffichageJeu.definirCartesAllemandes(true);
+      await ouvrir(
+        tester,
+        Page_Jass_game(
+          nompartie: 'Test',
+          objectif: '1000',
+          nomequipe1: '',
+          nomequipe2: '',
+          joueurequipe1: joueurs(['Anna', 'Bob']),
+          joueurequipe2: joueurs(['Carl', 'Dora']),
+          atout: const OrdreAtout(depart: 0),
+        ),
+      );
+      expect(find.byTooltip('Glands'), findsOneWidget);
+      await capture(tester, 'f3_face');
+      AffichageJeu.definirFaceAFace('jass', false);
+    });
+
+    testWidgets('Pomme', (tester) async {
+      await ouvrir(
+        tester,
+        Page_Pomme_game(
+          nompartie: '',
+          objectif: '7',
+          joueurs: joueurs(['Anna', 'Bob', 'Carl']),
+          suiviBlind: true,
+          blind: 'invite_Anna',
+        ),
+      );
+      await toucher(tester, bouton(CouleurCarte.trefle));
+      await capture(tester, 'f4_pomme');
+      await toucher(tester, find.text('Tour suivant'));
+      expect(choisie(tester), isNull);
+      final tour =
+          ((await sauvegarde('sauvegarde_auto_pomme'))['historique'] as List)
+              .last;
+      expect(tour['couleurAtout'], 'trefle');
+      await toucher(tester, find.byIcon(Icons.menu));
+      await toucher(tester, find.text('Annuler la dernière action'));
+      expect(choisie(tester), CouleurCarte.trefle);
+      AffichageJeu.definirCartesAllemandes(false);
+    });
+
+    testWidgets('Statistiques', (tester) async {
+      final partie = PartieEnregistree(
+        mode: 'jass',
+        id: '1',
+        dateInt: 1,
+        nom: 'Lundi',
+        objectif: 1000,
+        equipe1: const [JoueurPartie(id: 'invite_Anna', nom: 'Anna')],
+        equipe2: const [JoueurPartie(id: 'invite_Bob', nom: 'Bob')],
+        historique: [
+          for (final c in [...CouleurCarte.values, null])
+            EntreeHistorique(
+              ptsEquipe1: 100,
+              ptsEquipe2: 57,
+              estAnnonce: false,
+              couleurAtout: c,
+            ),
+        ],
+      );
+      Hive.box('parties_box').put('1', partie.toMap());
+      await ouvrir(tester, const Page_Statistiques());
+      await toucher(tester, find.text('Parties').first);
+      await toucher(tester, find.textContaining('Lundi'));
+      await toucher(tester, find.text('Atout'));
+      await tester.ensureVisible(find.text('Tour n°5  '));
+      await tester.pumpAndSettle();
+      expect(find.byType(PastilleCouleur), findsNWidgets(4));
+      await capture(tester, 'f5_stats');
+    });
+
+    testWidgets('Réglage', (tester) async {
+      await ouvrir(tester, const SizedBox());
+      tester.state<NavigatorState>(find.byType(Navigator)).pop();
+      await tester.pumpAndSettle();
+      await toucher(tester, find.byIcon(Icons.settings));
+      await toucher(tester, find.text('Commun'));
+      await toucher(tester, find.text('Romandes'));
+      await toucher(tester, find.text('Allemandes').last);
+      expect(AffichageJeu.cartesAllemandes, isTrue);
+      await capture(tester, 'f6_param');
+      AffichageJeu.definirCartesAllemandes(false);
+    });
+  });
+
+  testWidgets('Thème : remettre une couleur de base', (tester) async {
+    final base = palettesThemes[ThemeApp.sombre]!;
+    await ouvrir(
+      tester,
+      Page_Theme_Personnalise(depart: base, onThemeChanged: (_) {}),
+    );
+    await tester.drag(find.byType(ListView), const Offset(0, -450));
+    await tester.pumpAndSettle();
+    final remettre = find.byTooltip('Remettre la couleur de base');
+    expect(remettre, findsNothing);
+    for (final ligne in ['Fond des pages', 'Joueur qui fait atout']) {
+      await toucher(tester, find.text(ligne));
+      await tester.enterText(find.byType(TextField).last, 'FF0000');
+      await tester.pumpAndSettle();
+      await capture(tester, 'g0_choix');
+      await toucher(tester, find.widgetWithText(FilledButton, 'Choisir'));
+    }
+    expect(remettre, findsNWidgets(2));
+    await capture(tester, 'g1_theme');
+    await toucher(tester, remettre.first);
+    await toucher(tester, remettre.first);
+    expect(remettre, findsNothing);
+    final dynamic etat = tester.state(find.byType(Page_Theme_Personnalise));
+    expect(etat.paletteCourante.versMap(), base.versMap());
+  });
+
+  test('Comptage : valeurs, reste et match', () {
+    const atout = CouleurCarte.coeur;
+    final c = Comptage();
+    expect(Comptage.jeu, hasLength(36));
+    c.basculer((couleur: atout, valeur: ValeurCarte.valet), 'a');
+    c.basculer((couleur: atout, valeur: ValeurCarte.neuf), 'a');
+    c.basculer((couleur: CouleurCarte.pique, valeur: ValeurCarte.valet), 'a');
+    c.basculer((couleur: CouleurCarte.pique, valeur: ValeurCarte.neuf), 'a');
+    expect(c.points('a', atout), 20 + 14 + 2 + 0);
+    c.donnerReste('b');
+    expect(c.nombre('b'), 32);
+    expect(c.complet(atout), isFalse); // dernier pli inconnu
+    c.basculerDernierPli('b');
+    expect(c.complet(atout), isTrue);
+    expect(c.points('a', atout) + c.points('b', atout), 157);
+
+    c
+      ..effacer()
+      ..donnerReste('a');
+    expect(c.aMatch('a'), isTrue);
+    expect(c.complet(atout), isTrue); // dernier pli déduit
+    expect(c.points('a', atout), 257);
+    expect(c.points('b', atout), 0);
+  });
+
+  testWidgets('Comptage : une image par figure', (tester) async {
+    for (final allemandes in [false, true]) {
+      final images = [
+        for (final c in Comptage.jeu) imageCarte(c, allemandes: allemandes),
+      ].nonNulls.toList();
+      expect(images, hasLength(allemandes ? 16 : 12));
+      for (final image in images) {
+        await tester.runAsync(() => rootBundle.load(image));
+      }
+      AffichageJeu.definirCartesAllemandes(allemandes);
+      await ouvrir(
+        tester,
+        Page_Comptage(
+          comptage: Comptage()
+            ..basculer((
+              couleur: CouleurCarte.coeur,
+              valeur: ValeurCarte.roi,
+            ), 'a')
+            ..basculer((
+              couleur: CouleurCarte.coeur,
+              valeur: ValeurCarte.dix,
+            ), 'b'),
+          participants: const [(cle: 'a', nom: 'Un'), (cle: 'b', nom: 'Deux')],
+          atout: CouleurCarte.coeur,
+          onAtout: (_) {},
+        ),
+      );
+      // Décodage réel des images avant la capture
+      await tester.runAsync(() async {
+        for (final e in find.byType(Image).evaluate()) {
+          await precacheImage((e.widget as Image).image, e);
+        }
+      });
+      await tester.pumpAndSettle();
+      expect(find.byType(Image), findsNWidgets(images.length));
+      await capture(tester, 'i_$allemandes');
+    }
+    AffichageJeu.definirCartesAllemandes(false);
+  });
+
+  testWidgets('Comptage : taille des cartes', (tester) async {
+    addTearDown(() => AffichageJeu.definirTailleCartes(TailleCartes.ecran));
+    for (final nb in [2, 4, 6]) {
+      final hauteurs = <TailleCartes, double>{};
+      for (final taille in TailleCartes.values) {
+        AffichageJeu.definirTailleCartes(taille);
+        await ouvrir(
+          tester,
+          Page_Comptage(
+            comptage: Comptage(),
+            participants: [
+              for (var i = 0; i < nb; i++) (cle: '$i', nom: 'Joueur $i'),
+            ],
+            atout: CouleurCarte.coeur,
+            onAtout: (_) {},
+          ),
+        );
+        await tester.runAsync(() async {
+          for (final e in find.byType(Image).evaluate()) {
+            await precacheImage((e.widget as Image).image, e);
+          }
+        });
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        final image = find.byType(Image).first;
+        hauteurs[taille] = tester
+            .getSize(
+              find.ancestor(of: image, matching: find.byType(InkWell)).first,
+            )
+            .height;
+        final position = tester
+            .state<ScrollableState>(find.byType(Scrollable).last)
+            .position;
+        if (taille == TailleCartes.ecran && nb <= 4) {
+          expect(position.maxScrollExtent, 0, reason: 'tout est visible');
+        }
+        await capture(tester, 'j_${nb}_${taille.name}');
+      }
+      expect(hauteurs[TailleCartes.petite], 48);
+      expect(hauteurs[TailleCartes.moyenne], 64);
+      expect(hauteurs[TailleCartes.ecran], greaterThanOrEqualTo(64));
+    }
+  });
+
+  Finder carte(CouleurCarte couleur, String lettre) => find.descendant(
+    of: find.byWidgetPredicate(
+      (w) =>
+          w is Semantics &&
+          (w.properties.label ?? '').endsWith(' $lettre') &&
+          (w.properties.label ?? '').startsWith(switch (couleur) {
+            CouleurCarte.coeur => 'Cœur',
+            CouleurCarte.carreau => 'Carreau',
+            CouleurCarte.pique => 'Pique',
+            CouleurCarte.trefle => 'Trèfle',
+          }),
+    ),
+    matching: find.byType(InkWell),
+  );
+
+  testWidgets('Jass : comptage avancé repris dans la saisie', (tester) async {
+    await ouvrir(
+      tester,
+      Page_Jass_game(
+        nompartie: 'Test',
+        objectif: '1000',
+        nomequipe1: 'Les Montagnards',
+        nomequipe2: '',
+        joueurequipe1: joueurs(['Anna', 'Bob']),
+        joueurequipe2: joueurs(['Carl', 'Dora']),
+      ),
+    );
+    await capture(tester, 'h0_jass');
+    await toucher(tester, find.byIcon(Icons.calculate));
+    expect(find.text("Choisissez l'atout"), findsOneWidget);
+    await toucher(
+      tester,
+      find
+          .descendant(
+            of: find.byType(ChoixCouleur),
+            matching: find.byType(SymboleCouleur),
+          )
+          .at(CouleurCarte.coeur.index),
+    );
+    for (final l in ['V', '9', 'A']) {
+      await toucher(tester, carte(CouleurCarte.coeur, l));
+    }
+    expect(find.text('45 pts'), findsOneWidget);
+    await capture(tester, 'h1_encours');
+    // Fermer puis rouvrir ne perd rien
+    await toucher(tester, find.byIcon(Icons.arrow_back));
+    await toucher(tester, find.byIcon(Icons.calculate));
+    expect(find.text('45 pts'), findsOneWidget);
+    await toucher(tester, find.text('Reste').last);
+    await toucher(tester, find.text('Dernier pli +5').first);
+    await capture(tester, 'h2_complet');
+    await toucher(tester, find.text('Utiliser ces points'));
+    expect(find.byType(Page_Comptage), findsNothing);
+    expect(find.text('50'), findsOneWidget);
+    expect(find.text('107'), findsOneWidget);
+    await toucher(tester, find.text('Valider les points'));
+    final prefs = await SharedPreferences.getInstance();
+    final pli =
+        (jsonDecode(prefs.getString('jass_auto_save')!)['historique'] as List)
+            .single;
+    expect(pli['couleurAtout'], 'coeur');
+    expect(pli['ptsEquipe1'], 50);
+
+    // Match
+    await toucher(tester, find.byIcon(Icons.calculate));
+    expect(find.text('36 cartes'), findsNothing); // comptage remis à zéro
+    await toucher(
+      tester,
+      find
+          .descendant(
+            of: find.byType(ChoixCouleur),
+            matching: find.byType(SymboleCouleur),
+          )
+          .first,
+    );
+    await toucher(tester, find.text('Reste').first);
+    expect(find.text('Match'), findsOneWidget);
+    await capture(tester, 'h3_match');
+    await toucher(tester, find.text('Utiliser ces points'));
+    await toucher(tester, find.text('Valider les points'));
+    final match =
+        (jsonDecode(prefs.getString('jass_auto_save')!)['historique'] as List)
+            .last;
+    expect(match['description'], 'Match');
+  });
+
+  test('Comptage : point et pommes', () {
+    const atout = CouleurCarte.coeur;
+    final c = Comptage();
+    // Anna : les cœurs (62) ; Bob : les piques et l'as de trèfle ; Carl : reste
+    for (final v in ValeurCarte.values) {
+      c.basculer((couleur: atout, valeur: v), 'a');
+      c.basculer((couleur: CouleurCarte.pique, valeur: v), 'b');
+    }
+    c
+      ..donnerReste('c')
+      ..basculerDernierPli('b');
+    expect(c.points('a', atout), 62);
+    expect(c.points('b', atout), 35);
+    expect(c.points('c', atout), 60);
+    expect(c.meilleurs(['a', 'b', 'c', 'd'], atout), ['a']);
+    expect(c.aPomme('b', atout), isFalse);
+    expect(c.aPomme('d', atout), isTrue); // aucune carte
+    c.effacer();
+    // 21 points pile : pas de pomme ; 20 : une pomme
+    c
+      ..basculer((couleur: atout, valeur: ValeurCarte.as_), 'a')
+      ..basculer((couleur: atout, valeur: ValeurCarte.dix), 'a')
+      ..basculer((couleur: atout, valeur: ValeurCarte.valet), 'b');
+    expect(c.aPomme('a', atout), isFalse);
+    expect(c.aPomme('b', atout), isTrue);
+  });
+
+  testWidgets('Pomme : comptage et historique', (tester) async {
+    await ouvrir(
+      tester,
+      Page_Pomme_game(
+        nompartie: '',
+        objectif: '2',
+        joueurs: joueurs(['Anna', 'Bob', 'Carl', 'Dora']),
+        suiviBlind: true,
+        blind: 'invite_Anna',
+      ),
+    );
+    CarteJoueurPomme joueur(String nom) => tester
+        .widgetList<CarteJoueurPomme>(find.byType(CarteJoueurPomme))
+        .firstWhere((c) => c.nom == nom);
+    String? blind() => tester
+        .widgetList<CarteJoueurPomme>(find.byType(CarteJoueurPomme))
+        .where((c) => c.blind)
+        .firstOrNull
+        ?.nom;
+
+    // Anna : le buur (20) ; Bob : le reste ; Carl et Dora : rien
+    Future<void> compter() async {
+      // Après une annulation, la couleur du tour est déjà remise
+      if (tester.widget<ChoixCouleur>(find.byType(ChoixCouleur)).choisie ==
+          null) {
+        await toucher(
+          tester,
+          find
+              .descendant(
+                of: find.byType(ChoixCouleur),
+                matching: find.byType(SymboleCouleur),
+              )
+              .first,
+        );
+      }
+      await toucher(tester, find.byIcon(Icons.calculate));
+      await toucher(tester, carte(CouleurCarte.pique, 'V'));
+      await toucher(tester, find.text('Reste').at(1));
+      await toucher(tester, find.text('Dernier pli +5').at(1));
+    }
+
+    await compter();
+    expect(find.text('+1 Point'), findsOneWidget);
+    expect(find.text('+1 Pomme'), findsNWidgets(3));
+    await capture(tester, 'h4_pomme');
+    await toucher(tester, find.text('Utiliser ces points'));
+    expect(joueur('Bob').points, 1);
+    expect(joueur('Bob').pommes, 0);
+    for (final nom in ['Anna', 'Carl', 'Dora']) {
+      expect(joueur(nom).pommes, 1, reason: nom);
+      expect(joueur(nom).points, 0, reason: nom);
+    }
+    expect(blind(), 'Bob'); // le tour est terminé
+    await capture(tester, 'h5_partie');
+
+    await toucher(tester, find.text('Historique'));
+    expect(find.textContaining('Cartes: Anna 20, Bob 137'), findsOneWidget);
+    await toucher(tester, find.text('Tour n°1'));
+    await capture(tester, 'h6_historique');
+    await tester.tapAt(const Offset(355, 300));
+    await tester.pumpAndSettle();
+
+    // Une seule annulation retire tout le comptage
+    await toucher(tester, find.byIcon(Icons.menu));
+    await toucher(tester, find.text('Annuler la dernière action'));
+    for (final nom in ['Anna', 'Bob', 'Carl', 'Dora']) {
+      expect(joueur(nom).points + joueur(nom).pommes, 0, reason: nom);
+    }
+    expect(blind(), 'Anna');
+
+    // Deux tours gagnés : Bob atteint l'objectif, puis on annule la victoire
+    await compter();
+    await toucher(tester, find.text('Utiliser ces points'));
+    await compter();
+    await toucher(tester, find.text('Utiliser ces points'));
+    expect(find.text('Fin de la partie !'), findsOneWidget);
+    await toucher(tester, find.text('Annuler la dernière action'));
+    expect(joueur('Bob').points, 1);
+    expect(joueur('Dora').pommes, 1);
+    expect(joueur('Bob').bloque, isFalse);
+  });
+
+  testWidgets('Pomme : égalité au comptage', (tester) async {
+    await ouvrir(
+      tester,
+      Page_Pomme_game(
+        nompartie: '',
+        objectif: '7',
+        joueurs: joueurs(['Anna', 'Bob', 'Carl']),
+      ),
+    );
+    await toucher(
+      tester,
+      find
+          .descendant(
+            of: find.byType(ChoixCouleur),
+            matching: find.byType(SymboleCouleur),
+          )
+          .at(CouleurCarte.coeur.index),
+    );
+    await toucher(tester, find.byIcon(Icons.calculate));
+    // Cœurs (62) + valet de pique (2) = 64 ; deux couleurs (60) + 4 = 64
+    for (final l in ['6', '7', '8', '9', '10', 'V', 'D', 'R', 'A']) {
+      await toucher(tester, carte(CouleurCarte.coeur, l));
+    }
+    await toucher(tester, carte(CouleurCarte.pique, 'V'));
+    await toucher(tester, find.text('Bob').last);
+    for (final c in [CouleurCarte.trefle, CouleurCarte.carreau]) {
+      for (final l in ['10', 'V', 'D', 'R', 'A']) {
+        await toucher(tester, carte(c, l));
+      }
+    }
+    await toucher(tester, carte(CouleurCarte.pique, 'R'));
+    await toucher(tester, find.text('Reste').at(2));
+    await toucher(tester, find.text('Dernier pli +5').at(2));
+    expect(find.text('64 pts'), findsNWidgets(2));
+    await toucher(tester, find.text('Utiliser ces points'));
+    expect(find.text('Égalité : qui gagne le point ?'), findsOneWidget);
+    await capture(tester, 'h7_egalite');
+    await toucher(tester, find.widgetWithText(SimpleDialogOption, 'Bob'));
+    final cartes = tester
+        .widgetList<CarteJoueurPomme>(find.byType(CarteJoueurPomme))
+        .toList();
+    expect([for (final c in cartes) c.points], [0, 1, 0]);
+    expect([for (final c in cartes) c.pommes], [0, 0, 0]);
+  });
+}

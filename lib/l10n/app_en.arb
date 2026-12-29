@@ -1,0 +1,696 @@
+{
+  "@@locale": "en",
+  "apptitre": "Fancy a game?",
+  "themeclair": "Light theme",
+  "themeSombre": "Dark theme",
+  "acceuil": "Home",
+  "jasssetup": "Jass setup",
+  "misesetup": "Mise setup",
+  "pommesetup": "Pomme setup",
+  "nompartie": "Game name",
+  "nouvellepartie": "New game",
+  "nomequipe1": "Team 1 name",
+  "equipe1": "Team 1",
+  "nomequipe2": "Team 2 name",
+  "equipe2": "Team 2",
+  "jass": "Jass",
+  "mise": "Mise",
+  "pomme": "Pomme",
+  "parametres": "Settings",
+  "langue": "Language",
+  "joueurs": "Players",
+  "statistique": "Statistic",
+  "pts": "pts",
+  "objectif": "Target",
+  "melanger": "Shuffle",
+  "melangerlesequipes": "Shuffle teams",
+  "ajouter": "Add",
+  "invite": "Guest",
+  "prenom": "First name",
+  "nomdelinvite": "Guest name",
+  "ajouteruninvite": "Add a guest",
+  "ajouterunnouveaujoueur": "Add a new player",
+  "choisissezunjoueur": "Choose a player",
+  "aucunjoueurcreepourlemoment": "No account created yet.",
+  "annuler": "Cancel",
+  "cechampsnepeutpasetrevide": "This field cannot be empty.",
+  "nom": "Name",
+  "supprimer": "Delete",
+  "etesvoussurdevouloirsupprimer": "Are you sure you want to delete",
+  "delalistedesjoueurcetteactionestirreversible": "from the player list? This cannot be undone.",
+  "supprimerlejoueur": "Delete player",
+  "ajouterunjoueur": "Add a player",
+  "modifierunjoueur": "Edit a player",
+  "joueursequipe": "Team players",
+  "commencer": "Start",
+  "partiedejass": "Jass game",
+  "sauvegarderlapartie": "Save game",
+  "choisissezunnompourvotresauvegarde": "Choose a name for your save:",
+  "nomdelasauvegarde": "Save name",
+  "lenomdelasauvegardeexistedeja": "This save name already exists",
+  "unesauvegardenommee": "A save named",
+  "existedeja": "already exists.",
+  "quesouhaitezvousfaire": "What would you like to do?",
+  "remplacer": "Replace",
+  "sauvegarder": "Save",
+  "partie": "Game",
+  "sauvegardee": "saved!",
+  "erreurdesauvegarde": "Save error:",
+  "chargerunepartie": "Load a game",
+  "aucunesauvegardedisponible": "No save available.",
+  "sauvegardeautomatique": "Auto-save",
+  "aucunjoueur": "No player",
+  "score": "Score",
+  "charger": "Load",
+  "partiechargeeavecsucces": "Game loaded!",
+  "erreurlorsdelapplication": "Error while applying: ",
+  "findelapartie": "Game over!",
+  "egalite": "It's a draw!",
+  "afiniavec": " finished with ",
+  "et": "and",
+  "lequipe": "Team",
+  "aremportelapartie": "won the game!",
+  "reveniralacceuil": "Back to home",
+  "annulerladerniereaction": "Undo last action",
+  "voirleresumer": "View summary",
+  "revenirautourn": "Go back to round ",
+  "touteslesactionsettoursenregistresapresletourn": "All actions and rounds recorded after round ",
+  "serontannulesdefinitivement": "will be permanently undone",
+  "revenir": "Go back",
+  "quitterlapartiesanssauvegarder": "Quit without saving",
+  "etesvoussurdevouloirquitterlapartiesanslasauvegarder": "Are you sure you want to quit without saving?",
+  "quitter": "Quit",
+  "historiquedelapartie": "Game history",
+  "repartitiondespoints": "Points breakdown",
+  "plies": "Tricks",
+  "annonces": "Melds",
+  "aucunpointenregistre": "No points recorded",
+  "tourn": "Round ",
+  "reveniracetour": "Go back to this round",
+  "quitterlapartieetsauvegarder": "Save and quit",
+  "obj": "Target",
+  "invalide": "Invalid",
+  "validerlespoints": "Confirm points",
+  "valeurnulleouinvalide": "Empty or invalid value",
+  "historique": "History",
+  "revanche": "Rematch",
+  "configuration": "Setup",
+  "sauvegarderlaconfiguration": "Save setup",
+  "choisissezunnompourvotreconfiguration": "Choose a name for your setup",
+  "chargeruneconfiguration": "Load a setup",
+  "sansnom": "Untitled",
+  "configurationchargeeavecsucces": "Setup loaded!",
+  "cejoueurexistedeja": "This player already exists!",
+  "victoires": "Wins",
+  "pointstotal": "Total points",
+  "parties": "Games",
+  "ratiodevictoire": "Win rate",
+  "ratioplie": "Trick ratio",
+  "ratioannonce": "Meld ratio",
+  "aucunjoueurenregistre": "No recorded players",
+  "nuls": "Draws",
+  "defaites": "Losses",
+  "pointdesannonces": "Meld points",
+  "pointsdesplies": "Trick points",
+  "point": "Point",
+  "moyennedepoint": "Average points",
+  "partiedemise": "Mise game",
+  "statistiques": "Statistics",
+  "partiedepomme": "Pomme game",
+  "total": "Total",
+  "activersilesdeuxequipesdepassentlobjectifenmemetempsellessontegaliteespeutimportelescoredesactiversilesdeuxequipesdepassentlobjectifenmemetempslequipeaveclescoreleplushautgagnesilesdeuxequipesdepassentlobjectifaveclememescorealorsilyaegalite": "On: if both teams pass the target at the same time, it is a draw whatever the score.\n\nOff: if both teams pass the target at the same time, the higher score wins.\nIf both pass it with the same score, it is a draw.",
+  "egalitealobjectif": "Draw at target",
+  "actionsjouees": "Actions played: {n}",
+  "@actionsjouees": {
+    "description": "Paramètres : n",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ajouteruntheme": "Add a theme",
+  "ajouteruneannonce": "Add a meld",
+  "annonce": "Meld",
+  "annoncecent": "One hundred",
+  "annoncecentas": "Four Aces",
+  "annoncecentcinquantenells": "Four Nines (150)",
+  "annoncecentdames": "Four Queens",
+  "annoncecentdix": "Four Tens",
+  "annoncecentrois": "Four Kings",
+  "annoncecinquante": "Fifty",
+  "annonceconflitmessage": "{nom} already has a {points} pt meld in this round.\n\n“{annonce}” is equal or higher.\nWhat do you want to do?",
+  "@annonceconflitmessage": {
+    "description": "Paramètres : nom, points, annonce",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      },
+      "points": {
+        "type": "int"
+      },
+      "annonce": {
+        "type": "String"
+      }
+    }
+  },
+  "annoncedejapresente": "Meld already declared",
+  "annoncedeuxcentsbuurs": "Four Jacks (200)",
+  "annoncematch": "Match",
+  "annoncepointsspeciaux": "Meld / special points",
+  "annoncestock": "Stöck",
+  "annoncetroiscartes": "Three cards",
+  "annoncesbloquees": "Melds under {points} pts are blocked (the other team's meld this round)",
+  "@annoncesbloquees": {
+    "description": "Paramètres : points",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "apercu": "Preview",
+  "apercuautre": "Other",
+  "apercubordure": "Border",
+  "apercubouton": "Button",
+  "apercuchoisi": "Selected",
+  "appliquer": "Apply",
+  "aucunjoueurcoche": "No player ticked: all are shown.",
+  "aucunjoueurdansparties": "No players in any game.",
+  "aucunjoueurtrouve": "No player found",
+  "aucunepartie": "No games.",
+  "aucunepartieenregistree": "No recorded games.",
+  "autoaccent": "Automatic (accent colour)",
+  "autogris": "Automatic (grey)",
+  "autooppose": "Automatic (opposite of accent)",
+  "autresjeux": "Other games",
+  "ramasse36": "36 pickup",
+  "chutecartes": "Number of cards",
+  "chutepoidsboutons": "Button weight",
+  "chutepoidscartes": "Card weight",
+  "chutepoidsaide": "A heavy item pushes others harder, but does not fall faster.",
+  "chutegravite": "Gravity",
+  "chuterebond": "Bounce",
+  "chutesecousses": "Shake strength",
+  "chuteimpulsion": "Impulse strength",
+  "chuteimpulsionaide": "When the button is pressed again during the fall.",
+  "avant": "Before",
+  "barreduhaut": "Top bar",
+  "bordures": "Borders",
+  "boutonsetcartes": "Buttons and cards",
+  "cacher": "Hide",
+  "cacherinvites": "Hide guests",
+  "carre": "Four of a kind",
+  "cercleadversaire": "Opponent's ring",
+  "cercleequipe": "Team ring",
+  "choisir": "Choose",
+  "choisirnomconfiguration": "Choose a name for your setup:",
+  "classementpommeaide": "On: when a player reaches the target, the game goes on and they get a place in the ranking. The game ends when only one player has not reached the target.\n\nOff: as soon as a player reaches the target, the victory window opens with a button to play on until the next player finishes. If only one player is left, the game ends immediately.",
+  "classementpommetitre": "Pomme ranking",
+  "codehexadecimal": "Hex code",
+  "configurationsauvegardee": "Setup “{nom}” saved!",
+  "@configurationsauvegardee": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "continuerlapartie": "Keep playing",
+  "continuerquandmeme": "Continue anyway",
+  "couleurpersonnalisee": "Custom",
+  "courtbuurs": "200 Jacks",
+  "courtcentas": "100 Aces",
+  "courtcentdames": "100 Queens",
+  "courtcentdix": "100 Tens",
+  "courtcentrois": "100 Kings",
+  "courtnells": "150 Nines",
+  "courttroiscartes": "3 cards",
+  "date": "Date",
+  "detailsdesannonces": "Meld details:",
+  "detailsdesplis": "Trick details:",
+  "effacer": "Clear",
+  "egalitecourt": "Draw",
+  "elementselectionne": "Selected item",
+  "enregistrer": "Save",
+  "equipe": "Team",
+  "equipegagne": "Team {nom} won the game!",
+  "@equipegagne": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "equipenumero": "Team {numero}",
+  "@equipenumero": {
+    "description": "Paramètres : numero",
+    "placeholders": {
+      "numero": {
+        "type": "int"
+      }
+    }
+  },
+  "erreurhex": "6 characters (0-9, A-F)",
+  "erreursauvegardedetail": "Save error: {detail}",
+  "@erreursauvegardedetail": {
+    "description": "Paramètres : detail",
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "exemplehex": "Example: 1E88E5 (blue), FFFFFF (white), 000000 (black)",
+  "filtrerjoueurs": "Filter players",
+  "filtrerparties": "Filter games",
+  "filtrerpartiesnombre": "Filter games ({n})",
+  "@filtrerpartiesnombre": {
+    "description": "Paramètres : n",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "filtresnombre": "Filters ({n})",
+  "@filtresnombre": {
+    "description": "Paramètres : n",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "fonddescercles": "Ring background",
+  "fonddespages": "Page background",
+  "identifiantdate": "Date ID: {id}",
+  "@identifiantdate": {
+    "description": "Paramètres : id",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "invites": "Guests",
+  "invitesaffiches": "Guests shown",
+  "invitescaches": "Guests hidden",
+  "invitesseulement": "Guests only",
+  "joueur": "Player",
+  "joueurgagne": "{nom} won the game!",
+  "@joueurgagne": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "joueursupprime": "Deleted player",
+  "joueurschoisistitre": "Selected players",
+  "joueursequipenumero": "Team {numero} players",
+  "@joueursequipenumero": {
+    "description": "Paramètres : numero",
+    "placeholders": {
+      "numero": {
+        "type": "int"
+      }
+    }
+  },
+  "joueurspresents": "Players present ({n})",
+  "@joueurspresents": {
+    "description": "Paramètres : n",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "joueurspresentsaide": "Games where all ticked players took part",
+  "matchs": "Matches",
+  "memesibloquee": "Even if it is blocked",
+  "menu": "Menu",
+  "modifier": "Edit",
+  "modifiertheme": "Edit theme",
+  "montheme": "My theme",
+  "net": "Net",
+  "nomdutheme": "Theme name",
+  "nombreparties": "{n, plural, =1{1 game} other{{n} games}}",
+  "@nombreparties": {
+    "description": "Paramètres : n",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "nombretours": "{n, plural, =1{1 round} other{{n} rounds}}",
+  "@nombretours": {
+    "description": "Paramètres : n",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "nouveautheme": "New theme",
+  "objectifatteint": "{nom} reached the target (place {place})",
+  "@objectifatteint": {
+    "description": "Paramètres : nom, place",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      },
+      "place": {
+        "type": "int"
+      }
+    }
+  },
+  "ok": "OK",
+  "ongletcarre": "Square",
+  "onglethex": "Hex",
+  "ongletrvb": "RGB",
+  "partiesauvegardee": "Game “{nom}” saved!",
+  "@partiesauvegardee": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "partiesupprimee": "Game deleted",
+  "partietermineeentete": "Game over: {nom} is in the lead",
+  "@partietermineeentete": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "partieschoisiesaide": "Show only these games, or hide them",
+  "partieschoisiestitre": "Selected games ({n})",
+  "@partieschoisiestitre": {
+    "description": "Paramètres : n",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "plis": "Tricks",
+  "plisavecmatchs": "Tricks incl. matches",
+  "plissansmatchs": "Tricks excl. matches",
+  "points": "Points",
+  "pointsdesplis": "Trick points",
+  "pointsetpommes": "{points} pts · {pommes} apples",
+  "@pointsetpommes": {
+    "description": "Paramètres : points, pommes",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "pommes": {
+        "type": "int"
+      }
+    }
+  },
+  "pointsnet": "Net points",
+  "pointsspecial": "Special",
+  "pointsspeciaux": "Special points",
+  "pointsspeciauxdetail": "Custom points for one team only",
+  "pointsspeciauxexplication": "Points added to one team only (type: special).",
+  "pommes": "Apples",
+  "pourcentfrequence": "% Freq.",
+  "quantite": "Qty",
+  "ratiopommes": "Apple ratio",
+  "rechercherjoueur": "Search for a player",
+  "rechercherpartie": "Search for a game",
+  "reinitialiser": "Reset",
+  "reinitialisercouleurs": "Reset colours",
+  "reprendrelapartie": "Resume game",
+  "retirerannoncede": "Remove {nom}'s meld",
+  "@retirerannoncede": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "revenirautourmessage": "All actions and rounds recorded after round {numero} will be permanently undone.",
+  "@revenirautourmessage": {
+    "description": "Paramètres : numero",
+    "placeholders": {
+      "numero": {
+        "type": "int"
+      }
+    }
+  },
+  "revenirautourtitre": "Go back to round {numero}?",
+  "@revenirautourtitre": {
+    "description": "Paramètres : numero",
+    "placeholders": {
+      "numero": {
+        "type": "int"
+      }
+    }
+  },
+  "sauvegardeexistemessage": "A save named “{nom}” already exists.\n\nWhat would you like to do?",
+  "@sauvegardeexistemessage": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "sauvegardersous": "Save as “{nom}”",
+  "@sauvegardersous": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "seulementinvites": "Guests only",
+  "speciaux": "Special",
+  "statistiqueglobalejoueur": "Overall statistics for this player's games:",
+  "statistiquesdelapartie": "Game statistics",
+  "statistiquesglobales": "Overall statistics",
+  "suite": "Run",
+  "supprimerjoueurmessage": "Are you sure you want to remove “{nom}” from the player list? This cannot be undone.",
+  "@supprimerjoueurmessage": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "supprimerlapartie": "Delete game",
+  "supprimerletheme": "Delete theme",
+  "supprimerpartiemessage": "Delete “{titre}” from {date}?\n\nPlayer statistics will be recalculated. This cannot be undone.",
+  "@supprimerpartiemessage": {
+    "description": "Paramètres : titre, date",
+    "placeholders": {
+      "titre": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "supprimerthememessage": "Delete the theme “{nom}”?",
+  "@supprimerthememessage": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "terminer": "Finish",
+  "terminerequipesmessage": "Finish the game now?\n\nThe team with the most points wins. Equal points means a draw.",
+  "terminerlapartie": "Finish game",
+  "terminerpommemessage": "Finish the game now?\n\nRanking: first the players who reached the target (in order), then the others by points.",
+  "texteeticones": "Text and icons",
+  "theme": "Theme",
+  "themebordeaux": "Burgundy",
+  "themenoir": "Black",
+  "themenumero": "Theme {numero}",
+  "@themenumero": {
+    "description": "Paramètres : numero",
+    "placeholders": {
+      "numero": {
+        "type": "int"
+      }
+    }
+  },
+  "themeocean": "Ocean",
+  "themepersonnalise": "Custom",
+  "themesepia": "Sepia",
+  "themesysteme": "System",
+  "themetapis": "Green felt",
+  "themeviolet": "Purple",
+  "totalpointspommes": "Total: {points} points, {pommes} apples",
+  "@totalpointspommes": {
+    "description": "Paramètres : points, pommes",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "pommes": {
+        "type": "int"
+      }
+    }
+  },
+  "totalpts": "Total pts",
+  "toursjoues": "Rounds played: {n}",
+  "@toursjoues": {
+    "description": "Paramètres : n",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tous": "All",
+  "valider": "Confirm",
+  "victoireequipe": "Team {numero} wins",
+  "@victoireequipe": {
+    "description": "Paramètres : numero",
+    "placeholders": {
+      "numero": {
+        "type": "int"
+      }
+    }
+  },
+  "voirseulement": "Show only",
+  "modefaceaface": "Face-to-face mode",
+  "modefaceafaceaide": "One team at the top and the other at the bottom, mirrored. Put the phone in the middle of the table.",
+  "affichagedespoints": "Score display",
+  "affichagecercles": "Circles",
+  "affichagebarres": "Tally marks",
+  "pointsavecbarres": "Score as tally marks",
+  "ajouterlespoints": "Add points",
+  "retourner": "Flip",
+  "communjassmise": "Shared by Jass and Mise",
+  "suividelatout": "Trump tracking",
+  "horaire": "Clockwise",
+  "antihoraire": "Counterclockwise",
+  "changerdequipe": "Change teams",
+  "toucherdeuxjoueurs": "Tap two players to swap them.",
+  "quifaitatoutenpremier": "Who chooses trump first?",
+  "faitatout": "{nom} chooses trump",
+  "@faitatout": {
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "nombredejoueurs": "Number of players",
+  "nombredejoueursjass": "The teams do not have the same number of players: trump tracking will be off for this game. “Fill up” adds guests to the incomplete team.",
+  "nombredejoueursmise": "In Mise, one team needs exactly one player more than the other: trump tracking will be off for this game. “Fill up” adds the missing guests.",
+  "continuer": "Continue",
+  "completer": "Fill up",
+  "equipesetatout": "Teams and trump",
+  "deplacer": "Move",
+  "atout": "Trump",
+  "toucherjoueuratout": "Tap the player who chooses trump.",
+  "quiafaitatout": "Who chose trump",
+  "matcharebours": "Counter-match",
+  "commun": "Shared",
+  "joueursvisibles": "Visible players",
+  "joueursvisiblesaide": "Number of players shown without scrolling in the setup lists.",
+  "affichernomsjoueurs": "Player names",
+  "affichernomsequipes": "Team names",
+  "affichagenomaide": "Auto: shown only if defined.",
+  "active": "On",
+  "desactive": "Off",
+  "auto": "Auto",
+  "affichage": "Display",
+  "joueuratout": "Player choosing trump",
+  "autorose": "Automatic (pink)",
+  "objectifbase": "Default target",
+  "objectifbaseaide": "Used when the target is left empty.",
+  "saisieobjectif": "Target at launch",
+  "saisieobjectifaide": "Auto: asked only if it was not filled in. In Mise, the team with fewer players must always have a target.",
+  "obligatoire": "Required",
+  "fermer": "Close",
+  "suividelatoutaidejass": "Highlights the player who must choose trump; it changes every round. Both teams need the same number of players.",
+  "suividelatoutaidemise": "Highlights the player who must choose trump; it changes every round. One team needs exactly one player more than the other.",
+  "changerlesequipes": "Change the teams",
+  "joueursminimumjass": "Jass needs at least 4 players. “Fill up” adds the missing guests.",
+  "joueursminimummise": "Mise needs at least 3 players. “Fill up” adds the missing guests.",
+  "continuersanssuivi": "“Continue” starts the game without trump tracking.",
+  "toucherplacelibre": "Tap a player, then another player or a free seat.",
+  "blind": "Blind",
+  "suividelablind": "Blind tracking",
+  "suividelablindaide": "Highlights the player who may take the blind. Auto: on with 2 or 3 players, off from 4 players.",
+  "ordreetblind": "Order and blind",
+  "toucherjoueurblind": "Tap the player who may take the blind.",
+  "peutprendreblind": "{nom} may take the blind",
+  "@peutprendreblind": {
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "toursuivant": "Next round",
+  "cartes": "Cards",
+  "cartesaide": "Symbols on the suit buttons during games.",
+  "cartesromandes": "French",
+  "cartesallemandes": "German",
+  "cartecoeur": "Hearts",
+  "cartecarreau": "Diamonds",
+  "cartepique": "Spades",
+  "cartetrefle": "Clubs",
+  "carteroses": "Roses",
+  "cartegrelots": "Bells",
+  "carteecussons": "Shields",
+  "carteglands": "Acorns",
+  "couleurdebase": "Base colour of the theme",
+  "remettrecouleurdebase": "Restore the base colour",
+  "comptageavance": "Advanced counting",
+  "lettrescartes": "JQKA",
+  "restedescartes": "Rest",
+  "dernierpli": "Last trick +5",
+  "cartesrestantes": "{n, plural, =1{1 card left to assign} other{{n} cards left to assign}}",
+  "@cartesrestantes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "choisiratout": "Choose trump",
+  "quidernierpli": "Who won the last trick?",
+  "comptagetermine": "All cards are counted",
+  "utiliserpoints": "Use these points",
+  "nombrecartes": "{n, plural, =1{1 card} other{{n} cards}}",
+  "@nombrecartes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "egalitecomptage": "Tie: who wins the point?",
+  "retourhaptique": "Haptic feedback",
+  "retourhaptiqueaide": "The phone vibrates lightly when you press a button. Touch vibration must also be turned on in the phone's settings.",
+  "taillecartes": "Card size",
+  "taillecartesaide": "In advanced counting.",
+  "tailleecran": "Fit screen",
+  "taillepetite": "Small",
+  "taillemoyenne": "Medium",
+  "taillegrande": "Large"
+}

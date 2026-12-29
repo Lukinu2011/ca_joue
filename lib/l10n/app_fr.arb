@@ -1,0 +1,696 @@
+{
+  "@@locale": "fr",
+  "apptitre": "Tu joues ?",
+  "themeclair": "Thème clair",
+  "themeSombre": "Thème sombre",
+  "acceuil": "Accueil",
+  "jasssetup": "Configuration du jass",
+  "misesetup": "Configuration de la mise",
+  "pommesetup": "Configuration de la pomme",
+  "nompartie": "Nom de la partie",
+  "nouvellepartie": "Nouvelle partie",
+  "nomequipe1": "Nom de l'équipe 1",
+  "equipe1": "Équipe 1",
+  "nomequipe2": "Nom de l'équipe 2",
+  "equipe2": "Équipe 2",
+  "jass": "Jass",
+  "mise": "Mise",
+  "pomme": "Pomme",
+  "parametres": "Paramètres",
+  "langue": "Langue",
+  "joueurs": "Joueurs",
+  "statistique": "Statistique",
+  "pts": "pts",
+  "objectif": "Objectif",
+  "melanger": "Mélanger",
+  "melangerlesequipes": "Mélanger les équipes",
+  "ajouter": "Ajouter",
+  "invite": "Invité",
+  "prenom": "Prénom",
+  "nomdelinvite": "Nom de l'invité",
+  "ajouteruninvite": "Ajouter un invité",
+  "ajouterunnouveaujoueur": "Ajouter un nouveau joueur",
+  "choisissezunjoueur": "Choisissez un joueur",
+  "aucunjoueurcreepourlemoment": "Aucun compte créé pour le moment.",
+  "annuler": "Annuler",
+  "cechampsnepeutpasetrevide": "Ce champ ne peut pas être vide.",
+  "nom": "Nom",
+  "supprimer": "Supprimer",
+  "etesvoussurdevouloirsupprimer": "Êtes-vous sûr de vouloir supprimer",
+  "delalistedesjoueurcetteactionestirreversible": "de la liste des joueurs ? Cette action est irréversible.",
+  "supprimerlejoueur": "Supprimer le joueur",
+  "ajouterunjoueur": "Ajouter un joueur",
+  "modifierunjoueur": "Modifier un joueur",
+  "joueursequipe": "Joueurs équipe",
+  "commencer": "Commencer",
+  "partiedejass": "Partie de Jass",
+  "sauvegarderlapartie": "Sauvegarder la partie",
+  "choisissezunnompourvotresauvegarde": "Choisissez un nom pour votre sauvegarde :",
+  "nomdelasauvegarde": "Nom de la sauvegarde",
+  "lenomdelasauvegardeexistedeja": "Ce nom de sauvegarde existe déjà",
+  "unesauvegardenommee": "Une sauvegarde nommée",
+  "existedeja": "existe déjà.",
+  "quesouhaitezvousfaire": "Que souhaitez-vous faire ?",
+  "remplacer": "Remplacer",
+  "sauvegarder": "Sauvegarder",
+  "partie": "Partie",
+  "sauvegardee": "sauvegardée !",
+  "erreurdesauvegarde": "Erreur de sauvegarde:",
+  "chargerunepartie": "Charger une partie",
+  "aucunesauvegardedisponible": "Aucune sauvegarde disponible.",
+  "sauvegardeautomatique": "Sauvegarde automatique",
+  "aucunjoueur": "Aucun joueur",
+  "score": "Score",
+  "charger": "Charger",
+  "partiechargeeavecsucces": "Partie chargée avec succès !",
+  "erreurlorsdelapplication": "Erreur lors de l'application : ",
+  "findelapartie": "Fin de la partie !",
+  "egalite": "Égalité ! ",
+  "afiniavec": " a fini avec ",
+  "et": "et",
+  "lequipe": "L'équipe",
+  "aremportelapartie": "a remporté la partie !",
+  "reveniralacceuil": "Revenir à l'accueil",
+  "annulerladerniereaction": "Annuler la dernière action",
+  "voirleresumer": "Voir le résumé",
+  "revenirautourn": "Revenir au tour n°",
+  "touteslesactionsettoursenregistresapresletourn": "Toutes les actions et tours enregistrés après le tour n°",
+  "serontannulesdefinitivement": "seront annulés définitivement",
+  "revenir": "Revenir",
+  "quitterlapartiesanssauvegarder": "Quitter la partie sans sauvegarder",
+  "etesvoussurdevouloirquitterlapartiesanslasauvegarder": "Êtes-vous sûr de vouloir quitter la partie sans la sauvegarder ?",
+  "quitter": "Quitter",
+  "historiquedelapartie": "Historique de la partie",
+  "repartitiondespoints": "Répartition des points",
+  "plies": "Plis",
+  "annonces": "Annonces",
+  "aucunpointenregistre": "Aucun point enregistré",
+  "tourn": "Tour n°",
+  "reveniracetour": "Revenir à ce tour",
+  "quitterlapartieetsauvegarder": "Quitter la partie et sauvegarder",
+  "obj": "Obj",
+  "invalide": "Invalide",
+  "validerlespoints": "Valider les points",
+  "valeurnulleouinvalide": "Valeur nulle ou invalide",
+  "historique": "Historique",
+  "revanche": "Revanche",
+  "configuration": "Configuration",
+  "sauvegarderlaconfiguration": "Sauvegarder la configuration",
+  "choisissezunnompourvotreconfiguration": "Choisissez un nom pour votre configuration",
+  "chargeruneconfiguration": "Charger une configuration",
+  "sansnom": "Sans nom",
+  "configurationchargeeavecsucces": "Configuration chargée avec succès !",
+  "cejoueurexistedeja": "Ce joueur existe déjà !",
+  "victoires": "Victoires",
+  "pointstotal": "Points total",
+  "parties": "Parties",
+  "ratiodevictoire": "Ratio de victoire",
+  "ratioplie": "Ratio plis",
+  "ratioannonce": "Ratio annonce",
+  "aucunjoueurenregistre": "Aucun joueur enregistré",
+  "nuls": "Nuls",
+  "defaites": "Défaites",
+  "pointdesannonces": "Points des annonces",
+  "pointsdesplies": "Points des plis",
+  "point": "Point",
+  "moyennedepoint": "Moyenne de point",
+  "partiedemise": "Partie de Mise",
+  "statistiques": "Statistiques",
+  "partiedepomme": "Partie de pomme",
+  "total": "Total",
+  "activersilesdeuxequipesdepassentlobjectifenmemetempsellessontegaliteespeutimportelescoredesactiversilesdeuxequipesdepassentlobjectifenmemetempslequipeaveclescoreleplushautgagnesilesdeuxequipesdepassentlobjectifaveclememescorealorsilyaegalite": "Activé : si les deux équipes dépassent l'objectif en même temps, elles sont à égalité, peu importe le score.\n\nDésactivé : si les deux équipes dépassent l'objectif en même temps, l'équipe avec le score le plus haut gagne.\nSi les deux équipes dépassent l'objectif avec le même score, il y a égalité.",
+  "egalitealobjectif": "Égalité à l'objectif",
+  "actionsjouees": "Actions jouées : {n}",
+  "@actionsjouees": {
+    "description": "Paramètres : n",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ajouteruntheme": "Ajouter un thème",
+  "ajouteruneannonce": "Ajouter une annonce",
+  "annonce": "Annonce",
+  "annoncecent": "Cent",
+  "annoncecentas": "Cent les As",
+  "annoncecentcinquantenells": "Cent cinquante les Nells",
+  "annoncecentdames": "Cent les Dames",
+  "annoncecentdix": "Cent les dix",
+  "annoncecentrois": "Cent les Rois",
+  "annoncecinquante": "Cinquante",
+  "annonceconflitmessage": "{nom} a déjà une annonce de {points} pts dans ce tour.\n\n« {annonce} » est de même valeur ou plus haute.\nQue veux-tu faire ?",
+  "@annonceconflitmessage": {
+    "description": "Paramètres : nom, points, annonce",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      },
+      "points": {
+        "type": "int"
+      },
+      "annonce": {
+        "type": "String"
+      }
+    }
+  },
+  "annoncedejapresente": "Annonce déjà présente",
+  "annoncedeuxcentsbuurs": "Deux cents les Buurs",
+  "annoncematch": "Match",
+  "annoncepointsspeciaux": "Annonce / points spéciaux",
+  "annoncestock": "Stöck",
+  "annoncetroiscartes": "Trois cartes",
+  "annoncesbloquees": "Annonces de moins de {points} pts bloquées (annonce de l'autre équipe dans ce tour)",
+  "@annoncesbloquees": {
+    "description": "Paramètres : points",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "apercu": "Aperçu",
+  "apercuautre": "Autre",
+  "apercubordure": "Bordure",
+  "apercubouton": "Bouton",
+  "apercuchoisi": "Choisi",
+  "appliquer": "Appliquer",
+  "aucunjoueurcoche": "Aucun joueur coché : tous sont affichés.",
+  "aucunjoueurdansparties": "Aucun joueur dans les parties.",
+  "aucunjoueurtrouve": "Aucun joueur trouvé",
+  "aucunepartie": "Aucune partie.",
+  "aucunepartieenregistree": "Aucune partie enregistrée.",
+  "autoaccent": "Automatique (couleur d'accent)",
+  "autogris": "Automatique (gris)",
+  "autooppose": "Automatique (opposée à l'accent)",
+  "autresjeux": "Autres jeux",
+  "ramasse36": "Ramasse 36",
+  "chutecartes": "Nombre de cartes",
+  "chutepoidsboutons": "Poids des boutons",
+  "chutepoidscartes": "Poids des cartes",
+  "chutepoidsaide": "Un élément lourd pousse plus fort les autres, mais ne tombe pas plus vite.",
+  "chutegravite": "Gravité",
+  "chuterebond": "Rebond",
+  "chutesecousses": "Force des secousses",
+  "chuteimpulsion": "Force de l'impulsion",
+  "chuteimpulsionaide": "Quand on rappuie sur le bouton pendant la chute.",
+  "avant": "Avant",
+  "barreduhaut": "Barre du haut",
+  "bordures": "Bordures",
+  "boutonsetcartes": "Boutons et cartes",
+  "cacher": "Cacher",
+  "cacherinvites": "Cacher les invités",
+  "carre": "Carré",
+  "cercleadversaire": "Cercle de l'adversaire",
+  "cercleequipe": "Cercle de l'équipe",
+  "choisir": "Choisir",
+  "choisirnomconfiguration": "Choisissez un nom pour votre configuration :",
+  "classementpommeaide": "Activé : quand un joueur atteint l'objectif, la partie continue et il reçoit une place dans le classement. La partie se termine quand il ne reste plus qu'un joueur qui n'a pas atteint l'objectif.\n\nDésactivé : dès qu'un joueur atteint l'objectif, la fenêtre de victoire s'ouvre avec un bouton pour continuer jusqu'au prochain joueur qui termine. Si un seul joueur reste en jeu, la partie est directement terminée.",
+  "classementpommetitre": "Classement Pomme",
+  "codehexadecimal": "Code hexadécimal",
+  "configurationsauvegardee": "Configuration « {nom} » sauvegardée !",
+  "@configurationsauvegardee": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "continuerlapartie": "Continuer la partie",
+  "continuerquandmeme": "Continuer quand même",
+  "couleurpersonnalisee": "Personnalisée",
+  "courtbuurs": "200 Buurs",
+  "courtcentas": "100 As",
+  "courtcentdames": "100 Dames",
+  "courtcentdix": "100 Dix",
+  "courtcentrois": "100 Rois",
+  "courtnells": "150 Nells",
+  "courttroiscartes": "3 cartes",
+  "date": "Date",
+  "detailsdesannonces": "Détails des annonces :",
+  "detailsdesplis": "Détails des plis :",
+  "effacer": "Effacer",
+  "egalitecourt": "Égalité",
+  "elementselectionne": "Élément sélectionné",
+  "enregistrer": "Enregistrer",
+  "equipe": "Équipe",
+  "equipegagne": "L'équipe {nom} a remporté la partie !",
+  "@equipegagne": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "equipenumero": "Équipe {numero}",
+  "@equipenumero": {
+    "description": "Paramètres : numero",
+    "placeholders": {
+      "numero": {
+        "type": "int"
+      }
+    }
+  },
+  "erreurhex": "6 caractères (0-9, A-F)",
+  "erreursauvegardedetail": "Erreur de sauvegarde : {detail}",
+  "@erreursauvegardedetail": {
+    "description": "Paramètres : detail",
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "exemplehex": "Exemple : 1E88E5 (bleu), FFFFFF (blanc), 000000 (noir)",
+  "filtrerjoueurs": "Filtrer les joueurs",
+  "filtrerparties": "Filtrer les parties",
+  "filtrerpartiesnombre": "Filtrer les parties ({n})",
+  "@filtrerpartiesnombre": {
+    "description": "Paramètres : n",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "filtresnombre": "Filtres ({n})",
+  "@filtresnombre": {
+    "description": "Paramètres : n",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "fonddescercles": "Fond des cercles",
+  "fonddespages": "Fond des pages",
+  "identifiantdate": "Identifiant date : {id}",
+  "@identifiantdate": {
+    "description": "Paramètres : id",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "invites": "Invités",
+  "invitesaffiches": "Invités affichés",
+  "invitescaches": "Invités cachés",
+  "invitesseulement": "Invités seulement",
+  "joueur": "Joueur",
+  "joueurgagne": "{nom} a remporté la partie !",
+  "@joueurgagne": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "joueursupprime": "Joueur supprimé",
+  "joueurschoisistitre": "Joueurs choisis",
+  "joueursequipenumero": "Joueurs équipe {numero}",
+  "@joueursequipenumero": {
+    "description": "Paramètres : numero",
+    "placeholders": {
+      "numero": {
+        "type": "int"
+      }
+    }
+  },
+  "joueurspresents": "Joueurs présents ({n})",
+  "@joueurspresents": {
+    "description": "Paramètres : n",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "joueurspresentsaide": "Parties où tous les joueurs cochés sont présents",
+  "matchs": "Matchs",
+  "memesibloquee": "Même si elle est bloquée",
+  "menu": "Menu",
+  "modifier": "Modifier",
+  "modifiertheme": "Modifier le thème",
+  "montheme": "Mon thème",
+  "net": "Net",
+  "nomdutheme": "Nom du thème",
+  "nombreparties": "{n, plural, =0{0 partie} =1{1 partie} other{{n} parties}}",
+  "@nombreparties": {
+    "description": "Paramètres : n",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "nombretours": "{n, plural, =0{0 tour} =1{1 tour} other{{n} tours}}",
+  "@nombretours": {
+    "description": "Paramètres : n",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "nouveautheme": "Nouveau thème",
+  "objectifatteint": "{nom} a atteint l'objectif ({place}e)",
+  "@objectifatteint": {
+    "description": "Paramètres : nom, place",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      },
+      "place": {
+        "type": "int"
+      }
+    }
+  },
+  "ok": "OK",
+  "ongletcarre": "Carré",
+  "onglethex": "Hex",
+  "ongletrvb": "RVB",
+  "partiesauvegardee": "Partie « {nom} » sauvegardée !",
+  "@partiesauvegardee": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "partiesupprimee": "Partie supprimée",
+  "partietermineeentete": "Partie terminée : {nom} est en tête",
+  "@partietermineeentete": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "partieschoisiesaide": "Voir seulement ces parties, ou les cacher",
+  "partieschoisiestitre": "Parties choisies ({n})",
+  "@partieschoisiestitre": {
+    "description": "Paramètres : n",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "plis": "Plis",
+  "plisavecmatchs": "Plis avec matchs",
+  "plissansmatchs": "Plis sans matchs",
+  "points": "Points",
+  "pointsdesplis": "Points des plis",
+  "pointsetpommes": "{points} pts · {pommes} pommes",
+  "@pointsetpommes": {
+    "description": "Paramètres : points, pommes",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "pommes": {
+        "type": "int"
+      }
+    }
+  },
+  "pointsnet": "Points nets",
+  "pointsspecial": "Spécial",
+  "pointsspeciaux": "Points spéciaux",
+  "pointsspeciauxdetail": "Points personnalisés pour une seule équipe",
+  "pointsspeciauxexplication": "Points ajoutés à une seule équipe (type de gain : spécial).",
+  "pommes": "Pommes",
+  "pourcentfrequence": "% Fréq.",
+  "quantite": "Qté",
+  "ratiopommes": "Ratio pommes",
+  "rechercherjoueur": "Rechercher un joueur",
+  "rechercherpartie": "Rechercher une partie",
+  "reinitialiser": "Réinitialiser",
+  "reinitialisercouleurs": "Réinitialiser les couleurs",
+  "reprendrelapartie": "Reprendre la partie",
+  "retirerannoncede": "Retirer l'annonce de {nom}",
+  "@retirerannoncede": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "revenirautourmessage": "Toutes les actions et tours enregistrés après le tour n° {numero} seront annulés définitivement.",
+  "@revenirautourmessage": {
+    "description": "Paramètres : numero",
+    "placeholders": {
+      "numero": {
+        "type": "int"
+      }
+    }
+  },
+  "revenirautourtitre": "Revenir au tour n° {numero} ?",
+  "@revenirautourtitre": {
+    "description": "Paramètres : numero",
+    "placeholders": {
+      "numero": {
+        "type": "int"
+      }
+    }
+  },
+  "sauvegardeexistemessage": "Une sauvegarde nommée « {nom} » existe déjà.\n\nQue souhaitez-vous faire ?",
+  "@sauvegardeexistemessage": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "sauvegardersous": "Sauvegarder « {nom} »",
+  "@sauvegardersous": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "seulementinvites": "Seulement les invités",
+  "speciaux": "Spéciaux",
+  "statistiqueglobalejoueur": "Statistiques globales des parties du joueur :",
+  "statistiquesdelapartie": "Statistiques de la partie",
+  "statistiquesglobales": "Statistiques globales",
+  "suite": "Suite",
+  "supprimerjoueurmessage": "Êtes-vous sûr de vouloir supprimer « {nom} » de la liste des joueurs ? Cette action est irréversible.",
+  "@supprimerjoueurmessage": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "supprimerlapartie": "Supprimer la partie",
+  "supprimerletheme": "Supprimer le thème",
+  "supprimerpartiemessage": "Supprimer « {titre} » du {date} ?\n\nLes statistiques des joueurs seront recalculées. Cette action est irréversible.",
+  "@supprimerpartiemessage": {
+    "description": "Paramètres : titre, date",
+    "placeholders": {
+      "titre": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "supprimerthememessage": "Supprimer le thème « {nom} » ?",
+  "@supprimerthememessage": {
+    "description": "Paramètres : nom",
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "terminer": "Terminer",
+  "terminerequipesmessage": "Terminer la partie maintenant ?\n\nL'équipe qui a le plus de points gagne. À points égaux, c'est une égalité.",
+  "terminerlapartie": "Terminer la partie",
+  "terminerpommemessage": "Terminer la partie maintenant ?\n\nLe classement sera établi : d'abord les joueurs qui ont atteint l'objectif (dans l'ordre), puis les autres selon leurs points.",
+  "texteeticones": "Texte et icônes",
+  "theme": "Thème",
+  "themebordeaux": "Bordeaux",
+  "themenoir": "Noir",
+  "themenumero": "Thème {numero}",
+  "@themenumero": {
+    "description": "Paramètres : numero",
+    "placeholders": {
+      "numero": {
+        "type": "int"
+      }
+    }
+  },
+  "themeocean": "Océan",
+  "themepersonnalise": "Personnalisé",
+  "themesepia": "Sépia",
+  "themesysteme": "Système",
+  "themetapis": "Tapis vert",
+  "themeviolet": "Violet",
+  "totalpointspommes": "Total : {points} points, {pommes} pommes",
+  "@totalpointspommes": {
+    "description": "Paramètres : points, pommes",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "pommes": {
+        "type": "int"
+      }
+    }
+  },
+  "totalpts": "Total pts",
+  "toursjoues": "Tours joués : {n}",
+  "@toursjoues": {
+    "description": "Paramètres : n",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tous": "Tous",
+  "valider": "Valider",
+  "victoireequipe": "Victoire équipe {numero}",
+  "@victoireequipe": {
+    "description": "Paramètres : numero",
+    "placeholders": {
+      "numero": {
+        "type": "int"
+      }
+    }
+  },
+  "voirseulement": "Voir seulement",
+  "modefaceaface": "Mode face à face",
+  "modefaceafaceaide": "Une équipe en haut et l'autre en bas, en miroir. Posez le téléphone au milieu de la table.",
+  "affichagedespoints": "Affichage des points",
+  "affichagecercles": "Cercles",
+  "affichagebarres": "Barres",
+  "pointsavecbarres": "Points avec des barres",
+  "ajouterlespoints": "Ajouter les points",
+  "retourner": "Retourner",
+  "communjassmise": "Commun au Jass et à la Mise",
+  "suividelatout": "Suivi de l'atout",
+  "horaire": "Horaire",
+  "antihoraire": "Anti-horaire",
+  "changerdequipe": "Changer d'équipe",
+  "toucherdeuxjoueurs": "Touchez deux joueurs pour les échanger.",
+  "quifaitatoutenpremier": "Qui fait atout en premier ?",
+  "faitatout": "{nom} fait atout",
+  "@faitatout": {
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "nombredejoueurs": "Nombre de joueurs",
+  "nombredejoueursjass": "Les équipes n'ont pas le même nombre de joueurs : le suivi de l'atout sera désactivé pour cette partie. « Compléter » ajoute des invités dans l'équipe incomplète.",
+  "nombredejoueursmise": "À la Mise, une équipe doit avoir exactement un joueur de plus que l'autre : le suivi de l'atout sera désactivé pour cette partie. « Compléter » ajoute les invités manquants.",
+  "continuer": "Continuer",
+  "completer": "Compléter",
+  "equipesetatout": "Équipes et atout",
+  "deplacer": "Déplacer",
+  "atout": "Atout",
+  "toucherjoueuratout": "Touchez le joueur qui fait atout.",
+  "quiafaitatout": "Qui a fait atout",
+  "matcharebours": "Match à rebours",
+  "commun": "Commun",
+  "joueursvisibles": "Joueurs visibles",
+  "joueursvisiblesaide": "Nombre de joueurs affichés sans défiler dans les listes de préparation.",
+  "affichernomsjoueurs": "Nom des joueurs",
+  "affichernomsequipes": "Nom des équipes",
+  "affichagenomaide": "Auto : affiché seulement s'il est défini.",
+  "active": "Activé",
+  "desactive": "Désactivé",
+  "auto": "Auto",
+  "affichage": "Affichage",
+  "joueuratout": "Joueur qui fait atout",
+  "autorose": "Automatique (rose)",
+  "objectifbase": "Objectif de base",
+  "objectifbaseaide": "Utilisé quand l'objectif est laissé vide.",
+  "saisieobjectif": "Objectif au lancement",
+  "saisieobjectifaide": "Auto : demandé seulement s'il n'a pas été rempli. À la Mise, l'équipe avec le moins de joueurs doit toujours avoir un objectif.",
+  "obligatoire": "Obligatoire",
+  "fermer": "Fermer",
+  "suividelatoutaidejass": "Met en évidence le joueur qui doit faire atout ; il change à chaque tour. Les deux équipes doivent avoir le même nombre de joueurs.",
+  "suividelatoutaidemise": "Met en évidence le joueur qui doit faire atout ; il change à chaque tour. Une équipe doit avoir exactement un joueur de plus que l'autre.",
+  "changerlesequipes": "Changer les équipes",
+  "joueursminimumjass": "Il faut au moins 4 joueurs pour un Jass. « Compléter » ajoute les invités manquants.",
+  "joueursminimummise": "Il faut au moins 3 joueurs pour une Mise. « Compléter » ajoute les invités manquants.",
+  "continuersanssuivi": "« Continuer » lance la partie sans le suivi de l'atout.",
+  "toucherplacelibre": "Touchez un joueur, puis un autre joueur ou une place libre.",
+  "blind": "Blind",
+  "suividelablind": "Suivi de la blind",
+  "suividelablindaide": "Met en évidence le joueur qui peut prendre la blind. Auto : activé avec 2 ou 3 joueurs, désactivé à partir de 4.",
+  "ordreetblind": "Ordre et blind",
+  "toucherjoueurblind": "Touchez le joueur qui peut prendre la blind.",
+  "peutprendreblind": "{nom} peut prendre la blind",
+  "@peutprendreblind": {
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "toursuivant": "Tour suivant",
+  "cartes": "Cartes",
+  "cartesaide": "Symboles des boutons de couleur dans les parties.",
+  "cartesromandes": "Romandes",
+  "cartesallemandes": "Allemandes",
+  "cartecoeur": "Cœur",
+  "cartecarreau": "Carreau",
+  "cartepique": "Pique",
+  "cartetrefle": "Trèfle",
+  "carteroses": "Roses",
+  "cartegrelots": "Grelots",
+  "carteecussons": "Écussons",
+  "carteglands": "Glands",
+  "couleurdebase": "Couleur de base du thème",
+  "remettrecouleurdebase": "Remettre la couleur de base",
+  "comptageavance": "Comptage avancé",
+  "lettrescartes": "VDRA",
+  "restedescartes": "Reste",
+  "dernierpli": "Dernier pli +5",
+  "cartesrestantes": "{n, plural, =1{1 carte à distribuer} other{{n} cartes à distribuer}}",
+  "@cartesrestantes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "choisiratout": "Choisissez l'atout",
+  "quidernierpli": "Qui a fait le dernier pli ?",
+  "comptagetermine": "Toutes les cartes sont comptées",
+  "utiliserpoints": "Utiliser ces points",
+  "nombrecartes": "{n, plural, =0{0 carte} =1{1 carte} other{{n} cartes}}",
+  "@nombrecartes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "egalitecomptage": "Égalité : qui gagne le point ?",
+  "retourhaptique": "Retour haptique",
+  "retourhaptiqueaide": "Le téléphone vibre légèrement quand on appuie sur un bouton. Il faut que les vibrations au toucher soient aussi activées dans les réglages du téléphone.",
+  "taillecartes": "Taille des cartes",
+  "taillecartesaide": "Dans le comptage avancé.",
+  "tailleecran": "Écran",
+  "taillepetite": "Petite",
+  "taillemoyenne": "Moyenne",
+  "taillegrande": "Grande"
+}

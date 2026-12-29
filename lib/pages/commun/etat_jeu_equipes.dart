@@ -1,0 +1,1097 @@
+/// ============================================================================
+/// etat_jeu_equipes.dart — Moteur commun des parties Jass et Mise.
+///
+/// Contenu principal :
+///  Règles     : ajouterPli(), _ajouterAnnonce(), _ajouterSpecial(),
+///               _verifierVictoire(), _confirmerTerminer(), _completer().
+///  Atout      : _siegeAtout, _nomAtout(), _nomAtoutDuPli(),
+///               _ouvrirTable(), _basculerAtout().
+///  Couleur    : _choisirCouleur(), _buildCouleurs() (atout du tour).
+///  Comptage   : _ouvrirComptage() (cartes distribuées, points repris).
+///  Noms       : _nomVisible(), _joueursVisibles() (cachés ou non).
+///  Historique : _tours, _annulerDerniere(), _confirmerRetour().
+///  Sauvegarde : _donneesPartie(), _autoSauvegarder(), _dialogueSauvegarde(),
+///               _dialogueChargement(), _appliquerDonnees(),
+///               _enregistrerStatistique().
+///  Affichage  : _buildBarre(), _buildEquipes(), _buildPlaceEquipes(),
+///               _buildScores(), _buildSaisie(),
+///               _buildAnnonces(), _buildHistorique(), _buildDisposition().
+///  Face à face : _buildMoitie(), _buildCote(), _buildBande(), _buildFaceAFace(),
+///               _buildPanneauAnnonces(), _choisirDansPanneau(),
+///               _validerConflit(),
+///               _basculerFaceAFace(), _basculerBarres().
+///  Fin        : _dialogueFin(), _buildContenuFin(), _buildActionsFin().
+///
+/// Pour réorganiser l'écran : changer l'ordre dans _buildDisposition()
+/// (normal) ou _buildFaceAFace() (face à face).
+/// ============================================================================
+library;
+
+import 'package:flutter/material.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
+
+import '../../gestionnaire_comptes.dart';
+import '../../l10n/l10n_ext.dart';
+import '../../main.dart';
+import '../../models/annonces.dart';
+import '../../models/comptage_cartes.dart';
+import '../../models/couleur_carte.dart';
+import '../../models/entree_point.dart';
+import '../../models/ordre_atout.dart';
+import '../../partie_enregistree.dart';
+import '../../theme/app_dimensions.dart';
+import '../../theme/app_typography.dart';
+import '../../widgets/barre_app.dart';
+import '../../widgets/confirmation.dart';
+import '../../widgets/couleurs_cartes.dart';
+import '../../widgets/jeu_equipes/annonces_dialogues.dart';
+import '../../widgets/jeu_equipes/apercu_partie.dart';
+import '../../widgets/jeu_equipes/fin_partie.dart';
+import '../../widgets/jeu_equipes/historique.dart';
+import '../../widgets/jeu_equipes/ordre_atout.dart';
+import '../../widgets/jeu_equipes/panneau_annonces.dart';
+import '../../widgets/jeu_equipes/saisie.dart';
+import '../../widgets/jeu_equipes/score.dart';
+import '../../widgets/joueurs.dart';
+import '../../widgets/menu_partie.dart';
+import '../../widgets/messages.dart';
+import '../../widgets/sauvegardes.dart';
+import '../../models/affichage_jeu.dart';
+import '../../widgets/jeu_equipes/face_a_face.dart';
+import 'Page_Comptage.dart';
+
+/// Valeurs de départ transmises par la page de préparation.
+class ConfigEquipes {
+  final String nompartie;
+  final String nomequipe1;
+  final String nomequipe2;
+  final List<Map<String, String>> joueurequipe1;
+  final List<Map<String, String>> joueurequipe2;
+  final bool chargementAuto;
+  final OrdreAtout? atout;
+
+  const ConfigEquipes({
+    required this.nompartie,
+    required this.nomequipe1,
+    required this.nomequipe2,
+    required this.joueurequipe1,
+    required this.joueurequipe2,
+    required this.chargementAuto,
+    this.atout,
+  });
+}
+
+abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
+  // ================= À FOURNIR PAR LA PAGE =================
+  String get mode; // 'jass' | 'mise'
+  String get titrePartie;
+  ConfigEquipes get config;
+  String get texteObjectif1;
+  String get texteObjectif2;
+  bool get objectifsSepares;
+  Map<String, String> donneesObjectif();
+  void appliquerObjectif(Map<String, dynamic> data);
+  List<String> lignesObjectif(Map<String, dynamic> data);
+  Future<void> sauvegarderConfig({
+    required String nompartie,
+    required String nomequipe1,
+    required String nomequipe2,
+    required List<Map<String, String>> joueurequipe1,
+    required List<Map<String, String>> joueurequipe2,
+  });
+  Widget construirePageConfig();
+
+  // ================= ÉTAT =================
+  final _cleScaffold = GlobalKey<ScaffoldState>();
+  final _saisie1 = TextEditingController();
+  final _saisie2 = TextEditingController();
+  final List<EntreePoint> _historique = [];
+  bool _invalide1 = false;
+  bool _invalide2 = false;
+  bool _chargementAuto = false;
+  bool _finManuelle = false; // partie terminée depuis le menu
+  /// Face à face : panneaux d'annonces ouverts (équipe -> annonce en attente
+  /// de confirmation, ou null). Les deux peuvent être ouverts en même temps.
+  final Map<int, String?> _panneaux = {};
+
+  late String _nompartie;
+  late String _nomequipe1;
+  late String _nomequipe2;
+  late List<Map<String, String>> _joueurs1;
+  late List<Map<String, String>> _joueurs2;
+  OrdreAtout? _atout; // null : la partie ne suit pas l'atout
+  CouleurCarte? _couleurAtout; // tour en cours, null : pas indiquée
+  final Comptage _comptage = Comptage(); // cartes du tour en cours
+
+  @override
+  void initState() {
+    super.initState();
+    WakelockPlus.enable();
+    final c = config;
+    _nompartie = c.nompartie;
+    _nomequipe1 = c.nomequipe1;
+    _nomequipe2 = c.nomequipe2;
+    _joueurs1 = List.from(c.joueurequipe1);
+    _joueurs2 = List.from(c.joueurequipe2);
+    _atout = c.atout;
+    _chargementAuto = c.chargementAuto;
+    if (_chargementAuto) {
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => _dialogueChargement(),
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    WakelockPlus.disable(); // l'écran ne reste plus allumé après la partie
+    _saisie1.dispose();
+    _saisie2.dispose();
+    super.dispose();
+  }
+
+  // ================= VALEURS CALCULÉES =================
+  double get _objectif1 => double.tryParse(texteObjectif1) ?? 1000.0;
+  double get _objectif2 => double.tryParse(texteObjectif2) ?? 1000.0;
+  double get _total1 => _historique.fold(0.0, (s, e) => s + e.ptsEquipe1);
+  double get _total2 => _historique.fold(0.0, (s, e) => s + e.ptsEquipe2);
+
+  String _nomEquipe(int equipe) {
+    final nom = equipe == 1 ? _nomequipe1 : _nomequipe2;
+    if (nom.isNotEmpty) return nom;
+    return equipe == 1 ? context.l10n.equipe1 : context.l10n.equipe2;
+  }
+
+  List<Tour> get _tours => Tour.depuis(_historique);
+
+  List<EntreePoint> get _tourCourant => _historique.sublist(
+    _historique.lastIndexWhere((e) => e.type == TypeGain.plie) + 1,
+  );
+
+  /// Annonce comparée aux autres (ni Stöck, ni points spéciaux).
+  bool _comparable(EntreePoint e) =>
+      e.type == TypeGain.annonce && e.description != Annonces.stock;
+
+  double _pointsDe(EntreePoint e, int equipe) =>
+      equipe == 1 ? e.ptsEquipe1 : e.ptsEquipe2;
+
+  double _plusGrosseAnnonce(int equipe) => _tourCourant
+      .where(_comparable)
+      .fold(0.0, (m, e) => _pointsDe(e, equipe) > m ? _pointsDe(e, equipe) : m);
+
+  bool get _saisieValide =>
+      !_invalide1 &&
+      !_invalide2 &&
+      _saisie1.text.trim().isNotEmpty &&
+      _saisie2.text.trim().isNotEmpty;
+
+  bool get _faceAFace => AffichageJeu.faceAFace(mode);
+  bool get _barres => AffichageJeu.barres(mode);
+
+  // ================= ATOUT =================
+  bool get atoutAntiHoraire => _atout?.antiHoraire ?? false;
+
+  /// Une partie déjà suivie le reste, même si la règle du nombre de joueurs a
+  /// changé depuis (anciennes sauvegardes).
+  bool get _atoutPossible =>
+      _atout != null ||
+      OrdreAtout.possible(mode, _joueurs1.length, _joueurs2.length);
+
+  /// Seul un pli fait passer l'atout au joueur suivant.
+  int get _nbPlis => _historique.where((e) => e.type == TypeGain.plie).length;
+
+  /// Joueur qui doit faire atout, ou null si le suivi est inactif.
+  Siege? get _siegeAtout => AffichageJeu.atout(mode) && _atoutPossible
+      ? _atout?.courant(_joueurs1.length, _joueurs2.length, _nbPlis)
+      : null;
+
+  Map<String, String>? get _joueurAtout {
+    final s = _siegeAtout;
+    if (s == null) return null;
+    return (s.equipe == 1 ? _joueurs1 : _joueurs2)[s.index];
+  }
+
+  /// Nom à mettre en évidence dans une équipe, si c'est son tour.
+  String? _nomAtout(int equipe) =>
+      _siegeAtout?.equipe == equipe ? _joueurAtout!['nom'] : null;
+
+  /// Nom du joueur qui a fait atout à un pli (null : non suivi).
+  String? _nomAtoutDuPli(EntreePoint pli) =>
+      nomParId(pli.atoutPar, [..._joueurs1, ..._joueurs2]);
+
+  /// Table des joueurs ; [seulementAtout] : choisir seulement qui commence.
+  Future<void> _ouvrirTable({bool seulementAtout = false}) async {
+    final suivi = AffichageJeu.atout(mode) && _atoutPossible;
+    final choix = await dialogueTable(
+      context,
+      equipe1: _joueurs1,
+      equipe2: _joueurs2,
+      nom1: _nomEquipe(1),
+      nom2: _nomEquipe(2),
+      antiHoraire: atoutAntiHoraire,
+      avecAtout: suivi,
+      seulementAtout: seulementAtout,
+      idAtout: _joueurAtout?['id'],
+    );
+    final joueur = choix?.joueur;
+    if (choix == null || joueur == null || !mounted) return;
+    _modifier(() {
+      _joueurs1 = choix.equipe1;
+      _joueurs2 = choix.equipe2;
+      // Suivi coupé : on demandera le joueur quand il sera réactivé
+      _atout = !suivi
+          ? null
+          : OrdreAtout.pour(
+              joueur,
+              nb1: _joueurs1.length,
+              nb2: _joueurs2.length,
+              tours: _nbPlis,
+              antiHoraire: choix.antiHoraire,
+            );
+    });
+  }
+
+  void _basculerAtout() {
+    final actif = !AffichageJeu.atout(mode);
+    setState(() {
+      AffichageJeu.definirAtout(mode, actif);
+    });
+    // Activé en cours de partie : il faut savoir à qui c'est le tour
+    if (actif && _atout == null && _atoutPossible) _ouvrirTable();
+  }
+
+  void _choisirCouleur(CouleurCarte? couleur) =>
+      _modifier(() => _couleurAtout = couleur);
+
+  /// Les points comptés vont dans la saisie ; il reste à les valider.
+  Future<void> _ouvrirComptage() async {
+    final reprendre = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => Page_Comptage(
+          comptage: _comptage,
+          participants: [
+            for (final e in [1, 2]) (cle: '$e', nom: _nomEquipe(e)),
+          ],
+          atout: _couleurAtout,
+          onAtout: _choisirCouleur,
+        ),
+      ),
+    );
+    if (reprendre != true || !mounted) return;
+    setState(() {
+      _viderSaisie();
+      _saisie1.text = '${_comptage.points('1', _couleurAtout)}';
+      _saisie2.text = '${_comptage.points('2', _couleurAtout)}';
+    });
+  }
+
+  // ================= NOMS AFFICHÉS =================
+  static bool _visible(AffichageNom reglage, bool defini) => switch (reglage) {
+    AffichageNom.actif => true,
+    AffichageNom.desactive => false,
+    AffichageNom.auto => defini,
+  };
+
+  /// Nom de l'équipe à l'écran, ou null s'il est caché.
+  String? _nomVisible(int equipe) {
+    final defini = (equipe == 1 ? _nomequipe1 : _nomequipe2).isNotEmpty;
+    return _visible(AffichageJeu.nomsEquipes, defini)
+        ? _nomEquipe(equipe)
+        : null;
+  }
+
+  /// Joueurs de l'équipe à l'écran, ou null s'ils sont cachés.
+  List<String>? _joueursVisibles(int equipe) {
+    final noms = nomsDe(equipe == 1 ? _joueurs1 : _joueurs2);
+    return _visible(AffichageJeu.nomsJoueurs, noms.isNotEmpty) ? noms : null;
+  }
+
+  bool get _equipesVisibles =>
+      _siegeAtout != null ||
+      [1, 2].any((e) => _nomVisible(e) != null || _joueursVisibles(e) != null);
+
+  // ================= AFFICHAGE =================
+  // Corps en bloc : setState refuse une fonction qui retourne un Future.
+  void _basculerFaceAFace() => setState(() {
+    _panneaux.clear();
+    AffichageJeu.definirFaceAFace(mode, !_faceAFace);
+  });
+
+  void _basculerBarres() => setState(() {
+    AffichageJeu.definirBarres(mode, !_barres);
+  });
+
+  // ================= RÈGLES =================
+  /// Modifie l'historique puis sauvegarde.
+  void _modifier(VoidCallback changement) {
+    setState(changement);
+    _autoSauvegarder();
+  }
+
+  void ajouterPli() {
+    final p1 = double.tryParse(_saisie1.text) ?? 0.0;
+    final p2 = double.tryParse(_saisie2.text) ?? 0.0;
+    _modifier(() {
+      _historique.add(
+        EntreePoint(
+          ptsEquipe1: p1,
+          ptsEquipe2: p2,
+          type: TypeGain.plie,
+          description: (p1 == 257 || p2 == 257) ? Annonces.match : null,
+          atoutPar: _joueurAtout?['id'],
+          atoutEquipe: _siegeAtout?.equipe,
+          couleurAtout: _couleurAtout,
+        ),
+      );
+      _couleurAtout = null; // à choisir pour le tour suivant
+      _comptage.effacer();
+      _viderSaisie();
+    });
+    _verifierVictoire();
+  }
+
+  void _viderSaisie() {
+    _saisie1.clear();
+    _saisie2.clear();
+    _invalide1 = false;
+    _invalide2 = false;
+  }
+
+  /// Saisie d'une équipe : l'autre champ reçoit le complément à 157.
+  void _completer(int equipe, String valeur) {
+    final autre = equipe == 1 ? _saisie2 : _saisie1;
+    setState(() {
+      _invalide1 = false;
+      _invalide2 = false;
+      if (valeur.isEmpty) {
+        autre.clear();
+        return;
+      }
+      final v = int.tryParse(valeur) ?? 0;
+      if (v < 0 || (v > 157 && v != 257)) {
+        equipe == 1 ? _invalide1 = true : _invalide2 = true;
+        autre.clear();
+      } else {
+        autre.text = v == 257 ? '0' : '${157 - v}';
+      }
+    });
+  }
+
+  Future<void> _ajouterAnnonce(
+    int equipe,
+    String cle,
+    double points, {
+    bool forcer = false,
+    BuildContext? dialogue, // fenêtre à fermer après l'ajout
+  }) async {
+    // Si l'autre équipe a déjà une annonce dans ce tour, une annonce de valeur
+    // égale ou supérieure demande confirmation (le Stöck est exempté).
+    final autre = equipe == 1 ? 2 : 1;
+    final adverse = _plusGrosseAnnonce(autre);
+    if (!forcer && cle != Annonces.stock && adverse > 0) {
+      if (points < adverse) return;
+      final choix = await dialogueConflitAnnonce(
+        context,
+        nomAdverse: _nomEquipe(autre),
+        cle: cle,
+        adverse: adverse,
+      );
+      if (!mounted || choix == null) return;
+      if (choix == 'retirer') _retirerAnnonces(autre);
+    }
+    _modifier(
+      () => _historique.add(
+        EntreePoint(
+          ptsEquipe1: equipe == 1 ? points : 0,
+          ptsEquipe2: equipe == 2 ? points : 0,
+          type: TypeGain.annonce,
+          description: cle,
+        ),
+      ),
+    );
+    if (dialogue != null && dialogue.mounted) Navigator.of(dialogue).pop();
+    _verifierVictoire();
+  }
+
+  void _retirerAnnonces(int equipe) {
+    final aRetirer = _tourCourant
+        .where((e) => _comparable(e) && _pointsDe(e, equipe) > 0)
+        .toList();
+    setState(() => _historique.removeWhere(aRetirer.contains));
+  }
+
+  void _ajouterSpecial(int equipe, double points) {
+    _modifier(
+      () => _historique.add(
+        EntreePoint(
+          ptsEquipe1: equipe == 1 ? points : 0,
+          ptsEquipe2: equipe == 2 ? points : 0,
+          type: TypeGain.special,
+          description: Annonces.special,
+        ),
+      ),
+    );
+    _verifierVictoire();
+  }
+
+  /// Le vainqueur est celui qui dépasse le plus son objectif.
+  void _verifierVictoire() {
+    final d1 = _total1 - _objectif1;
+    final d2 = _total2 - _objectif2;
+    if (d1 < 0 && d2 < 0) return;
+    _finManuelle = false;
+    final int? gagnant;
+    if (d1 >= 0 && d2 >= 0) {
+      gagnant = (egaliteraobjectif || d1 == d2) ? null : (d1 > d2 ? 1 : 2);
+    } else {
+      gagnant = d1 >= 0 ? 1 : 2;
+    }
+    _dialogueFin(gagnant);
+  }
+
+  /// Fin demandée depuis le menu : le plus de points gagne.
+  Future<void> _confirmerTerminer() async {
+    final l = context.l10n;
+    final ok = await confirmer(
+      context,
+      titre: l.terminerlapartie,
+      message: l.terminerequipesmessage,
+      action: l.terminer,
+    );
+    if (!ok || !mounted) return;
+    final t1 = _total1, t2 = _total2;
+    _finManuelle = true;
+    _dialogueFin(t1 == t2 ? null : (t1 > t2 ? 1 : 2));
+  }
+
+  // ================= HISTORIQUE =================
+  void _annulerDerniere() {
+    if (_historique.isEmpty) return;
+    _modifier(() {
+      final annulee = _historique.removeLast();
+      // Le tour annulé redevient le tour en cours
+      if (annulee.type == TypeGain.plie) {
+        _couleurAtout = annulee.couleurAtout;
+        _comptage.effacer();
+      }
+    });
+  }
+
+  Future<void> _confirmerRetour(int index) async {
+    final tours = _tours;
+    if (index < 0 || index >= tours.length) return;
+    final tour = tours[index];
+    final dernier = _historique.indexOf(tour.actions.last);
+    final l = context.l10n;
+    final ok = await confirmer(
+      context,
+      titre: l.revenirautourtitre(tour.numero),
+      message: l.revenirautourmessage(tour.numero),
+      action: l.revenir,
+      destructif: true,
+    );
+    if (!ok || !mounted) return;
+    if (dernier + 1 == _historique.length) return;
+    _modifier(() {
+      _historique.removeRange(dernier + 1, _historique.length);
+      _couleurAtout = null;
+      _comptage.effacer();
+    });
+  }
+
+  // ================= SAUVEGARDE =================
+  ClesSauvegarde get _cles => ClesSauvegarde.partie(mode);
+
+  Map<String, dynamic> _donneesPartie(String nomSauvegarde) => {
+    'nomSauvegarde': nomSauvegarde,
+    'nompartie': _nompartie,
+    ...donneesObjectif(),
+    'nomequipe1': _nomequipe1,
+    'nomequipe2': _nomequipe2,
+    'joueurequipe1': _joueurs1,
+    'joueurequipe2': _joueurs2,
+    if (_atout != null) 'atout': _atout!.toJson(),
+    'couleurAtout': ?_couleurAtout?.name,
+    'scoreEquipe1': _total1,
+    'scoreEquipe2': _total2,
+    'historique': _historique.map((e) => e.toJson()).toList(),
+    'dateModification': horodatage(),
+  };
+
+  Future<void> _autoSauvegarder() =>
+      ecrireSauvegardeAuto(_cles, _donneesPartie('Sauvegarde Automatique'));
+
+  Future<bool> _dialogueSauvegarde() {
+    final l = context.l10n;
+    return dialogueSauvegarde(
+      context,
+      cles: _cles,
+      titre: l.sauvegarderlapartie,
+      message: l.choisissezunnompourvotresauvegarde,
+      nomInitial: config.nompartie.isEmpty
+          ? l.nouvellepartie
+          : config.nompartie,
+      messageSucces: l.partiesauvegardee,
+      donnees: _donneesPartie,
+    );
+  }
+
+  Future<void> _dialogueChargement() {
+    final l = context.l10n;
+    return dialogueChargement(
+      context,
+      cles: _cles,
+      titre: l.chargerunepartie,
+      bloquant: true,
+      lignes: (data) => resumeEquipes(l, data),
+      encadre: (data) {
+        final s1 = (data['scoreEquipe1'] as num?)?.toInt() ?? 0;
+        final s2 = (data['scoreEquipe2'] as num?)?.toInt() ?? 0;
+        return ['${l.score} : $s1 - $s2', ...lignesObjectif(data)].join('\n');
+      },
+      onApercu: dialogueApercuPartie,
+      onCharger: _appliquerDonnees,
+      onAnnuler: () {
+        if (!_chargementAuto || !mounted) return;
+        Navigator.of(context).pushReplacement(
+          MaterialPageRoute(builder: (_) => construirePageConfig()),
+        );
+      },
+    );
+  }
+
+  Future<void> _appliquerDonnees(Map<String, dynamic> data) async {
+    List<Map<String, String>> joueurs(dynamic brut) =>
+        (brut as List).map((j) => Map<String, String>.from(j)).toList();
+    try {
+      final brut = (data['historique'] as List?) ?? const [];
+      final entrees = [
+        for (final e in brut) EntreePoint.fromJson(e as Map<String, dynamic>),
+      ];
+      setState(() {
+        _historique
+          ..clear()
+          ..addAll(entrees);
+        _panneaux.clear();
+        _atout = OrdreAtout.fromJson(data['atout']);
+        _couleurAtout = CouleurCarte.depuis(data['couleurAtout']);
+        _comptage.effacer();
+        _nompartie = data['nompartie'] ?? _nompartie;
+        appliquerObjectif(data);
+        _nomequipe1 = data['nomequipe1'] ?? _nomequipe1;
+        _nomequipe2 = data['nomequipe2'] ?? _nomequipe2;
+        if (data['joueurequipe1'] != null) {
+          _joueurs1 = joueurs(data['joueurequipe1']);
+        }
+        if (data['joueurequipe2'] != null) {
+          _joueurs2 = joueurs(data['joueurequipe2']);
+        }
+      });
+      _autoSauvegarder();
+      afficherSucces(context, context.l10n.partiechargeeavecsucces);
+    } catch (e) {
+      afficherErreur(context, '${context.l10n.erreurlorsdelapplication}$e');
+      return;
+    }
+    _chargementAuto = false;
+    await sauvegarderConfig(
+      nompartie: _nompartie,
+      nomequipe1: _nomequipe1,
+      nomequipe2: _nomequipe2,
+      joueurequipe1: _joueurs1,
+      joueurequipe2: _joueurs2,
+    );
+  }
+
+  /// Enregistre la partie complète pour les statistiques.
+  Future<void> _enregistrerStatistique() async {
+    final maintenant = DateTime.now().millisecondsSinceEpoch;
+    List<JoueurPartie> joueurs(List<Map<String, String>> liste) => liste
+        .where((j) => (j['id'] ?? '').isNotEmpty)
+        .map((j) => JoueurPartie(id: j['id']!, nom: j['nom'] ?? ''))
+        .toList();
+    await GestionComptes.enregistrerPartie(
+      PartieEnregistree(
+        mode: mode,
+        id: '$maintenant',
+        dateInt: maintenant,
+        nom: _nompartie,
+        objectif: int.tryParse(texteObjectif1) ?? 1000,
+        objectif2: objectifsSepares ? int.tryParse(texteObjectif2) ?? 1000 : 0,
+        finManuelle: _finManuelle,
+        equipe1: joueurs(_joueurs1),
+        equipe2: joueurs(_joueurs2),
+        historique: [
+          for (final e in _historique)
+            EntreeHistorique(
+              ptsEquipe1: e.ptsEquipe1,
+              ptsEquipe2: e.ptsEquipe2,
+              estAnnonce: e.type == TypeGain.annonce,
+              estSpecial: e.type == TypeGain.special,
+              description: e.description,
+              atoutPar: e.atoutPar,
+              atoutEquipe: e.atoutEquipe,
+              couleurAtout: e.couleurAtout,
+            ),
+        ],
+      ),
+    );
+  }
+
+  // ================= FENÊTRES =================
+  Set<String> get _annoncesDuTour => {
+    for (final e in _tourCourant)
+      if (e.type == TypeGain.annonce && e.description != null) e.description!,
+  };
+
+  /// Face à face : panneau dans la moitié de l'équipe. Sinon : dialogue.
+  void _ouvrirAnnonces(int equipe) {
+    if (_faceAFace) {
+      setState(() => _panneaux[equipe] = null);
+      return;
+    }
+    dialogueAnnonces(
+      context,
+      nomEquipe: _nomEquipe(equipe),
+      dejaFaites: _annoncesDuTour,
+      annonceAdverse: _plusGrosseAnnonce(equipe == 1 ? 2 : 1),
+      onChoix: (ctx, cle, points) =>
+          _ajouterAnnonce(equipe, cle, points, dialogue: ctx),
+    );
+  }
+
+  double _valeurAnnonce(String cle) =>
+      Annonces.valeurs[cle] ?? Annonces.pointsStock;
+
+  /// Annonce touchée dans un panneau.
+  void _choisirDansPanneau(int equipe, String cle) {
+    final points = _valeurAnnonce(cle);
+    final adverse = _plusGrosseAnnonce(equipe == 1 ? 2 : 1);
+    if (cle != Annonces.stock && adverse > 0) {
+      // La confirmation reste dans le panneau (aucune fenêtre bloquante)
+      if (points >= adverse) setState(() => _panneaux[equipe] = cle);
+      return;
+    }
+    _panneaux.remove(equipe);
+    _ajouterAnnonce(equipe, cle, points, forcer: true);
+  }
+
+  void _validerConflit(int equipe, {required bool retirerAdverse}) {
+    final cle = _panneaux.remove(equipe);
+    if (cle == null) return;
+    if (retirerAdverse) _retirerAnnonces(equipe == 1 ? 2 : 1);
+    _ajouterAnnonce(equipe, cle, _valeurAnnonce(cle), forcer: true);
+  }
+
+  void _ouvrirSpecial() => dialogueMenuSpecial(
+    context,
+    onAnnonce: () => dialogueAnnonceForcee(
+      context,
+      nom1: _nomEquipe(1),
+      nom2: _nomEquipe(2),
+      onChoix: (equipe, cle, points) =>
+          _ajouterAnnonce(equipe, cle, points, forcer: true),
+    ),
+    onPoints: () => dialoguePointsSpeciaux(
+      context,
+      nom1: _nomEquipe(1),
+      nom2: _nomEquipe(2),
+      onValider: _ajouterSpecial,
+    ),
+  );
+
+  Future<void> _quitterEtSauver() async {
+    final ok = await _dialogueSauvegarde();
+    if (ok && mounted) _retourAccueil();
+  }
+
+  Future<void> _quitterSansSauver() async {
+    final l = context.l10n;
+    final ok = await confirmer(
+      context,
+      titre: l.quitterlapartiesanssauvegarder,
+      message: l.etesvoussurdevouloirquitterlapartiesanslasauvegarder,
+      action: l.quitter,
+      destructif: true,
+    );
+    if (ok && mounted) _retourAccueil();
+  }
+
+  void _retourAccueil() =>
+      Navigator.of(context).popUntil((route) => route.isFirst);
+
+  // ================= FIN DE PARTIE =================
+  void _dialogueFin(int? gagnant) {
+    setState(_panneaux.clear);
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => AlertDialog(
+        insetPadding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.lg,
+          vertical: AppSpacing.xl,
+        ),
+        title: Text(context.l10n.findelapartie),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: SingleChildScrollView(child: _buildContenuFin(gagnant)),
+        ),
+        actions: _buildActionsFin(ctx),
+      ),
+    );
+  }
+
+  Widget _buildContenuFin(int? gagnant) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Text(
+        gagnant == null
+            ? context.l10n.egalite
+            : context.l10n.equipegagne(_nomEquipe(gagnant)),
+        textAlign: TextAlign.center,
+        style: AppTypography.subtitle,
+      ),
+      const SizedBox(height: AppSpacing.sm),
+      _buildCartesFin(gagnant),
+      const SizedBox(height: AppSpacing.lg),
+      const Divider(),
+      StatsPartie(
+        historique: _historique,
+        objectif1: _objectif1,
+        objectif2: _objectif2,
+        nbTours: _tours.length,
+      ),
+    ],
+  );
+
+  Widget _buildCartesFin(int? gagnant) {
+    Widget carte(int equipe) => Expanded(
+      child: CarteEquipeFin(
+        nom: _nomEquipe(equipe),
+        joueurs: nomsDe(equipe == 1 ? _joueurs1 : _joueurs2),
+        score: (equipe == 1 ? _total1 : _total2).toInt(),
+        gagnante: gagnant == equipe,
+      ),
+    );
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        carte(1),
+        const SizedBox(width: AppSpacing.md),
+        carte(2),
+      ],
+    );
+  }
+
+  List<Widget> _buildActionsFin(BuildContext ctx) {
+    final l = context.l10n;
+    final manuelle = _finManuelle;
+    return [
+      TextButton(
+        onPressed: () async {
+          await _enregistrerStatistique();
+          await supprimerSauvegardeAuto(_cles);
+          if (mounted) _retourAccueil();
+        },
+        child: Text(l.reveniralacceuil),
+      ),
+      TextButton(
+        onPressed: () {
+          Navigator.of(ctx).pop();
+          manuelle ? setState(() => _finManuelle = false) : _annulerDerniere();
+        },
+        child: Text(manuelle ? l.reprendrelapartie : l.annulerladerniereaction),
+      ),
+      TextButton(
+        onPressed: () {
+          Navigator.of(ctx).pop();
+          _cleScaffold.currentState?.openDrawer();
+        },
+        child: Text(l.voirleresumer),
+      ),
+      const Divider(),
+      _buildBoutonRevanche(ctx),
+    ];
+  }
+
+  Widget _buildBoutonRevanche(BuildContext ctx) => Center(
+    child: ElevatedButton(
+      onPressed: () async {
+        await _enregistrerStatistique();
+        _modifier(() {
+          _historique.clear();
+          _viderSaisie();
+          _couleurAtout = null;
+          _comptage.effacer();
+          _finManuelle = false;
+        });
+        if (ctx.mounted) Navigator.of(ctx).pop();
+        if (mounted && _siegeAtout != null) {
+          _ouvrirTable(seulementAtout: true);
+        }
+      },
+      child: Text(context.l10n.revanche, style: AppTypography.button),
+    ),
+  );
+
+  // ================= ÉLÉMENTS DE L'ÉCRAN =================
+  PreferredSizeWidget _buildBarre() => BarreApp(
+    '$titrePartie - ${_nompartie.isEmpty ? context.l10n.nouvellepartie : _nompartie}',
+    retourAuto: false,
+    actions: [_buildMenu()],
+  );
+
+  Widget _buildMenu() => MenuPartie(
+    peutAnnuler: _historique.isNotEmpty,
+    onAnnuler: _annulerDerniere,
+    onSauvegarder: _dialogueSauvegarde,
+    onCharger: _dialogueChargement,
+    onSpecial: _ouvrirSpecial,
+    onTerminer: _confirmerTerminer,
+    onQuitterEtSauver: _quitterEtSauver,
+    onQuitter: _quitterSansSauver,
+    faceAFace: _faceAFace,
+    onFaceAFace: _basculerFaceAFace,
+    barres: _barres,
+    onBarres: _basculerBarres,
+    atout: AffichageJeu.atout(mode),
+    onAtout: _basculerAtout,
+    onTable: _joueurs1.isEmpty && _joueurs2.isEmpty ? null : _ouvrirTable,
+  );
+
+  Widget _buildPanneau() => PanneauHistorique(
+    nom1: _nomEquipe(1),
+    nom2: _nomEquipe(2),
+    historique: _historique,
+    tours: _tours,
+    nomAtout: _nomAtoutDuPli,
+    onRevenir: _confirmerRetour,
+  );
+
+  Widget _buildCarteEquipe(int equipe) => Expanded(
+    child: CarteEquipe(
+      equipe: equipe,
+      nom: _nomVisible(equipe),
+      joueurs: _joueursVisibles(equipe),
+      suiviAtout: _siegeAtout != null,
+      joueurAtout: _nomAtout(equipe),
+    ),
+  );
+
+  Widget _buildEquipes() => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      _buildCarteEquipe(1),
+      const SizedBox(width: AppSpacing.lg),
+      _buildCarteEquipe(2),
+    ],
+  );
+
+  /// Garde la place des cartes fermées : ouvertes, elles passent par-dessus
+  /// la suite de la page sans la déplacer.
+  Widget _buildPlaceEquipes() => Visibility.maintain(
+    visible: false,
+    child: ExcludeFocus(child: _buildEquipes()),
+  );
+
+  Widget _buildObjectif() => LigneObjectif(
+    objectif1: _objectif1,
+    objectif2: _objectif2,
+    separes: objectifsSepares,
+    onChangerVue: _basculerBarres,
+  );
+
+  Widget _buildScores() => !_barres
+      ? CerclesScore(
+          total1: _total1,
+          total2: _total2,
+          objectif1: _objectif1,
+          objectif2: _objectif2,
+        )
+      : VueBatons(equipe1: _batons(1), equipe2: _batons(2));
+
+  Batons _batons(int equipe) =>
+      Batons.depuis(_historique.map((e) => _pointsDe(e, equipe)));
+
+  Widget _buildSaisie() => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Expanded(
+        child: ChampPoints(
+          controleur: _saisie1,
+          invalide: _invalide1,
+          onChanged: (v) => _completer(1, v),
+        ),
+      ),
+      const SizedBox(width: AppSpacing.md),
+      Expanded(
+        child: ChampPoints(
+          controleur: _saisie2,
+          invalide: _invalide2,
+          onChanged: (v) => _completer(2, v),
+        ),
+      ),
+    ],
+  );
+
+  Widget _buildBoutonValider() =>
+      BoutonValider(actif: _saisieValide, onPressed: ajouterPli);
+
+  Widget _buildCouleurs() => ChoixCouleur(
+    choisie: _couleurAtout,
+    onChoix: _choisirCouleur,
+    onComptage: _ouvrirComptage,
+  );
+
+  Widget _buildAnnonces() => ZoneAnnonces(onAnnonce: _ouvrirAnnonces);
+
+  Widget _buildHistorique() => BoutonHistorique(
+    onPressed: () => _cleScaffold.currentState?.openDrawer(),
+  );
+
+  /// ORDRE des blocs de l'écran : déplacer une ligne pour réorganiser.
+  Widget _buildDisposition() {
+    const petit = SizedBox(height: AppSpacing.sm);
+    const separateur = Divider(thickness: 1.5);
+    return Column(
+      children: [
+        Expanded(
+          child: SingleChildScrollView(
+            child: Stack(
+              children: [
+                Column(
+                  children: [
+                    if (_equipesVisibles) _buildPlaceEquipes(),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.sm,
+                      ),
+                      child: Column(
+                        children: [
+                          petit,
+                          _buildObjectif(),
+                          _buildScores(),
+                          petit,
+                          separateur,
+                          _buildCouleurs(),
+                          petit,
+                          _buildSaisie(),
+                          petit,
+                          _buildBoutonValider(),
+                          separateur,
+                          _buildAnnonces(),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                if (_equipesVisibles)
+                  Positioned(top: 0, left: 0, right: 0, child: _buildEquipes()),
+              ],
+            ),
+          ),
+        ),
+        _buildHistorique(),
+      ],
+    );
+  }
+
+  // ================= MODE FACE À FACE =================
+  Widget _buildMoitie(int equipe) {
+    final un = equipe == 1;
+    return MoitieEquipe(
+      nom: _nomVisible(equipe),
+      joueurs: _joueursVisibles(equipe),
+      suiviAtout: _siegeAtout != null,
+      joueurAtout: _nomAtout(equipe),
+      total: un ? _total1 : _total2,
+      totalAdverse: un ? _total2 : _total1,
+      objectif: un ? _objectif1 : _objectif2,
+      objectifAdverse: un ? _objectif2 : _objectif1,
+      batons: _batons(equipe),
+      barres: _barres,
+      saisie: un ? _saisie1 : _saisie2,
+      invalide: un ? _invalide1 : _invalide2,
+      onSaisie: (v) => _completer(equipe, v),
+      onAnnonces: () => _ouvrirAnnonces(equipe),
+    );
+  }
+
+  Widget _buildPanneauAnnonces(int equipe) {
+    final autre = equipe == 1 ? 2 : 1;
+    final adverse = _plusGrosseAnnonce(autre);
+    final attente = _panneaux[equipe];
+    // La confirmation disparaît si l'annonce adverse a changé entre-temps
+    final conflit =
+        attente != null && adverse > 0 && _valeurAnnonce(attente) >= adverse
+        ? attente
+        : null;
+    return PanneauAnnoncesEquipe(
+      nomEquipe: _nomEquipe(equipe),
+      nomAdverse: _nomEquipe(autre),
+      adverse: adverse,
+      dejaFaites: _annoncesDuTour,
+      conflit: conflit,
+      onChoix: (cle) => _choisirDansPanneau(equipe, cle),
+      onRetirerAdverse: () => _validerConflit(equipe, retirerAdverse: true),
+      onContinuer: () => _validerConflit(equipe, retirerAdverse: false),
+      onAnnulerConflit: () => setState(() => _panneaux[equipe] = null),
+      onFermer: () => setState(() {
+        _panneaux.remove(equipe);
+      }),
+    );
+  }
+
+  /// Moitié d'une équipe, avec son panneau d'annonces par-dessus.
+  Widget _buildCote(int equipe) => Stack(
+    fit: StackFit.expand,
+    children: [
+      _buildMoitie(equipe),
+      if (_panneaux.containsKey(equipe)) _buildPanneauAnnonces(equipe),
+    ],
+  );
+
+  Widget _buildBande() => BandeCentrale(
+    menu: _buildMenu(),
+    couleurs: _buildCouleurs(),
+    actif: _saisieValide,
+    onValider: ajouterPli,
+    onHistorique: () => _cleScaffold.currentState?.openDrawer(),
+  );
+
+  /// Équipe 2 en haut (retournée), bande au milieu, équipe 1 en bas.
+  Widget _buildFaceAFace() => Padding(
+    padding: EdgeInsets.symmetric(vertical: margeSymetrique(context)),
+    child: Column(
+      children: [
+        Expanded(child: RotatedBox(quarterTurns: 2, child: _buildCote(2))),
+        _buildBande(),
+        Expanded(child: _buildCote(1)),
+      ],
+    ),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final faceAFace = _faceAFace;
+    // Le bouton retour ferme d'abord les panneaux d'annonces
+    return PopScope(
+      canPop: _panneaux.isEmpty,
+      onPopInvokedWithResult: (parti, _) {
+        if (!parti) setState(_panneaux.clear);
+      },
+      child: Scaffold(
+        key: _cleScaffold,
+        onDrawerChanged: (ouvert) {
+          if (!ouvert) _verifierVictoire();
+        },
+        drawer: _buildPanneau(),
+        appBar: faceAFace ? null : _buildBarre(),
+        resizeToAvoidBottomInset: true,
+        body: faceAFace
+            ? _buildFaceAFace()
+            : SafeArea(child: _buildDisposition()),
+      ),
+    );
+  }
+}

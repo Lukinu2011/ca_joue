@@ -1,0 +1,21 @@
+name: Local Config
+version: 1.0.0
+schema: v1
+
+models:
+  - name: "Mon Modele Local"
+    provider: ollama
+    model: "qwen2.5-coder:1.5b"
+    apiBase: "http://localhost:11434"
+    roles:
+      - chat
+      - edit
+      - apply
+      - autocomplete
+
+# Optionnel : Configuration spécifique pour l'autocomplétion si nécessaire
+tabAutocompleteModel:
+  name: "Mon Modele Auto"
+  provider: ollama
+  model: "qwen2.5-coder:1.5b"
+  apiBase: "http://localhost:11434"

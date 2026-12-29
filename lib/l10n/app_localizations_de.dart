@@ -1,0 +1,1279 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for German (`de`).
+class AppLocalizationsDe extends AppLocalizations {
+  AppLocalizationsDe([String locale = 'de']) : super(locale);
+
+  @override
+  String get apptitre => 'Spielst du?';
+
+  @override
+  String get themeclair => 'Helles Design';
+
+  @override
+  String get themeSombre => 'Dunkles Design';
+
+  @override
+  String get acceuil => 'Start';
+
+  @override
+  String get jasssetup => 'Jass-Einstellungen';
+
+  @override
+  String get misesetup => 'Mise-Einstellungen';
+
+  @override
+  String get pommesetup => 'Pomme-Einstellungen';
+
+  @override
+  String get nompartie => 'Name der Partie';
+
+  @override
+  String get nouvellepartie => 'Neue Partie';
+
+  @override
+  String get nomequipe1 => 'Name Team 1';
+
+  @override
+  String get equipe1 => 'Team 1';
+
+  @override
+  String get nomequipe2 => 'Name Team 2';
+
+  @override
+  String get equipe2 => 'Team 2';
+
+  @override
+  String get jass => 'Jass';
+
+  @override
+  String get mise => 'Mise';
+
+  @override
+  String get pomme => 'Pomme';
+
+  @override
+  String get parametres => 'Einstellungen';
+
+  @override
+  String get langue => 'Sprache';
+
+  @override
+  String get joueurs => 'Spieler';
+
+  @override
+  String get statistique => 'Statistik';
+
+  @override
+  String get pts => 'Pkt.';
+
+  @override
+  String get objectif => 'Ziel';
+
+  @override
+  String get melanger => 'Mischen';
+
+  @override
+  String get melangerlesequipes => 'Teams mischen';
+
+  @override
+  String get ajouter => 'Hinzufügen';
+
+  @override
+  String get invite => 'Gast';
+
+  @override
+  String get prenom => 'Vorname';
+
+  @override
+  String get nomdelinvite => 'Name des Gasts';
+
+  @override
+  String get ajouteruninvite => 'Gast hinzufügen';
+
+  @override
+  String get ajouterunnouveaujoueur => 'Neuen Spieler hinzufügen';
+
+  @override
+  String get choisissezunjoueur => 'Spieler wählen';
+
+  @override
+  String get aucunjoueurcreepourlemoment => 'Noch kein Konto erstellt.';
+
+  @override
+  String get annuler => 'Abbrechen';
+
+  @override
+  String get cechampsnepeutpasetrevide => 'Dieses Feld darf nicht leer sein.';
+
+  @override
+  String get nom => 'Name';
+
+  @override
+  String get supprimer => 'Löschen';
+
+  @override
+  String get etesvoussurdevouloirsupprimer => 'Möchtest du wirklich löschen:';
+
+  @override
+  String get delalistedesjoueurcetteactionestirreversible => 'aus der Spielerliste? Dies kann nicht rückgängig gemacht werden.';
+
+  @override
+  String get supprimerlejoueur => 'Spieler löschen';
+
+  @override
+  String get ajouterunjoueur => 'Spieler hinzufügen';
+
+  @override
+  String get modifierunjoueur => 'Spieler bearbeiten';
+
+  @override
+  String get joueursequipe => 'Spieler Team';
+
+  @override
+  String get commencer => 'Starten';
+
+  @override
+  String get partiedejass => 'Jass-Partie';
+
+  @override
+  String get sauvegarderlapartie => 'Partie speichern';
+
+  @override
+  String get choisissezunnompourvotresauvegarde => 'Wähle einen Namen für den Spielstand:';
+
+  @override
+  String get nomdelasauvegarde => 'Name des Spielstands';
+
+  @override
+  String get lenomdelasauvegardeexistedeja => 'Dieser Name existiert bereits';
+
+  @override
+  String get unesauvegardenommee => 'Ein Spielstand namens';
+
+  @override
+  String get existedeja => 'existiert bereits.';
+
+  @override
+  String get quesouhaitezvousfaire => 'Was möchtest du tun?';
+
+  @override
+  String get remplacer => 'Ersetzen';
+
+  @override
+  String get sauvegarder => 'Speichern';
+
+  @override
+  String get partie => 'Partie';
+
+  @override
+  String get sauvegardee => 'gespeichert!';
+
+  @override
+  String get erreurdesauvegarde => 'Fehler beim Speichern:';
+
+  @override
+  String get chargerunepartie => 'Partie laden';
+
+  @override
+  String get aucunesauvegardedisponible => 'Kein Spielstand vorhanden.';
+
+  @override
+  String get sauvegardeautomatique => 'Automatische Speicherung';
+
+  @override
+  String get aucunjoueur => 'Kein Spieler';
+
+  @override
+  String get score => 'Spielstand';
+
+  @override
+  String get charger => 'Laden';
+
+  @override
+  String get partiechargeeavecsucces => 'Partie geladen!';
+
+  @override
+  String get erreurlorsdelapplication => 'Fehler beim Anwenden: ';
+
+  @override
+  String get findelapartie => 'Partie beendet!';
+
+  @override
+  String get egalite => 'Unentschieden!';
+
+  @override
+  String get afiniavec => ' endete mit ';
+
+  @override
+  String get et => 'und';
+
+  @override
+  String get lequipe => 'Das Team';
+
+  @override
+  String get aremportelapartie => 'hat die Partie gewonnen!';
+
+  @override
+  String get reveniralacceuil => 'Zur Startseite';
+
+  @override
+  String get annulerladerniereaction => 'Letzte Aktion rückgängig';
+
+  @override
+  String get voirleresumer => 'Zusammenfassung ansehen';
+
+  @override
+  String get revenirautourn => 'Zurück zu Runde ';
+
+  @override
+  String get touteslesactionsettoursenregistresapresletourn => 'Alle Aktionen und Runden nach Runde ';
+
+  @override
+  String get serontannulesdefinitivement => 'werden endgültig rückgängig gemacht';
+
+  @override
+  String get revenir => 'Zurück';
+
+  @override
+  String get quitterlapartiesanssauvegarder => 'Ohne Speichern beenden';
+
+  @override
+  String get etesvoussurdevouloirquitterlapartiesanslasauvegarder => 'Möchtest du wirklich ohne Speichern beenden?';
+
+  @override
+  String get quitter => 'Verlassen';
+
+  @override
+  String get historiquedelapartie => 'Spielverlauf';
+
+  @override
+  String get repartitiondespoints => 'Punkteverteilung';
+
+  @override
+  String get plies => 'Stiche';
+
+  @override
+  String get annonces => 'Weise';
+
+  @override
+  String get aucunpointenregistre => 'Keine Punkte erfasst';
+
+  @override
+  String get tourn => 'Runde ';
+
+  @override
+  String get reveniracetour => 'Zu dieser Runde zurück';
+
+  @override
+  String get quitterlapartieetsauvegarder => 'Speichern und verlassen';
+
+  @override
+  String get obj => 'Ziel';
+
+  @override
+  String get invalide => 'Ungültig';
+
+  @override
+  String get validerlespoints => 'Punkte bestätigen';
+
+  @override
+  String get valeurnulleouinvalide => 'Leerer oder ungültiger Wert';
+
+  @override
+  String get historique => 'Verlauf';
+
+  @override
+  String get revanche => 'Revanche';
+
+  @override
+  String get configuration => 'Konfiguration';
+
+  @override
+  String get sauvegarderlaconfiguration => 'Konfiguration speichern';
+
+  @override
+  String get choisissezunnompourvotreconfiguration => 'Wähle einen Namen für die Konfiguration';
+
+  @override
+  String get chargeruneconfiguration => 'Konfiguration laden';
+
+  @override
+  String get sansnom => 'Ohne Namen';
+
+  @override
+  String get configurationchargeeavecsucces => 'Konfiguration geladen!';
+
+  @override
+  String get cejoueurexistedeja => 'Dieser Spieler existiert bereits!';
+
+  @override
+  String get victoires => 'Siege';
+
+  @override
+  String get pointstotal => 'Punkte total';
+
+  @override
+  String get parties => 'Partien';
+
+  @override
+  String get ratiodevictoire => 'Siegquote';
+
+  @override
+  String get ratioplie => 'Stichquote';
+
+  @override
+  String get ratioannonce => 'Weisquote';
+
+  @override
+  String get aucunjoueurenregistre => 'Keine erfassten Spieler';
+
+  @override
+  String get nuls => 'Unentschieden';
+
+  @override
+  String get defaites => 'Niederlagen';
+
+  @override
+  String get pointdesannonces => 'Weispunkte';
+
+  @override
+  String get pointsdesplies => 'Stichpunkte';
+
+  @override
+  String get point => 'Punkt';
+
+  @override
+  String get moyennedepoint => 'Punkteschnitt';
+
+  @override
+  String get partiedemise => 'Mise-Partie';
+
+  @override
+  String get statistiques => 'Statistiken';
+
+  @override
+  String get partiedepomme => 'Pomme-Partie';
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String get activersilesdeuxequipesdepassentlobjectifenmemetempsellessontegaliteespeutimportelescoredesactiversilesdeuxequipesdepassentlobjectifenmemetempslequipeaveclescoreleplushautgagnesilesdeuxequipesdepassentlobjectifaveclememescorealorsilyaegalite => 'Ein: Überschreiten beide Teams das Ziel gleichzeitig, steht es unentschieden, egal wie hoch der Spielstand ist.\n\nAus: Überschreiten beide Teams das Ziel gleichzeitig, gewinnt das Team mit dem höheren Spielstand.\nBei gleichem Spielstand ist es unentschieden.';
+
+  @override
+  String get egalitealobjectif => 'Unentschieden beim Ziel';
+
+  @override
+  String actionsjouees(int n) {
+    return 'Gespielte Aktionen: $n';
+  }
+
+  @override
+  String get ajouteruntheme => 'Design hinzufügen';
+
+  @override
+  String get ajouteruneannonce => 'Weis hinzufügen';
+
+  @override
+  String get annonce => 'Weis';
+
+  @override
+  String get annoncecent => 'Hundert';
+
+  @override
+  String get annoncecentas => 'Vier Asse';
+
+  @override
+  String get annoncecentcinquantenells => 'Hundertfünfzig Nell';
+
+  @override
+  String get annoncecentdames => 'Vier Damen';
+
+  @override
+  String get annoncecentdix => 'Vier Zehner';
+
+  @override
+  String get annoncecentrois => 'Vier Könige';
+
+  @override
+  String get annoncecinquante => 'Fünfzig';
+
+  @override
+  String annonceconflitmessage(String nom, int points, String annonce) {
+    return '$nom hat in dieser Runde bereits einen Weis von $points Pkt.\n\n«$annonce» ist gleich hoch oder höher.\nWas möchtest du tun?';
+  }
+
+  @override
+  String get annoncedejapresente => 'Weis bereits vorhanden';
+
+  @override
+  String get annoncedeuxcentsbuurs => 'Zweihundert Buur';
+
+  @override
+  String get annoncematch => 'Match';
+
+  @override
+  String get annoncepointsspeciaux => 'Weis / Sonderpunkte';
+
+  @override
+  String get annoncestock => 'Stöck';
+
+  @override
+  String get annoncetroiscartes => 'Dreiblatt';
+
+  @override
+  String annoncesbloquees(int points) {
+    return 'Weise unter $points Pkt. gesperrt (Weis des anderen Teams in dieser Runde)';
+  }
+
+  @override
+  String get apercu => 'Vorschau';
+
+  @override
+  String get apercuautre => 'Andere';
+
+  @override
+  String get apercubordure => 'Rahmen';
+
+  @override
+  String get apercubouton => 'Knopf';
+
+  @override
+  String get apercuchoisi => 'Gewählt';
+
+  @override
+  String get appliquer => 'Anwenden';
+
+  @override
+  String get aucunjoueurcoche => 'Kein Spieler angekreuzt: alle werden angezeigt.';
+
+  @override
+  String get aucunjoueurdansparties => 'Keine Spieler in den Partien.';
+
+  @override
+  String get aucunjoueurtrouve => 'Kein Spieler gefunden';
+
+  @override
+  String get aucunepartie => 'Keine Partien.';
+
+  @override
+  String get aucunepartieenregistree => 'Keine gespeicherten Partien.';
+
+  @override
+  String get autoaccent => 'Automatisch (Akzentfarbe)';
+
+  @override
+  String get autogris => 'Automatisch (grau)';
+
+  @override
+  String get autooppose => 'Automatisch (Gegenfarbe zum Akzent)';
+
+  @override
+  String get autresjeux => 'Weitere Spiele';
+
+  @override
+  String get ramasse36 => '36 aufheben';
+
+  @override
+  String get chutecartes => 'Anzahl Karten';
+
+  @override
+  String get chutepoidsboutons => 'Gewicht der Knöpfe';
+
+  @override
+  String get chutepoidscartes => 'Gewicht der Karten';
+
+  @override
+  String get chutepoidsaide => 'Ein schweres Element stösst andere stärker weg, fällt aber nicht schneller.';
+
+  @override
+  String get chutegravite => 'Schwerkraft';
+
+  @override
+  String get chuterebond => 'Rückprall';
+
+  @override
+  String get chutesecousses => 'Stärke des Schüttelns';
+
+  @override
+  String get chuteimpulsion => 'Stärke des Impulses';
+
+  @override
+  String get chuteimpulsionaide => 'Wenn der Knopf während des Falls erneut gedrückt wird.';
+
+  @override
+  String get avant => 'Vorher';
+
+  @override
+  String get barreduhaut => 'Obere Leiste';
+
+  @override
+  String get bordures => 'Rahmen';
+
+  @override
+  String get boutonsetcartes => 'Knöpfe und Karten';
+
+  @override
+  String get cacher => 'Ausblenden';
+
+  @override
+  String get cacherinvites => 'Gäste ausblenden';
+
+  @override
+  String get carre => 'Vier Gleiche';
+
+  @override
+  String get cercleadversaire => 'Ring des Gegners';
+
+  @override
+  String get cercleequipe => 'Ring des Teams';
+
+  @override
+  String get choisir => 'Wählen';
+
+  @override
+  String get choisirnomconfiguration => 'Wähle einen Namen für deine Konfiguration:';
+
+  @override
+  String get classementpommeaide => 'Ein: Erreicht ein Spieler das Ziel, geht die Partie weiter und er erhält einen Rang. Die Partie endet, wenn nur noch ein Spieler das Ziel nicht erreicht hat.\n\nAus: Sobald ein Spieler das Ziel erreicht, erscheint das Siegfenster mit einem Knopf, um bis zum nächsten Spieler weiterzuspielen. Bleibt nur ein Spieler übrig, ist die Partie sofort beendet.';
+
+  @override
+  String get classementpommetitre => 'Pomme-Rangliste';
+
+  @override
+  String get codehexadecimal => 'Hex-Code';
+
+  @override
+  String configurationsauvegardee(String nom) {
+    return 'Konfiguration «$nom» gespeichert!';
+  }
+
+  @override
+  String get continuerlapartie => 'Weiterspielen';
+
+  @override
+  String get continuerquandmeme => 'Trotzdem fortfahren';
+
+  @override
+  String get couleurpersonnalisee => 'Benutzerdefiniert';
+
+  @override
+  String get courtbuurs => '200 Buur';
+
+  @override
+  String get courtcentas => '100 Asse';
+
+  @override
+  String get courtcentdames => '100 Damen';
+
+  @override
+  String get courtcentdix => '100 Zehner';
+
+  @override
+  String get courtcentrois => '100 Könige';
+
+  @override
+  String get courtnells => '150 Nell';
+
+  @override
+  String get courttroiscartes => '3 Blatt';
+
+  @override
+  String get date => 'Datum';
+
+  @override
+  String get detailsdesannonces => 'Details der Weise:';
+
+  @override
+  String get detailsdesplis => 'Details der Stiche:';
+
+  @override
+  String get effacer => 'Löschen';
+
+  @override
+  String get egalitecourt => 'Unentschieden';
+
+  @override
+  String get elementselectionne => 'Ausgewähltes Element';
+
+  @override
+  String get enregistrer => 'Speichern';
+
+  @override
+  String get equipe => 'Team';
+
+  @override
+  String equipegagne(String nom) {
+    return 'Team $nom hat die Partie gewonnen!';
+  }
+
+  @override
+  String equipenumero(int numero) {
+    return 'Team $numero';
+  }
+
+  @override
+  String get erreurhex => '6 Zeichen (0-9, A-F)';
+
+  @override
+  String erreursauvegardedetail(String detail) {
+    return 'Fehler beim Speichern: $detail';
+  }
+
+  @override
+  String get exemplehex => 'Beispiel: 1E88E5 (blau), FFFFFF (weiss), 000000 (schwarz)';
+
+  @override
+  String get filtrerjoueurs => 'Spieler filtern';
+
+  @override
+  String get filtrerparties => 'Partien filtern';
+
+  @override
+  String filtrerpartiesnombre(int n) {
+    return 'Partien filtern ($n)';
+  }
+
+  @override
+  String filtresnombre(int n) {
+    return 'Filter ($n)';
+  }
+
+  @override
+  String get fonddescercles => 'Ringhintergrund';
+
+  @override
+  String get fonddespages => 'Seitenhintergrund';
+
+  @override
+  String identifiantdate(String id) {
+    return 'Datums-ID: $id';
+  }
+
+  @override
+  String get invites => 'Gäste';
+
+  @override
+  String get invitesaffiches => 'Gäste angezeigt';
+
+  @override
+  String get invitescaches => 'Gäste ausgeblendet';
+
+  @override
+  String get invitesseulement => 'Nur Gäste';
+
+  @override
+  String get joueur => 'Spieler';
+
+  @override
+  String joueurgagne(String nom) {
+    return '$nom hat die Partie gewonnen!';
+  }
+
+  @override
+  String get joueursupprime => 'Gelöschter Spieler';
+
+  @override
+  String get joueurschoisistitre => 'Ausgewählte Spieler';
+
+  @override
+  String joueursequipenumero(int numero) {
+    return 'Spieler Team $numero';
+  }
+
+  @override
+  String joueurspresents(int n) {
+    return 'Anwesende Spieler ($n)';
+  }
+
+  @override
+  String get joueurspresentsaide => 'Partien mit allen angekreuzten Spielern';
+
+  @override
+  String get matchs => 'Matche';
+
+  @override
+  String get memesibloquee => 'Auch wenn er gesperrt ist';
+
+  @override
+  String get menu => 'Menü';
+
+  @override
+  String get modifier => 'Ändern';
+
+  @override
+  String get modifiertheme => 'Design bearbeiten';
+
+  @override
+  String get montheme => 'Mein Design';
+
+  @override
+  String get net => 'Netto';
+
+  @override
+  String get nomdutheme => 'Name des Designs';
+
+  @override
+  String nombreparties(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Partien',
+      one: '1 Partie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nombretours(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Runden',
+      one: '1 Runde',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nouveautheme => 'Neues Design';
+
+  @override
+  String objectifatteint(String nom, int place) {
+    return '$nom hat das Ziel erreicht ($place. Platz)';
+  }
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get ongletcarre => 'Quadrat';
+
+  @override
+  String get onglethex => 'Hex';
+
+  @override
+  String get ongletrvb => 'RGB';
+
+  @override
+  String partiesauvegardee(String nom) {
+    return 'Partie «$nom» gespeichert!';
+  }
+
+  @override
+  String get partiesupprimee => 'Partie gelöscht';
+
+  @override
+  String partietermineeentete(String nom) {
+    return 'Partie beendet: $nom liegt vorne';
+  }
+
+  @override
+  String get partieschoisiesaide => 'Nur diese Partien anzeigen oder ausblenden';
+
+  @override
+  String partieschoisiestitre(int n) {
+    return 'Ausgewählte Partien ($n)';
+  }
+
+  @override
+  String get plis => 'Stiche';
+
+  @override
+  String get plisavecmatchs => 'Stiche mit Match';
+
+  @override
+  String get plissansmatchs => 'Stiche ohne Match';
+
+  @override
+  String get points => 'Punkte';
+
+  @override
+  String get pointsdesplis => 'Stichpunkte';
+
+  @override
+  String pointsetpommes(int points, int pommes) {
+    return '$points Pkt. · $pommes Äpfel';
+  }
+
+  @override
+  String get pointsnet => 'Nettopunkte';
+
+  @override
+  String get pointsspecial => 'Spezial';
+
+  @override
+  String get pointsspeciaux => 'Sonderpunkte';
+
+  @override
+  String get pointsspeciauxdetail => 'Eigene Punkte für nur ein Team';
+
+  @override
+  String get pointsspeciauxexplication => 'Punkte nur für ein Team (Art: spezial).';
+
+  @override
+  String get pommes => 'Äpfel';
+
+  @override
+  String get pourcentfrequence => '% Häuf.';
+
+  @override
+  String get quantite => 'Anz.';
+
+  @override
+  String get ratiopommes => 'Apfelquote';
+
+  @override
+  String get rechercherjoueur => 'Spieler suchen';
+
+  @override
+  String get rechercherpartie => 'Partie suchen';
+
+  @override
+  String get reinitialiser => 'Zurücksetzen';
+
+  @override
+  String get reinitialisercouleurs => 'Farben zurücksetzen';
+
+  @override
+  String get reprendrelapartie => 'Partie fortsetzen';
+
+  @override
+  String retirerannoncede(String nom) {
+    return 'Weis von $nom entfernen';
+  }
+
+  @override
+  String revenirautourmessage(int numero) {
+    return 'Alle Aktionen und Runden nach Runde $numero werden endgültig rückgängig gemacht.';
+  }
+
+  @override
+  String revenirautourtitre(int numero) {
+    return 'Zurück zu Runde $numero?';
+  }
+
+  @override
+  String sauvegardeexistemessage(String nom) {
+    return 'Ein Spielstand «$nom» existiert bereits.\n\nWas möchtest du tun?';
+  }
+
+  @override
+  String sauvegardersous(String nom) {
+    return 'Als «$nom» speichern';
+  }
+
+  @override
+  String get seulementinvites => 'Nur Gäste';
+
+  @override
+  String get speciaux => 'Spezial';
+
+  @override
+  String get statistiqueglobalejoueur => 'Gesamtstatistik der Partien des Spielers:';
+
+  @override
+  String get statistiquesdelapartie => 'Partiestatistik';
+
+  @override
+  String get statistiquesglobales => 'Gesamtstatistik';
+
+  @override
+  String get suite => 'Folge';
+
+  @override
+  String supprimerjoueurmessage(String nom) {
+    return 'Möchtest du «$nom» wirklich aus der Spielerliste löschen? Dies kann nicht rückgängig gemacht werden.';
+  }
+
+  @override
+  String get supprimerlapartie => 'Partie löschen';
+
+  @override
+  String get supprimerletheme => 'Design löschen';
+
+  @override
+  String supprimerpartiemessage(String titre, String date) {
+    return '«$titre» vom $date löschen?\n\nDie Spielerstatistiken werden neu berechnet. Dies kann nicht rückgängig gemacht werden.';
+  }
+
+  @override
+  String supprimerthememessage(String nom) {
+    return 'Design «$nom» löschen?';
+  }
+
+  @override
+  String get terminer => 'Beenden';
+
+  @override
+  String get terminerequipesmessage => 'Partie jetzt beenden?\n\nDas Team mit den meisten Punkten gewinnt. Bei Punktegleichheit ist es unentschieden.';
+
+  @override
+  String get terminerlapartie => 'Partie beenden';
+
+  @override
+  String get terminerpommemessage => 'Partie jetzt beenden?\n\nRangliste: zuerst die Spieler, die das Ziel erreicht haben (in Reihenfolge), dann die übrigen nach Punkten.';
+
+  @override
+  String get texteeticones => 'Text und Symbole';
+
+  @override
+  String get theme => 'Design';
+
+  @override
+  String get themebordeaux => 'Bordeaux';
+
+  @override
+  String get themenoir => 'Schwarz';
+
+  @override
+  String themenumero(int numero) {
+    return 'Design $numero';
+  }
+
+  @override
+  String get themeocean => 'Ozean';
+
+  @override
+  String get themepersonnalise => 'Benutzerdefiniert';
+
+  @override
+  String get themesepia => 'Sepia';
+
+  @override
+  String get themesysteme => 'System';
+
+  @override
+  String get themetapis => 'Grüner Teppich';
+
+  @override
+  String get themeviolet => 'Violett';
+
+  @override
+  String totalpointspommes(int points, int pommes) {
+    return 'Total: $points Punkte, $pommes Äpfel';
+  }
+
+  @override
+  String get totalpts => 'Total Pkt.';
+
+  @override
+  String toursjoues(int n) {
+    return 'Gespielte Runden: $n';
+  }
+
+  @override
+  String get tous => 'Alle';
+
+  @override
+  String get valider => 'Bestätigen';
+
+  @override
+  String victoireequipe(int numero) {
+    return 'Sieg Team $numero';
+  }
+
+  @override
+  String get voirseulement => 'Nur anzeigen';
+
+  @override
+  String get modefaceaface => 'Gegenüber-Modus';
+
+  @override
+  String get modefaceafaceaide => 'Ein Team oben und das andere unten, gespiegelt. Lege das Telefon in die Mitte des Tisches.';
+
+  @override
+  String get affichagedespoints => 'Punkteanzeige';
+
+  @override
+  String get affichagecercles => 'Kreise';
+
+  @override
+  String get affichagebarres => 'Striche';
+
+  @override
+  String get pointsavecbarres => 'Punkte als Striche';
+
+  @override
+  String get ajouterlespoints => 'Punkte hinzufügen';
+
+  @override
+  String get retourner => 'Umdrehen';
+
+  @override
+  String get communjassmise => 'Gilt für Jass und Mise';
+
+  @override
+  String get suividelatout => 'Trumpf-Anzeige';
+
+  @override
+  String get horaire => 'Im Uhrzeigersinn';
+
+  @override
+  String get antihoraire => 'Gegen den Uhrzeigersinn';
+
+  @override
+  String get changerdequipe => 'Team wechseln';
+
+  @override
+  String get toucherdeuxjoueurs => 'Tippe auf zwei Spieler, um sie zu tauschen.';
+
+  @override
+  String get quifaitatoutenpremier => 'Wer macht zuerst Trumpf?';
+
+  @override
+  String faitatout(String nom) {
+    return '$nom macht Trumpf';
+  }
+
+  @override
+  String get nombredejoueurs => 'Anzahl Spieler';
+
+  @override
+  String get nombredejoueursjass => 'Die Teams haben nicht gleich viele Spieler: Die Trumpf-Anzeige ist in dieser Partie ausgeschaltet. «Ergänzen» fügt dem unvollständigen Team Gäste hinzu.';
+
+  @override
+  String get nombredejoueursmise => 'Bei der Mise braucht ein Team genau einen Spieler mehr als das andere: Die Trumpf-Anzeige ist in dieser Partie ausgeschaltet. «Ergänzen» fügt die fehlenden Gäste hinzu.';
+
+  @override
+  String get continuer => 'Fortfahren';
+
+  @override
+  String get completer => 'Ergänzen';
+
+  @override
+  String get equipesetatout => 'Teams und Trumpf';
+
+  @override
+  String get deplacer => 'Verschieben';
+
+  @override
+  String get atout => 'Trumpf';
+
+  @override
+  String get toucherjoueuratout => 'Tippe auf die Person, die Trumpf macht.';
+
+  @override
+  String get quiafaitatout => 'Wer Trumpf gemacht hat';
+
+  @override
+  String get matcharebours => 'Kontermatch';
+
+  @override
+  String get commun => 'Gemeinsam';
+
+  @override
+  String get joueursvisibles => 'Sichtbare Spieler';
+
+  @override
+  String get joueursvisiblesaide => 'Anzahl Spieler, die in den Vorbereitungslisten ohne Scrollen sichtbar sind.';
+
+  @override
+  String get affichernomsjoueurs => 'Spielernamen';
+
+  @override
+  String get affichernomsequipes => 'Teamnamen';
+
+  @override
+  String get affichagenomaide => 'Auto: nur angezeigt, wenn definiert.';
+
+  @override
+  String get active => 'Ein';
+
+  @override
+  String get desactive => 'Aus';
+
+  @override
+  String get auto => 'Auto';
+
+  @override
+  String get affichage => 'Anzeige';
+
+  @override
+  String get joueuratout => 'Wer Trumpf macht';
+
+  @override
+  String get autorose => 'Automatisch (pink)';
+
+  @override
+  String get objectifbase => 'Standardziel';
+
+  @override
+  String get objectifbaseaide => 'Wird verwendet, wenn das Ziel leer ist.';
+
+  @override
+  String get saisieobjectif => 'Ziel beim Start';
+
+  @override
+  String get saisieobjectifaide => 'Auto: nur gefragt, wenn es nicht ausgefüllt wurde. Bei der Mise braucht das kleinere Team immer ein Ziel.';
+
+  @override
+  String get obligatoire => 'Pflichtfeld';
+
+  @override
+  String get fermer => 'Schliessen';
+
+  @override
+  String get suividelatoutaidejass => 'Hebt hervor, wer Trumpf machen muss; das wechselt jede Runde. Beide Teams brauchen gleich viele Spieler.';
+
+  @override
+  String get suividelatoutaidemise => 'Hebt hervor, wer Trumpf machen muss; das wechselt jede Runde. Ein Team braucht genau einen Spieler mehr als das andere.';
+
+  @override
+  String get changerlesequipes => 'Teams ändern';
+
+  @override
+  String get joueursminimumjass => 'Für einen Jass braucht es mindestens 4 Spieler. «Ergänzen» fügt die fehlenden Gäste hinzu.';
+
+  @override
+  String get joueursminimummise => 'Für eine Mise braucht es mindestens 3 Spieler. «Ergänzen» fügt die fehlenden Gäste hinzu.';
+
+  @override
+  String get continuersanssuivi => '«Fortfahren» startet die Partie ohne Trumpf-Anzeige.';
+
+  @override
+  String get toucherplacelibre => 'Tippe auf einen Spieler, dann auf einen anderen Spieler oder einen freien Platz.';
+
+  @override
+  String get blind => 'Blind';
+
+  @override
+  String get suividelablind => 'Blind-Anzeige';
+
+  @override
+  String get suividelablindaide => 'Hebt hervor, wer den Blind nehmen darf. Auto: an mit 2 oder 3 Spielern, aus ab 4 Spielern.';
+
+  @override
+  String get ordreetblind => 'Reihenfolge und Blind';
+
+  @override
+  String get toucherjoueurblind => 'Tippe auf die Person, die den Blind nehmen darf.';
+
+  @override
+  String peutprendreblind(String nom) {
+    return '$nom darf den Blind nehmen';
+  }
+
+  @override
+  String get toursuivant => 'Nächste Runde';
+
+  @override
+  String get cartes => 'Karten';
+
+  @override
+  String get cartesaide => 'Symbole der Farbknöpfe während der Partie.';
+
+  @override
+  String get cartesromandes => 'Französische';
+
+  @override
+  String get cartesallemandes => 'Deutsche';
+
+  @override
+  String get cartecoeur => 'Herz';
+
+  @override
+  String get cartecarreau => 'Ecken';
+
+  @override
+  String get cartepique => 'Schaufel';
+
+  @override
+  String get cartetrefle => 'Kreuz';
+
+  @override
+  String get carteroses => 'Rosen';
+
+  @override
+  String get cartegrelots => 'Schellen';
+
+  @override
+  String get carteecussons => 'Schilten';
+
+  @override
+  String get carteglands => 'Eicheln';
+
+  @override
+  String get couleurdebase => 'Grundfarbe des Designs';
+
+  @override
+  String get remettrecouleurdebase => 'Grundfarbe wiederherstellen';
+
+  @override
+  String get comptageavance => 'Karten zählen';
+
+  @override
+  String get lettrescartes => 'BDKA';
+
+  @override
+  String get restedescartes => 'Rest';
+
+  @override
+  String get dernierpli => 'Letzter Stich +5';
+
+  @override
+  String cartesrestantes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Noch $n Karten verteilen',
+      one: 'Noch 1 Karte verteilen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get choisiratout => 'Trumpf wählen';
+
+  @override
+  String get quidernierpli => 'Wer hat den letzten Stich gemacht?';
+
+  @override
+  String get comptagetermine => 'Alle Karten sind gezählt';
+
+  @override
+  String get utiliserpoints => 'Diese Punkte übernehmen';
+
+  @override
+  String nombrecartes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Karten',
+      one: '1 Karte',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get egalitecomptage => 'Gleichstand: Wer bekommt den Punkt?';
+
+  @override
+  String get retourhaptique => 'Haptisches Feedback';
+
+  @override
+  String get retourhaptiqueaide => 'Das Telefon vibriert leicht, wenn man auf eine Taste drückt. Die Vibration bei Berührung muss auch in den Einstellungen des Telefons aktiviert sein.';
+
+  @override
+  String get taillecartes => 'Kartengrösse';
+
+  @override
+  String get taillecartesaide => 'Auf der Seite «Karten zählen».';
+
+  @override
+  String get tailleecran => 'Bildschirm';
+
+  @override
+  String get taillepetite => 'Klein';
+
+  @override
+  String get taillemoyenne => 'Mittel';
+
+  @override
+  String get taillegrande => 'Gross';
+}

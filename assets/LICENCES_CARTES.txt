@@ -1,0 +1,17 @@
+Images des cartes à jouer
+=========================
+
+carterommand/ (valets, dames, rois)
+  Auteur : David Bellot, projet SVG-cards
+  Source : https://svg-cards.sourceforge.net/ (via Wikimedia Commons,
+           « Category:SVG French portrait card deck »)
+  Licence : GNU LGPL - https://www.gnu.org/licenses/lgpl.html
+  Modifications : conversion en WebP, bords rognés, taille réduite.
+
+cartealemanique/ (Under, Ober, König, Banner)
+  Jeu de cartes suisse, vers 1850, auteur inconnu
+  Source : Bibliothèque nationale de France, Gallica,
+           https://gallica.bnf.fr/ark:/12148/btv1b105232979 (via Wikimedia
+           Commons, « Category:Swiss card deck - 1850 »)
+  Licence : domaine public
+  Modifications : conversion en WebP, bords rognés, taille réduite.

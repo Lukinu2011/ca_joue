@@ -1,0 +1,105 @@
+/// ============================================================================
+/// app_colors.dart — Couleurs sémantiques indépendantes du thème.
+///
+/// Contenu principal :
+///  - AppColors : toutes les couleurs hors thème (état, actions, podium,
+///    statistiques, ombres). Aucune couleur en dur dans pages/ ni widgets/.
+///
+/// Les couleurs qui changent avec le thème (fond, texte, cercles de score)
+/// restent dans les palettes de app_theme.dart.
+/// ============================================================================
+library;
+
+import 'package:flutter/material.dart';
+
+abstract final class AppColors {
+  static const Color danger = Colors.red;
+  static const Color succes = Color(0xFF30B308);
+  static const Color edition = Colors.blue;
+  static const Color annonce = Colors.orange; // annonces, retour arrière, invités
+  static const Color special = Colors.purple; // points spéciaux
+  static const Color pli = Colors.blue;
+  static const Color atout = Color(0xFFC2185B); // joueur qui fait atout (valeur par défaut)
+  static const Color discret = Colors.grey;
+  static const Color surAccent = Colors.white; // texte sur fond coloré
+  static const Color couronne = Color(0xFFFFC107);
+  static const Color voileChamp = Color(0x1A4A423B);
+  static const Color voile = Color(0x1E7F7F7F);
+  static const Color transparent = Colors.transparent;
+
+  // Symboles des cartes, toujours sur fond blanc
+  static const Color carteRouge = Color(0xFFD32F2F);
+  static const Color carteNoire = Color(0xFF1B1B1B);
+  static const Color carteJaune = Color(0xFFFFC928);
+  static const Color carteVerte = Color(0xFF2E7D32);
+
+  // Équipes ou joueurs du comptage avancé (texte blanc lisible dessus)
+  static const List<Color> participants = [
+    Color(0xFF1976D2),
+    Color(0xFFD84315),
+    Color(0xFF388E3C),
+    Color(0xFF7B1FA2),
+    Color(0xFF00838F),
+    Color(0xFFAD1457),
+    Color(0xFF795548),
+    Color(0xFF546E7A),
+  ];
+
+  // Icônes du menu de partie
+  static const Color menuAnnuler = Color(0xFF4CAF50);
+  static const Color menuSauver = Color(0xFF26A8E3);
+  static const Color menuCharger = Color(0xFFFFC107);
+  static const Color menuSpecial = Color(0xFF9C27B0);
+  static const Color menuTerminer = Color(0xFFE91E63);
+  static const Color menuAccueil = Color(0xFF3F51B5);
+  static const Color menuAffichage = Color(0xFF009688);
+  static const Color menuQuitter = Color(0xFFF44336);
+
+  // Neutres (contours, dégradés, contraste)
+  static const Color noir = Colors.black;
+  static const Color blanc = Colors.white;
+  static const Color bordureNeutre = Color(0xFFBDBDBD);
+  static const Color fondEntete = Colors.black12; // en-tête de tableau
+
+  // Ombres, de la plus légère à la plus forte
+  static const Color ombreLegere = Colors.black26;
+  static const Color ombreMoyenne = Colors.black38;
+  static const Color ombreTexte = Colors.black45;
+  static const Color ombreForte = Colors.black54;
+  static const Color ombreTitre = Colors.blue; // si le thème n'en fournit pas
+
+  // Podium d'une partie
+  static const Color podiumOr = couronne;
+  static const Color podiumArgent = Color(0xFFB0BEC5);
+  static const Color podiumBronze = Color(0xFFCD7F32);
+  static const Color podiumAutre = Colors.blueGrey;
+  static const Color texteSurPodium = Colors.black87;
+
+  // Rang dans les statistiques des joueurs
+  static const Color rangOr = Colors.amber;
+  static const Color rangArgent = Color(0xFFBDBDBD);
+  static const Color rangBronze = Color(0xFFA1887F);
+  static const Color rangAutre = Color(0xFFBBDEFB);
+  static const Color rangAutreTexte = Color(0xFF0D47A1);
+
+  // Résultats et valeurs des statistiques
+  static const Color victoire = Colors.green;
+  static const Color victoireVive = Color(0xFF1FE025);
+  static const Color nul = Colors.orange;
+  static const Color defaite = Colors.red;
+  static const Color statNeutre = Color(0xFF616161);
+  static const Color statParties = Color(0xFF585858);
+  static const Color iconeSelectionnee = Color(0xFFBEBEBE);
+  static const Color texteSecondaire = Color(0xFF7F7F7F);
+  static const Color teinteCarte = Color(0x1F7F7F7F);
+  static const Color statPoints = Colors.blue;
+  static const Color statPommes = Colors.red;
+  static const Color statPlis = Colors.teal;
+  static const Color statAnnonces = Colors.purple;
+  static const Color statSpeciaux = Colors.orange;
+
+  // Curseurs RVB du sélecteur de couleur
+  static const Color canalRouge = Colors.red;
+  static const Color canalVert = Colors.green;
+  static const Color canalBleu = Colors.blue;
+}

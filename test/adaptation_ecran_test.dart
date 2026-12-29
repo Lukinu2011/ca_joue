@@ -1,0 +1,201 @@
+/// ============================================================================
+/// adaptation_ecran_test.dart — Les pages tiennent sur toutes les tailles.
+///
+/// Contenu principal :
+///  - ouvre les pages principales sur plusieurs écrans et dans deux langues ;
+///    un débordement fait échouer le test.
+///  - les curseurs de « Ramasse 36 » se règlent et se réinitialisent.
+///  - CAPTURES=/dossier dans l'environnement : enregistre aussi des images.
+/// ============================================================================
+library;
+
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:ca_joue/l10n/l10n_ext.dart';
+import 'package:ca_joue/main.dart';
+import 'package:ca_joue/models/reglage_chute.dart';
+import 'package:ca_joue/pages/Page_Autres_Jeux_Selection.dart';
+import 'package:ca_joue/pages/Page_Statistique.dart';
+import 'package:ca_joue/pages/Page_compte.dart';
+import 'package:ca_joue/pages/jass/Page_Jass_game.dart';
+import 'package:ca_joue/pages/jass/Page_Jass_setup.dart';
+import 'package:ca_joue/pages/mise/Page_Mise_setup.dart';
+import 'package:ca_joue/pages/pomme/Page_Pomme_setup.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+const ecrans = [
+  Size(320, 568),
+  Size(360, 640),
+  Size(360, 760),
+  Size(412, 915),
+  Size(800, 1280),
+];
+
+final Map<String, Widget Function()> pages = {
+  'autres': () => const Page_Autres_Jeux_Selection(),
+  'jass_setup': () => const Page_Jass_setup(),
+  'mise_setup': () => const Page_Mise_setup(),
+  'pomme_setup': () => const Page_Pomme_setup(),
+  'jass_jeu': () => const Page_Jass_game(
+    nompartie: 'Test',
+    objectif: '1000',
+    nomequipe1: 'Les Montagnards',
+    nomequipe2: 'Les Vaudois',
+    joueurequipe1: [
+      {'id': 'invite_1', 'nom': 'Alexandre'},
+      {'id': 'invite_2', 'nom': 'Marie-Claude'},
+    ],
+    joueurequipe2: [
+      {'id': 'invite_3', 'nom': 'Bernadette'},
+      {'id': 'invite_4', 'nom': 'Jo'},
+    ],
+  ),
+  'stats': () => const Page_Statistiques(),
+  'joueurs': () => const Page_Compte(),
+};
+
+Future<void> chargerPolices() async {
+  final dossier =
+      '${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts';
+  Future<ByteData> lire(String f) async =>
+      ByteData.sublistView(await File('$dossier/$f').readAsBytes());
+  final roboto = FontLoader('Roboto');
+  for (final g in ['Regular', 'Medium', 'Bold', 'Black']) {
+    roboto.addFont(lire('Roboto-$g.ttf'));
+  }
+  await roboto.load();
+  await (FontLoader(
+    'MaterialIcons',
+  )..addFont(lire('MaterialIcons-Regular.otf'))).load();
+}
+
+void main() {
+  setUpAll(() async {
+    // Écran allumé : pas de téléphone dans les tests, réponse vide
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMessageHandler(
+          'dev.flutter.pigeon.wakelock_plus_platform_interface'
+          '.WakelockPlusApi.toggle',
+          (_) async => const StandardMessageCodec().encodeMessage([null]),
+        );
+    await chargerPolices();
+    // En mémoire : aucune écriture sur le disque
+    for (final b in ['comptes_box', 'parties_box', 'settings_box']) {
+      await Hive.openBox(b, bytes: Uint8List(0));
+    }
+    SharedPreferences.setMockInitialValues({});
+  });
+  tearDownAll(Hive.close);
+
+  for (final langue in ['fr', 'de']) {
+    for (final ecran in ecrans) {
+      final nom = '${langue}_${ecran.width.toInt()}x${ecran.height.toInt()}';
+      testWidgets('Pages sans débordement : $nom', (tester) async {
+        tester.view
+          ..devicePixelRatio = 1
+          ..physicalSize = ecran;
+        addTearDown(tester.view.reset);
+        await tester.runAsync(
+          () => Hive.box('settings_box').put('languageCode', langue),
+        );
+        await tester.pumpWidget(RepaintBoundary(child: const MyApp()));
+        await tester.pumpAndSettle();
+
+        Future<void> verifier(String page) async {
+          final erreurs = [];
+          for (Object? e; (e = tester.takeException()) != null;) {
+            erreurs.add(e);
+          }
+          final sortie = Platform.environment['CAPTURES'];
+          if (sortie != null) {
+            final zone = tester.renderObject<RenderRepaintBoundary>(
+              find.byType(RepaintBoundary).first,
+            );
+            await tester.runAsync(() async {
+              final image = await zone.toImage();
+              final png = await image.toByteData(
+                format: ui.ImageByteFormat.png,
+              );
+              File(
+                '$sortie/${nom}_$page.png',
+              ).writeAsBytesSync(png!.buffer.asUint8List());
+            });
+          }
+          expect(erreurs, isEmpty, reason: page);
+        }
+
+        await verifier('accueil');
+        await tester.tap(find.byIcon(Icons.settings));
+        await tester.pumpAndSettle();
+        await verifier('parametres');
+        final nav = tester.state<NavigatorState>(find.byType(Navigator));
+        nav.pop();
+        await tester.pumpAndSettle();
+        for (final MapEntry(key: page, value: creer) in pages.entries) {
+          nav.push(MaterialPageRoute(builder: (_) => creer()));
+          await tester.pumpAndSettle();
+          await verifier(page);
+          nav.pop();
+          await tester.pumpAndSettle();
+        }
+      });
+    }
+  }
+
+  for (final langue in ['fr', 'de']) {
+    testWidgets('Réglages de Ramasse 36 : $langue', (tester) async {
+      tester.view
+        ..devicePixelRatio = 1
+        ..physicalSize = const Size(320, 568);
+      addTearDown(tester.view.reset);
+      await tester.runAsync(
+        () => Hive.box('settings_box').put('languageCode', langue),
+      );
+      await tester.pumpWidget(const MyApp());
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.settings));
+      await tester.pumpAndSettle();
+      final l = tester.element(find.byType(Scaffold).last).l10n;
+      Future<void> montrer(Finder f) async {
+        await tester.scrollUntilVisible(
+          f,
+          100,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.pumpAndSettle();
+      }
+
+      await montrer(find.text(l.ramasse36));
+      await tester.tap(find.text(l.ramasse36));
+      await tester.pumpAndSettle();
+      await montrer(find.byType(Slider).first);
+      await tester.drag(find.byType(Slider).first, const Offset(-600, 0));
+      await tester.pumpAndSettle();
+      expect(ReglageChute.cartes.valeur, 0);
+      final sortie = Platform.environment['CAPTURES'];
+      if (sortie != null) {
+        final zone = tester.renderObject<RenderRepaintBoundary>(
+          find.byType(RepaintBoundary).first,
+        );
+        await tester.runAsync(() async {
+          final image = await zone.toImage(pixelRatio: 2);
+          final png = await image.toByteData(format: ui.ImageByteFormat.png);
+          File(
+            '$sortie/${langue}_reglages_chute.png',
+          ).writeAsBytesSync(png!.buffer.asUint8List());
+        });
+      }
+      await montrer(find.text(l.reinitialiser));
+      await tester.tap(find.text(l.reinitialiser));
+      await tester.pumpAndSettle();
+      expect(ReglageChute.cartes.valeur, 36);
+      expect(tester.takeException(), isNull);
+    });
+  }
+}

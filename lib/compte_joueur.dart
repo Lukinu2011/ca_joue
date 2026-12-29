@@ -1,0 +1,133 @@
+/// ============================================================================
+/// compte_joueur.dart — Compte d'un joueur et statistiques cumulées.
+///
+/// Contenu principal :
+///  - CompteJoueur.nbParties* / nbVictoires* / nbDefaites* / nbNuls* : compteurs par mode.
+///  - CompteJoueur.total* / ratio* / moyenne* : totaux et pourcentages.
+///  - toMap() / fromMap() : enregistrement Hive.
+/// ============================================================================
+library;
+
+import 'partie_stat.dart';
+
+class CompteJoueur {
+  String id;
+  String nom;
+  String prenom;
+  final bool estInvite; // joueur sans compte (vu seulement dans les statistiques)
+
+  // Listes complètes des parties par mode de jeu
+  List<PartieStat> partiesJass;
+  List<PartieStat> partiesMise;
+  List<PartieStat> partiesPomme;
+
+  CompteJoueur({
+    required this.id,
+    required this.prenom,
+    required this.nom,
+    this.estInvite = false,
+    List<PartieStat>? partiesJass,
+    List<PartieStat>? partiesMise,
+    List<PartieStat>? partiesPomme,
+  }) : partiesJass = partiesJass ?? [],
+       partiesMise = partiesMise ?? [],
+       partiesPomme = partiesPomme ?? [];
+
+  // ================= JASS =================
+  int get nbPartiesJass => partiesJass.length;
+  int get nbVictoiresJass =>
+      partiesJass.where((p) => p.resultat == 'victoire').length;
+  int get nbDefaitesJass =>
+      partiesJass.where((p) => p.resultat == 'defaite').length;
+  int get nbNulsJass => partiesJass.where((p) => p.resultat == 'nul').length;
+  int get totalPointplieJass =>
+      partiesJass.fold(0, (sum, p) => sum + p.pointsPlies);
+  int get totalPointAnnonceJass =>
+      partiesJass.fold(0, (sum, p) => sum + p.pointsAnnonces);
+  int get totalPointsJass => totalPointplieJass + totalPointAnnonceJass;
+  int get totalObjectifJass =>
+      partiesJass.fold(0, (sum, p) => sum + p.objectif);
+  int get totalToursJass => partiesJass.fold(0, (sum, p) => sum + p.nbTours);
+
+  double get ratioVictoiresJass =>
+      nbPartiesJass > 0 ? (nbVictoiresJass / nbPartiesJass) * 100 : 0.0;
+  double get ratioplieJass =>
+      totalPointsJass > 0 ? (totalPointplieJass / totalPointsJass) * 100 : 0.0;
+  double get ratioAnnonceJass => totalPointsJass > 0
+      ? (totalPointAnnonceJass / totalPointsJass) * 100
+      : 0.0;
+  double get moyenneToursJass =>
+      nbPartiesJass > 0 ? totalToursJass / nbPartiesJass : 0.0;
+
+  // ================= MISE =================
+  int get nbPartiesMise => partiesMise.length;
+  int get nbVictoiresMise =>
+      partiesMise.where((p) => p.resultat == 'victoire').length;
+  int get nbDefaitesMise =>
+      partiesMise.where((p) => p.resultat == 'defaite').length;
+  int get nbNulsMise => partiesMise.where((p) => p.resultat == 'nul').length;
+  int get totalPointplieMise =>
+      partiesMise.fold(0, (sum, p) => sum + p.pointsPlies);
+  int get totalPointAnnonceMise =>
+      partiesMise.fold(0, (sum, p) => sum + p.pointsAnnonces);
+  int get totalPointsMise => totalPointplieMise + totalPointAnnonceMise;
+  int get totalToursMise => partiesMise.fold(0, (sum, p) => sum + p.nbTours);
+  double get ratioVictoiresMise =>
+      nbPartiesMise > 0 ? (nbVictoiresMise / nbPartiesMise) * 100 : 0.0;
+  double get ratioplieMise =>
+      totalPointsMise > 0 ? (totalPointplieMise / totalPointsMise) * 100 : 0.0;
+  double get ratioAnnonceMise => totalPointsMise > 0
+      ? (totalPointAnnonceMise / totalPointsMise) * 100
+      : 0.0;
+  double get moyenneToursMise =>
+      nbPartiesMise > 0 ? totalToursMise / nbPartiesMise : 0.0;
+
+  // ================= POMME =================
+  int get nbPartiesPomme => partiesPomme.length;
+  int get nbVictoiresPomme =>
+      partiesPomme.where((p) => p.resultat == 'victoire').length;
+  int get nbDefaitesPomme =>
+      partiesPomme.where((p) => p.resultat == 'defaite').length;
+  int get totalPointsPomme =>
+      partiesPomme.fold(0, (sum, p) => sum + p.pointsPlies);
+  int get totalPommesPomme => partiesPomme.fold(0, (sum, p) => sum + p.pommes);
+  int get totalPointnetPomme => totalPointsPomme - totalPommesPomme;
+
+  double get ratioVictoiresPomme =>
+      nbPartiesPomme > 0 ? (nbVictoiresPomme / nbPartiesPomme) * 100 : 0.0;
+  double get ratioPommesPomme =>
+      totalPointsPomme > 0 ? (totalPommesPomme / totalPointsPomme) * 100 : 0.0;
+
+  // ================= MAPPAGE =================
+  Map<String, dynamic> toMap() => {
+    'id': id,
+    'prenom': prenom,
+    'nom': nom,
+    'partiesJass': partiesJass.map((p) => p.toMap()).toList(),
+    'partiesMise': partiesMise.map((p) => p.toMap()).toList(),
+    'partiesPomme': partiesPomme.map((p) => p.toMap()).toList(),
+  };
+
+  factory CompteJoueur.fromMap(Map<dynamic, dynamic> map) {
+    return CompteJoueur(
+      id: map['id'] ?? '',
+      prenom: map['prenom'] ?? '',
+      nom: map['nom'] ?? '',
+      partiesJass:
+          (map['partiesJass'] as List?)
+              ?.map((e) => PartieStat.fromMap(Map<dynamic, dynamic>.from(e)))
+              .toList() ??
+          [],
+      partiesMise:
+          (map['partiesMise'] as List?)
+              ?.map((e) => PartieStat.fromMap(Map<dynamic, dynamic>.from(e)))
+              .toList() ??
+          [],
+      partiesPomme:
+          (map['partiesPomme'] as List?)
+              ?.map((e) => PartieStat.fromMap(Map<dynamic, dynamic>.from(e)))
+              .toList() ??
+          [],
+    );
+  }
+}

@@ -1,0 +1,193 @@
+/// ============================================================================
+/// face_a_face.dart — Éléments du mode « face à face » (Jass / Mise).
+///
+/// Contenu principal :
+///  - margeSymetrique() : même marge en haut et en bas (encoche, barre système).
+///  - MoitieEquipe : la moitié d'écran d'une équipe (score, saisie, annonces).
+///  - BandeCentrale : menu, « Valider les points », historique.
+/// ============================================================================
+library;
+
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+
+import '../../l10n/l10n_ext.dart';
+import '../../theme/app_dimensions.dart';
+import '../../theme/app_theme.dart';
+import '../../theme/app_typography.dart';
+import 'ordre_atout.dart';
+import 'saisie.dart';
+import 'score.dart';
+
+/// Garde le milieu de l'écran au milieu du téléphone.
+double margeSymetrique(BuildContext context) {
+  final marges = MediaQuery.viewPaddingOf(context);
+  return max(marges.top, marges.bottom);
+}
+
+class MoitieEquipe extends StatelessWidget {
+  final String? nom; // null : caché
+  final List<String>? joueurs; // null : cachés
+  final bool suiviAtout;
+  final String? joueurAtout; // joueur de l'équipe qui doit faire atout
+  final double total;
+  final double totalAdverse;
+  final double objectif;
+  final double objectifAdverse;
+  final Batons batons;
+  final bool barres;
+  final TextEditingController saisie;
+  final bool invalide;
+  final ValueChanged<String> onSaisie;
+  final VoidCallback onAnnonces;
+
+  const MoitieEquipe({
+    super.key,
+    required this.nom,
+    required this.joueurs,
+    this.suiviAtout = false,
+    this.joueurAtout,
+    required this.total,
+    required this.totalAdverse,
+    required this.objectif,
+    required this.objectifAdverse,
+    required this.batons,
+    required this.barres,
+    required this.saisie,
+    required this.invalide,
+    required this.onSaisie,
+    required this.onAnnonces,
+  });
+
+  /// ORDRE vu par l'équipe, du milieu du téléphone vers son bord.
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.all(AppSpacing.sm),
+    child: Column(
+      children: [
+        _buildNom(),
+        Expanded(child: _buildScore()),
+        _buildObjectif(context),
+        const SizedBox(height: AppSpacing.sm),
+        _buildEntree(),
+        const SizedBox(height: AppSpacing.sm),
+        _buildBoutonAnnonces(context),
+      ],
+    ),
+  );
+
+  Widget _buildEntree() => ChampPoints(
+    controleur: saisie,
+    libelle: nom,
+    invalide: invalide,
+    onChanged: onSaisie,
+  );
+
+  Widget _buildNom() => Column(
+    children: [
+      if (nom != null)
+        Text(
+          nom!,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: AppTypography.title,
+        ),
+      if (joueurs != null && joueurs!.isNotEmpty)
+        Text(
+          joueurs!.join(' · '),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: AppTypography.caption,
+        ),
+      if (suiviAtout) EmplacementAtout(nom: joueurAtout),
+    ],
+  );
+
+  Widget _buildScore() => LayoutBuilder(
+    builder: (context, zone) {
+      if (barres) {
+        return Center(
+          child: Ardoise(
+            batons: batons,
+            // Limité aussi en hauteur (écrans larges)
+            taille: min(zone.maxWidth * 0.07, zone.maxHeight / 7),
+          ),
+        );
+      }
+      return Center(
+        child: CercleEquipe(
+          rayon: min(zone.maxHeight / 3, zone.maxWidth * 0.3),
+          part: (total / objectif).clamp(0.0, 1.0),
+          partAdverse: (totalAdverse / objectifAdverse).clamp(0.0, 1.0),
+          total: total,
+        ),
+      );
+    },
+  );
+
+  Widget _buildObjectif(BuildContext context) => Text(
+    '${context.l10n.objectif}: ${objectif.toInt()} ${context.l10n.pts}',
+    style: AppTypography.bodyStrong,
+  );
+
+  Widget _buildBoutonAnnonces(BuildContext context) => ElevatedButton(
+    onPressed: onAnnonces,
+    style: context.boutons.annonce.merge(
+      ElevatedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+    ),
+    child: Text(context.l10n.annonces, style: AppTypography.button),
+  );
+}
+
+class BandeCentrale extends StatelessWidget {
+  final Widget menu;
+  final Widget couleurs;
+  final bool actif;
+  final VoidCallback onValider;
+  final VoidCallback onHistorique;
+
+  const BandeCentrale({
+    super.key,
+    required this.menu,
+    required this.couleurs,
+    required this.actif,
+    required this.onValider,
+    required this.onHistorique,
+  });
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: Theme.of(context).colorScheme.surfaceContainer,
+    elevation: AppElevation.moyenne,
+    child: Padding(
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          couleurs,
+          const SizedBox(height: AppSpacing.xs),
+          _buildActions(context),
+        ],
+      ),
+    ),
+  );
+
+  Widget _buildActions(BuildContext context) => Row(
+    children: [
+      menu,
+      const SizedBox(width: AppSpacing.sm),
+      Expanded(child: _buildValider()),
+      const SizedBox(width: AppSpacing.sm),
+      _buildHistorique(context),
+    ],
+  );
+
+  Widget _buildValider() => BoutonValider(actif: actif, onPressed: onValider);
+
+  Widget _buildHistorique(BuildContext context) => IconButton(
+    onPressed: onHistorique,
+    tooltip: context.l10n.historique,
+    icon: const Icon(Icons.history_edu, size: AppIconSize.xl),
+  );
+}

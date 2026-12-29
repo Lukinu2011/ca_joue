@@ -1,0 +1,73 @@
+/// ============================================================================
+/// Page_Autres_Jeux_Selection.dart — Choix d'un autre jeu.
+///
+/// Contenu principal :
+///  - _ouvrirMise() : ouvre la préparation ; au retour, tout est rangé.
+///  - _buildBoutonRamasse36() : fait tomber les boutons (ZoneGravite),
+///    puis les projette à chaque nouvel appui.
+///  - _melanger() : cartes qui tombent avec eux (nombre réglable).
+///  - build() : ORDRE des boutons.
+/// ============================================================================
+library;
+
+import 'package:flutter/material.dart';
+import '../l10n/l10n_ext.dart';
+import '../models/comptage_cartes.dart';
+import '../models/reglage_chute.dart';
+import '../theme/app_dimensions.dart';
+import '../widgets/barre_app.dart';
+import '../widgets/boutons.dart';
+import '../widgets/carte_a_jouer.dart';
+import '../widgets/zone_gravite.dart';
+import 'mise/Page_Mise_setup.dart';
+
+class Page_Autres_Jeux_Selection extends StatefulWidget {
+  const Page_Autres_Jeux_Selection({super.key});
+
+  @override
+  State<Page_Autres_Jeux_Selection> createState() =>
+      _Page_Autres_Jeux_SelectionState();
+}
+
+class _Page_Autres_Jeux_SelectionState
+    extends State<Page_Autres_Jeux_Selection> {
+  /// Appuis sur « Ramasse 36 » : le premier lance la chute.
+  int _appuis = 0;
+  List<Carte> _cartes = _melanger();
+
+  static List<Carte> _melanger() =>
+      ([...Comptage.jeu]..shuffle()).take(ReglageChute.cartes.valeur).toList();
+
+  Future<void> _ouvrirMise() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const Page_Mise_setup()),
+    );
+    if (!mounted) return;
+    setState(() {
+      _appuis = 0;
+      _cartes = _melanger();
+    });
+  }
+
+  Widget _buildBoutonMise() =>
+      BoutonMenu(libelle: context.l10n.mise, onPressed: _ouvrirMise);
+
+  Widget _buildBoutonRamasse36() => BoutonMenu(
+    libelle: context.l10n.ramasse36,
+    onPressed: () => setState(() => _appuis++),
+  );
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: BarreApp(context.l10n.autresjeux),
+    body: ZoneGravite(
+      active: _appuis > 0,
+      impulsions: _appuis,
+      espacement: AppSpacing.xl,
+      enfants: [_buildBoutonMise(), _buildBoutonRamasse36()],
+      pluie: [for (final c in _cartes) CarteAJouer(c)],
+      taillePluie: AppSizes.carteEntiere,
+    ),
+  );
+}

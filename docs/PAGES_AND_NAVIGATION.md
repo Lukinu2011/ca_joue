@@ -1,0 +1,99 @@
+# Pages et navigation
+
+Toute la navigation utilise `Navigator` avec des `MaterialPageRoute` (pas de routes nommées).
+
+## Vue d'ensemble
+
+```
+MyApp (main.dart)
+└─ Page_Acceuil
+   ├─ Page_Parametre ──> Page_Theme_Personnalise
+   ├─ Page_Jass_setup ──> Page_Jass_game
+   ├─ Page_Pomme_setup ──> Page_Pomme_game
+   ├─ Page_Autres_Jeux_Selection ──> Page_Mise_setup ──> Page_Mise_game
+   ├─ Page_Statistiques
+   └─ Page_Compte          (aussi ouverte depuis les 3 pages de préparation)
+```
+
+## Écrans
+
+| Page (fichier) | Rôle | Données | États principaux |
+|---|---|---|---|
+| `MyApp` (`main.dart`) | Démarrage, thème, langue, règle d'égalité | Hive `settings_box` | thème, langue |
+| `Page_Acceuil` | Menu principal | réglages reçus de `MyApp` | aucun |
+| `Page_Autres_Jeux_Selection` | Choix d'un autre jeu (Mise) ; « Ramasse 36 » fait tomber les boutons (`ZoneGravite`), avec des cartes (36 au plus, réglable) ; un nouvel appui les projette | accéléromètre et gyroscope, rien d'enregistré | rangée, en chute (jusqu'à la sortie de la page ou au retour de la Mise) |
+| `Page_Jass_setup` | Préparer un Jass | comptes, objectif, 2 équipes | partie chargeable, configuration chargeable |
+| `Page_Mise_setup` | Préparer une Mise | idem, 2 objectifs | idem |
+| `Page_Pomme_setup` | Préparer une Pomme | comptes, objectif, joueurs | idem ; « Commencer » actif dès 2 joueurs |
+| `Page_Jass_game` / `Page_Mise_game` | Compter les points | historique des plis, annonces, points spéciaux | saisie valide / invalide, vue cercles / barres, normal / face à face, fin manuelle |
+| `Page_Pomme_game` | Compter points et pommes | joueurs, historique, classement | en cours, terminée, fin manuelle |
+| `Page_Comptage` (`commun/`) | Comptage avancé : répartir les 36 cartes | `Comptage` de la partie (en mémoire, vidé à la fin du tour) | atout, cartes restantes, dernier pli, match |
+| `Page_Statistiques` | Statistiques et parties enregistrées | Hive `comptes_box`, `parties_box` | vue parties / joueurs, mode, tri, recherche, filtres |
+| `Page_Compte` | Créer, modifier, supprimer des joueurs | Hive `comptes_box` | chargement, recherche, liste vide |
+| `Page_Parametre` | Thème (« Système » : couleurs d'Android 12+), langue, retour haptique ; menus dépliants Commun, Jass, Mise, Pomme, Ramasse 36 | Hive `settings_box` | thème choisi, interrupteurs |
+| `Page_Theme_Personnalise` | Créer ou modifier un thème | palette de travail | aperçu en direct |
+
+## Navigations
+
+| Depuis | Vers | Déclencheur | Paramètres | Retour |
+|---|---|---|---|---|
+| Accueil | Paramètres | icône ⚙ | `actuelTheme`, `actuelLocale`, `egaliteraobjectif` et les 3 callbacks `on…Changed` | callbacks |
+| Accueil | Jass / Pomme / Autres jeux / Statistiques / Joueurs | boutons | aucun | aucun |
+| Autres jeux | Mise setup | bouton « Mise » | aucun | aucun |
+| Paramètres | Thème personnalisé | « Ajouter un thème » ou ✏ | `existant` (`ThemePerso?`), `depart` (palette du thème utilisé), `onThemeChanged` | `String?` : id du thème enregistré |
+| Setup (×3) | Partie | « Commencer » (mémorise d'abord la configuration) | voir ci-dessous, `ouvrirchargementauto: false` | au retour : revérifie les sauvegardes |
+| Setup (×3) | Partie | « Charger » (bloc Partie) | mêmes champs, `ouvrirchargementauto: true` | idem |
+| Setup (×3) | `Page_Compte` | feuille de choix › « Ajouter un joueur » | `ouvrirCreationAuto: true` | au retour : recharge les comptes |
+| Partie (×3) | `Page_Comptage` | icône calculatrice, à côté des couleurs | `comptage`, `participants`, `atout`, `onAtout`, `pomme` | `true` : points repris dans la saisie (Jass, Mise) ; Pomme : point au meilleur, pomme sous 21, tour terminé |
+| Partie | Setup (remplacement) | « Annuler » dans le chargement ouvert automatiquement | aucun | `pushReplacement` |
+| Partie | Accueil | « Quitter », « Sauvegarder et quitter », « Revenir à l'accueil » | aucun | `popUntil(isFirst)` |
+| `Page_Compte` (auto) | page précédente | joueur créé | aucun | ferme le dialogue puis la page |
+
+### Paramètres des pages de partie
+
+- **Jass** : `nompartie`, `objectif`, `nomequipe1`, `nomequipe2`, `joueurequipe1`, `joueurequipe2`.
+- **Mise** : comme le Jass, avec `objectif1` et `objectif2`.
+- **Jass et Mise** : `atout` (`OrdreAtout?`), null si la partie ne suit pas l'atout.
+- **Pomme** : `nompartie`, `objectif`, `joueurs`, `suiviBlind`, `blind` (id du joueur), `blindAntiHoraire`.
+- Un joueur est une `Map` `{'id', 'nom'}` ; les invités ont un id `invite_…`.
+- Objectif vide : `objectifBase_<mode>` (Jass, Mise ; 1000 à l'origine) ou 7 (Pomme). En Mise, celui de l'équipe avec le moins de joueurs est obligatoire.
+
+## Fenêtres, feuilles et panneaux (sans changement de page)
+
+| Écran | Élément | Fonction | Résultat |
+|---|---|---|---|
+| Setup et parties | Sauvegarder | `dialogueSauvegarde()` | `bool` |
+| Setup et parties | Charger | `dialogueChargement()` | callback `onCharger(data)` |
+| Setup | Choix d'un joueur / invité | `choisirJoueur()`, `saisirInvite()` | callbacks |
+| Setup Jass / Mise (suivi de l'atout activé) | Nombre de joueurs invalide : moins de 4 (Jass) ou 3 (Mise), ou équipes mal réparties | `dialogueNombreJoueurs()` | continuer, compléter, changer les équipes (si déplacer des joueurs suffit) ou `null` |
+| Lancement, revanche, menu Pomme | Table : ordre, sens, qui peut prendre la blind | `dialogueBlind()` | `ChoixBlind?` |
+| Setup, lancement, revanche, menu Jass / Mise | Table : joueurs (ajout et retrait en setup seulement), équipes, sens, qui fait atout ; au lancement, objectif(s) | `dialogueTable()` | `ChoixTable?` |
+| Jass / Mise | Aperçu d'une partie à charger (toucher la carte) | `dialogueApercuPartie()` | lecture seule |
+| Pomme | Aperçu d'une partie à charger (toucher la carte) | `dialogueApercuPomme()` | lecture seule |
+| Jass / Mise | Annonces | `dialogueAnnonces()` | `onChoix(ctx, clé, points)` |
+| Jass / Mise (face à face) | Ajouter les points (bande centrale) | `dialogueSaisiePlis()` | `bool` : validé ; retournable vers l'autre côté |
+| Jass / Mise | Conflit d'annonces | `dialogueConflitAnnonce()` | `'retirer'`, `'continuer'` ou `null` |
+| Jass / Mise | Annonce / points spéciaux | `dialogueMenuSpecial()` puis `dialogueAnnonceForcee()` ou `dialoguePointsSpeciaux()` | callbacks |
+| Jass / Mise | Fin de partie | `_dialogueFin()` | accueil, annuler/reprendre, résumé (ouvre le panneau), revanche |
+| Jass / Mise | Historique | `drawer` (`PanneauHistorique`) | sa fermeture revérifie la victoire |
+| Pomme | Historique | `drawer` (`PanneauHistoriquePomme`) | lecture seule |
+| Pomme | Fin de partie | `_afficherDialogueVictoire()` | continuer, accueil, annuler/reprendre, revanche |
+| Toutes les parties | Terminer / quitter | `confirmer()` | `bool` |
+| Statistiques | Filtres parties / joueurs, suppression | `_Dialogue….ouvrir()` | filtres choisis ou `bool?` |
+| Joueurs | Formulaire, suppression | `_ouvrirPopupCompte()`, `confirmer()` | enregistrement Hive |
+| Thème | Sélecteur de couleur | `_choisir()` | `Color?` |
+
+## Données persistantes (ne pas renommer)
+
+| Stockage | Clés |
+|---|---|
+| Hive | `comptes_box`, `parties_box`, `settings_box` |
+| Affichage (dans `settings_box`) | `faceAFace_<mode>`, `barres_<mode>`, `atout_<mode>` (`jass`, `mise`) ; `objectifBase_<mode>` ; Pomme : `suiviBlind` (`auto` par défaut) ; communs : `cartesAllemandes` (bool), `tailleCartes` (`ecran` par défaut, `petite`, `moyenne`, `grande`), `saisieObjectif`, `joueursVisibles`, `affichageNomsJoueurs`, `affichageNomsEquipes` (`actif`, `desactive`, `auto`) |
+| Ramasse 36 (dans `settings_box`) | `chute_<réglage>` (entiers) : `cartes` (0 à 36) ; en % : `poidsBoutons`, `poidsCartes`, `gravite`, `rebond`, `secousses`, `impulsion` |
+| Retour haptique (dans `settings_box`) | `retourHaptique` (bool, désactivé par défaut) |
+| Parties Jass / Mise | `<mode>_saved_games_index`, `<mode>_auto_save`, `<mode>_save_<nom>` |
+| Parties Pomme | `sauvegarde_partie_pomme`, `sauvegarde_auto_pomme`, `pomme_save_<nom>` |
+| Champs JSON de l'atout | partie : `atout` (`depart`, `antiHoraire`) ; pli : `atoutPar` (id du joueur), `atoutEquipe` (1 ou 2) ; configuration : `atoutAntiHoraire` |
+| Champs JSON de la couleur d'atout | `couleurAtout` (`pique`, `coeur`, `trefle`, `carreau`, quel que soit le jeu de cartes affiché) : partie en cours (tour actuel), pli (Jass, Mise, aussi dans `parties_box`), ligne `tour` (Pomme) |
+| Champs JSON de la blind (Pomme) | partie : `suiviBlind`, `blind`, `blindAntiHoraire`, ligne d'historique `{'type': 'tour', 'avant', 'cartes'}` (`cartes` : points du comptage avancé par joueur, facultatif), action `comptage: true` (ajoutée par le comptage, annulée avec le tour) ; configuration : `suiviBlind` (absent = selon le nombre de joueurs), `blindAntiHoraire` |
+| Configurations | `<mode>_config_saves_index`, `<mode>_config_auto_save`, `<mode>_config_save_<nom>` |

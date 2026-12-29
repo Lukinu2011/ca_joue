@@ -1,0 +1,1281 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Romansh (`rm`).
+class AppLocalizationsRm extends AppLocalizations {
+  AppLocalizationsRm([String locale = 'rm']) : super(locale);
+
+  @override
+  String get apptitre => 'Giogas?';
+
+  @override
+  String get themeclair => 'Tema cler';
+
+  @override
+  String get themeSombre => 'Tema stgir';
+
+  @override
+  String get acceuil => 'Pagina principala';
+
+  @override
+  String get jasssetup => 'Configuraziun dal jass';
+
+  @override
+  String get misesetup => 'Configuraziun da la Mise';
+
+  @override
+  String get pommesetup => 'Configuraziun da la Pomme';
+
+  @override
+  String get nompartie => 'Num da la partida';
+
+  @override
+  String get nouvellepartie => 'Nova partida';
+
+  @override
+  String get nomequipe1 => 'Num da l\'equipa 1';
+
+  @override
+  String get equipe1 => 'Equipa 1';
+
+  @override
+  String get nomequipe2 => 'Num da l\'equipa 2';
+
+  @override
+  String get equipe2 => 'Equipa 2';
+
+  @override
+  String get jass => 'Jass';
+
+  @override
+  String get mise => 'Mise';
+
+  @override
+  String get pomme => 'Pomme';
+
+  @override
+  String get parametres => 'Parameters';
+
+  @override
+  String get langue => 'Lingua';
+
+  @override
+  String get joueurs => 'Giugaders';
+
+  @override
+  String get statistique => 'Statistica';
+
+  @override
+  String get pts => 'pts';
+
+  @override
+  String get objectif => 'Finamira';
+
+  @override
+  String get melanger => 'Maschadar';
+
+  @override
+  String get melangerlesequipes => 'Maschadar las equipas';
+
+  @override
+  String get ajouter => 'Agiuntar';
+
+  @override
+  String get invite => 'Giast';
+
+  @override
+  String get prenom => 'Prenum';
+
+  @override
+  String get nomdelinvite => 'Num dal giast';
+
+  @override
+  String get ajouteruninvite => 'Agiuntar in giast';
+
+  @override
+  String get ajouterunnouveaujoueur => 'Agiuntar in nov giugader';
+
+  @override
+  String get choisissezunjoueur => 'Tscherna in giugader';
+
+  @override
+  String get aucunjoueurcreepourlemoment => 'Anc nagin conto creà.';
+
+  @override
+  String get annuler => 'Interrumper';
+
+  @override
+  String get cechampsnepeutpasetrevide => 'Quest champ na dastga betg esser vid.';
+
+  @override
+  String get nom => 'Num';
+
+  @override
+  String get supprimer => 'Stizzar';
+
+  @override
+  String get etesvoussurdevouloirsupprimer => 'Vuls ti propi stizzar';
+
+  @override
+  String get delalistedesjoueurcetteactionestirreversible => 'da la glista dals giugaders? Questa acziun na po betg vegnir revocada.';
+
+  @override
+  String get supprimerlejoueur => 'Stizzar il giugader';
+
+  @override
+  String get ajouterunjoueur => 'Agiuntar in giugader';
+
+  @override
+  String get modifierunjoueur => 'Modifitgar in giugader';
+
+  @override
+  String get joueursequipe => 'Giugaders equipa';
+
+  @override
+  String get commencer => 'Cumenzar';
+
+  @override
+  String get partiedejass => 'Partida da jass';
+
+  @override
+  String get sauvegarderlapartie => 'Memorisar la partida';
+
+  @override
+  String get choisissezunnompourvotresauvegarde => 'Tscherna in num per la memorisaziun:';
+
+  @override
+  String get nomdelasauvegarde => 'Num da la memorisaziun';
+
+  @override
+  String get lenomdelasauvegardeexistedeja => 'il num da la memorisaziun exista gia';
+
+  @override
+  String get unesauvegardenommee => 'Ina memorisaziun cun il num';
+
+  @override
+  String get existedeja => 'exista gia.';
+
+  @override
+  String get quesouhaitezvousfaire => 'Tge vuls ti far?';
+
+  @override
+  String get remplacer => 'Remplazzar';
+
+  @override
+  String get sauvegarder => 'Memorisar';
+
+  @override
+  String get partie => 'Partida';
+
+  @override
+  String get sauvegardee => 'memorisada!';
+
+  @override
+  String get erreurdesauvegarde => 'Errur da memorisaziun:';
+
+  @override
+  String get chargerunepartie => 'Chargiar ina partida';
+
+  @override
+  String get aucunesauvegardedisponible => 'Nagina memorisaziun disponibla.';
+
+  @override
+  String get sauvegardeautomatique => 'Memorisaziun automatica';
+
+  @override
+  String get aucunjoueur => 'Nagin giugader';
+
+  @override
+  String get score => 'Puncts';
+
+  @override
+  String get charger => 'Chargiar';
+
+  @override
+  String get partiechargeeavecsucces => 'Chargià la partida cun success!';
+
+  @override
+  String get erreurlorsdelapplication => 'Errur cun applitgar: ';
+
+  @override
+  String get findelapartie => 'Fin da la partida!';
+
+  @override
+  String get egalite => 'Pareglia! ';
+
+  @override
+  String get afiniavec => ' ha terminà cun ';
+
+  @override
+  String get et => 'e';
+
+  @override
+  String get lequipe => 'L\'equipa';
+
+  @override
+  String get aremportelapartie => 'ha gudagnà la partida!';
+
+  @override
+  String get reveniralacceuil => 'Turnar a la pagina principala';
+
+  @override
+  String get annulerladerniereaction => 'Annullar l\'ultima acziun';
+
+  @override
+  String get voirleresumer => 'Mussar la resumaziun';
+
+  @override
+  String get revenirautourn => 'Turnar a la runda nr. ';
+
+  @override
+  String get touteslesactionsettoursenregistresapresletourn => 'Tut las acziuns e rundas registradas suenter la runda nr. ';
+
+  @override
+  String get serontannulesdefinitivement => 'vegnan annulladas definitivamain';
+
+  @override
+  String get revenir => 'Turnar';
+
+  @override
+  String get quitterlapartiesanssauvegarder => 'Bandunar la partida senza memorisar';
+
+  @override
+  String get etesvoussurdevouloirquitterlapartiesanslasauvegarder => 'Vuls ti propi bandunar la partida senza la memorisar?';
+
+  @override
+  String get quitter => 'Bandunar';
+
+  @override
+  String get historiquedelapartie => 'Cronologia da la partida';
+
+  @override
+  String get repartitiondespoints => 'Repartiziun dals puncts';
+
+  @override
+  String get plies => 'stitgs';
+
+  @override
+  String get annonces => 'Annunzias';
+
+  @override
+  String get aucunpointenregistre => 'Nagins puncts registrads';
+
+  @override
+  String get tourn => 'Runda nr. ';
+
+  @override
+  String get reveniracetour => 'Turnar a questa runda';
+
+  @override
+  String get quitterlapartieetsauvegarder => 'Bandunar la partida e memorisar';
+
+  @override
+  String get obj => 'Fin.';
+
+  @override
+  String get invalide => 'Nunvalid';
+
+  @override
+  String get validerlespoints => 'Confermar ils puncts';
+
+  @override
+  String get valeurnulleouinvalide => 'Valur nulla u nunvalida';
+
+  @override
+  String get historique => 'Cronologia';
+
+  @override
+  String get revanche => 'Revanscha';
+
+  @override
+  String get configuration => 'Configuraziun';
+
+  @override
+  String get sauvegarderlaconfiguration => 'Memorisar la configuraziun';
+
+  @override
+  String get choisissezunnompourvotreconfiguration => 'Tscherna in num per la configuraziun';
+
+  @override
+  String get chargeruneconfiguration => 'Chargiar ina configuraziun';
+
+  @override
+  String get sansnom => 'Senza num';
+
+  @override
+  String get configurationchargeeavecsucces => 'Chargià la configuraziun cun success!';
+
+  @override
+  String get cejoueurexistedeja => 'Quest giugader exista gia!';
+
+  @override
+  String get victoires => 'Victorias';
+
+  @override
+  String get pointstotal => 'Total dals puncts';
+
+  @override
+  String get parties => 'Partidas';
+
+  @override
+  String get ratiodevictoire => 'Quota da victorias';
+
+  @override
+  String get ratioplie => 'Quota da stitgs';
+
+  @override
+  String get ratioannonce => 'Quota d\'annunzias';
+
+  @override
+  String get aucunjoueurenregistre => 'Nagin giugader registrà';
+
+  @override
+  String get nuls => 'Pareglias';
+
+  @override
+  String get defaites => 'Sconfittas';
+
+  @override
+  String get pointdesannonces => 'Puncts da las annunzias';
+
+  @override
+  String get pointsdesplies => 'Puncts dals stitgs';
+
+  @override
+  String get point => 'Punct';
+
+  @override
+  String get moyennedepoint => 'Media dals puncts';
+
+  @override
+  String get partiedemise => 'Partida da Mise';
+
+  @override
+  String get statistiques => 'Statisticas';
+
+  @override
+  String get partiedepomme => 'Partida da Pomme';
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String get activersilesdeuxequipesdepassentlobjectifenmemetempsellessontegaliteespeutimportelescoredesactiversilesdeuxequipesdepassentlobjectifenmemetempslequipeaveclescoreleplushautgagnesilesdeuxequipesdepassentlobjectifaveclememescorealorsilyaegalite => 'Activà: sche las duas equipas surpassan la finamira a medem temp, datti ina pareglia, independentamain dals puncts.\n\nDeactivà: sche las duas equipas surpassan la finamira a medem temp, gudogna l\'equipa cun dapli puncts.\nSche las duas equipas surpassan la finamira cun ils medems puncts, datti ina pareglia.';
+
+  @override
+  String get egalitealobjectif => 'Pareglia tar la finamira';
+
+  @override
+  String actionsjouees(int n) {
+    return 'Acziuns giugadas: $n';
+  }
+
+  @override
+  String get ajouteruntheme => 'Agiuntar in tema';
+
+  @override
+  String get ajouteruneannonce => 'Agiuntar in\'annunzia';
+
+  @override
+  String get annonce => 'Annunzia';
+
+  @override
+  String get annoncecent => 'Tschient';
+
+  @override
+  String get annoncecentas => 'Tschient ils ass';
+
+  @override
+  String get annoncecentcinquantenells => 'Tschientetschuncanta ils nells';
+
+  @override
+  String get annoncecentdames => 'Tschient las damas';
+
+  @override
+  String get annoncecentdix => 'Tschient ils diesch';
+
+  @override
+  String get annoncecentrois => 'Tschient ils retgs';
+
+  @override
+  String get annoncecinquante => 'Tschuncanta';
+
+  @override
+  String annonceconflitmessage(String nom, int points, String annonce) {
+    return '$nom ha gia in\'annunzia da $points pts en questa runda.\n\n«$annonce» ha la medema valur u ina valur pli auta.\nTge vuls ti far?';
+  }
+
+  @override
+  String get annoncedejapresente => 'Annunzia gia avant maun';
+
+  @override
+  String get annoncedeuxcentsbuurs => 'Dutschient ils buurs';
+
+  @override
+  String get annoncematch => 'Match';
+
+  @override
+  String get annoncepointsspeciaux => 'Annunzia / puncts spezials';
+
+  @override
+  String get annoncestock => 'Stöck';
+
+  @override
+  String get annoncetroiscartes => 'Trais cartas';
+
+  @override
+  String annoncesbloquees(int points) {
+    return 'Annunzias sut $points pts bloccadas (annunzia da l\'autra equipa en questa runda)';
+  }
+
+  @override
+  String get apercu => 'Prevista';
+
+  @override
+  String get apercuautre => 'Auter';
+
+  @override
+  String get apercubordure => 'Bordura';
+
+  @override
+  String get apercubouton => 'Buttun';
+
+  @override
+  String get apercuchoisi => 'Tschernì';
+
+  @override
+  String get appliquer => 'Applitgar';
+
+  @override
+  String get aucunjoueurcoche => 'Nagin giugader marcà: tuts vegnan mussads.';
+
+  @override
+  String get aucunjoueurdansparties => 'Nagin giugader en las partidas.';
+
+  @override
+  String get aucunjoueurtrouve => 'Chattà nagin giugader';
+
+  @override
+  String get aucunepartie => 'Nagina partida.';
+
+  @override
+  String get aucunepartieenregistree => 'Nagina partida registrada.';
+
+  @override
+  String get autoaccent => 'Automatic (colur d\'accent)';
+
+  @override
+  String get autogris => 'Automatic (grisch)';
+
+  @override
+  String get autooppose => 'Automatic (cuntrari da l\'accent)';
+
+  @override
+  String get autresjeux => 'Auters gieus';
+
+  @override
+  String get ramasse36 => 'Rimna 36';
+
+  @override
+  String get chutecartes => 'Dumber da cartas';
+
+  @override
+  String get chutepoidsboutons => 'Pais dals buttuns';
+
+  @override
+  String get chutepoidscartes => 'Pais da las cartas';
+
+  @override
+  String get chutepoidsaide => 'In element pesant stauscha ils auters pli ferm, ma na croda betg pli svelt.';
+
+  @override
+  String get chutegravite => 'Gravitad';
+
+  @override
+  String get chuterebond => 'Rebat';
+
+  @override
+  String get chutesecousses => 'Forza dal scurlattar';
+
+  @override
+  String get chuteimpulsion => 'Forza da l\'impuls';
+
+  @override
+  String get chuteimpulsionaide => 'Cur ch\'ins smatga danovamain il buttun durant la crudada.';
+
+  @override
+  String get avant => 'Avant';
+
+  @override
+  String get barreduhaut => 'Travet sura';
+
+  @override
+  String get bordures => 'Borduras';
+
+  @override
+  String get boutonsetcartes => 'Buttuns e cartas';
+
+  @override
+  String get cacher => 'Zuppentar';
+
+  @override
+  String get cacherinvites => 'Zuppentar ils giasts';
+
+  @override
+  String get carre => 'Quadrat';
+
+  @override
+  String get cercleadversaire => 'Rintg da l\'adversari';
+
+  @override
+  String get cercleequipe => 'Rintg da l\'equipa';
+
+  @override
+  String get choisir => 'Tscherner';
+
+  @override
+  String get choisirnomconfiguration => 'Tscherna in num per la configuraziun:';
+
+  @override
+  String get classementpommeaide => 'Activà: cura ch\'in giugader cuntanscha la finamira, cuntinuescha la partida ed el survegn in plaz en la classificaziun. La partida finescha cura ch\'i resta mo pli in giugader che n\'ha betg cuntanschì la finamira.\n\nDeactivà: uschespert ch\'in giugader cuntanscha la finamira, s\'avra la fanestra da victoria cun in buttun per cuntinuar fin al proxim giugader che finescha. Sch\'i resta mo in giugader en gieu, è la partida directamain terminada.';
+
+  @override
+  String get classementpommetitre => 'Classificaziun Pomme';
+
+  @override
+  String get codehexadecimal => 'Code hexadecimal';
+
+  @override
+  String configurationsauvegardee(String nom) {
+    return 'Memorisà la configuraziun «$nom»!';
+  }
+
+  @override
+  String get continuerlapartie => 'Cuntinuar la partida';
+
+  @override
+  String get continuerquandmeme => 'Tuttina cuntinuar';
+
+  @override
+  String get couleurpersonnalisee => 'Persunalisada';
+
+  @override
+  String get courtbuurs => '200 buurs';
+
+  @override
+  String get courtcentas => '100 ass';
+
+  @override
+  String get courtcentdames => '100 damas';
+
+  @override
+  String get courtcentdix => '100 diesch';
+
+  @override
+  String get courtcentrois => '100 retgs';
+
+  @override
+  String get courtnells => '150 nells';
+
+  @override
+  String get courttroiscartes => '3 cartas';
+
+  @override
+  String get date => 'Data';
+
+  @override
+  String get detailsdesannonces => 'Detagls da las annunzias:';
+
+  @override
+  String get detailsdesplis => 'Detagls dals stitgs:';
+
+  @override
+  String get effacer => 'Stizzar';
+
+  @override
+  String get egalitecourt => 'Pareglia';
+
+  @override
+  String get elementselectionne => 'Element tschernì';
+
+  @override
+  String get enregistrer => 'Memorisar';
+
+  @override
+  String get equipe => 'Equipa';
+
+  @override
+  String equipegagne(String nom) {
+    return 'L\'equipa $nom ha gudagnà la partida!';
+  }
+
+  @override
+  String equipenumero(int numero) {
+    return 'Equipa $numero';
+  }
+
+  @override
+  String get erreurhex => '6 caracters (0-9, A-F)';
+
+  @override
+  String erreursauvegardedetail(String detail) {
+    return 'Errur da memorisaziun: $detail';
+  }
+
+  @override
+  String get exemplehex => 'Exempel: 1E88E5 (blau), FFFFFF (alv), 000000 (nair)';
+
+  @override
+  String get filtrerjoueurs => 'Filtrar ils giugaders';
+
+  @override
+  String get filtrerparties => 'Filtrar las partidas';
+
+  @override
+  String filtrerpartiesnombre(int n) {
+    return 'Filtrar las partidas ($n)';
+  }
+
+  @override
+  String filtresnombre(int n) {
+    return 'Filters ($n)';
+  }
+
+  @override
+  String get fonddescercles => 'Fund dals rintgs';
+
+  @override
+  String get fonddespages => 'Fund da las paginas';
+
+  @override
+  String identifiantdate(String id) {
+    return 'Identificaziun da la data: $id';
+  }
+
+  @override
+  String get invites => 'Giasts';
+
+  @override
+  String get invitesaffiches => 'Giasts mussads';
+
+  @override
+  String get invitescaches => 'Giasts zuppentads';
+
+  @override
+  String get invitesseulement => 'Mo giasts';
+
+  @override
+  String get joueur => 'Giugader';
+
+  @override
+  String joueurgagne(String nom) {
+    return '$nom ha gudagnà la partida!';
+  }
+
+  @override
+  String get joueursupprime => 'Stizzà il giugader';
+
+  @override
+  String get joueurschoisistitre => 'Giugaders tschernids';
+
+  @override
+  String joueursequipenumero(int numero) {
+    return 'Giugaders equipa $numero';
+  }
+
+  @override
+  String joueurspresents(int n) {
+    return 'Giugaders preschents ($n)';
+  }
+
+  @override
+  String get joueurspresentsaide => 'Partidas cun tut ils giugaders marcads';
+
+  @override
+  String get matchs => 'Matchs';
+
+  @override
+  String get memesibloquee => 'Era sch\'ella è bloccada';
+
+  @override
+  String get menu => 'Menu';
+
+  @override
+  String get modifier => 'Modifitgar';
+
+  @override
+  String get modifiertheme => 'Modifitgar il tema';
+
+  @override
+  String get montheme => 'Mes tema';
+
+  @override
+  String get net => 'Net';
+
+  @override
+  String get nomdutheme => 'Num dal tema';
+
+  @override
+  String nombreparties(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n partidas',
+      one: '1 partida',
+      zero: '0 partidas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nombretours(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n rundas',
+      one: '1 runda',
+      zero: '0 rundas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nouveautheme => 'Nov tema';
+
+  @override
+  String objectifatteint(String nom, int place) {
+    return '$nom ha cuntanschì la finamira ($place.)';
+  }
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get ongletcarre => 'Quadrat';
+
+  @override
+  String get onglethex => 'Hex';
+
+  @override
+  String get ongletrvb => 'RGB';
+
+  @override
+  String partiesauvegardee(String nom) {
+    return 'Memorisà la partida «$nom»!';
+  }
+
+  @override
+  String get partiesupprimee => 'Stizzà la partida';
+
+  @override
+  String partietermineeentete(String nom) {
+    return 'Partida terminada: $nom è a la testa';
+  }
+
+  @override
+  String get partieschoisiesaide => 'Mussar mo questas partidas u las zuppentar';
+
+  @override
+  String partieschoisiestitre(int n) {
+    return 'Partidas tschernidas ($n)';
+  }
+
+  @override
+  String get plis => 'Stitgs';
+
+  @override
+  String get plisavecmatchs => 'Stitgs cun matchs';
+
+  @override
+  String get plissansmatchs => 'Stitgs senza matchs';
+
+  @override
+  String get points => 'Puncts';
+
+  @override
+  String get pointsdesplis => 'Puncts dals stitgs';
+
+  @override
+  String pointsetpommes(int points, int pommes) {
+    return '$points pts · $pommes poms';
+  }
+
+  @override
+  String get pointsnet => 'Puncts nets';
+
+  @override
+  String get pointsspecial => 'Spezial';
+
+  @override
+  String get pointsspeciaux => 'Puncts spezials';
+
+  @override
+  String get pointsspeciauxdetail => 'Puncts persunalisads per mo ina equipa';
+
+  @override
+  String get pointsspeciauxexplication => 'Puncts agiuntads a mo ina equipa (tip da gudogn: spezial).';
+
+  @override
+  String get pommes => 'Poms';
+
+  @override
+  String get pourcentfrequence => '% Freq.';
+
+  @override
+  String get quantite => 'Quant.';
+
+  @override
+  String get ratiopommes => 'Quota da poms';
+
+  @override
+  String get rechercherjoueur => 'Tschertgar in giugader';
+
+  @override
+  String get rechercherpartie => 'Tschertgar ina partida';
+
+  @override
+  String get reinitialiser => 'Reinizialisar';
+
+  @override
+  String get reinitialisercouleurs => 'Reinizialisar las colurs';
+
+  @override
+  String get reprendrelapartie => 'Reprender la partida';
+
+  @override
+  String retirerannoncede(String nom) {
+    return 'Retrair l\'annunzia da $nom';
+  }
+
+  @override
+  String revenirautourmessage(int numero) {
+    return 'Tut las acziuns e rundas registradas suenter la runda nr. $numero vegnan annulladas definitivamain.';
+  }
+
+  @override
+  String revenirautourtitre(int numero) {
+    return 'Turnar a la runda nr. $numero?';
+  }
+
+  @override
+  String sauvegardeexistemessage(String nom) {
+    return 'Ina memorisaziun cun il num «$nom» exista gia.\n\nTge vuls ti far?';
+  }
+
+  @override
+  String sauvegardersous(String nom) {
+    return 'Memorisar «$nom»';
+  }
+
+  @override
+  String get seulementinvites => 'Mo ils giasts';
+
+  @override
+  String get speciaux => 'Spezials';
+
+  @override
+  String get statistiqueglobalejoueur => 'Statisticas globalas da las partidas dal giugader:';
+
+  @override
+  String get statistiquesdelapartie => 'Statisticas da la partida';
+
+  @override
+  String get statistiquesglobales => 'Statisticas globalas';
+
+  @override
+  String get suite => 'Vinavant';
+
+  @override
+  String supprimerjoueurmessage(String nom) {
+    return 'Vuls ti propi stizzar «$nom» da la glista dals giugaders? Questa acziun na po betg vegnir revocada.';
+  }
+
+  @override
+  String get supprimerlapartie => 'Stizzar la partida';
+
+  @override
+  String get supprimerletheme => 'Stizzar il tema';
+
+  @override
+  String supprimerpartiemessage(String titre, String date) {
+    return 'Stizzar «$titre» dals $date?\n\nLas statisticas dals giugaders vegnan calculadas da nov. Questa acziun na po betg vegnir revocada.';
+  }
+
+  @override
+  String supprimerthememessage(String nom) {
+    return 'Stizzar il tema «$nom»?';
+  }
+
+  @override
+  String get terminer => 'Terminar';
+
+  @override
+  String get terminerequipesmessage => 'Terminar ussa la partida?\n\nL\'equipa cun dapli puncts gudogna. Cun ils medems puncts datti ina pareglia.';
+
+  @override
+  String get terminerlapartie => 'Terminar la partida';
+
+  @override
+  String get terminerpommemessage => 'Terminar ussa la partida?\n\nLa classificaziun vegn fatga: l\'emprim ils giugaders che han cuntanschì la finamira (en la successiun), lura ils auters tenor lur puncts.';
+
+  @override
+  String get texteeticones => 'Text ed icons';
+
+  @override
+  String get theme => 'Tema';
+
+  @override
+  String get themebordeaux => 'Bordeaux';
+
+  @override
+  String get themenoir => 'Nair';
+
+  @override
+  String themenumero(int numero) {
+    return 'Tema $numero';
+  }
+
+  @override
+  String get themeocean => 'Ocean';
+
+  @override
+  String get themepersonnalise => 'Persunalisà';
+
+  @override
+  String get themesepia => 'Sepia';
+
+  @override
+  String get themesysteme => 'Sistem';
+
+  @override
+  String get themetapis => 'Tarpun verd';
+
+  @override
+  String get themeviolet => 'Violet';
+
+  @override
+  String totalpointspommes(int points, int pommes) {
+    return 'Total: $points puncts, $pommes poms';
+  }
+
+  @override
+  String get totalpts => 'Total pts';
+
+  @override
+  String toursjoues(int n) {
+    return 'Rundas giugadas: $n';
+  }
+
+  @override
+  String get tous => 'Tuts';
+
+  @override
+  String get valider => 'Confermar';
+
+  @override
+  String victoireequipe(int numero) {
+    return 'Victoria equipa $numero';
+  }
+
+  @override
+  String get voirseulement => 'Mussar mo';
+
+  @override
+  String get modefaceaface => 'Modus fatscha a fatscha';
+
+  @override
+  String get modefaceafaceaide => 'Ina equipa sura e l\'autra sut, sco en il spievel. Metta il telefon amez la maisa.';
+
+  @override
+  String get affichagedespoints => 'Visualisaziun dals puncts';
+
+  @override
+  String get affichagecercles => 'Rintgs';
+
+  @override
+  String get affichagebarres => 'Travs';
+
+  @override
+  String get pointsavecbarres => 'Puncts cun travs';
+
+  @override
+  String get ajouterlespoints => 'Agiuntar ils puncts';
+
+  @override
+  String get retourner => 'Volver';
+
+  @override
+  String get communjassmise => 'Cuminaivel per Jass e Mise';
+
+  @override
+  String get suividelatout => 'Survista dal trumf';
+
+  @override
+  String get horaire => 'En il senn da l\'ura';
+
+  @override
+  String get antihoraire => 'Cunter il senn da l\'ura';
+
+  @override
+  String get changerdequipe => 'Midar equipa';
+
+  @override
+  String get toucherdeuxjoueurs => 'Tutgai dus giugaders per als barattar.';
+
+  @override
+  String get quifaitatoutenpremier => 'Tgi fa l\'emprim trumf?';
+
+  @override
+  String faitatout(String nom) {
+    return '$nom fa trumf';
+  }
+
+  @override
+  String get nombredejoueurs => 'Dumber da giugaders';
+
+  @override
+  String get nombredejoueursjass => 'Las equipas n\'han betg il medem dumber da giugaders: la survista dal trumf vegn deactivada per questa partida. «Cumplettar» agiunta giasts a l\'equipa incumpletta.';
+
+  @override
+  String get nombredejoueursmise => 'Tar la Mise sto in\'equipa avair exact in giugader dapli che l\'autra: la survista dal trumf vegn deactivada per questa partida. «Cumplettar» agiunta ils giasts che mancan.';
+
+  @override
+  String get continuer => 'Cuntinuar';
+
+  @override
+  String get completer => 'Cumplettar';
+
+  @override
+  String get equipesetatout => 'Equipas e trumf';
+
+  @override
+  String get deplacer => 'Spustar';
+
+  @override
+  String get atout => 'Trumf';
+
+  @override
+  String get toucherjoueuratout => 'Tutgai il giugader che fa trumf.';
+
+  @override
+  String get quiafaitatout => 'Tgi che ha fatg trumf';
+
+  @override
+  String get matcharebours => 'Cuntermatch';
+
+  @override
+  String get commun => 'Cuminaivel';
+
+  @override
+  String get joueursvisibles => 'Giugaders visibels';
+
+  @override
+  String get joueursvisiblesaide => 'Dumber da giugaders mussads senza scrollar en las glistas da preparaziun.';
+
+  @override
+  String get affichernomsjoueurs => 'Nums dals giugaders';
+
+  @override
+  String get affichernomsequipes => 'Nums da las equipas';
+
+  @override
+  String get affichagenomaide => 'Auto: mussà mo sch\'el è definì.';
+
+  @override
+  String get active => 'Activà';
+
+  @override
+  String get desactive => 'Deactivà';
+
+  @override
+  String get auto => 'Auto';
+
+  @override
+  String get affichage => 'Visualisaziun';
+
+  @override
+  String get joueuratout => 'Giugader che fa trumf';
+
+  @override
+  String get autorose => 'Automatic (rosa)';
+
+  @override
+  String get objectifbase => 'Finamira da basa';
+
+  @override
+  String get objectifbaseaide => 'Duvrada sch\'la finamira è vida.';
+
+  @override
+  String get saisieobjectif => 'Finamira al cumenzament';
+
+  @override
+  String get saisieobjectifaide => 'Auto: dumandà mo sch\'ella n\'è betg emplenida. Tar la Mise sto l\'equipa cun main giugaders adina avair ina finamira.';
+
+  @override
+  String get obligatoire => 'Obligatoric';
+
+  @override
+  String get fermer => 'Serrar';
+
+  @override
+  String get suividelatoutaidejass => 'Mussa tgi che sto far trumf; quai mida mintga runda. Omaduas equipas ston avair il medem dumber da giugaders.';
+
+  @override
+  String get suividelatoutaidemise => 'Mussa tgi che sto far trumf; quai mida mintga runda. In\'equipa sto avair exact in giugader dapli che l\'autra.';
+
+  @override
+  String get changerlesequipes => 'Midar las equipas';
+
+  @override
+  String get joueursminimumjass => 'Per in Jass dovri almain 4 giugaders. «Cumplettar» agiunta ils giasts che mancan.';
+
+  @override
+  String get joueursminimummise => 'Per ina Mise dovri almain 3 giugaders. «Cumplettar» agiunta ils giasts che mancan.';
+
+  @override
+  String get continuersanssuivi => '«Cuntinuar» cumenza la partida senza la survista dal trumf.';
+
+  @override
+  String get toucherplacelibre => 'Tutgai in giugader, lura in auter giugader u ina plazza libra.';
+
+  @override
+  String get blind => 'Blind';
+
+  @override
+  String get suividelablind => 'Survista dal blind';
+
+  @override
+  String get suividelablindaide => 'Mussa tgi che po prender il blind. Auto: activà cun 2 u 3 giugaders, deactivà a partir da 4.';
+
+  @override
+  String get ordreetblind => 'Successiun e blind';
+
+  @override
+  String get toucherjoueurblind => 'Tutgai il giugader che po prender il blind.';
+
+  @override
+  String peutprendreblind(String nom) {
+    return '$nom po prender il blind';
+  }
+
+  @override
+  String get toursuivant => 'Proxima runda';
+
+  @override
+  String get cartes => 'Cartas';
+
+  @override
+  String get cartesaide => 'Simbols dals buttuns da colur durant la partida.';
+
+  @override
+  String get cartesromandes => 'Franzosas';
+
+  @override
+  String get cartesallemandes => 'Tudestgas';
+
+  @override
+  String get cartecoeur => 'Cor';
+
+  @override
+  String get cartecarreau => 'Quader';
+
+  @override
+  String get cartepique => 'Pala';
+
+  @override
+  String get cartetrefle => 'Crusch';
+
+  @override
+  String get carteroses => 'Rosas';
+
+  @override
+  String get cartegrelots => 'Brunsinas';
+
+  @override
+  String get carteecussons => 'Scuts';
+
+  @override
+  String get carteglands => 'Glandas';
+
+  @override
+  String get couleurdebase => 'Colur da basa dal tema';
+
+  @override
+  String get remettrecouleurdebase => 'Restituir la colur da basa';
+
+  @override
+  String get comptageavance => 'Dumbraziun avanzada';
+
+  @override
+  String get lettrescartes => 'BDRA';
+
+  @override
+  String get restedescartes => 'Rest';
+
+  @override
+  String get dernierpli => 'Ultim stitg +5';
+
+  @override
+  String cartesrestantes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Anc $n cartas da reparter',
+      one: 'Anc 1 carta da reparter',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get choisiratout => 'Tscherni il trumf';
+
+  @override
+  String get quidernierpli => 'Tgi ha fatg l\'ultim stitg?';
+
+  @override
+  String get comptagetermine => 'Tut las cartas èn dumbradas';
+
+  @override
+  String get utiliserpoints => 'Utilisar quests puncts';
+
+  @override
+  String nombrecartes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n cartas',
+      one: '1 carta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get egalitecomptage => 'Egualitad: tgi gudogna il punct?';
+
+  @override
+  String get retourhaptique => 'Resun haptic';
+
+  @override
+  String get retourhaptiqueaide => 'Il telefon vibrescha levamain cur ch\'ins smatga in buttun. La vibraziun tar il tutgar sto er esser activada en ils parameters dal telefon.';
+
+  @override
+  String get taillecartes => 'Grondezza da las cartas';
+
+  @override
+  String get taillecartesaide => 'En la dumbraziun avanzada.';
+
+  @override
+  String get tailleecran => 'Visur';
+
+  @override
+  String get taillepetite => 'Pitschna';
+
+  @override
+  String get taillemoyenne => 'Mesauna';
+
+  @override
+  String get taillegrande => 'Gronda';
+}
