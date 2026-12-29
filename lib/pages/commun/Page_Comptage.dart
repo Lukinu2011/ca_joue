@@ -7,7 +7,7 @@
 ///  - _buildParticipants() / _buildParticipant() : points, « Reste »
 ///    (« Tout » sans carte distribuée) et dernier pli de chacun.
 ///  - _validable : assez de cartes, et des plis entiers pour chacun.
-///  - _texteEtat : ce qu'il reste à faire.
+///  - _texteEtat : erreur (_enErreur, en rouge) ou ce qu'il reste à faire.
 ///  - build() : ORDRE des blocs.
 ///
 /// Retourne `true` quand les points doivent être repris dans la partie.
@@ -98,16 +98,15 @@ class _Page_ComptageState extends State<Page_Comptage> {
   // Sans « [Invité] » : les cadres sont étroits
   String _nom(Participant p) => p.nom.replaceAll(RegExp(r'\s*\[.*?\]'), '');
 
+  /// L'état affiché est une erreur (en rouge) : elle bloque la validation.
+  bool get _enErreur => _atout == null || _plisIncomplets != null;
+
   String get _texteEtat {
     final l = context.l10n;
     if (_atout == null) return l.choisiratout;
     final incomplet = _plisIncomplets;
     if (incomplet != null) {
-      return l.cartesmultiple(
-        _nom(incomplet),
-        l.nombrecartes(_comptage.nombre(incomplet.cle)),
-        widget.nbJoueurs!,
-      );
+      return l.cartesimpossibles(_nom(incomplet));
     }
     if (!_validable) {
       return l.cartesrestantes(_comptage.restantes);
@@ -377,7 +376,9 @@ class _Page_ComptageState extends State<Page_Comptage> {
   Widget _buildEtat() => Text(
     _texteEtat,
     textAlign: TextAlign.center,
-    style: AppTypography.bodyStrong,
+    style: AppTypography.bodyStrong.copyWith(
+      color: _enErreur ? AppColors.danger : null,
+    ),
   );
 
   Widget _buildBoutonTerminer() => SizedBox(

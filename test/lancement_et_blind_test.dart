@@ -717,7 +717,7 @@ void main() {
       await tester.enterText(find.byType(ChampPoints).first, '100');
       await tester.pumpAndSettle();
       expect(actif(), isFalse);
-      expect(find.text("Choisissez l'atout"), findsOneWidget);
+      expect(find.text('Atout non sélectionné'), findsOneWidget);
       if (d == Disposition.normal) await capture(tester, 'k3_atout');
       await toucher(
         tester,
@@ -852,8 +852,9 @@ void main() {
     );
     await capture(tester, 'h0_jass');
     await toucher(tester, find.byIcon(Icons.calculate));
-    expect(find.text("Choisissez l'atout"), findsOneWidget);
+    expect(find.text('Atout non sélectionné'), findsOneWidget);
     expect(find.text('Tout'), findsNWidgets(2));
+    await capture(tester, 'h0_sans_atout');
     expect(find.text('Reste'), findsNothing);
     await toucher(
       tester,
@@ -872,14 +873,14 @@ void main() {
     expect(find.text('Reste'), findsNWidgets(2));
     // 3 cartes à 4 joueurs : validation bloquée
     expect(
-      find.text('Les Montagnards : 3 cartes, il faut un multiple de 4'),
+      find.text('Nombre de cartes impossible pour Les Montagnards'),
       findsOneWidget,
     );
     await capture(tester, 'h1_encours');
     await toucher(tester, find.text('Utiliser ces points'));
     expect(find.byType(Page_Comptage), findsOneWidget);
     await toucher(tester, carte(CouleurCarte.coeur, '6'));
-    expect(find.textContaining('il faut un multiple'), findsNothing);
+    expect(find.textContaining('impossible'), findsNothing);
     // Fermer puis rouvrir ne perd rien
     await toucher(tester, find.byIcon(Icons.arrow_back));
     await toucher(tester, find.byIcon(Icons.calculate));

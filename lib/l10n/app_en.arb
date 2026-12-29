@@ -647,7 +647,7 @@
       }
     }
   },
-  "choisiratout": "Choose trump",
+  "choisiratout": "Trump not selected",
   "quidernierpli": "Who won the last trick?",
   "comptagetermine": "All cards are counted",
   "utiliserpoints": "Use these points",
@@ -694,17 +694,11 @@
       }
     }
   },
-  "cartesmultiple": "{nom}: {cartes}, must be a multiple of {joueurs}",
-  "@cartesmultiple": {
+  "cartesimpossibles": "Impossible number of cards for {nom}",
+  "@cartesimpossibles": {
     "placeholders": {
       "nom": {
         "type": "String"
-      },
-      "cartes": {
-        "type": "String"
-      },
-      "joueurs": {
-        "type": "int"
       }
     }
   }

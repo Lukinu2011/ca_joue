@@ -647,7 +647,7 @@
       }
     }
   },
-  "choisiratout": "Trumpf wählen",
+  "choisiratout": "Trumpf nicht ausgewählt",
   "quidernierpli": "Wer hat den letzten Stich gemacht?",
   "comptagetermine": "Alle Karten sind gezählt",
   "utiliserpoints": "Diese Punkte übernehmen",
@@ -694,17 +694,11 @@
       }
     }
   },
-  "cartesmultiple": "{nom}: {cartes}, es muss ein Vielfaches von {joueurs} sein",
-  "@cartesmultiple": {
+  "cartesimpossibles": "Unmögliche Kartenzahl für {nom}",
+  "@cartesimpossibles": {
     "placeholders": {
       "nom": {
         "type": "String"
-      },
-      "cartes": {
-        "type": "String"
-      },
-      "joueurs": {
-        "type": "int"
       }
     }
   }

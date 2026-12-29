@@ -58,3 +58,4 @@
 29.12.2026 23:20 - Comptage avancé : points des cartes plus grands ; validation possible sans distribuer toutes les cartes, le reste va à l'autre équipe si une seule a des cartes
 29.12.2026 23:20 - Nettoyage : code, textes, paquets et test vide inutilisés retirés ; l'IA envoie le projet sur Git après chaque tâche
 29.12.2026 23:28 - Comptage avancé : les cartes d'une équipe ou d'un joueur doivent être un multiple du nombre de joueurs pour valider ; le bouton « Reste » s'appelle « Tout » tant qu'aucune carte n'est distribuée
+29.12.2026 23:38 - Messages d'erreur : « Nombre de cartes impossible pour … » et « Atout non sélectionné », en rouge dans le comptage avancé

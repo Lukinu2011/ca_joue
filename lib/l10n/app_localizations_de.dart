@@ -1153,7 +1153,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get choisiratout => 'Trumpf wählen';
+  String get choisiratout => 'Trumpf nicht ausgewählt';
 
   @override
   String get quidernierpli => 'Wer hat den letzten Stich gemacht?';
@@ -1240,7 +1240,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String cartesmultiple(String nom, String cartes, int joueurs) {
-    return '$nom: $cartes, es muss ein Vielfaches von $joueurs sein';
+  String cartesimpossibles(String nom) {
+    return 'Unmögliche Kartenzahl für $nom';
   }
 }

@@ -647,7 +647,7 @@
       }
     }
   },
-  "choisiratout": "Choisissez l'atout",
+  "choisiratout": "Atout non sélectionné",
   "quidernierpli": "Qui a fait le dernier pli ?",
   "comptagetermine": "Toutes les cartes sont comptées",
   "utiliserpoints": "Utiliser ces points",
@@ -694,17 +694,11 @@
       }
     }
   },
-  "cartesmultiple": "{nom} : {cartes}, il faut un multiple de {joueurs}",
-  "@cartesmultiple": {
+  "cartesimpossibles": "Nombre de cartes impossible pour {nom}",
+  "@cartesimpossibles": {
     "placeholders": {
       "nom": {
         "type": "String"
-      },
-      "cartes": {
-        "type": "String"
-      },
-      "joueurs": {
-        "type": "int"
       }
     }
   }

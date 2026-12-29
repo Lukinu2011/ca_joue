@@ -1153,7 +1153,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get choisiratout => 'Choose trump';
+  String get choisiratout => 'Trump not selected';
 
   @override
   String get quidernierpli => 'Who won the last trick?';
@@ -1240,7 +1240,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String cartesmultiple(String nom, String cartes, int joueurs) {
-    return '$nom: $cartes, must be a multiple of $joueurs';
+  String cartesimpossibles(String nom) {
+    return 'Impossible number of cards for $nom';
   }
 }

@@ -2215,7 +2215,7 @@ abstract class AppLocalizations {
   /// No description provided for @choisiratout.
   ///
   /// In en, this message translates to:
-  /// **'Choose trump'**
+  /// **'Trump not selected'**
   String get choisiratout;
 
   /// No description provided for @quidernierpli.
@@ -2350,11 +2350,11 @@ abstract class AppLocalizations {
   /// **'The rest goes to {nom}: {points} pts'**
   String restepour(int points, String nom);
 
-  /// No description provided for @cartesmultiple.
+  /// No description provided for @cartesimpossibles.
   ///
   /// In en, this message translates to:
-  /// **'{nom}: {cartes}, must be a multiple of {joueurs}'**
-  String cartesmultiple(String nom, String cartes, int joueurs);
+  /// **'Impossible number of cards for {nom}'**
+  String cartesimpossibles(String nom);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

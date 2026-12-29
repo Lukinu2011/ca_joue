@@ -1155,7 +1155,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get choisiratout => 'Choisissez l\'atout';
+  String get choisiratout => 'Atout non sélectionné';
 
   @override
   String get quidernierpli => 'Qui a fait le dernier pli ?';
@@ -1243,8 +1243,8 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String cartesmultiple(String nom, String cartes, int joueurs) {
-    return '$nom : $cartes, il faut un multiple de $joueurs';
+  String cartesimpossibles(String nom) {
+    return 'Nombre de cartes impossible pour $nom';
   }
 }
 
@@ -2399,7 +2399,7 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
   }
 
   @override
-  String get choisiratout => 'Choisissez l\'atout';
+  String get choisiratout => 'Atout non sélectionné';
 
   @override
   String get quidernierpli => 'Qui a fait le dernier pli ?';
@@ -2487,7 +2487,7 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
   }
 
   @override
-  String cartesmultiple(String nom, String cartes, int joueurs) {
-    return '$nom : $cartes, il faut un multiple de $joueurs';
+  String cartesimpossibles(String nom) {
+    return 'Nombre de cartes impossible pour $nom';
   }
 }

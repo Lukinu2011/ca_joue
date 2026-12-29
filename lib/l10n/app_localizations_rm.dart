@@ -1155,7 +1155,7 @@ class AppLocalizationsRm extends AppLocalizations {
   }
 
   @override
-  String get choisiratout => 'Tscherni il trumf';
+  String get choisiratout => 'Trumf betg tschernì';
 
   @override
   String get quidernierpli => 'Tgi ha fatg l\'ultim stitg?';
@@ -1242,7 +1242,7 @@ class AppLocalizationsRm extends AppLocalizations {
   }
 
   @override
-  String cartesmultiple(String nom, String cartes, int joueurs) {
-    return '$nom: $cartes, i dovra in multipel da $joueurs';
+  String cartesimpossibles(String nom) {
+    return 'Dumber da cartas nunpussaivel per $nom';
   }
 }

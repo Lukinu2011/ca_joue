@@ -647,7 +647,7 @@
       }
     }
   },
-  "choisiratout": "Tscherni il trumf",
+  "choisiratout": "Trumf betg tschernì",
   "quidernierpli": "Tgi ha fatg l'ultim stitg?",
   "comptagetermine": "Tut las cartas èn dumbradas",
   "utiliserpoints": "Utilisar quests puncts",
@@ -694,17 +694,11 @@
       }
     }
   },
-  "cartesmultiple": "{nom}: {cartes}, i dovra in multipel da {joueurs}",
-  "@cartesmultiple": {
+  "cartesimpossibles": "Dumber da cartas nunpussaivel per {nom}",
+  "@cartesimpossibles": {
     "placeholders": {
       "nom": {
         "type": "String"
-      },
-      "cartes": {
-        "type": "String"
-      },
-      "joueurs": {
-        "type": "int"
       }
     }
   }
