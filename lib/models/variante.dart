@@ -2,7 +2,7 @@
 /// variante.dart — Variantes à choisir pour chaque jeu.
 ///
 /// Contenu principal :
-///  - Variante.pour() : variantes d'un mode ('jass', 'mise', 'pomme').
+///  - Variante.pour() : variantes d'un mode ('jass', 'mise', 'pomme' ; aucune pour 'rams').
 ///  - Variante.depuis() : lecture d'une valeur enregistrée.
 ///  - Variante.parNom() : la même chose, sans connaître le mode.
 ///  - titre() / texte() : nom et explication traduits.
@@ -63,6 +63,7 @@ enum Variante {
       pommeQuatre,
       troisPommes,
     ],
+    'rams' => const [classique],
     _ => const [
       classique,
       piqueDouble,

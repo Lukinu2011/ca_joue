@@ -4,6 +4,7 @@
 /// Contenu principal :
 ///  - toMap() / fromMap() : enregistrement (anciens formats acceptés).
 ///  - scoreEquipe(), points*Equipe(), nbTours.
+///  - scoresRams, statPourJoueurRams() : Ram's.
 ///  - equipeGagnante, ratio*, joueursPommeClasses.
 ///  - statPour() / statPourEquipe() / statPourJoueurPomme() : statistiques.
 /// ============================================================================
@@ -11,6 +12,7 @@ library;
 
 import 'models/annonces.dart';
 import 'models/couleur_carte.dart';
+import 'models/rams.dart';
 import 'partie_stat.dart';
 
 /// Une ligne de l'historique d'une partie (pli ou annonce).
@@ -133,7 +135,7 @@ class JoueurPommePartie {
 /// Une partie complète, sauvegardée telle quelle.
 /// Les statistiques sont calculées à partir de cet objet (voir [statPour]).
 class PartieEnregistree {
-  /// 'jass', 'mise' ou 'pomme'
+  /// 'jass', 'mise', 'pomme' ou 'rams'
   /// (String pour éviter les conflits entre les différents `ModeJeu`)
   final String mode;
   final String id;
@@ -152,6 +154,11 @@ class PartieEnregistree {
   // Pomme
   final List<JoueurPommePartie> joueursPomme;
 
+  // Ram's
+  final List<JoueurPartie> joueursRams;
+  final List<TourRams> toursRams; // dans l'ordre de joueursRams
+  final int penaliteRams;
+
   const PartieEnregistree({
     required this.mode,
     required this.id,
@@ -165,6 +172,9 @@ class PartieEnregistree {
     this.equipe2 = const [],
     this.historique = const [],
     this.joueursPomme = const [],
+    this.joueursRams = const [],
+    this.toursRams = const [],
+    this.penaliteRams = ScoresRams.penaliteInitiale,
   });
 
   /// Ids des joueurs de chaque équipe (comptes et invités).
@@ -185,6 +195,11 @@ class PartieEnregistree {
     'equipe2': equipe2.map((j) => j.toMap()).toList(),
     'historique': historique.map((e) => e.toMap()).toList(),
     'joueursPomme': joueursPomme.map((j) => j.toMap()).toList(),
+    if (mode == 'rams') ...{
+      'joueursRams': joueursRams.map((j) => j.toMap()).toList(),
+      'toursRams': toursRams,
+      'penaliteRams': penaliteRams,
+    },
   };
 
   factory PartieEnregistree.fromMap(Map<dynamic, dynamic> map) {
@@ -227,6 +242,12 @@ class PartieEnregistree {
               )
               .toList() ??
           [],
+      joueursRams: [
+        for (final j in (map['joueursRams'] as List?) ?? const [])
+          JoueurPartie.fromMap(Map<dynamic, dynamic>.from(j)),
+      ],
+      toursRams: ScoresRams.lireTours(map['toursRams']),
+      penaliteRams: map['penaliteRams'] ?? ScoresRams.penaliteInitiale,
     );
   }
 
@@ -290,10 +311,19 @@ class PartieEnregistree {
 
   DateTime get date => DateTime.fromMillisecondsSinceEpoch(dateInt);
 
-  /// Tous les joueurs de la partie (équipes 1 puis 2, ou joueurs de Pomme).
-  List<JoueurPartie> get tousLesJoueurs => mode == 'pomme'
-      ? joueursPomme.map((j) => JoueurPartie(id: j.id, nom: j.nom)).toList()
-      : [...equipe1, ...equipe2];
+  /// Tous les joueurs de la partie (équipes 1 puis 2, ou joueurs seuls).
+  List<JoueurPartie> get tousLesJoueurs => switch (mode) {
+    'pomme' =>
+      joueursPomme.map((j) => JoueurPartie(id: j.id, nom: j.nom)).toList(),
+    'rams' => joueursRams,
+    _ => [...equipe1, ...equipe2],
+  };
+
+  ScoresRams get scoresRams => ScoresRams(
+    tours: toursRams,
+    nbJoueurs: joueursRams.length,
+    penalite: penaliteRams,
+  );
 
   double scoreEquipe(int equipe) => _somme(equipe);
   double pointsPliesEquipe(int equipe) => _somme(equipe, annonce: false);
@@ -310,9 +340,13 @@ class PartieEnregistree {
   int get objectifMax => objectif2 > objectif ? objectif2 : objectif;
 
   /// Total de points de la partie (toutes équipes / tous les joueurs).
-  int get pointsTotaux => mode == 'pomme'
-      ? joueursPomme.fold(0, (s, j) => s + j.points)
-      : (_somme(1) + _somme(2)).toInt();
+  int get pointsTotaux => switch (mode) {
+    'pomme' => joueursPomme.fold(0, (s, j) => s + j.points),
+    'rams' => [
+      for (final (i, _) in joueursRams.indexed) scoresRams.score(i),
+    ].fold(0, (s, p) => s + p),
+    _ => (_somme(1) + _somme(2)).toInt(),
+  };
 
   /// Part des plis dans les points de la partie, en %.
   double get ratioPlis {
@@ -355,6 +389,10 @@ class PartieEnregistree {
       if (matches.isEmpty) return null;
       return statPourJoueurPomme(matches.first);
     }
+    if (mode == 'rams') {
+      final i = joueursRams.indexWhere((j) => j.id == joueurId);
+      return i == -1 ? null : statPourJoueurRams(i);
+    }
 
     final int equipe = joueursEquipe1.contains(joueurId)
         ? 1
@@ -362,6 +400,18 @@ class PartieEnregistree {
     if (equipe == 0) return null;
     return statPourEquipe(equipe);
   }
+
+  /// Statistique d'un joueur de Ram's, selon sa position dans [joueursRams].
+  PartieStat statPourJoueurRams(int joueur) => PartieStat(
+    dateInt: dateInt,
+    resultat: scoresRams.resultat(joueur),
+    pointsPlies: scoresRams.score(joueur),
+    nbPlis: scoresRams.plis(joueur),
+    rams: scoresRams.rams(joueur),
+    passes: scoresRams.passes(joueur),
+    objectif: objectif,
+    nbTours: toursRams.length,
+  );
 
   /// Statistique d'un joueur de Pomme.
   PartieStat statPourJoueurPomme(JoueurPommePartie j) {

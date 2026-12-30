@@ -8,7 +8,7 @@
 /// ============================================================================
 library;
 
-enum ModeJeu { jass, mise, pomme }
+enum ModeJeu { jass, mise, pomme, rams }
 
 class PartieStat {
   final int dateInt;
@@ -22,6 +22,11 @@ class PartieStat {
 
   // Statistiques Pomme
   final int pommes;
+
+  // Ram's (pointsPlies : score final). Toujours calculés, jamais enregistrés
+  final int nbPlis;
+  final int rams;
+  final int passes;
 
   // Détail de toutes les annonces
   final int troisCartes;
@@ -48,6 +53,9 @@ class PartieStat {
     this.objectif = 0,
     this.equipe = '1',
     this.pommes = 0,
+    this.nbPlis = 0,
+    this.rams = 0,
+    this.passes = 0,
     this.nbTours = 0,
     this.troisCartes = 0,
     this.cinquante = 0,

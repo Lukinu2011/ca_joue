@@ -1,0 +1,175 @@
+/// ============================================================================
+/// historique_rams.dart — Tours et statistiques d'une partie de Ram's.
+///
+/// Contenu principal :
+///  - PanneauHistoriqueRams : les tours, dans le panneau latéral.
+///  - StatsRams : tableau de la fenêtre de fin.
+/// ============================================================================
+library;
+
+import 'package:flutter/material.dart';
+
+import '../../l10n/l10n_ext.dart';
+import '../../models/rams.dart';
+import '../../theme/app_colors.dart';
+import '../../theme/app_dimensions.dart';
+import '../../theme/app_typography.dart';
+
+class PanneauHistoriqueRams extends StatelessWidget {
+  final List<String> noms;
+  final List<TourRams> tours;
+  final int penalite;
+
+  const PanneauHistoriqueRams({
+    super.key,
+    required this.noms,
+    required this.tours,
+    required this.penalite,
+  });
+
+  Widget _buildEntete(BuildContext context) => Container(
+    width: double.infinity,
+    padding: const EdgeInsets.all(AppSpacing.lg),
+    color: Theme.of(context).primaryColor,
+    child: Text(
+      context.l10n.historiquedelapartie,
+      style: AppTypography.title.copyWith(
+        color: Theme.of(context).colorScheme.onPrimary,
+      ),
+    ),
+  );
+
+  Widget _buildLigne(BuildContext context, String nom, int? plis) {
+    final l = context.l10n;
+    final (texte, couleur) = switch (plis) {
+      null => (l.passe, AppColors.discret),
+      0 => ('${l.rams} : ${-penalite} ${l.pts}', AppColors.danger),
+      _ => ('+$plis ${l.pts}', null),
+    };
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxs),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              nom,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTypography.body,
+            ),
+          ),
+          Text(texte, style: AppTypography.bodyStrong.copyWith(color: couleur)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTour(BuildContext context, int i) => Card(
+    margin: const EdgeInsets.symmetric(
+      horizontal: AppSpacing.md,
+      vertical: AppSpacing.xs,
+    ),
+    elevation: AppElevation.basse,
+    child: Padding(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('${context.l10n.tourn}${i + 1}', style: AppTypography.subtitle),
+          for (final (j, nom) in noms.indexed)
+            _buildLigne(context, nom, tours[i][j]),
+        ],
+      ),
+    ),
+  );
+
+  @override
+  Widget build(BuildContext context) => Drawer(
+    width: MediaQuery.sizeOf(context).width * 0.9,
+    child: SafeArea(
+      child: Column(
+        children: [
+          _buildEntete(context),
+          const SizedBox(height: AppSpacing.sm),
+          Expanded(
+            child: tours.isEmpty
+                ? Center(child: Text(context.l10n.aucunpointenregistre))
+                : ListView.builder(
+                    itemCount: tours.length,
+                    itemBuilder: _buildTour,
+                  ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+class StatsRams extends StatelessWidget {
+  final List<String> noms;
+  final ScoresRams scores;
+  final int objectif;
+
+  const StatsRams({
+    super.key,
+    required this.noms,
+    required this.scores,
+    required this.objectif,
+  });
+
+  Widget _buildCellule(String texte, {bool gras = false, bool debut = false}) =>
+      Padding(
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxs),
+        child: Text(
+          texte,
+          textAlign: debut ? TextAlign.start : TextAlign.center,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: gras ? AppTypography.captionStrong : AppTypography.caption,
+        ),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          l.statistiquesdelapartie,
+          textAlign: TextAlign.center,
+          style: AppTypography.subtitle,
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        Table(
+          columnWidths: const {0: FlexColumnWidth(2)},
+          children: [
+            TableRow(
+              children: [
+                _buildCellule(l.joueur, gras: true, debut: true),
+                for (final titre in [l.plis, l.rams, l.passes, l.points])
+                  _buildCellule(titre, gras: true),
+              ],
+            ),
+            for (final j in scores.classement)
+              TableRow(
+                children: [
+                  _buildCellule(noms[j], debut: true),
+                  _buildCellule('${scores.plis(j)}'),
+                  _buildCellule('${scores.rams(j)}'),
+                  _buildCellule('${scores.passes(j)}'),
+                  _buildCellule('${scores.score(j)}', gras: true),
+                ],
+              ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        for (final texte in [
+          '${l.objectif} : $objectif ${l.pts}',
+          l.toursjoues(scores.tours.length),
+        ])
+          Text(texte, textAlign: TextAlign.center),
+      ],
+    );
+  }
+}

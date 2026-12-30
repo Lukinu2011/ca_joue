@@ -21,6 +21,9 @@ class CompteJoueur {
   List<PartieStat> partiesMise;
   List<PartieStat> partiesPomme;
 
+  /// Toujours calculées à la lecture : absentes de toMap().
+  final List<PartieStat> partiesRams = [];
+
   CompteJoueur({
     required this.id,
     required this.prenom,
@@ -89,6 +92,18 @@ class CompteJoueur {
       nbPartiesPomme > 0 ? (nbVictoiresPomme / nbPartiesPomme) * 100 : 0.0;
   double get ratioPommesPomme =>
       totalPointsPomme > 0 ? (totalPommesPomme / totalPointsPomme) * 100 : 0.0;
+
+  // ================= RAM'S =================
+  int get nbPartiesRams => partiesRams.length;
+  int _resultatsRams(String r) =>
+      partiesRams.where((p) => p.resultat == r).length;
+  int get nbVictoiresRams => _resultatsRams('victoire');
+  int get nbDefaitesRams => _resultatsRams('defaite');
+  int get nbNulsRams => _resultatsRams('nul');
+  int get totalPointsRams => partiesRams.fold(0, (s, p) => s + p.pointsPlies);
+  int get totalRams => partiesRams.fold(0, (s, p) => s + p.rams);
+  double get ratioVictoiresRams =>
+      nbPartiesRams > 0 ? (nbVictoiresRams / nbPartiesRams) * 100 : 0.0;
 
   // ================= MAPPAGE =================
   Map<String, dynamic> toMap() => {

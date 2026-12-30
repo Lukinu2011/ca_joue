@@ -1441,4 +1441,64 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get variantesuivie => 'Von der App verfolgt';
+
+  @override
+  String get rams => 'Ram\'s';
+
+  @override
+  String get partiederams => 'Ram\'s-Partie';
+
+  @override
+  String get penalitesanspli => 'Strafe ohne Stich';
+
+  @override
+  String get passe => 'Passe';
+
+  @override
+  String get passes => 'Passen';
+
+  @override
+  String plisarepartir(int n) {
+    return 'Stiche zu verteilen: $n';
+  }
+
+  @override
+  String get joueursacompleter => 'Bei jedem Spieler etwas wählen';
+
+  @override
+  String nombrerams(int n) {
+    return '$n Rams';
+  }
+
+  @override
+  String pointsetrams(int points, int rams) {
+    return '$points Pkt. · $rams Rams';
+  }
+
+  @override
+  String get terminerramsmessage => 'Die Partie jetzt beenden?\n\nWer am meisten Punkte hat, gewinnt. Bei gleich vielen Punkten ist es ein Unentschieden.';
+
+  @override
+  String get regleramsbut => 'Stiche machen, um das Ziel zu erreichen, oft 21 Punkte. Jeder spielt für sich, zu zweit bis zu sechst. Erreichen es mehrere in derselben Runde, gewinnt die höchste Punktzahl.';
+
+  @override
+  String get regleramsdistribution => '32 Karten: Die Sechser werden entfernt. Jeder erhält 5 Karten, zuerst 3, dann 2. Die nächste Karte wird aufgedeckt: Ihre Farbe ist Trumpf.';
+
+  @override
+  String get regleramsblinder => 'Der Blinder';
+
+  @override
+  String get regleramsblindertexte => 'Ein zusätzliches Blatt aus 5 Karten, ausser zu sechst. Der Reihe nach, rechts vom Geber beginnend, darf jeder sein ganzes Blatt dagegen tauschen. Wer ihn nimmt, muss spielen.';
+
+  @override
+  String get regleramsderoulement => 'Jeder sagt, ob er spielt oder passt. Die Farbe muss bedient werden. Wer sie nicht hat, muss mit Trumpf stechen.';
+
+  @override
+  String get regleramsordre => 'Von der höchsten zur tiefsten: Ass, König, Dame, Bube, 10, 9, 8, 7. Beim Trumpf gilt dieselbe Reihenfolge. Oft ist auch die Ecken-7 (Schellen) ein Trumpf, gleich nach dem Ass; an manchen Tischen ist sie sogar die höchste Karte.';
+
+  @override
+  String get regleramspoints => 'Jeder Stich zählt 1 Punkt. Wer spielt und keinen Stich macht, ist «rams» und verliert die Strafe (5 Punkte, vor der Partie einstellbar). Wer passt, gewinnt und verliert nichts.';
+
+  @override
+  String get reglescartesordre => 'Reihenfolge der Karten';
 }

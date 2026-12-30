@@ -10,11 +10,12 @@ MyApp (main.dart)
    ├─ Page_Parametre ──> Page_Theme_Personnalise
    ├─ Page_Jass_setup ──> Page_Jass_game
    ├─ Page_Pomme_setup ──> Page_Pomme_game
-   ├─ Page_Autres_Jeux_Selection ──> Page_Mise_setup ──> Page_Mise_game
+   ├─ Page_Autres_Jeux_Selection ─┬─> Page_Mise_setup ──> Page_Mise_game
+   │                              └─> Page_Rams_setup ──> Page_Rams_game
    ├─ Page_Statistiques
-   └─ Page_Compte          (aussi ouverte depuis les 3 pages de préparation)
+   └─ Page_Compte          (aussi ouverte depuis les 4 pages de préparation)
 
-Page_Regles : ouverte depuis les 3 pages de préparation et les 3 parties
+Page_Regles : ouverte depuis les 4 pages de préparation et les 4 parties
 ```
 
 ## Écrans
@@ -23,12 +24,14 @@ Page_Regles : ouverte depuis les 3 pages de préparation et les 3 parties
 |---|---|---|---|
 | `MyApp` (`main.dart`) | Démarrage, thème, langue, règle d'égalité | Hive `settings_box` | thème, langue |
 | `Page_Acceuil` | Menu principal | réglages reçus de `MyApp` | aucun |
-| `Page_Autres_Jeux_Selection` | Choix d'un autre jeu (Mise) ; « Ramasse 36 » fait tomber les boutons (`ZoneGravite`), avec des cartes (36 au plus, réglable) ; un nouvel appui les projette | accéléromètre et gyroscope, rien d'enregistré | rangée, en chute (jusqu'à la sortie de la page ou au retour de la Mise) |
+| `Page_Autres_Jeux_Selection` | Choix d'un autre jeu (Mise, Ram's) ; « Ramasse 36 » fait tomber les boutons (`ZoneGravite`), avec des cartes (36 au plus, réglable) ; un nouvel appui les projette | accéléromètre et gyroscope, rien d'enregistré | rangée, en chute (jusqu'à la sortie de la page ou au retour de la Mise) |
 | `Page_Jass_setup` | Préparer un Jass | comptes, objectif, 2 équipes | partie chargeable, configuration chargeable |
 | `Page_Mise_setup` | Préparer une Mise | idem, 2 objectifs | idem |
 | `Page_Pomme_setup` | Préparer une Pomme | comptes, objectif, joueurs | idem ; « Commencer » actif dès 2 joueurs |
 | `Page_Jass_game` / `Page_Mise_game` | Compter les points | historique des plis, annonces, points spéciaux | saisie valide / invalide, vue cercles / barres, normal / face à face / même sens, bloqué sans atout (réglage), fin manuelle |
 | `Page_Pomme_game` | Compter points et pommes | joueurs, historique, classement | en cours, terminée, fin manuelle |
+| `Page_Rams_setup` | Préparer un Ram's | comptes, objectif (21), pénalité sans pli (5), joueurs | idem ; « Commencer » actif dès 2 joueurs ; pas de variante |
+| `Page_Rams_game` | Plis de chaque joueur (passe, 0 à 5) à chaque tour | joueurs, tours ; calcul dans `models/rams.dart` | tour incomplet (5 plis à répartir, chaque joueur indiqué), terminée, égalité, fin manuelle |
 | `Page_Comptage` (`commun/`) | Comptage avancé : répartir les cartes, toutes ou en partie | `Comptage` de la partie (en mémoire, vidé à la fin du tour) | atout, cartes restantes, plis incomplets (cartes pas multiples du nombre de joueurs : validation bloquée), dernier pli, match |
 | `Page_Statistiques` | Statistiques et parties enregistrées | Hive `comptes_box`, `parties_box` | vue parties / joueurs, mode, tri, recherche, filtres |
 | `Page_Regles` | Règles et variantes d'un jeu, avec l'avertissement « Vos règles avant tout ! » | textes de `models/regles_jeu.dart` et `models/variante.dart` | lecture seule, variantes dépliables |
@@ -42,7 +45,7 @@ Page_Regles : ouverte depuis les 3 pages de préparation et les 3 parties
 |---|---|---|---|---|
 | Accueil | Paramètres | icône ⚙ | `actuelTheme`, `actuelLocale`, `egaliteraobjectif` et les 3 callbacks `on…Changed` | callbacks |
 | Accueil | Jass / Pomme / Autres jeux / Statistiques / Joueurs | boutons | aucun | aucun |
-| Autres jeux | Mise setup | bouton « Mise » | aucun | aucun |
+| Autres jeux | Mise setup, Rams setup | boutons « Mise », « Ram's » | aucun | aucun |
 | Paramètres | Thème personnalisé | « Ajouter un thème » ou ✏ | `existant` (`ThemePerso?`), `depart` (palette du thème utilisé), `onThemeChanged` | `String?` : id du thème enregistré |
 | Setup (×3) | Partie | « Commencer » (mémorise d'abord la configuration) | voir ci-dessous, `ouvrirchargementauto: false` | au retour : revérifie les sauvegardes |
 | Setup (×3) | Partie | « Charger » (bloc Partie) | mêmes champs, `ouvrirchargementauto: true` | idem |
@@ -59,6 +62,7 @@ Page_Regles : ouverte depuis les 3 pages de préparation et les 3 parties
 - **Mise** : comme le Jass, avec `objectif1` et `objectif2`.
 - **Jass et Mise** : `atout` (`OrdreAtout?`), null si la partie ne suit pas l'atout.
 - **Pomme** : `nompartie`, `objectif`, `joueurs`, `suiviBlind`, `blind` (id du joueur), `blindAntiHoraire`.
+- **Ram's** : `nompartie`, `objectif`, `penalite`, `joueurs`.
 - Un joueur est une `Map` `{'id', 'nom'}` ; les invités ont un id `invite_…`.
 - Objectif vide : `objectifBase_<mode>` (Jass, Mise ; 1000 à l'origine) ou 7 (Pomme). En Mise, celui de l'équipe avec le moins de joueurs est obligatoire.
 
@@ -84,6 +88,8 @@ Page_Regles : ouverte depuis les 3 pages de préparation et les 3 parties
 | Pomme | Fin de partie | `_afficherDialogueVictoire()` | continuer, accueil, annuler/reprendre, revanche |
 | Jass / Mise (variante calculée par l'app) | « Tour non terminé » : changer l'atout après une annonce | `confirmer()` | `bool` ; le tour est recalculé |
 | Setup, parties, chargement, statistiques | Règle de la variante (icône « i ») | `dialogueVariante()` | lecture seule |
+| Ram's | Historique | `drawer` (`PanneauHistoriqueRams`) | lecture seule |
+| Ram's | Fin de partie | `_dialogueFin()` | accueil, annuler/reprendre, revanche |
 | Toutes les parties | Terminer / quitter | `confirmer()` | `bool` |
 | Statistiques | Filtres parties / joueurs, suppression | `_Dialogue….ouvrir()` | filtres choisis ou `bool?` |
 | Joueurs | Formulaire, suppression | `_ouvrirPopupCompte()`, `confirmer()` | enregistrement Hive |
@@ -98,6 +104,7 @@ Page_Regles : ouverte depuis les 3 pages de préparation et les 3 parties
 | Ramasse 36 (dans `settings_box`) | `chute_<réglage>` (entiers) : `cartes` (0 à 36) ; en % : `poidsBoutons`, `poidsCartes`, `gravite`, `rebond`, `secousses`, `impulsion` |
 | Retour haptique (dans `settings_box`) | `retourHaptique` (bool, désactivé par défaut) |
 | Parties Jass / Mise | `<mode>_saved_games_index`, `<mode>_auto_save`, `<mode>_save_<nom>` |
+| Parties Ram's | `rams_saved_games_index`, `rams_auto_save`, `rams_save_<nom>` ; `joueurs`, `penalite`, `tours` (plis de chaque joueur, dans l'ordre ; `null` : passe). `parties_box` : `joueursRams`, `toursRams`, `penaliteRams` |
 | Parties Pomme | `sauvegarde_partie_pomme`, `sauvegarde_auto_pomme`, `pomme_save_<nom>` |
 | Champs JSON de l'atout | partie : `atout` (`depart`, `antiHoraire`) ; pli : `atoutPar` (id du joueur), `atoutEquipe` (1 ou 2) ; configuration : `atoutAntiHoraire` |
 | Champs JSON de la couleur d'atout | `couleurAtout` (`pique`, `coeur`, `trefle`, `carreau`, quel que soit le jeu de cartes affiché) : partie en cours (tour actuel), pli (Jass, Mise, aussi dans `parties_box`), ligne `tour` (Pomme) |

@@ -767,5 +767,47 @@
   "regledelavariante": "Rule of the variant",
   "variantepommeblind": "With the blind",
   "variantepommeblindtexte": "One blind for the table, and each player in turn may take it. The app shows whose turn it is: you choose the player order at the start, then “Next round” moves on to the next player. Mostly with two or three players.",
-  "variantesuivie": "Tracked by the app"
+  "variantesuivie": "Tracked by the app",
+  "rams": "Ram's",
+  "partiederams": "Ram's game",
+  "penalitesanspli": "Penalty for no trick",
+  "passe": "Pass",
+  "passes": "Passes",
+  "plisarepartir": "Tricks left to assign: {n}",
+  "@plisarepartir": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "joueursacompleter": "Fill in every player",
+  "nombrerams": "{n} rams",
+  "@nombrerams": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pointsetrams": "{points} pts · {rams} rams",
+  "@pointsetrams": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "rams": {
+        "type": "int"
+      }
+    }
+  },
+  "terminerramsmessage": "End the game now?\n\nThe player with the most points wins. Equal points is a draw.",
+  "regleramsbut": "Take tricks to reach the target, often 21 points. Everyone plays for themselves, with 2 to 6 players. If several players reach it in the same round, the highest score wins.",
+  "regleramsdistribution": "32 cards: the 6s are removed. Everyone gets 5 cards, first 3 then 2. The next card is turned up: its suit is trump.",
+  "regleramsblinder": "The Blinder",
+  "regleramsblindertexte": "An extra hand of 5 cards, except with 6 players. In turn, starting to the dealer's right, each player may swap their whole hand for it. Whoever takes it must play.",
+  "regleramsderoulement": "Everyone says whether they play or pass. You must follow suit. If you cannot, you must play a trump.",
+  "regleramsordre": "From highest to lowest: ace, king, queen, jack, 10, 9, 8, 7. Trump follows the same order. Often the 7 of diamonds (bells) is also a trump, just below the ace; at some tables it is even the highest.",
+  "regleramspoints": "Each trick is worth 1 point. Whoever plays without taking a trick is “rams” and loses the penalty (5 points, set before the game). Whoever passes neither wins nor loses points.",
+  "reglescartesordre": "Card order"
 }

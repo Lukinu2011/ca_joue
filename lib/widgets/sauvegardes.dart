@@ -37,7 +37,7 @@ class ClesSauvegarde {
     required this.prefixe,
   });
 
-  /// Partie Jass / Mise.
+  /// Partie Jass / Mise / Ram's.
   factory ClesSauvegarde.partie(String mode) => ClesSauvegarde(
     index: '${mode}_saved_games_index',
     auto: '${mode}_auto_save',

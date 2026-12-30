@@ -49,7 +49,7 @@ import '../widgets/etiquette.dart';
 //  ÉNUMÉRATIONS
 // ============================================================================
 
-enum ModeJeu { jass, mise, pomme }
+enum ModeJeu { jass, mise, pomme, rams }
 
 /// Filtre des invités (joueurs sans compte) dans la vue « Joueurs ».
 enum FiltreInvites { tous, masquer, seulement }
@@ -93,6 +93,10 @@ enum CritereTri {
   totalPommes,
   totalNet,
   ratioPommes,
+
+  // Ram's uniquement
+  totalPointsRams,
+  totalRams,
 }
 
 // ============================================================================
@@ -170,30 +174,35 @@ int _getParties(CompteJoueur j, ModeJeu mode) => switch (mode) {
   ModeJeu.jass => j.nbPartiesJass,
   ModeJeu.mise => j.nbPartiesMise,
   ModeJeu.pomme => j.nbPartiesPomme,
+  ModeJeu.rams => j.nbPartiesRams,
 };
 
 int _getVictoires(CompteJoueur j, ModeJeu mode) => switch (mode) {
   ModeJeu.jass => j.nbVictoiresJass,
   ModeJeu.mise => j.nbVictoiresMise,
   ModeJeu.pomme => j.nbVictoiresPomme,
+  ModeJeu.rams => j.nbVictoiresRams,
 };
 
 int _getDefaites(CompteJoueur j, ModeJeu mode) => switch (mode) {
   ModeJeu.jass => j.nbDefaitesJass,
   ModeJeu.mise => j.nbDefaitesMise,
   ModeJeu.pomme => j.nbDefaitesPomme,
+  ModeJeu.rams => j.nbDefaitesRams,
 };
 
 int _getNuls(CompteJoueur j, ModeJeu mode) => switch (mode) {
   ModeJeu.jass => j.nbNulsJass,
   ModeJeu.mise => j.nbNulsMise,
   ModeJeu.pomme => 0,
+  ModeJeu.rams => j.nbNulsRams,
 };
 
 double _getRatioVictoires(CompteJoueur j, ModeJeu mode) => switch (mode) {
   ModeJeu.jass => j.ratioVictoiresJass,
   ModeJeu.mise => j.ratioVictoiresMise,
   ModeJeu.pomme => j.ratioVictoiresPomme,
+  ModeJeu.rams => j.ratioVictoiresRams,
 };
 
 List<PartieStat> _getPartiesList(CompteJoueur j, ModeJeu mode) =>
@@ -201,6 +210,7 @@ List<PartieStat> _getPartiesList(CompteJoueur j, ModeJeu mode) =>
       ModeJeu.jass => j.partiesJass,
       ModeJeu.mise => j.partiesMise,
       ModeJeu.pomme => j.partiesPomme,
+      ModeJeu.rams => j.partiesRams,
     };
 
 // ============================================================================
@@ -349,6 +359,12 @@ class _Page_StatistiquesState extends State<Page_Statistiques> {
       case CritereTri.ratioPommes:
         liste.sort((a, b) => b.ratioPommesPomme.compareTo(a.ratioPommesPomme));
         break;
+      case CritereTri.totalPointsRams:
+        liste.sort((a, b) => b.totalPointsRams.compareTo(a.totalPointsRams));
+        break;
+      case CritereTri.totalRams:
+        liste.sort((a, b) => b.totalRams.compareTo(a.totalRams));
+        break;
     }
   }
 
@@ -392,11 +408,9 @@ class _Page_StatistiquesState extends State<Page_Statistiques> {
   //  VUE « PARTIES » : noms, filtrage, fenêtre de filtres, suppression
   // --------------------------------------------------------------------------
 
-  bool _partieDuMode(PartieEnregistree p) => _modeActuel == ModeJeu.pomme
-      ? p.mode == 'pomme'
-      : (_modeActuel == ModeJeu.mise
-            ? p.mode == 'mise'
-            : (p.mode != 'mise' && p.mode != 'pomme'));
+  bool _partieDuMode(PartieEnregistree p) => _modeActuel == ModeJeu.jass
+      ? !const ['mise', 'pomme', 'rams'].contains(p.mode)
+      : p.mode == _modeActuel.name;
 
   /// Nom d'un joueur : compte actuel, sinon nom enregistré dans la partie.
   String _nomJoueurPartie(JoueurPartie j) {
@@ -735,7 +749,7 @@ class _Chargement extends StatelessWidget {
 }
 
 /// _SelecteurMode
-/// Rôle   : boutons de sélection du mode de jeu (Jass / Mise / Pomme).
+/// Rôle   : boutons de sélection du mode de jeu (Jass / Mise / Pomme / Ram's).
 /// Entrées: [mode] mode sélectionné ; [onChange] appelé avec le nouveau mode.
 class _SelecteurMode extends StatelessWidget {
   final ModeJeu mode;
@@ -755,22 +769,21 @@ class _SelecteurMode extends StatelessWidget {
       ),
       child: SegmentedButton<ModeJeu>(
         segments: [
-          ButtonSegment<ModeJeu>(
-            value: ModeJeu.jass,
-            label: Text(langue.jass),
-            icon: const Icon(Icons.style),
-          ),
-          ButtonSegment<ModeJeu>(
-            value: ModeJeu.mise,
-            label: Text(langue.mise),
-            icon: const Icon(Icons.style),
-          ),
-          ButtonSegment<ModeJeu>(
-            value: ModeJeu.pomme,
-            label: Text(langue.pomme),
-            icon: const FaIcon(FontAwesomeIcons.appleWhole),
-          ),
+          for (final (valeur, nom) in [
+            (ModeJeu.jass, langue.jass),
+            (ModeJeu.mise, langue.mise),
+            (ModeJeu.pomme, langue.pomme),
+            (ModeJeu.rams, langue.rams),
+          ])
+            ButtonSegment<ModeJeu>(
+              value: valeur,
+              label: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(nom, maxLines: 1),
+              ),
+            ),
         ],
+        showSelectedIcon: false, // quatre jeux : la place est comptée
         selected: {mode},
         onSelectionChanged: (Set<ModeJeu> selection) => onChange(selection.first),
       ),
@@ -1044,7 +1057,21 @@ class _BarreTriJoueurs extends StatelessWidget {
     }
 
     return _BarreDefilante(
-      children: mode == ModeJeu.pomme
+      children: mode == ModeJeu.rams
+          ? [
+              bouton(langue.victoires, CritereTri.victoires, Icons.emoji_events),
+              bouton(langue.pointstotal, CritereTri.totalPointsRams, Icons.stars),
+              bouton(langue.parties, CritereTri.parties, Icons.sports_esports),
+              bouton(langue.defaites, CritereTri.defaites, Icons.close),
+              bouton(langue.nuls, CritereTri.nuls, Icons.remove),
+              bouton(langue.rams, CritereTri.totalRams, Icons.remove_circle_outline),
+              bouton(
+                langue.ratiodevictoire,
+                CritereTri.ratioVictoires,
+                Icons.percent,
+              ),
+            ]
+          : mode == ModeJeu.pomme
           ? [
               bouton(langue.victoires, CritereTri.victoires, Icons.emoji_events),
               bouton(langue.defaites, CritereTri.defaites, Icons.close),
@@ -1136,7 +1163,7 @@ class _BarreTriParties extends StatelessWidget {
         bouton(context.l10n.objectif, CritereTriPartie.objectif, Icons.flag),
         if (mode == ModeJeu.pomme)
           bouton(context.l10n.ratiopommes, CritereTriPartie.ratioPommes, Icons.percent)
-        else ...[
+        else if (mode != ModeJeu.rams) ...[
           bouton(langue.ratioplie, CritereTriPartie.ratioPlis, Icons.percent),
           bouton(
             langue.ratioannonce,
@@ -1467,6 +1494,20 @@ class _PanneauStats extends StatelessWidget {
   }
 }
 
+/// Ram's : points et nombre de rams.
+List<Widget> _elementsRams(BuildContext context, int points, int rams) => [
+  _ElementStat(
+    titre: context.l10n.points,
+    valeur: '$points',
+    couleur: AppColors.statPoints,
+  ),
+  _ElementStat(
+    titre: context.l10n.rams,
+    valeur: '$rams',
+    couleur: AppColors.statPommes,
+  ),
+];
+
 /// _StatsGlobalesJoueurs
 /// Rôle   : statistiques globales des joueurs affichés (vue « Joueurs »).
 ///          Une partie n'est comptée qu'une fois : en Pomme une fois quel
@@ -1482,6 +1523,7 @@ class _StatsGlobalesJoueurs extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool pomme = mode == ModeJeu.pomme;
+    final bool rams = mode == ModeJeu.rams;
 
     final Set<String> partiesComptees = {};
     int totalParties = 0;
@@ -1490,9 +1532,14 @@ class _StatsGlobalesJoueurs extends StatelessWidget {
     int totalSpeciaux = 0;
     int totalPointsPomme = 0;
     int totalPommes = 0;
+    int totalRams = 0;
 
     for (final p in parties) {
-      if (pomme) {
+      if (rams) {
+        if (partiesComptees.add('${p.dateInt}')) totalParties++;
+        totalPlies += p.pointsPlies;
+        totalRams += p.rams;
+      } else if (pomme) {
         if (partiesComptees.add('${p.dateInt}')) totalParties++;
         // Points et pommes de tous les joueurs affichés
         totalPointsPomme += p.pointsPlies;
@@ -1516,7 +1563,9 @@ class _StatsGlobalesJoueurs extends StatelessWidget {
           valeur: "$totalParties",
           couleur: AppColors.statParties,
         ),
-        if (pomme) ...[
+        if (rams)
+          ..._elementsRams(context, totalPlies, totalRams)
+        else if (pomme) ...[
           _ElementStat(
             titre: context.l10n.points,
             valeur:
@@ -1574,9 +1623,14 @@ class _StatsGlobalesParties extends StatelessWidget {
     double annonces = 0;
     double speciaux = 0;
     int pommes = 0;
+    int rams = 0;
     for (final p in parties) {
       points += p.pointsTotaux;
-      if (p.mode == 'pomme') {
+      if (p.mode == 'rams') {
+        for (final (i, _) in p.joueursRams.indexed) {
+          rams += p.scoresRams.rams(i);
+        }
+      } else if (p.mode == 'pomme') {
         pommes += p.joueursPomme.fold(0, (s, j) => s + j.pommes);
       } else {
         plis += p.pointsPliesEquipe(1) + p.pointsPliesEquipe(2);
@@ -1596,7 +1650,9 @@ class _StatsGlobalesParties extends StatelessWidget {
           valeur: '${parties.length}',
           couleur: AppColors.statParties,
         ),
-        if (pomme) ...[
+        if (mode == ModeJeu.rams)
+          ..._elementsRams(context, points, rams)
+        else if (pomme) ...[
           _ElementStat(
             titre: context.l10n.points,
             valeur: '$points (${_pourcentage(points, totalPomme)}%)',
@@ -1794,6 +1850,7 @@ class _CarteJoueur extends StatelessWidget {
                   partie: listeParties[pIndex],
                   index: pIndex,
                   modePomme: mode == ModeJeu.pomme,
+                  modeRams: mode == ModeJeu.rams,
                 ),
               ),
             ],
@@ -1856,11 +1913,23 @@ class _StatsGlobalesDuJoueur extends StatelessWidget {
             style: AppTypography.bodyStrong,
           ),
           const SizedBox(height: 6),
-          Text("• ${context.l10n.pointsdesplis} : $totalPlies (${propPlis.toStringAsFixed(1)}%)"),
-          Text(
-            "• ${context.l10n.annonces} : $totalAnnonces (${propAnnonces.toStringAsFixed(1)}%)",
-          ),
-          if (mode != ModeJeu.pomme) ...[
+          if (mode == ModeJeu.rams)
+            for (final (nom, valeur) in [
+              (context.l10n.points, totalPlies),
+              (context.l10n.plis, parties.fold(0, (s, p) => s + p.nbPlis)),
+              (context.l10n.rams, parties.fold(0, (s, p) => s + p.rams)),
+              (context.l10n.passes, parties.fold(0, (s, p) => s + p.passes)),
+            ])
+              Text('• $nom : $valeur')
+          else ...[
+            Text(
+              "• ${context.l10n.pointsdesplis} : $totalPlies (${propPlis.toStringAsFixed(1)}%)",
+            ),
+            Text(
+              "• ${context.l10n.annonces} : $totalAnnonces (${propAnnonces.toStringAsFixed(1)}%)",
+            ),
+          ],
+          if (mode != ModeJeu.pomme && mode != ModeJeu.rams) ...[
             Text(
               "• ${context.l10n.plisavecmatchs} : $pliesAvecMatch (${propMatch.toStringAsFixed(1)}%)",
             ),
@@ -1984,12 +2053,14 @@ class _CartePartieStat extends StatelessWidget {
   final PartieStat partie;
   final int index;
   final bool modePomme;
+  final bool modeRams;
   final String? titre;
 
   const _CartePartieStat({
     required this.partie,
     required this.index,
     required this.modePomme,
+    this.modeRams = false,
     this.titre,
   });
 
@@ -2061,7 +2132,16 @@ class _CartePartieStat extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (modePomme) ...[
+                if (modeRams) ...[
+                  for (final (nom, valeur) in [
+                    (context.l10n.points, partie.pointsPlies),
+                    (context.l10n.plis, partie.nbPlis),
+                    (context.l10n.rams, partie.rams),
+                    (context.l10n.passes, partie.passes),
+                    (context.l10n.objectif, partie.objectif),
+                  ])
+                    Text('$nom : $valeur'),
+                ] else if (modePomme) ...[
                   Text("${context.l10n.points} : ${partie.pointsPlies}"),
                   Text("${context.l10n.pommes} : ${partie.pommes}"),
                   Text("${context.l10n.objectif} : ${partie.objectif}"),
@@ -2226,7 +2306,7 @@ class _ResumeEquipes extends StatelessWidget {
 }
 
 /// _LigneClassementPomme
-/// Rôle   : une ligne du podium d'une partie Pomme : rang, nom du joueur et
+/// Rôle   : une ligne du podium d'une partie Pomme ou Ram's : rang, nom du joueur et
 ///          son score.
 /// Entrées: [place] rang du joueur ; [nom] nom affiché ; [detail] texte du
 ///          score (points et pommes).
@@ -2290,6 +2370,38 @@ class _ClassementPomme extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           '${context.l10n.objectif} ${partie.objectif} · ${context.l10n.ratiopommes} ${partie.ratioPommes.toStringAsFixed(1)}%',
+          style: AppTypography.caption,
+        ),
+      ],
+    );
+  }
+}
+
+/// _ClassementRams
+/// Rôle   : résumé d'une partie de Ram's : classement, objectif et pénalité.
+/// Entrées: [partie] partie enregistrée ; [nomJoueur] nom d'un joueur.
+class _ClassementRams extends StatelessWidget {
+  final PartieEnregistree partie;
+  final _NomJoueurPartie nomJoueur;
+
+  const _ClassementRams({required this.partie, required this.nomJoueur});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final scores = partie.scoresRams;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final i in scores.classement)
+          _LigneClassementPomme(
+            place: scores.place(i),
+            nom: nomJoueur(partie.joueursRams[i]),
+            detail: l.pointsetrams(scores.score(i), scores.rams(i)),
+          ),
+        const SizedBox(height: 4),
+        Text(
+          '${l.objectif} ${partie.objectif} · ${l.penalitesanspli} ${partie.penaliteRams} · ${l.nombretours(partie.toursRams.length)}',
           style: AppTypography.caption,
         ),
       ],
@@ -2390,6 +2502,7 @@ class _CartePartieEnregistree extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool pomme = partie.mode == 'pomme';
+    final bool rams = partie.mode == 'rams';
     final String titre = _titrePartie(context.l10n, partie);
     final classes = partie.joueursPommeClasses;
 
@@ -2431,13 +2544,27 @@ class _CartePartieEnregistree extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 RappelVariante(Variante.parNom(partie.variante)),
-                pomme
+                rams
+                    ? _ClassementRams(partie: partie, nomJoueur: nomJoueur)
+                    : pomme
                     ? _ClassementPomme(partie: partie, nomJoueur: nomJoueur)
                     : _ResumeEquipes(partie: partie, nomJoueur: nomJoueur),
               ],
             ),
           ),
-          children: pomme
+          children: rams
+              ? [
+                  for (final i in partie.scoresRams.classement)
+                    _CartePartieStat(
+                      partie: partie.statPourJoueurRams(i),
+                      index: i,
+                      modePomme: false,
+                      modeRams: true,
+                      titre:
+                          '${partie.scoresRams.place(i)}. ${nomJoueur(partie.joueursRams[i])}',
+                    ),
+                ]
+              : pomme
               ? [
                   for (int i = 0; i < classes.length; i++)
                     _CartePartieStat(

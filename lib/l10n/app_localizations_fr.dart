@@ -1444,6 +1444,66 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get variantesuivie => 'Suivie par l\'app';
+
+  @override
+  String get rams => 'Ram\'s';
+
+  @override
+  String get partiederams => 'Partie de Ram\'s';
+
+  @override
+  String get penalitesanspli => 'Pénalité sans pli';
+
+  @override
+  String get passe => 'Passe';
+
+  @override
+  String get passes => 'Passes';
+
+  @override
+  String plisarepartir(int n) {
+    return 'Plis à répartir : $n';
+  }
+
+  @override
+  String get joueursacompleter => 'Indiquez chaque joueur';
+
+  @override
+  String nombrerams(int n) {
+    return '$n rams';
+  }
+
+  @override
+  String pointsetrams(int points, int rams) {
+    return '$points pts · $rams rams';
+  }
+
+  @override
+  String get terminerramsmessage => 'Terminer la partie maintenant ?\n\nLe joueur qui a le plus de points gagne. À points égaux, c\'est une égalité.';
+
+  @override
+  String get regleramsbut => 'Faire des plis pour atteindre l\'objectif, souvent 21 points. Chacun joue pour soi, de 2 à 6 joueurs. Si plusieurs joueurs l\'atteignent au même tour, le plus haut score gagne.';
+
+  @override
+  String get regleramsdistribution => '32 cartes : on retire les 6. Chacun reçoit 5 cartes, d\'abord 3 puis 2. La carte suivante est retournée : sa couleur est l\'atout.';
+
+  @override
+  String get regleramsblinder => 'Le Blinder';
+
+  @override
+  String get regleramsblindertexte => 'Un jeu de 5 cartes en plus, sauf à 6 joueurs. Chacun à son tour, en commençant à droite du donneur, peut l\'échanger contre toute sa main. Celui qui le prend doit jouer.';
+
+  @override
+  String get regleramsderoulement => 'Chacun dit s\'il joue ou s\'il passe. Il faut suivre la couleur demandée. Celui qui n\'en a pas doit couper avec l\'atout.';
+
+  @override
+  String get regleramsordre => 'De la plus forte à la plus faible : as, roi, dame, valet, 10, 9, 8, 7. C\'est pareil à l\'atout. Souvent, le 7 de carreau (grelots) est aussi un atout, juste après l\'as ; à certaines tables, il est même le plus fort.';
+
+  @override
+  String get regleramspoints => 'Chaque pli vaut 1 point. Celui qui joue sans faire de pli est « rams » : il perd la pénalité (5 points, réglable avant la partie). Celui qui passe ne gagne et ne perd rien.';
+
+  @override
+  String get reglescartesordre => 'Ordre des cartes';
 }
 
 /// The translations for French, as used in Switzerland (`fr_CH`).
@@ -2886,4 +2946,64 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
 
   @override
   String get variantesuivie => 'Suivie par l\'app';
+
+  @override
+  String get rams => 'Ram\'s';
+
+  @override
+  String get partiederams => 'Partie de Ram\'s';
+
+  @override
+  String get penalitesanspli => 'Pénalité sans pli';
+
+  @override
+  String get passe => 'Passe';
+
+  @override
+  String get passes => 'Passes';
+
+  @override
+  String plisarepartir(int n) {
+    return 'Plis à répartir : $n';
+  }
+
+  @override
+  String get joueursacompleter => 'Indiquez chaque joueur';
+
+  @override
+  String nombrerams(int n) {
+    return '$n rams';
+  }
+
+  @override
+  String pointsetrams(int points, int rams) {
+    return '$points pts · $rams rams';
+  }
+
+  @override
+  String get terminerramsmessage => 'Terminer la partie maintenant ?\n\nLe joueur qui a le plus de points gagne. À points égaux, c\'est une égalité.';
+
+  @override
+  String get regleramsbut => 'Faire des plis pour atteindre l\'objectif, souvent 21 points. Chacun joue pour soi, de 2 à 6 joueurs. Si plusieurs joueurs l\'atteignent au même tour, le plus haut score gagne.';
+
+  @override
+  String get regleramsdistribution => '32 cartes : on retire les 6. Chacun reçoit 5 cartes, d\'abord 3 puis 2. La carte suivante est retournée : sa couleur est l\'atout.';
+
+  @override
+  String get regleramsblinder => 'Le Blinder';
+
+  @override
+  String get regleramsblindertexte => 'Un jeu de 5 cartes en plus, sauf à 6 joueurs. Chacun à son tour, en commençant à droite du donneur, peut l\'échanger contre toute sa main. Celui qui le prend doit jouer.';
+
+  @override
+  String get regleramsderoulement => 'Chacun dit s\'il joue ou s\'il passe. Il faut suivre la couleur demandée. Celui qui n\'en a pas doit couper avec l\'atout.';
+
+  @override
+  String get regleramsordre => 'De la plus forte à la plus faible : as, roi, dame, valet, 10, 9, 8, 7. C\'est pareil à l\'atout. Souvent, le 7 de carreau (grelots) est aussi un atout, juste après l\'as ; à certaines tables, il est même le plus fort.';
+
+  @override
+  String get regleramspoints => 'Chaque pli vaut 1 point. Celui qui joue sans faire de pli est « rams » : il perd la pénalité (5 points, réglable avant la partie). Celui qui passe ne gagne et ne perd rien.';
+
+  @override
+  String get reglescartesordre => 'Ordre des cartes';
 }

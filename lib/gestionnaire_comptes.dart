@@ -107,6 +107,9 @@ class GestionComptes {
       case 'pomme':
         compte.partiesPomme.add(stat);
         break;
+      case 'rams':
+        compte.partiesRams.add(stat);
+        break;
       default:
         compte.partiesJass.add(stat);
     }
@@ -116,6 +119,7 @@ class GestionComptes {
     compte.partiesJass.sort((a, b) => a.dateInt.compareTo(b.dateInt));
     compte.partiesMise.sort((a, b) => a.dateInt.compareTo(b.dateInt));
     compte.partiesPomme.sort((a, b) => a.dateInt.compareTo(b.dateInt));
+    compte.partiesRams.sort((a, b) => a.dateInt.compareTo(b.dateInt));
   }
 
   static void _appliquerParties(

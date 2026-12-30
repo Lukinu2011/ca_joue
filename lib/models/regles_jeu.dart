@@ -2,7 +2,7 @@
 /// regles_jeu.dart — Règles expliquées pour chaque jeu.
 ///
 /// Contenu principal :
-///  - ReglesJeu.pour() : textes traduits d'un mode ('jass', 'mise', 'pomme').
+///  - ReglesJeu.pour() : textes traduits d'un mode ('jass', 'mise', 'pomme', 'rams').
 ///
 /// Variantes : models/variante.dart.
 /// ============================================================================
@@ -21,6 +21,7 @@ class ReglesJeu {
   factory ReglesJeu.pour(String mode, AppLocalizations l) => switch (mode) {
     'mise' => ReglesJeu._mise(l),
     'pomme' => ReglesJeu._pomme(l),
+    'rams' => ReglesJeu._rams(l),
     _ => ReglesJeu._jass(l),
   };
 
@@ -55,6 +56,18 @@ class ReglesJeu {
       (titre: l.regleblind, texte: l.reglepommeblind),
       (titre: l.points, texte: l.reglepommepoints),
       (titre: l.reglevaleurs, texte: l.reglevaleurstexte),
+    ],
+  );
+
+  factory ReglesJeu._rams(AppLocalizations l) => ReglesJeu(
+    nom: l.rams,
+    regles: [
+      (titre: l.reglebut, texte: l.regleramsbut),
+      (titre: l.regledistribution, texte: l.regleramsdistribution),
+      (titre: l.regleramsblinder, texte: l.regleramsblindertexte),
+      (titre: l.reglederoulement, texte: l.regleramsderoulement),
+      (titre: l.reglescartesordre, texte: l.regleramsordre),
+      (titre: l.points, texte: l.regleramspoints),
     ],
   );
 }

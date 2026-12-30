@@ -41,7 +41,7 @@ abstract class EtatConfigPartie<T extends StatefulWidget> extends State<T> {
   final TextEditingController nomPartie = TextEditingController();
 
   // ================= À FOURNIR PAR LA PAGE =================
-  String get mode; // 'jass' | 'mise' | 'pomme'
+  String get mode; // 'jass' | 'mise' | 'pomme' | 'rams'
   String get titre;
   List<List<Map<String, String>>> get listesJoueurs;
   Map<String, dynamic> donneesSpecifiques();
@@ -270,16 +270,18 @@ abstract class EtatConfigPartie<T extends StatefulWidget> extends State<T> {
 
   Widget construireChampNombre(
     TextEditingController controleur,
-    String indice,
-  ) => TextFormField(
+    String indice, {
+    String? label, // null : objectif
+    IconData icone = Icons.emoji_events,
+  }) => TextFormField(
     controller: controleur,
     style: AppTypography.body,
     keyboardType: TextInputType.number,
     inputFormatters: [FilteringTextInputFormatter.digitsOnly],
     decoration: _decorationChamp(
-      context.l10n.objectif,
+      label ?? context.l10n.objectif,
       indice,
-      Icons.emoji_events,
+      icone,
       context.l10n.pts,
     ),
   );

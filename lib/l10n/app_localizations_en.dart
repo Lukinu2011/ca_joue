@@ -1441,4 +1441,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get variantesuivie => 'Tracked by the app';
+
+  @override
+  String get rams => 'Ram\'s';
+
+  @override
+  String get partiederams => 'Ram\'s game';
+
+  @override
+  String get penalitesanspli => 'Penalty for no trick';
+
+  @override
+  String get passe => 'Pass';
+
+  @override
+  String get passes => 'Passes';
+
+  @override
+  String plisarepartir(int n) {
+    return 'Tricks left to assign: $n';
+  }
+
+  @override
+  String get joueursacompleter => 'Fill in every player';
+
+  @override
+  String nombrerams(int n) {
+    return '$n rams';
+  }
+
+  @override
+  String pointsetrams(int points, int rams) {
+    return '$points pts · $rams rams';
+  }
+
+  @override
+  String get terminerramsmessage => 'End the game now?\n\nThe player with the most points wins. Equal points is a draw.';
+
+  @override
+  String get regleramsbut => 'Take tricks to reach the target, often 21 points. Everyone plays for themselves, with 2 to 6 players. If several players reach it in the same round, the highest score wins.';
+
+  @override
+  String get regleramsdistribution => '32 cards: the 6s are removed. Everyone gets 5 cards, first 3 then 2. The next card is turned up: its suit is trump.';
+
+  @override
+  String get regleramsblinder => 'The Blinder';
+
+  @override
+  String get regleramsblindertexte => 'An extra hand of 5 cards, except with 6 players. In turn, starting to the dealer\'s right, each player may swap their whole hand for it. Whoever takes it must play.';
+
+  @override
+  String get regleramsderoulement => 'Everyone says whether they play or pass. You must follow suit. If you cannot, you must play a trump.';
+
+  @override
+  String get regleramsordre => 'From highest to lowest: ace, king, queen, jack, 10, 9, 8, 7. Trump follows the same order. Often the 7 of diamonds (bells) is also a trump, just below the ace; at some tables it is even the highest.';
+
+  @override
+  String get regleramspoints => 'Each trick is worth 1 point. Whoever plays without taking a trick is “rams” and loses the penalty (5 points, set before the game). Whoever passes neither wins nor loses points.';
+
+  @override
+  String get reglescartesordre => 'Card order';
 }

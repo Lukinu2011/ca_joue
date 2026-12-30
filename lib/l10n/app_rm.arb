@@ -767,5 +767,47 @@
   "regledelavariante": "Regla da la varianta",
   "variantepommeblind": "Cun il blind",
   "variantepommeblindtexte": "In blind per la maisa, e mintgin po prender el in suenter l'auter. L'app mussa tgi che è a la roda: ins tscherna la successiun dals giugaders a l'entschatta, silsuenter passa «Proxima runda» al proxim. Surtut en dus u en trais.",
-  "variantesuivie": "Survegliada da l'app"
+  "variantesuivie": "Survegliada da l'app",
+  "rams": "Ram's",
+  "partiederams": "Partida da Ram's",
+  "penalitesanspli": "Chasti senza stitg",
+  "passe": "Passa",
+  "passes": "Passadas",
+  "plisarepartir": "Stitgs da reparter: {n}",
+  "@plisarepartir": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "joueursacompleter": "Inditgai mintga giugader",
+  "nombrerams": "{n} rams",
+  "@nombrerams": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pointsetrams": "{points} pcts · {rams} rams",
+  "@pointsetrams": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "rams": {
+        "type": "int"
+      }
+    }
+  },
+  "terminerramsmessage": "Terminar la partida ussa?\n\nIl giugader cun ils pli blers puncts gudogna. Cun il medem dumber da puncts èsi in'egualitad.",
+  "regleramsbut": "Far stitgs per cuntanscher la finamira, savens 21 puncts. Mintgin gioga per sasez, da 2 fin 6 giugaders. Sche plirs giugaders la cuntanschan en la medema runda, gudogna il pli aut dumber da puncts.",
+  "regleramsdistribution": "32 cartas: ins prenda davent ils 6. Mintgin survegn 5 cartas, l'emprim 3 e lura 2. La proxima carta vegn vieuta: sia colur è il trumf.",
+  "regleramsblinder": "Il Blinder",
+  "regleramsblindertexte": "In maun supplementar da 5 cartas, nun cun 6 giugaders. In suenter l'auter, cumenzond a dretga dal repartider, po mintgin barattar ses entir maun cunter quel. Tgi che al prenda sto giugar.",
+  "regleramsderoulement": "Mintgin di sch'el gioga u passa. Ins sto suandar la colur. Tgi che n'ha betg quella sto tagliar cun il trumf.",
+  "regleramsordre": "Da la pli ferma a la pli flaivla: ass, retg, dama, bur, 10, 9, 8, 7. Tar il trumf èsi il medem. Savens è er il 7 da carro (stgellins) in trumf, gist suenter l'ass; a tschertas maisas è el schizunt la pli ferma carta.",
+  "regleramspoints": "Mintga stitg vala 1 punct. Tgi che gioga senza far in stitg è «rams» e perda il chasti (5 puncts, reglabel avant la partida). Tgi che passa na gudogna e na perda nagut.",
+  "reglescartesordre": "Successiun da las cartas"
 }

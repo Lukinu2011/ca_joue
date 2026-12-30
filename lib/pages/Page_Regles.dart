@@ -22,7 +22,7 @@ import '../widgets/barre_app.dart';
 import '../widgets/choix_variante.dart';
 
 class Page_Regles extends StatelessWidget {
-  final String mode; // 'jass' | 'mise' | 'pomme'
+  final String mode; // 'jass' | 'mise' | 'pomme' | 'rams'
 
   const Page_Regles({super.key, required this.mode});
 
@@ -112,6 +112,7 @@ class Page_Regles extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final jeu = ReglesJeu.pour(mode, l);
+    final variantes = Variante.pour(mode).skip(1);
     return Scaffold(
       appBar: BarreApp('${jeu.nom} - ${l.reglesdujeu}'),
       body: SingleChildScrollView(
@@ -122,8 +123,8 @@ class Page_Regles extends StatelessWidget {
             _buildAvertissement(context),
             _buildTitre(l.regles),
             for (final r in jeu.regles) _buildRegle(r),
-            _buildTitre(l.variantes),
-            for (final v in Variante.pour(mode).skip(1)) _buildVariante(l, v),
+            if (variantes.isNotEmpty) _buildTitre(l.variantes),
+            for (final v in variantes) _buildVariante(l, v),
           ],
         ),
       ),

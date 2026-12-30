@@ -2,7 +2,7 @@
 /// Page_Autres_Jeux_Selection.dart — Choix d'un autre jeu.
 ///
 /// Contenu principal :
-///  - _ouvrirMise() : ouvre la préparation ; au retour, tout est rangé.
+///  - _ouvrir() : ouvre la préparation ; au retour, tout est rangé.
 ///  - _buildBoutonRamasse36() : fait tomber les boutons (ZoneGravite),
 ///    puis les projette à chaque nouvel appui.
 ///  - _melanger() : cartes qui tombent avec eux (nombre réglable).
@@ -20,6 +20,7 @@ import '../widgets/boutons.dart';
 import '../widgets/carte_a_jouer.dart';
 import '../widgets/zone_gravite.dart';
 import 'mise/Page_Mise_setup.dart';
+import 'rams/Page_Rams_setup.dart';
 
 class Page_Autres_Jeux_Selection extends StatefulWidget {
   const Page_Autres_Jeux_Selection({super.key});
@@ -38,10 +39,10 @@ class _Page_Autres_Jeux_SelectionState
   static List<Carte> _melanger() =>
       ([...Comptage.jeu]..shuffle()).take(ReglageChute.cartes.valeur).toList();
 
-  Future<void> _ouvrirMise() async {
+  Future<void> _ouvrir(Widget preparation) async {
     await Navigator.push(
       context,
-      MaterialPageRoute(builder: (_) => const Page_Mise_setup()),
+      MaterialPageRoute(builder: (_) => preparation),
     );
     if (!mounted) return;
     setState(() {
@@ -50,8 +51,15 @@ class _Page_Autres_Jeux_SelectionState
     });
   }
 
-  Widget _buildBoutonMise() =>
-      BoutonMenu(libelle: context.l10n.mise, onPressed: _ouvrirMise);
+  Widget _buildBoutonMise() => BoutonMenu(
+    libelle: context.l10n.mise,
+    onPressed: () => _ouvrir(const Page_Mise_setup()),
+  );
+
+  Widget _buildBoutonRams() => BoutonMenu(
+    libelle: context.l10n.rams,
+    onPressed: () => _ouvrir(const Page_Rams_setup()),
+  );
 
   Widget _buildBoutonRamasse36() => BoutonMenu(
     libelle: context.l10n.ramasse36,
@@ -65,7 +73,11 @@ class _Page_Autres_Jeux_SelectionState
       active: _appuis > 0,
       impulsions: _appuis,
       espacement: AppSpacing.xl,
-      enfants: [_buildBoutonMise(), _buildBoutonRamasse36()],
+      enfants: [
+        _buildBoutonMise(),
+        _buildBoutonRams(),
+        _buildBoutonRamasse36(),
+      ],
       pluie: [for (final c in _cartes) CarteAJouer(c)],
       taillePluie: AppSizes.carteEntiere,
     ),

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Flutter app (Dart package `ca_joue`, Android id `com.example.jassapp`) for keeping score in three Swiss card games: **Jass**, **Mise** and **Pomme**. Offline only, no backend. Identifiers, comments and commit-style notes are in French; follow that.
+Flutter app (Dart package `ca_joue`, Android id `com.example.jassapp`) for keeping score in four Swiss card games: **Jass**, **Mise**, **Pomme** and **Ram's**. Offline only, no backend. Identifiers, comments and commit-style notes are in French; follow that.
 
 **Before any change in `lib/`, apply the `regles-noteapp` skill** (`.claude/skills/regles-noteapp/SKILL.md`): file layout, visual rules, translations, checks and changelog. Pages, navigation, dialogs and storage keys are listed in `docs/PAGES_AND_NAVIGATION.md`.
 
@@ -32,7 +32,7 @@ Once a task that changed files is finished and its checks pass, publish it witho
 
 ## Architecture
 
-Navigation is plain `Navigator.push`: `Page_Acceuil` → `Page_<Game>_setup` → `Page_<Game>_game`. Mise is reached through `Page_Autres_Jeux_Selection`. There is no state-management library: pages are `StatefulWidget`s. App-wide state is held in globals (`egaliteraobjectif` and `classementPomme` in `lib/main.dart`, `themesPerso` and `idThemePersoActif` in `lib/theme/app_theme.dart`) or passed as callbacks from `MyApp` through `Page_Acceuil` to `Page_Parametre`.
+Navigation is plain `Navigator.push`: `Page_Acceuil` → `Page_<Game>_setup` → `Page_<Game>_game`. Mise and Ram's are reached through `Page_Autres_Jeux_Selection`. There is no state-management library: pages are `StatefulWidget`s. App-wide state is held in globals (`egaliteraobjectif` and `classementPomme` in `lib/main.dart`, `themesPerso` and `idThemePersoActif` in `lib/theme/app_theme.dart`) or passed as callbacks from `MyApp` through `Page_Acceuil` to `Page_Parametre`.
 
 ### Two persistence layers
 
@@ -55,6 +55,8 @@ When a game ends, the game page saves one full `PartieEnregistree` through `Gest
 ### Scoring rules live in two places
 
 The winner is decided live in `EtatJeuEquipes._verifierVictoire` (Jass, Mise) and `Page_Pomme_game` (`verifierVictoire`), and again in `PartieEnregistree.statPourEquipe` / `statPourJoueurPomme`. Change both together. In Mise, each team has its own target and the winner is whoever exceeds theirs by the most, unless the game was ended manually (`finManuelle`), in which case raw points decide. The `egaliteraobjectif` rule (both teams reaching the target is a draw) is applied only in `EtatJeuEquipes` and is not saved with the game, so statistics don't reflect it.
+
+Ram's is the exception: the game and the statistics both use `ScoresRams` (`models/rams.dart`).
 
 Announcement counts match on the exact French `description` strings defined in `lib/models/annonces.dart` (`'Trois cartes'`, `'Stöck'`, `'Deux cents les Buurs'`, …). These are stored data keys: don't translate or rename them without updating `statPourEquipe` and handling saved games.
 

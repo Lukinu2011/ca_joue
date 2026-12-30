@@ -2751,6 +2751,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tracked by the app'**
   String get variantesuivie;
+
+  /// No description provided for @rams.
+  ///
+  /// In en, this message translates to:
+  /// **'Ram\'s'**
+  String get rams;
+
+  /// No description provided for @partiederams.
+  ///
+  /// In en, this message translates to:
+  /// **'Ram\'s game'**
+  String get partiederams;
+
+  /// No description provided for @penalitesanspli.
+  ///
+  /// In en, this message translates to:
+  /// **'Penalty for no trick'**
+  String get penalitesanspli;
+
+  /// No description provided for @passe.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass'**
+  String get passe;
+
+  /// No description provided for @passes.
+  ///
+  /// In en, this message translates to:
+  /// **'Passes'**
+  String get passes;
+
+  /// No description provided for @plisarepartir.
+  ///
+  /// In en, this message translates to:
+  /// **'Tricks left to assign: {n}'**
+  String plisarepartir(int n);
+
+  /// No description provided for @joueursacompleter.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in every player'**
+  String get joueursacompleter;
+
+  /// No description provided for @nombrerams.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} rams'**
+  String nombrerams(int n);
+
+  /// No description provided for @pointsetrams.
+  ///
+  /// In en, this message translates to:
+  /// **'{points} pts · {rams} rams'**
+  String pointsetrams(int points, int rams);
+
+  /// No description provided for @terminerramsmessage.
+  ///
+  /// In en, this message translates to:
+  /// **'End the game now?\n\nThe player with the most points wins. Equal points is a draw.'**
+  String get terminerramsmessage;
+
+  /// No description provided for @regleramsbut.
+  ///
+  /// In en, this message translates to:
+  /// **'Take tricks to reach the target, often 21 points. Everyone plays for themselves, with 2 to 6 players. If several players reach it in the same round, the highest score wins.'**
+  String get regleramsbut;
+
+  /// No description provided for @regleramsdistribution.
+  ///
+  /// In en, this message translates to:
+  /// **'32 cards: the 6s are removed. Everyone gets 5 cards, first 3 then 2. The next card is turned up: its suit is trump.'**
+  String get regleramsdistribution;
+
+  /// No description provided for @regleramsblinder.
+  ///
+  /// In en, this message translates to:
+  /// **'The Blinder'**
+  String get regleramsblinder;
+
+  /// No description provided for @regleramsblindertexte.
+  ///
+  /// In en, this message translates to:
+  /// **'An extra hand of 5 cards, except with 6 players. In turn, starting to the dealer\'s right, each player may swap their whole hand for it. Whoever takes it must play.'**
+  String get regleramsblindertexte;
+
+  /// No description provided for @regleramsderoulement.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone says whether they play or pass. You must follow suit. If you cannot, you must play a trump.'**
+  String get regleramsderoulement;
+
+  /// No description provided for @regleramsordre.
+  ///
+  /// In en, this message translates to:
+  /// **'From highest to lowest: ace, king, queen, jack, 10, 9, 8, 7. Trump follows the same order. Often the 7 of diamonds (bells) is also a trump, just below the ace; at some tables it is even the highest.'**
+  String get regleramsordre;
+
+  /// No description provided for @regleramspoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Each trick is worth 1 point. Whoever plays without taking a trick is “rams” and loses the penalty (5 points, set before the game). Whoever passes neither wins nor loses points.'**
+  String get regleramspoints;
+
+  /// No description provided for @reglescartesordre.
+  ///
+  /// In en, this message translates to:
+  /// **'Card order'**
+  String get reglescartesordre;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -1443,4 +1443,64 @@ class AppLocalizationsRm extends AppLocalizations {
 
   @override
   String get variantesuivie => 'Survegliada da l\'app';
+
+  @override
+  String get rams => 'Ram\'s';
+
+  @override
+  String get partiederams => 'Partida da Ram\'s';
+
+  @override
+  String get penalitesanspli => 'Chasti senza stitg';
+
+  @override
+  String get passe => 'Passa';
+
+  @override
+  String get passes => 'Passadas';
+
+  @override
+  String plisarepartir(int n) {
+    return 'Stitgs da reparter: $n';
+  }
+
+  @override
+  String get joueursacompleter => 'Inditgai mintga giugader';
+
+  @override
+  String nombrerams(int n) {
+    return '$n rams';
+  }
+
+  @override
+  String pointsetrams(int points, int rams) {
+    return '$points pcts · $rams rams';
+  }
+
+  @override
+  String get terminerramsmessage => 'Terminar la partida ussa?\n\nIl giugader cun ils pli blers puncts gudogna. Cun il medem dumber da puncts èsi in\'egualitad.';
+
+  @override
+  String get regleramsbut => 'Far stitgs per cuntanscher la finamira, savens 21 puncts. Mintgin gioga per sasez, da 2 fin 6 giugaders. Sche plirs giugaders la cuntanschan en la medema runda, gudogna il pli aut dumber da puncts.';
+
+  @override
+  String get regleramsdistribution => '32 cartas: ins prenda davent ils 6. Mintgin survegn 5 cartas, l\'emprim 3 e lura 2. La proxima carta vegn vieuta: sia colur è il trumf.';
+
+  @override
+  String get regleramsblinder => 'Il Blinder';
+
+  @override
+  String get regleramsblindertexte => 'In maun supplementar da 5 cartas, nun cun 6 giugaders. In suenter l\'auter, cumenzond a dretga dal repartider, po mintgin barattar ses entir maun cunter quel. Tgi che al prenda sto giugar.';
+
+  @override
+  String get regleramsderoulement => 'Mintgin di sch\'el gioga u passa. Ins sto suandar la colur. Tgi che n\'ha betg quella sto tagliar cun il trumf.';
+
+  @override
+  String get regleramsordre => 'Da la pli ferma a la pli flaivla: ass, retg, dama, bur, 10, 9, 8, 7. Tar il trumf èsi il medem. Savens è er il 7 da carro (stgellins) in trumf, gist suenter l\'ass; a tschertas maisas è el schizunt la pli ferma carta.';
+
+  @override
+  String get regleramspoints => 'Mintga stitg vala 1 punct. Tgi che gioga senza far in stitg è «rams» e perda il chasti (5 puncts, reglabel avant la partida). Tgi che passa na gudogna e na perda nagut.';
+
+  @override
+  String get reglescartesordre => 'Successiun da las cartas';
 }

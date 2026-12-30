@@ -16,11 +16,12 @@ lib/
   main.dart                  démarrage et réglages globaux
   theme/                     app_theme, app_typography, app_dimensions, app_colors
   l10n/                      app_{fr,fr_CH,en,de,rm}.arb, l10n_ext.dart
-  models/                    entree_point, annonces
+  models/                    entree_point, annonces, rams (calcul des points)
   widgets/                   composants communs (barre, boutons, joueurs, sauvegardes…)
     jeu_equipes/             composants Jass + Mise
     pomme/                   composants Pomme
-  pages/                     écrans ; jass/, mise/, pomme/, commun/ (bases partagées)
+    rams/                    composants Ram's
+  pages/                     écrans ; jass/, mise/, pomme/, rams/, commun/ (bases partagées)
   compte_joueur, gestionnaire_comptes, partie_enregistree, partie_stat
 ```
 
@@ -58,6 +59,8 @@ library;
 | Jass + Mise (setup) | `EtatConfigEquipes.construireElements()` | nom, objectif(s), noms d'équipes, joueurs (ou bouton de la table si le suivi de l'atout est activé), actions partie, actions configuration, variante |
 | Pomme (setup) | `_Page_Pomme_setupState.construireElements()` | nom, objectif, joueurs, actions, variante |
 | Pomme (jeu) | `_Page_Pomme_gameState._buildDisposition()` | objectif, variante, couleur d'atout, liste des joueurs, « Tour suivant » (si la blind est suivie), historique |
+| Ram's (setup) | `_Page_Rams_setupState.construireElements()` | nom, objectif, pénalité, joueurs, actions |
+| Ram's (jeu) | `_Page_Rams_gameState._buildDisposition()` | objectif et pénalité, joueurs et leurs plis, validation, historique |
 | Comptage avancé | `Page_Comptage.build()` | atout, cartes, équipes ou joueurs, état, bouton |
 | Accueil | `Page_Acceuil._buildMenu()` | titre, boutons |
 | Paramètres | `build()` | « Affichage » (thème, langue, retour haptique, menus), « Règles » (menus), Ramasse 36 |

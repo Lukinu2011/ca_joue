@@ -23,6 +23,8 @@ import 'package:ca_joue/pages/jass/Page_Jass_game.dart';
 import 'package:ca_joue/pages/jass/Page_Jass_setup.dart';
 import 'package:ca_joue/pages/mise/Page_Mise_setup.dart';
 import 'package:ca_joue/pages/pomme/Page_Pomme_setup.dart';
+import 'package:ca_joue/pages/rams/Page_Rams_game.dart';
+import 'package:ca_joue/pages/rams/Page_Rams_setup.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -43,6 +45,20 @@ final Map<String, Widget Function()> pages = {
   'jass_setup': () => const Page_Jass_setup(),
   'mise_setup': () => const Page_Mise_setup(),
   'pomme_setup': () => const Page_Pomme_setup(),
+  'rams_setup': () => const Page_Rams_setup(),
+  'rams_jeu': () => const Page_Rams_game(
+    nompartie: 'Test',
+    objectif: '',
+    penalite: '',
+    joueurs: [
+      {'id': 'invite_1', 'nom': 'Alexandre'},
+      {'id': 'invite_2', 'nom': 'Marie-Claude-Bernadette'},
+      {'id': 'invite_3', 'nom': 'Jo'},
+      {'id': 'invite_4', 'nom': 'Bob'},
+      {'id': 'invite_5', 'nom': 'Carl'},
+      {'id': 'invite_6', 'nom': 'Dora'},
+    ],
+  ),
   'jass_jeu': () => const Page_Jass_game(
     nompartie: 'Test',
     objectif: '1000',
@@ -57,7 +73,7 @@ final Map<String, Widget Function()> pages = {
       {'id': 'invite_4', 'nom': 'Jo'},
     ],
   ),
-  for (final m in ['jass', 'mise', 'pomme'])
+  for (final m in ['jass', 'mise', 'pomme', 'rams'])
     'regles_$m': () => Page_Regles(mode: m),
   'stats': () => const Page_Statistiques(),
   'joueurs': () => const Page_Compte(),
