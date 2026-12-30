@@ -34,7 +34,6 @@ import '../widgets/barre_app.dart';
 import '../widgets/choix_affichage.dart';
 import '../widgets/confirmation.dart';
 import '../widgets/couleurs_cartes.dart';
-import '../widgets/icone_pomme.dart';
 import 'Page_Theme_Personnalise.dart';
 import '../models/affichage_jeu.dart';
 import '../models/couleur_carte.dart';
@@ -564,24 +563,10 @@ class _Page_ParametreState extends State<Page_Parametre> {
     leading: const Icon(Icons.palette),
     title: Text(context.l10n.skinpommes, style: AppTypography.body),
     subtitle: Text(context.l10n.skinpommesaide, style: AppTypography.caption),
-    trailing: DropdownButton<SkinPomme>(
-      value: AffichageJeu.skinPomme,
-      items: [
-        for (final s in SkinPomme.values)
-          DropdownMenuItem(
-            value: s,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                IconePomme(skin: s),
-                const SizedBox(width: AppSpacing.sm),
-                Text(nomPomme(context.l10n, s)),
-              ],
-            ),
-          ),
-      ],
-      onChanged: (s) => setState(() {
-        if (s != null) AffichageJeu.definirSkinPomme(s);
+    trailing: ListeSkinPomme(
+      valeur: AffichageJeu.skinPomme,
+      onChoix: (s) => setState(() {
+        AffichageJeu.definirSkinPomme(s);
       }),
     ),
   );

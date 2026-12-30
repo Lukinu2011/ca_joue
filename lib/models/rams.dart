@@ -52,6 +52,9 @@ class ScoresRams {
   static const int objectifInitial = 21;
   static const int penaliteInitiale = 5;
 
+  /// Affichage barres : pommes remplacées par une tarte.
+  static const int pommesParTarte = 5;
+
   /// À partir de ce nombre de joueurs, il ne reste pas assez de cartes.
   static const int joueursSansBlind = 6;
 

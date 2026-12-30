@@ -3,12 +3,12 @@
 ///
 /// Contenu principal :
 ///  - IconePomme : pomme, ou patate selon l'apparence réglée.
-///  - IconeTarte : dix pommes, en affichage barres.
+///  - IconeLot : plusieurs pommes en barres (tarte, ou paquet de chips).
 ///  - IconeOiseau : tous les plis d'un tour de Ram's.
 ///  - nomPomme() : « Pomme » ou « Patate ».
 ///  - symbolePomme / symboleOiseau / TextePomme : texte dont les symboles
 ///    deviennent des icônes.
-///  - _PeintrePatate / _PeintreTarte : dessins, dans un carré de 100.
+///  - _PeintrePatate / _PeintreTarte / _PeintreChips : dessins, dans un carré de 100.
 /// ============================================================================
 library;
 
@@ -37,8 +37,15 @@ class IconePomme extends StatelessWidget {
 
   const IconePomme({super.key, this.taille = tailleCarte, this.skin});
 
+  // Une icône `const` n'est pas reconstruite avec sa page : elle écoute
+  // elle-même le réglage.
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: AffichageJeu.skinPommeChange,
+    builder: (context, _) => _buildIcone(context),
+  );
+
+  Widget _buildIcone(BuildContext context) {
     final choisi = skin ?? AffichageJeu.skinPomme;
     final nom = nomPomme(context.l10n, choisi);
     return switch (choisi) {
@@ -53,17 +60,29 @@ class IconePomme extends StatelessWidget {
   }
 }
 
-class IconeTarte extends StatelessWidget {
-  /// Nombre de pommes dans une tarte.
-  static const int pommes = 10;
-
+class IconeLot extends StatelessWidget {
   final double taille;
 
-  const IconeTarte({super.key, required this.taille});
+  const IconeLot({super.key, required this.taille});
 
   @override
-  Widget build(BuildContext context) =>
-      _Dessin(const _PeintreTarte(), taille, context.l10n.tarteauxpommes);
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: AffichageJeu.skinPommeChange,
+    builder: (context, _) => _buildIcone(context),
+  );
+
+  Widget _buildIcone(BuildContext context) => switch (AffichageJeu.skinPomme) {
+    SkinPomme.pomme => _Dessin(
+      const _PeintreTarte(),
+      taille,
+      context.l10n.tarteauxpommes,
+    ),
+    SkinPomme.patate => _Dessin(
+      const _PeintreChips(),
+      taille,
+      context.l10n.paquetdechips,
+    ),
+  };
 }
 
 class IconeOiseau extends StatelessWidget {
@@ -227,5 +246,47 @@ class _PeintreTarte extends _Peintre {
       canvas.drawLine(Offset(50 + d + 40, 10), Offset(50 + d - 40, 90), bande);
     }
     canvas.restore();
+  }
+}
+
+/// Sachet rouge : soudures, étiquette blanche, champ et deux chips.
+class _PeintreChips extends _Peintre {
+  const _PeintreChips();
+
+  @override
+  void dessiner(Canvas canvas) {
+    final sachet = Path()
+      ..moveTo(18, 4)
+      ..lineTo(82, 4)
+      ..quadraticBezierTo(78, 50, 84, 96)
+      ..lineTo(16, 96)
+      ..quadraticBezierTo(22, 50, 18, 4)
+      ..close();
+    canvas.drawPath(sachet, Paint()..color = AppColors.chipsSachet);
+    canvas.save();
+    canvas.clipPath(sachet);
+    canvas.drawOval(
+      const Rect.fromLTRB(0, 48, 100, 88),
+      Paint()..color = AppColors.chipsChamp,
+    );
+    final bord = Paint()..color = AppColors.chipsBord;
+    canvas.drawRect(const Rect.fromLTRB(0, 0, 100, 11), bord);
+    canvas.drawRect(const Rect.fromLTRB(0, 89, 100, 100), bord);
+    canvas.restore();
+    canvas.drawRRect(
+      RRect.fromLTRBR(37, 18, 63, 40, const Radius.circular(4)),
+      Paint()..color = AppColors.blanc,
+    );
+    final contour = Paint()
+      ..color = AppColors.patateOmbre
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3;
+    for (final rect in const [
+      Rect.fromLTRB(24, 52, 56, 80),
+      Rect.fromLTRB(48, 46, 78, 72),
+    ]) {
+      canvas.drawOval(rect, Paint()..color = AppColors.chips);
+      canvas.drawOval(rect, contour);
+    }
   }
 }

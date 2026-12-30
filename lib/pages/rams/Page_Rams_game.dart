@@ -512,6 +512,9 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
         onProgression: (v) => setState(() {
           AffichageJeu.definirProgression('rams', v);
         }),
+        onSkinPomme: (v) => setState(() {
+          AffichageJeu.definirSkinPomme(v);
+        }),
       ),
     ],
   );

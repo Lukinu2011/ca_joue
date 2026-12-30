@@ -51,6 +51,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -248,6 +249,16 @@ void main() {
 
   testWidgets('Joueurs autour de la table, sans équipes', (tester) async {
     await ouvrir(tester, const Page_Pomme_setup());
+    // Vide : deux places
+    await toucher(tester, find.text('Joueurs (0)'));
+    expect(
+      find.descendant(
+        of: find.byType(CadreSiege),
+        matching: find.byIcon(Icons.person_add),
+      ),
+      findsNWidgets(2),
+    );
+    await toucher(tester, find.text('Annuler'));
     final dynamic setup = tester.state(find.byType(Page_Pomme_setup));
     setup.appliquerConfiguration({
       'joueur': joueurs(['Anna', 'Bob', 'Carl', 'Dora']),
@@ -365,13 +376,24 @@ void main() {
         findsNWidgets(4),
         reason: '2 pour Anna, et 12 = une tarte et 2 pommes',
       );
-      expect(find.byType(IconeTarte), findsOneWidget);
+      expect(find.byType(IconeLot), findsOneWidget);
       await toucher(tester, find.byTooltip('Point').first);
       await toucher(tester, find.byTooltip('Pomme').first);
       final apres = tester.widget<PointsEnBarres>(
         find.byType(PointsEnBarres).first,
       );
       expect([apres.points, apres.pommes], [8, 3]);
+      // Patates : choisies pendant la partie
+      expect(find.bySemanticsLabel('Paquet de chips nature'), findsNothing);
+      await toucher(tester, find.byIcon(Icons.menu));
+      await toucher(tester, find.text('Affichage'));
+      await toucher(tester, find.text('Pomme').last);
+      await toucher(tester, find.text('Patate').last);
+      expect(AffichageJeu.skinPomme, SkinPomme.patate);
+      expect(find.byTooltip('Patate'), findsNWidgets(2));
+      expect(find.byIcon(FontAwesomeIcons.appleWhole.data), findsNothing);
+      await capture(tester, 's3_patates_${p.name}');
+      AffichageJeu.definirSkinPomme(SkinPomme.pomme);
       await capture(tester, 's3_barres_${p.name}');
       expect(tester.takeException(), isNull);
     }

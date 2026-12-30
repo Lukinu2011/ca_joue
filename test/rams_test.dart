@@ -403,4 +403,38 @@ void main() {
     AffichageJeu.definirProgression('rams', Progression.barre);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('Barres : cinq pommes font une tarte', (tester) async {
+    AffichageJeu.definirBarres('rams', true);
+    addTearDown(() => AffichageJeu.definirBarres('rams', false));
+    await ouvrir(
+      tester,
+      const Page_Rams_game(
+        nompartie: 'Test',
+        objectif: '99',
+        penalite: '',
+        joueurs: [
+          {'id': 'invite_a', 'nom': 'Anna'},
+          {'id': 'invite_b', 'nom': 'Bob'},
+        ],
+      ),
+    );
+    int pommes() => find
+        .descendant(
+          of: find.byType(PointsEnBarres),
+          matching: find.byType(IconePomme),
+        )
+        .evaluate()
+        .length;
+    for (var i = 1; i <= 6; i++) {
+      await tour(tester, {'Anna': '5', 'Bob': '0'});
+      expect(pommes(), i % 5);
+      expect(find.byType(IconeLot), i < 5 ? findsNothing : findsOneWidget);
+    }
+    AffichageJeu.definirSkinPomme(SkinPomme.patate);
+    addTearDown(() => AffichageJeu.definirSkinPomme(SkinPomme.pomme));
+    await tester.pumpAndSettle();
+    await capture(tester, 'o5_chips');
+    expect(tester.takeException(), isNull);
+  });
 }

@@ -21,6 +21,9 @@ abstract class EtatConfigTable<T extends StatefulWidget>
   List<Map<String, String>> joueurs = [];
   bool antiHoraire = false;
 
+  /// Places de la table quand elle est vide.
+  int get placesMin => 3;
+
   /// Désigné au lancement ; null : la blind n'est pas suivie.
   String? idBlind;
 
@@ -37,6 +40,7 @@ abstract class EtatConfigTable<T extends StatefulWidget>
       antiHoraire: antiHoraire,
       idBlind: idBlind,
       seulementBlind: lancement,
+      placesMin: placesMin,
       onAjouter: lancement
           ? null
           : (liste, listes, apres) =>

@@ -2973,6 +2973,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Shared by Pomme and Ram\'s'**
   String get skinpommesaide;
+
+  /// No description provided for @paquetdechips.
+  ///
+  /// In en, this message translates to:
+  /// **'Bag of plain crisps'**
+  String get paquetdechips;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

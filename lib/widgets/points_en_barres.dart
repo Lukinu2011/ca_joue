@@ -3,7 +3,8 @@
 ///
 /// Contenu principal :
 ///  - PointsEnBarres : une barre par point à gauche, une icône par pomme à
-///    droite (une tarte pour dix) ; le total n'est pas montré.
+///    droite (une tarte, ou un paquet de chips, pour dix ;
+///    cinq au Ram's) ; le total n'est pas montré.
 /// ============================================================================
 library;
 
@@ -17,8 +18,14 @@ import 'jeu_equipes/score.dart';
 class PointsEnBarres extends StatelessWidget {
   final int points; // gagnés, sans enlever les pommes
   final int pommes;
+  final int pommesParLot; // remplacées par une tarte ou un paquet de chips
 
-  const PointsEnBarres({super.key, required this.points, required this.pommes});
+  const PointsEnBarres({
+    super.key,
+    required this.points,
+    required this.pommes,
+    this.pommesParLot = 10,
+  });
 
   static const double _hauteur = AppIconSize.lg;
 
@@ -45,9 +52,9 @@ class PointsEnBarres extends StatelessWidget {
     spacing: AppSpacing.xs,
     runSpacing: AppSpacing.xs,
     children: [
-      for (var i = 0; i < pommes ~/ IconeTarte.pommes; i++)
-        const IconeTarte(taille: _hauteur),
-      for (var i = 0; i < pommes % IconeTarte.pommes; i++) const IconePomme(),
+      for (var i = 0; i < pommes ~/ pommesParLot; i++)
+        const IconeLot(taille: _hauteur),
+      for (var i = 0; i < pommes % pommesParLot; i++) const IconePomme(),
     ],
   );
 

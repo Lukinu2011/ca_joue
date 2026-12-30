@@ -30,6 +30,10 @@ abstract final class AppColors {
   // Symboles des cartes, toujours sur fond blanc
   static const Color patate = Color(0xFFC99A5B);
   static const Color patateOmbre = Color(0xFF7F5529);
+  static const Color chipsSachet = Color(0xFFDB2A1C);
+  static const Color chipsBord = Color(0xFFA5180F);
+  static const Color chipsChamp = Color(0xFF5FA33A);
+  static const Color chips = Color(0xFFF6D12F);
   static const Color tartePate = Color(0xFFD08A3E);
   static const Color tarteGarniture = Color(0xFFFFD27A);
 

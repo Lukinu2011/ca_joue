@@ -1564,4 +1564,7 @@ class AppLocalizationsRm extends AppLocalizations {
 
   @override
   String get skinpommesaide => 'Cuminaivel a Pomme e Ram\'s';
+
+  @override
+  String get paquetdechips => 'Satg da chips natira';
 }

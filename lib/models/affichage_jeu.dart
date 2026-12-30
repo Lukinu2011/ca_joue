@@ -25,6 +25,7 @@
 /// ============================================================================
 library;
 
+import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 import 'variante.dart';
@@ -69,6 +70,9 @@ abstract final class AffichageJeu {
     (s) => s.name == _box.get('skinPomme'),
     orElse: () => SkinPomme.pomme,
   );
+  /// Prévient les icônes déjà affichées.
+  static Listenable get skinPommeChange =>
+      _box.listenable(keys: const ['skinPomme']);
   static Future<void> definirSkinPomme(SkinPomme valeur) =>
       _box.put('skinPomme', valeur.name);
 

@@ -45,6 +45,8 @@ class _Page_Pomme_setupState extends EtatConfigTable<Page_Pomme_setup> {
   @override
   String get mode => 'pomme';
   @override
+  int get placesMin => 2;
+  @override
   String get titre => context.l10n.pomme;
 
   @override

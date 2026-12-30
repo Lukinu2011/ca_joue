@@ -3,6 +3,7 @@
 ///
 /// Contenu principal :
 ///  - ListeDisposition : normal, face à face ou même sens.
+///  - ListeSkinPomme : pommes ou patates (Pomme, Ram's).
 ///  - ListeProgression : avancée des joueurs (Pomme, Ram's).
 ///  - ListeVuePoints : cercles (ou chiffres) ou barres.
 ///
@@ -14,6 +15,8 @@ import 'package:flutter/material.dart';
 
 import '../l10n/l10n_ext.dart';
 import '../models/affichage_jeu.dart';
+import '../theme/app_dimensions.dart';
+import 'icone_pomme.dart';
 
 class ListeDisposition extends StatelessWidget {
   final Disposition valeur;
@@ -77,6 +80,42 @@ class ListeProgression extends StatelessWidget {
     ],
     onChanged: (p) {
       if (p != null) onChoix(p);
+    },
+  );
+}
+
+class ListeSkinPomme extends StatelessWidget {
+  final SkinPomme valeur;
+  final ValueChanged<SkinPomme> onChoix;
+  final bool large; // prend toute la largeur
+
+  const ListeSkinPomme({
+    super.key,
+    required this.valeur,
+    required this.onChoix,
+    this.large = false,
+  });
+
+  @override
+  Widget build(BuildContext context) => DropdownButton<SkinPomme>(
+    value: valeur,
+    isExpanded: large,
+    items: [
+      for (final s in SkinPomme.values)
+        DropdownMenuItem(
+          value: s,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              IconePomme(skin: s),
+              const SizedBox(width: AppSpacing.sm),
+              Text(nomPomme(context.l10n, s)),
+            ],
+          ),
+        ),
+    ],
+    onChanged: (s) {
+      if (s != null) onChoix(s);
     },
   );
 }

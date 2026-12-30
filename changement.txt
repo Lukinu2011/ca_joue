@@ -84,3 +84,7 @@
 30.12.2026 18:40 - Pomme : en barres, boutons à gauche avec seulement l'icône ; en chiffres, icône et mot « Pomme » ; pommes de même taille dans les deux affichages
 30.12.2026 18:40 - Pomme et Ram's : progression réglable depuis le menu de la partie, barre animée
 30.12.2026 18:40 - Historique Pomme et Ram's : points gagnés en vert, +5 en or, titre en blanc sur les thèmes sombres
+30.12.2026 19:12 - Affichage barres : 10 patates deviennent un paquet de chips nature
+30.12.2026 19:12 - Pomme et Ram's : apparence des pommes réglable depuis le menu de la partie
+30.12.2026 19:12 - Préparation Pomme : la table commence avec 2 places
+30.12.2026 19:13 - Ram's : en affichage barres, une tarte (ou un paquet de chips) dès 5 pommes

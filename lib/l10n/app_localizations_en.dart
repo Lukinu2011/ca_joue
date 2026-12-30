@@ -1562,4 +1562,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get skinpommesaide => 'Shared by Pomme and Ram\'s';
+
+  @override
+  String get paquetdechips => 'Bag of plain crisps';
 }

@@ -1565,6 +1565,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get skinpommesaide => 'Commun à la Pomme et au Ram\'s';
+
+  @override
+  String get paquetdechips => 'Paquet de chips nature';
 }
 
 /// The translations for French, as used in Switzerland (`fr_CH`).
@@ -3128,4 +3131,7 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
 
   @override
   String get skinpommesaide => 'Commun à la Pomme et au Ram\'s';
+
+  @override
+  String get paquetdechips => 'Paquet de chips nature';
 }

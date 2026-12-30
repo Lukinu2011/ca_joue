@@ -165,6 +165,7 @@ Future<ChoixBlind?> dialogueBlind(
   required bool antiHoraire,
   String? idBlind,
   bool seulementBlind = false, // lancement, revanche
+  int placesMin = 3, // en préparation, places vides comprises
   AjoutJoueur? onAjouter, // préparation : joueurs, sans désigner la blind
 }) async {
   // Un joueur sur deux dans chaque liste : le tour de table suit leur ordre
@@ -181,7 +182,7 @@ Future<ChoixBlind?> dialogueBlind(
     avecAtout: onAjouter == null,
     seulementAtout: seulementBlind,
     onAjouter: onAjouter,
-    placesMin: 3,
+    placesMin: placesMin,
   );
   if (choix == null) return null;
   Map<String, String> assis(Siege s) =>
