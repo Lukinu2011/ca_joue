@@ -2997,6 +2997,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other'**
   String get autresparametres;
+
+  /// No description provided for @quiaplot.
+  ///
+  /// In en, this message translates to:
+  /// **'Who has the pile card first?'**
+  String get quiaplot;
+
+  /// No description provided for @toucherjoueurplot.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the player who may take the card on the pile.'**
+  String get toucherjoueurplot;
+
+  /// No description provided for @ordreetplot.
+  ///
+  /// In en, this message translates to:
+  /// **'Order and pile'**
+  String get ordreetplot;
+
+  /// No description provided for @plot.
+  ///
+  /// In en, this message translates to:
+  /// **'Pile'**
+  String get plot;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

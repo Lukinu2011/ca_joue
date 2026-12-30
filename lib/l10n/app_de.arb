@@ -843,5 +843,9 @@
   "paquetdechips": "Packung Chips Nature",
   "tartesetchips": "Kuchen und Chips",
   "tartesetchipsaide": "Fasst bei Strichen Äpfel zu einem Kuchen oder Kartoffeln zu einer Packung Chips zusammen: 10 bei Pomme, 5 bei Ram's. Aus: ein Symbol pro Apfel.",
-  "autresparametres": "Anderes"
+  "autresparametres": "Anderes",
+  "quiaplot": "Wer hat zuerst die Stapelkarte?",
+  "toucherjoueurplot": "Tippe auf die Person, die die Karte vom Stapel nehmen darf.",
+  "ordreetplot": "Reihenfolge und Stapel",
+  "plot": "Stapel"
 }

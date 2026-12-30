@@ -38,6 +38,7 @@ class MenuPartie extends StatelessWidget {
   final bool atout; // suivi du joueur qui fait atout
   final VoidCallback? onAtout;
   final VoidCallback? onTable; // null : aucun joueur
+  final bool plot; // Ram's : la carte du plot au lieu de la blind
   final bool blind; // Pomme, Ram's : la blind au lieu de l'atout
 
   const MenuPartie({
@@ -62,6 +63,7 @@ class MenuPartie extends StatelessWidget {
     this.onAtout,
     this.onTable,
     this.blind = false,
+    this.plot = false,
   });
 
   PopupMenuItem<VoidCallback> _entree(
@@ -207,7 +209,11 @@ class MenuPartie extends StatelessWidget {
           _entree(
             Icons.table_restaurant,
             AppColors.atout,
-            blind ? l.ordreetblind : l.equipesetatout,
+            plot
+                ? l.ordreetplot
+                : blind
+                ? l.ordreetblind
+                : l.equipesetatout,
             onTable ?? () {},
             actif: onTable != null,
           ),

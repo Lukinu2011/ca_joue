@@ -53,6 +53,8 @@ class _Page_Rams_setupState extends EtatConfigTable<Page_Rams_setup> {
   @override
   String get mode => 'rams';
   @override
+  bool get plot => true;
+  @override
   String get titre => context.l10n.rams;
 
   @override
@@ -122,7 +124,7 @@ class _Page_Rams_setupState extends EtatConfigTable<Page_Rams_setup> {
     penalite: _penalite.text.trim(),
     joueurs: joueurs,
     antiHoraire: antiHoraire,
-    premier: idBlind,
+    donneur: idDesigne,
   );
 
   Widget construireChampPenalite() => construireChampNombre(

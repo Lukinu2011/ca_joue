@@ -1574,4 +1574,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get autresparametres => 'Other';
+
+  @override
+  String get quiaplot => 'Who has the pile card first?';
+
+  @override
+  String get toucherjoueurplot => 'Tap the player who may take the card on the pile.';
+
+  @override
+  String get ordreetplot => 'Order and pile';
+
+  @override
+  String get plot => 'Pile';
 }

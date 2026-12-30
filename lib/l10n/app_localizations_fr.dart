@@ -1577,6 +1577,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get autresparametres => 'Autre';
+
+  @override
+  String get quiaplot => 'Qui a le plot en premier ?';
+
+  @override
+  String get toucherjoueurplot => 'Touchez le joueur qui peut prendre la carte du plot.';
+
+  @override
+  String get ordreetplot => 'Ordre et plot';
+
+  @override
+  String get plot => 'Plot';
 }
 
 /// The translations for French, as used in Switzerland (`fr_CH`).
@@ -3152,4 +3164,16 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
 
   @override
   String get autresparametres => 'Autre';
+
+  @override
+  String get quiaplot => 'Qui a le plot en premier ?';
+
+  @override
+  String get toucherjoueurplot => 'Touchez le joueur qui peut prendre la carte du plot.';
+
+  @override
+  String get ordreetplot => 'Ordre et plot';
+
+  @override
+  String get plot => 'Plot';
 }

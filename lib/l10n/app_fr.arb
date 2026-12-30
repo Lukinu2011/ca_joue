@@ -843,5 +843,9 @@
   "paquetdechips": "Paquet de chips nature",
   "tartesetchips": "Tartes et chips",
   "tartesetchipsaide": "En affichage barres, regroupe les pommes en une tarte, ou les patates en un paquet de chips : 10 à la Pomme, 5 au Ram's. Désactivé : une icône par pomme.",
-  "autresparametres": "Autre"
+  "autresparametres": "Autre",
+  "quiaplot": "Qui a le plot en premier ?",
+  "toucherjoueurplot": "Touchez le joueur qui peut prendre la carte du plot.",
+  "ordreetplot": "Ordre et plot",
+  "plot": "Plot"
 }

@@ -843,5 +843,9 @@
   "paquetdechips": "Satg da chips natira",
   "tartesetchips": "Turtas e chips",
   "tartesetchipsaide": "Cun travs vegnan ils poms gruppads en ina turta, u ils tartuffels en in satg da chips: 10 tar Pomme, 5 tar Ram's. Deactivà: in simbol per pom.",
-  "autresparametres": "Auter"
+  "autresparametres": "Auter",
+  "quiaplot": "Tgi ha l'emprim la carta dal mantun?",
+  "toucherjoueurplot": "Tutgai il giugader che po prender la carta dal mantun.",
+  "ordreetplot": "Successiun e mantun",
+  "plot": "Mantun"
 }

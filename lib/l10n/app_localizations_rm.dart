@@ -1576,4 +1576,16 @@ class AppLocalizationsRm extends AppLocalizations {
 
   @override
   String get autresparametres => 'Auter';
+
+  @override
+  String get quiaplot => 'Tgi ha l\'emprim la carta dal mantun?';
+
+  @override
+  String get toucherjoueurplot => 'Tutgai il giugader che po prender la carta dal mantun.';
+
+  @override
+  String get ordreetplot => 'Successiun e mantun';
+
+  @override
+  String get plot => 'Mantun';
 }

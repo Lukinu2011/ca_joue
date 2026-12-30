@@ -91,3 +91,4 @@
 30.12.2026 19:15 - Paramètres : « Tartes et chips » pour garder une icône par pomme en affichage barres
 30.12.2026 19:32 - Tarte aux pommes redessinée (moule, croûte et pomme rouge dessus)
 30.12.2026 19:32 - Paramètres en trois parties : Affichage, Règles et Autre (apparence des pommes, tartes et chips, Ramasse 36)
+30.12.2026 19:42 - Ram's : au lancement on choisit qui a le plot (la blind en premier va au suivant), le plot est noté dans l'historique, étiquettes du plot et de la blind de couleurs différentes

@@ -843,5 +843,9 @@
   "paquetdechips": "Bag of plain crisps",
   "tartesetchips": "Pies and crisps",
   "tartesetchipsaide": "With tally marks, groups apples into a pie, or potatoes into a bag of crisps: 10 in Pomme, 5 in Ram's. Off: one icon per apple.",
-  "autresparametres": "Other"
+  "autresparametres": "Other",
+  "quiaplot": "Who has the pile card first?",
+  "toucherjoueurplot": "Tap the player who may take the card on the pile.",
+  "ordreetplot": "Order and pile",
+  "plot": "Pile"
 }

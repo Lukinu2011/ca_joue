@@ -17,6 +17,7 @@ import '../../theme/app_typography.dart';
 import '../etiquette.dart';
 import '../historique_joueurs.dart';
 import '../icone_pomme.dart';
+import '../jeu_equipes/ordre_atout.dart';
 
 class PanneauHistoriqueRams extends StatelessWidget {
   final List<String> noms;
@@ -65,6 +66,32 @@ class PanneauHistoriqueRams extends StatelessWidget {
     );
   }
 
+  /// Qui avait le plot, et la blind en premier (mêmes couleurs qu'en partie).
+  Widget _buildRoles(BuildContext context, TourRams tour) {
+    final l = context.l10n;
+    final avecBlind = noms.length < ScoresRams.joueursSansBlind;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+      child: Wrap(
+        spacing: AppSpacing.xs,
+        runSpacing: AppSpacing.xs,
+        children: [
+          if (tour.plot case final plot?)
+            PuceAtout(
+              nom: '${l.carteduplot} : ${noms[plot]}',
+              message: l.carteduplotaide(noms[plot]),
+              plot: true,
+            ),
+          if (tour.premier case final premier? when avecBlind)
+            PuceAtout(
+              nom: '${l.blindenpremier} : ${noms[premier]}',
+              message: l.blindenpremieraide(noms[premier]),
+            ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildTour(BuildContext context, int i) => Card(
     margin: const EdgeInsets.symmetric(
       horizontal: AppSpacing.md,
@@ -77,11 +104,7 @@ class PanneauHistoriqueRams extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('${context.l10n.tourn}${i + 1}', style: AppTypography.subtitle),
-          if (tours[i].premier case final premier?)
-            Text(
-              '${context.l10n.blindenpremier} : ${noms[premier]}',
-              style: AppTypography.caption,
-            ),
+          _buildRoles(context, tours[i]),
           for (var j = 0; j < noms.length; j++)
             _buildLigne(context, j, tours[i]),
         ],

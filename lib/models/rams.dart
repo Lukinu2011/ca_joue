@@ -12,20 +12,22 @@ library;
 /// Les joueurs sont désignés par leur position dans la partie.
 class TourRams {
   final List<int?> plis;
+  final int? plot; // avait la carte du plot (le donneur)
   final int? premier; // peut prendre la blind en premier ; null : non suivi
   final int? blind; // celui qui l'a prise
 
-  const TourRams(this.plis, {this.premier, this.blind});
+  const TourRams(this.plis, {this.plot, this.premier, this.blind});
 
   /// Seulement les plis s'il n'y a rien d'autre (format des débuts).
-  Object toJson() => premier == null && blind == null
+  Object toJson() => plot == null && premier == null && blind == null
       ? plis
-      : {'plis': plis, 'premier': ?premier, 'blind': ?blind};
+      : {'plis': plis, 'plot': ?plot, 'premier': ?premier, 'blind': ?blind};
 
   factory TourRams.fromJson(dynamic brut) {
     final map = brut is Map ? brut : {'plis': brut};
     return TourRams(
       [for (final p in map['plis'] as List) (p as num?)?.toInt()],
+      plot: (map['plot'] as num?)?.toInt(),
       premier: (map['premier'] as num?)?.toInt(),
       blind: (map['blind'] as num?)?.toInt(),
     );
@@ -34,6 +36,7 @@ class TourRams {
   /// [ordre] : ancienne position de chaque joueur, dans le nouvel ordre.
   TourRams reordonner(List<int> ordre) => TourRams(
     [for (final ancien in ordre) plis[ancien]],
+    plot: plot == null ? null : ordre.indexOf(plot!),
     premier: premier == null ? null : ordre.indexOf(premier!),
     blind: blind == null ? null : ordre.indexOf(blind!),
   );

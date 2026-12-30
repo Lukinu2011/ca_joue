@@ -46,7 +46,7 @@ class Page_Rams_game extends StatefulWidget {
   final String penalite; // vide : ScoresRams.penaliteInitiale
   final List<Map<String, String>> joueurs;
   final bool antiHoraire;
-  final String? premier; // id : peut prendre la blind en premier
+  final String? donneur; // id : a la carte du plot au premier tour
 
   const Page_Rams_game({
     super.key,
@@ -55,7 +55,7 @@ class Page_Rams_game extends StatefulWidget {
     required this.penalite,
     required this.joueurs,
     this.antiHoraire = true,
-    this.premier,
+    this.donneur,
     this.ouvrirchargementauto = false,
   });
 
@@ -80,7 +80,9 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
   /// Tour en cours : joueur → plis (null : passe). Absent : pas indiqué.
   final Map<int, int?> _saisie = {};
   int? _blindPar; // tour en cours : qui a pris la blind
-  late String? _premier = widget.premier; // id, tour en cours
+
+  /// Tour en cours : id de celui qui peut prendre la blind en premier.
+  late String? _premier = _apresDonneur(widget.donneur);
   late bool _antiHoraire = widget.antiHoraire;
 
   static int _lireObjectif(dynamic v) {
@@ -150,6 +152,18 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
     ),
   };
 
+  /// Id du joueur suivant : il peut prendre la blind en premier.
+  String? _apresDonneur(String? donneur) {
+    final i = _joueurs.indexWhere((j) => j['id'] == donneur);
+    if (donneur == null || i == -1) return null;
+    final suivant = joueurSuivant(
+      i,
+      _joueurs.length,
+      antiHoraire: _antiHoraire,
+    );
+    return _joueurs[suivant]['id'];
+  }
+
   /// Un seul joueur la prend ; il ne peut plus passer.
   void _basculerBlind(int joueur) => setState(() {
     if (_blindPar == joueur) {
@@ -161,11 +175,13 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
   });
 
   Future<void> _ouvrirOrdre({bool revanche = false}) async {
+    final donneur = _donneur;
     final choix = await dialogueBlind(
       context,
       joueurs: _joueurs,
       antiHoraire: _antiHoraire,
-      idBlind: _premier,
+      idBlind: donneur == null ? null : _joueurs[donneur]['id'],
+      plot: true,
       seulementBlind: revanche,
     );
     if (choix == null || !mounted) return;
@@ -186,7 +202,7 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
         ..addAll(saisie);
       if (_blindPar case final i?) _blindPar = ordre.indexOf(i);
       _antiHoraire = choix.antiHoraire;
-      _premier = choix.idBlind;
+      _premier = _apresDonneur(choix.idBlind);
     });
     _autoSauvegarder();
   }
@@ -207,6 +223,7 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
       _tours.add(
         TourRams(
           [for (var j = 0; j < _joueurs.length; j++) _saisie[j]],
+          plot: _donneur,
           premier: premier,
           blind: _blindPar,
         ),
@@ -503,6 +520,7 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
         onQuitterEtSauver: _quitterEtSauver,
         onQuitter: _quitterSansSauver,
         blind: true,
+        plot: true,
         onTable: _ouvrirOrdre,
         barres: AffichageJeu.barres('rams'),
         onBarres: (v) => setState(() {

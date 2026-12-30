@@ -62,7 +62,7 @@ Page_Regles : ouverte depuis les 4 pages de préparation et les 4 parties
 - **Mise** : comme le Jass, avec `objectif1` et `objectif2`.
 - **Jass et Mise** : `atout` (`OrdreAtout?`), null si la partie ne suit pas l'atout.
 - **Pomme** : `nompartie`, `objectif`, `joueurs`, `suiviBlind`, `blind` (id du joueur), `blindAntiHoraire`.
-- **Ram's** : `nompartie`, `objectif`, `penalite`, `joueurs`, `antiHoraire`, `premier` (id).
+- **Ram's** : `nompartie`, `objectif`, `penalite`, `joueurs`, `antiHoraire`, `donneur` (id : a la carte du plot ; la blind en premier va au suivant).
 - Un joueur est une `Map` `{'id', 'nom'}` ; les invités ont un id `invite_…`.
 - Objectif vide : `objectifBase_<mode>` (Jass, Mise ; 1000 à l'origine) ou 7 (Pomme). En Mise, celui de l'équipe avec le moins de joueurs est obligatoire.
 
@@ -105,7 +105,7 @@ Page_Regles : ouverte depuis les 4 pages de préparation et les 4 parties
 | Ramasse 36 (dans `settings_box`) | `chute_<réglage>` (entiers) : `cartes` (0 à 36) ; en % : `poidsBoutons`, `poidsCartes`, `gravite`, `rebond`, `secousses`, `impulsion` |
 | Retour haptique (dans `settings_box`) | `retourHaptique` (bool, désactivé par défaut) |
 | Parties Jass / Mise | `<mode>_saved_games_index`, `<mode>_auto_save`, `<mode>_save_<nom>` |
-| Parties Ram's | `rams_saved_games_index`, `rams_auto_save`, `rams_save_<nom>` ; `joueurs`, `penalite`, `antiHoraire`, `premier` (id, tour en cours), `tours` : `{plis, premier, blind}` (`plis` dans l'ordre des joueurs, `null` : passe ; `premier`, `blind` : positions, absents si inconnus) ou, au début, la seule liste des plis. `parties_box` : `joueursRams`, `toursRams`, `penaliteRams` |
+| Parties Ram's | `rams_saved_games_index`, `rams_auto_save`, `rams_save_<nom>` ; `joueurs`, `penalite`, `antiHoraire`, `premier` (id, tour en cours), `tours` : `{plis, plot, premier, blind}` (`plis` dans l'ordre des joueurs, `null` : passe ; `plot`, `premier`, `blind` : positions, absents si inconnus) ou, au début, la seule liste des plis. `parties_box` : `joueursRams`, `toursRams`, `penaliteRams` |
 | Parties Pomme | `sauvegarde_partie_pomme`, `sauvegarde_auto_pomme`, `pomme_save_<nom>` |
 | Champs JSON de l'atout | partie : `atout` (`depart`, `antiHoraire`) ; pli : `atoutPar` (id du joueur), `atoutEquipe` (1 ou 2) ; configuration : `atoutAntiHoraire` |
 | Champs JSON de la couleur d'atout | `couleurAtout` (`pique`, `coeur`, `trefle`, `carreau`, quel que soit le jeu de cartes affiché) : partie en cours (tour actuel), pli (Jass, Mise, aussi dans `parties_box`), ligne `tour` (Pomme) |

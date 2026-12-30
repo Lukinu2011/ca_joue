@@ -95,7 +95,7 @@ class _Page_Pomme_setupState extends EtatConfigTable<Page_Pomme_setup> {
         nompartie: nomPartie.text.trim(),
         objectif: _objectif.text.trim(),
         joueur: joueurs,
-        suiviBlind: idBlind != null,
+        suiviBlind: idDesigne != null,
         blindAntiHoraire: antiHoraire,
       );
 
@@ -105,8 +105,8 @@ class _Page_Pomme_setupState extends EtatConfigTable<Page_Pomme_setup> {
     nompartie: nomPartie.text.trim(),
     objectif: _objectif.text.trim(),
     joueurs: joueurs,
-    suiviBlind: idBlind != null,
-    blind: idBlind,
+    suiviBlind: idDesigne != null,
+    blind: idDesigne,
     blindAntiHoraire: antiHoraire,
   );
 

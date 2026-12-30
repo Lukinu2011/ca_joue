@@ -20,6 +20,8 @@ abstract final class AppColors {
   static const Color special = Colors.purple; // points spéciaux
   static const Color pli = Colors.blue;
   static const Color atout = Color(0xFFC2185B); // joueur qui fait atout (valeur par défaut)
+  static const Color plot = Color(0xFF1565C0); // carte du plot (Ram's)
+  static const Color plotSecours = Color(0xFFE65100); // atout déjà bleu
   static const Color discret = Colors.grey;
   static const Color surAccent = Colors.white; // texte sur fond coloré
   static const Color couronne = Color(0xFFFFC107);

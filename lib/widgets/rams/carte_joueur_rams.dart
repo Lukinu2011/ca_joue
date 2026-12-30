@@ -101,7 +101,11 @@ class CarteJoueurRams extends StatelessWidget {
             runSpacing: AppSpacing.xs,
             children: [
               if (cartePlot)
-                PuceAtout(nom: l.carteduplot, message: l.carteduplotaide(nom)),
+                PuceAtout(
+                  nom: l.carteduplot,
+                  message: l.carteduplotaide(nom),
+                  plot: true,
+                ),
               if (blindPremier)
                 PuceAtout(
                   nom: l.blindenpremier,

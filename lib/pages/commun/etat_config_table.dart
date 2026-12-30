@@ -3,7 +3,7 @@
 ///
 /// Contenu principal :
 ///  - construireBoutonTable() / _ouvrirTable() : joueurs autour de la table.
-///  - avantDeCommencer() : qui peut prendre la blind en premier.
+///  - avantDeCommencer() : qui a la blind (ou le plot) en premier.
 /// ============================================================================
 library;
 
@@ -21,11 +21,14 @@ abstract class EtatConfigTable<T extends StatefulWidget>
   List<Map<String, String>> joueurs = [];
   bool antiHoraire = false;
 
+  /// Ram's : on désigne celui qui a la carte du plot.
+  bool get plot => false;
+
   /// Places de la table quand elle est vide.
   int get placesMin => 3;
 
-  /// Désigné au lancement ; null : la blind n'est pas suivie.
-  String? idBlind;
+  /// Désigné au lancement (blind, ou plot si [plot]) ; null : pas de suivi.
+  String? idDesigne;
 
   @override
   List<List<Map<String, String>>> get listesJoueurs => [joueurs];
@@ -38,9 +41,10 @@ abstract class EtatConfigTable<T extends StatefulWidget>
       context,
       joueurs: joueurs,
       antiHoraire: antiHoraire,
-      idBlind: idBlind,
+      idBlind: idDesigne,
       seulementBlind: lancement,
       placesMin: placesMin,
+      plot: plot,
       onAjouter: lancement
           ? null
           : (liste, listes, apres) =>
@@ -50,7 +54,7 @@ abstract class EtatConfigTable<T extends StatefulWidget>
     setState(() {
       joueurs = choix.joueurs;
       antiHoraire = choix.antiHoraire;
-      if (lancement) idBlind = choix.idBlind;
+      if (lancement) idDesigne = choix.idBlind;
     });
     return true;
   }

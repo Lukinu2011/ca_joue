@@ -1574,4 +1574,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get autresparametres => 'Anderes';
+
+  @override
+  String get quiaplot => 'Wer hat zuerst die Stapelkarte?';
+
+  @override
+  String get toucherjoueurplot => 'Tippe auf die Person, die die Karte vom Stapel nehmen darf.';
+
+  @override
+  String get ordreetplot => 'Reihenfolge und Stapel';
+
+  @override
+  String get plot => 'Stapel';
 }

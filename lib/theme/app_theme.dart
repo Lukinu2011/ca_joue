@@ -562,6 +562,15 @@ extension CouleursAtoutContext on BuildContext {
       Theme.of(this).extension<ThemeCouleurs>()?.couleuratoutcustom ??
       AppColors.atout;
 
+  /// Étiquette du plot : toujours loin de la teinte de [couleurAtout], qui
+  /// sert à la blind.
+  Color get couleurPlot {
+    double teinte(Color c) => HSVColor.fromColor(c).hue;
+    final ecart = (teinte(couleurAtout) - teinte(AppColors.plot)).abs();
+    final proche = ecart < 45 || ecart > 315;
+    return proche ? AppColors.plotSecours : AppColors.plot;
+  }
+
   /// Noir ou blanc, selon ce qui se lit le mieux sur [couleurAtout].
   Color get texteAtout => couleurAtout.computeLuminance() > 0.5
       ? AppColors.noir

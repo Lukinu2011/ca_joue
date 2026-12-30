@@ -111,7 +111,7 @@ void main() {
   test('Calcul des points', () {
     const scores = ScoresRams(
       tours: [
-        TourRams([3, 2, 0, null], premier: 0, blind: 2),
+        TourRams([3, 2, 0, null], plot: 1, premier: 0, blind: 2),
         TourRams([2, 3, null, 0]),
       ],
       nbJoueurs: 4,
@@ -122,8 +122,9 @@ void main() {
     expect([scores.pommes(2), scores.passes(2), scores.blinds(2)], [1, 1, 1]);
     expect([scores.resultat(0), scores.resultat(2)], ['nul', 'defaite']);
     final tour = scores.tours.first.reordonner([2, 0, 3, 1]);
-    expect([tour.plis, tour.premier, tour.blind], [
+    expect([tour.plis, tour.plot, tour.premier, tour.blind], [
       [0, 3, null, 2],
+      3,
       1,
       0,
     ]);
@@ -131,8 +132,9 @@ void main() {
     final lus = ScoresRams.lireTours(
       jsonDecode(jsonEncode([for (final t in scores.tours) t.toJson()])),
     );
-    expect([lus[0].plis, lus[0].premier, lus[0].blind], [
+    expect([lus[0].plis, lus[0].plot, lus[0].premier, lus[0].blind], [
       [3, 2, 0, null],
+      1,
       0,
       2,
     ]);
@@ -165,7 +167,8 @@ void main() {
     await tester.pumpAndSettle();
     await capture(tester, 'r1_setup');
     await toucher(tester, find.text('Commencer'));
-    await toucher(tester, find.widgetWithText(SiegeJoueur, 'Bob'));
+    expect(find.text('Qui a le plot en premier ?'), findsOneWidget);
+    await toucher(tester, find.widgetWithText(SiegeJoueur, 'Carl'));
     await toucher(tester, find.text('Valider'));
     CarteJoueurRams carte(String nom) => tester.widget<CarteJoueurRams>(
       find.widgetWithText(CarteJoueurRams, nom),
@@ -231,6 +234,8 @@ void main() {
 
     await toucher(tester, find.text('Historique'));
     expect(find.text('\uFFFC -3 pts'), findsOneWidget);
+    expect(find.text('Carte du plot : Carl'), findsOneWidget);
+    expect(find.text('Blind en premier : Bob'), findsOneWidget);
     await capture(tester, 'r4_historique');
     await tester.tapAt(const Offset(355, 300));
     await tester.pumpAndSettle();
@@ -240,6 +245,7 @@ void main() {
     expect(sauvegarde['tours'], [
       {
         'plis': [4, 1, 0],
+        'plot': 2,
         'premier': 1,
         'blind': 2,
       },

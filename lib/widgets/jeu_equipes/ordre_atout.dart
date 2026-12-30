@@ -33,8 +33,14 @@ typedef Joueurs = List<Map<String, String>>;
 class PuceAtout extends StatelessWidget {
   final String nom;
   final String? message; // null : « … fait atout »
+  final bool plot; // Ram's : une autre couleur que la blind
 
-  const PuceAtout({super.key, required this.nom, this.message});
+  const PuceAtout({
+    super.key,
+    required this.nom,
+    this.message,
+    this.plot = false,
+  });
 
   @override
   Widget build(BuildContext context) => Tooltip(
@@ -45,14 +51,16 @@ class PuceAtout extends StatelessWidget {
         vertical: AppSpacing.xxs,
       ),
       decoration: BoxDecoration(
-        color: context.couleurAtout,
+        color: plot ? context.couleurPlot : context.couleurAtout,
         borderRadius: BorderRadius.circular(AppRadius.xl),
       ),
       child: Text(
         nom,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        style: AppTypography.captionStrong.copyWith(color: context.texteAtout),
+        style: AppTypography.captionStrong.copyWith(
+          color: plot ? AppColors.surAccent : context.texteAtout,
+        ),
       ),
     ),
   );
@@ -115,7 +123,8 @@ typedef AjoutJoueur =
 ///    s'ils sont obligatoires ;
 ///  - [avecTable] : false pour demander seulement les objectifs ;
 ///  - [changerEquipe] : cadenas ouvert dès le départ ;
-///  - [blind] : Pomme, un seul groupe de joueurs (voir [dialogueBlind]).
+///  - [blind] : Pomme, un seul groupe de joueurs (voir [dialogueBlind]) ;
+///  - [plot] : avec [blind], on désigne celui qui a la carte du plot.
 Future<ChoixTable?> dialogueTable(
   BuildContext context, {
   required Joueurs equipe1,
@@ -133,6 +142,7 @@ Future<ChoixTable?> dialogueTable(
   int placesMin = 4,
   bool changerEquipe = false,
   bool blind = false,
+  bool plot = false,
 }) => showDialog<ChoixTable>(
   context: context,
   barrierDismissible: false,
@@ -152,6 +162,7 @@ Future<ChoixTable?> dialogueTable(
     placesMin: placesMin,
     changerEquipe: changerEquipe,
     blind: blind,
+    plot: plot,
   ),
 );
 
@@ -165,6 +176,7 @@ Future<ChoixBlind?> dialogueBlind(
   required bool antiHoraire,
   String? idBlind,
   bool seulementBlind = false, // lancement, revanche
+  bool plot = false, // Ram's : désigne celui qui a la carte du plot
   int placesMin = 3, // en préparation, places vides comprises
   AjoutJoueur? onAjouter, // préparation : joueurs, sans désigner la blind
 }) async {
@@ -179,6 +191,7 @@ Future<ChoixBlind?> dialogueBlind(
     idAtout: idBlind,
     changerEquipe: true,
     blind: true,
+    plot: plot,
     avecAtout: onAjouter == null,
     seulementAtout: seulementBlind,
     onAjouter: onAjouter,
@@ -212,6 +225,7 @@ class _DialogueTable extends StatefulWidget {
   final int placesMin; // en préparation, places vides comprises
   final bool changerEquipe;
   final bool blind;
+  final bool plot;
 
   const _DialogueTable({
     required this.equipe1,
@@ -229,6 +243,7 @@ class _DialogueTable extends StatefulWidget {
     required this.placesMin,
     required this.changerEquipe,
     required this.blind,
+    required this.plot,
   });
 
   @override
@@ -461,7 +476,11 @@ class _DialogueTableState extends State<_DialogueTable> {
         value: true,
         icon: const Icon(Icons.star, size: AppIconSize.md),
         label: Text(
-          widget.blind ? context.l10n.blind : context.l10n.atout,
+          widget.plot
+              ? context.l10n.plot
+              : widget.blind
+              ? context.l10n.blind
+              : context.l10n.atout,
           style: AppTypography.body,
         ),
       ),
@@ -632,7 +651,11 @@ class _DialogueTableState extends State<_DialogueTable> {
     final l = context.l10n;
     if (_modeAtout) {
       return [
-        widget.blind ? l.toucherjoueurblind : l.toucherjoueuratout,
+        widget.plot
+            ? l.toucherjoueurplot
+            : widget.blind
+            ? l.toucherjoueurblind
+            : l.toucherjoueuratout,
         if (!AffichageJeu.designationObligatoire) l.sansdesignation,
       ].join('\n');
     }
@@ -724,8 +747,12 @@ class _DialogueTableState extends State<_DialogueTable> {
           ? widget.onAjouter != null
                 ? context.l10n.joueurs
                 : widget.seulementAtout
-                ? context.l10n.quiprendblind
-                : context.l10n.ordreetblind
+                ? (widget.plot
+                      ? context.l10n.quiaplot
+                      : context.l10n.quiprendblind)
+                : (widget.plot
+                      ? context.l10n.ordreetplot
+                      : context.l10n.ordreetblind)
           : !widget.avecTable
           ? context.l10n.objectif
           : widget.seulementAtout
