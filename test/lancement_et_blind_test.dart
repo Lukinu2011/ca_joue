@@ -338,7 +338,7 @@ void main() {
           objectif: '9',
           joueurs: [
             {'id': 'invite_a', 'nom': 'Anna', 'point': '7', 'pomme': '2'},
-            {'id': 'invite_b', 'nom': 'Bob', 'point': '3', 'pomme': '0'},
+            {'id': 'invite_b', 'nom': 'Bob', 'point': '3', 'pomme': '12'},
           ],
         ),
       );
@@ -362,8 +362,16 @@ void main() {
           of: find.byType(PointsEnBarres),
           matching: find.byType(IconePomme),
         ),
-        findsNWidgets(2),
+        findsNWidgets(4),
+        reason: '2 pour Anna, et 12 = une tarte et 2 pommes',
       );
+      expect(find.byType(IconeTarte), findsOneWidget);
+      await toucher(tester, find.byTooltip('Point').first);
+      await toucher(tester, find.byTooltip('Pomme').first);
+      final apres = tester.widget<PointsEnBarres>(
+        find.byType(PointsEnBarres).first,
+      );
+      expect([apres.points, apres.pommes], [8, 3]);
       await capture(tester, 's3_barres_${p.name}');
       expect(tester.takeException(), isNull);
     }

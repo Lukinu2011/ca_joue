@@ -26,6 +26,7 @@ class CarteJoueurRams extends StatelessWidget {
   final int score;
   final int plis;
   final int pommes;
+  final int oiseaux; // tours avec tous les plis
   final bool barres; // points en barres, sans le total
   final double progression; // 0 à 1
   final Progression modeProgression;
@@ -42,6 +43,7 @@ class CarteJoueurRams extends StatelessWidget {
     required this.score,
     required this.plis,
     required this.pommes,
+    required this.oiseaux,
     this.barres = false,
     required this.progression,
     this.modeProgression = Progression.barre,
@@ -52,6 +54,12 @@ class CarteJoueurRams extends StatelessWidget {
     this.onBlind,
     required this.saisie,
   });
+
+  Widget _buildCompte(String texte) => TextePomme(
+    texte,
+    style: AppTypography.bodyStrong,
+    tailleIcone: IconePomme.tailleCarte,
+  );
 
   Widget _buildEntete(BuildContext context) => Row(
     children: [
@@ -67,8 +75,14 @@ class CarteJoueurRams extends StatelessWidget {
           style: AppTypography.title,
         ),
       ),
+      if (oiseaux > 0) ...[
+        _buildCompte(
+          barres ? symboleOiseau * oiseaux : '$oiseaux $symboleOiseau',
+        ),
+        const SizedBox(width: AppSpacing.md),
+      ],
       if (!barres && pommes > 0) ...[
-        TextePomme(context.l10n.nombrepommes(pommes), style: AppTypography.caption),
+        _buildCompte(context.l10n.nombrepommes(pommes)),
         const SizedBox(width: AppSpacing.md),
       ],
       if (!barres)

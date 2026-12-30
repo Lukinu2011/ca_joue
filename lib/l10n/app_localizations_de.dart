@@ -1475,7 +1475,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get regleramsordre => 'Von der höchsten zur tiefsten: Ass, König, Dame, Bube, 10, 9, 8, 7. Beim Trumpf gilt dieselbe Reihenfolge. Oft ist auch die Ecken-7 (Schellen) ein Trumpf, gleich nach dem Ass; an manchen Tischen ist sie sogar die höchste Karte.';
 
   @override
-  String get regleramspoints => 'Jeder Stich zählt 1 Punkt. Wer spielt und keinen Stich macht, erhält einen Apfel und verliert 5 Punkte (vor der Partie einstellbar). Wer passt, gewinnt und verliert nichts.';
+  String get regleramspoints => 'Jeder Stich zählt 1 Punkt. Wer spielt und keinen Stich macht, erhält einen Apfel und verliert 5 Punkte (vor der Partie einstellbar). Wer passt, gewinnt und verliert nichts. Wer alle 5 Stiche einer Runde macht, erhält einen Vogel.';
 
   @override
   String get reglescartesordre => 'Reihenfolge der Karten';
@@ -1547,4 +1547,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get progressionfond => 'Kartenhintergrund';
+
+  @override
+  String get patate => 'Kartoffel';
+
+  @override
+  String get oiseau => 'Vogel';
+
+  @override
+  String get tarteauxpommes => 'Apfelkuchen';
+
+  @override
+  String get skinpommes => 'Aussehen der Äpfel';
+
+  @override
+  String get skinpommesaide => 'Für Pomme und Ram\'s';
 }

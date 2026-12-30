@@ -410,6 +410,7 @@ class PartieEnregistree {
     pommes: scoresRams.pommes(joueur),
     passes: scoresRams.passes(joueur),
     blinds: scoresRams.blinds(joueur),
+    oiseaux: scoresRams.oiseaux(joueur),
     objectif: objectif,
     nbTours: toursRams.length,
   );

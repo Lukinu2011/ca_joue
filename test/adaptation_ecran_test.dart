@@ -9,6 +9,7 @@
 /// ============================================================================
 library;
 
+import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -89,6 +90,21 @@ Future<void> chargerPolices() async {
     roboto.addFont(lire('Roboto-$g.ttf'));
   }
   await roboto.load();
+  final paquets =
+      jsonDecode(File('.dart_tool/package_config.json').readAsStringSync())
+          as Map;
+  final icones = (paquets['packages'] as List).firstWhere(
+    (p) => p['name'] == 'font_awesome_flutter',
+  );
+  final police = File.fromUri(
+    Uri.parse(
+      '${icones['rootUri']}/lib/fonts/Font-Awesome-7-Free-Solid-900.otf',
+    ),
+  );
+  await (FontLoader('packages/font_awesome_flutter/FontAwesomeSolid')..addFont(
+        police.readAsBytes().then(ByteData.sublistView),
+      ))
+      .load();
   await (FontLoader(
     'MaterialIcons',
   )..addFont(lire('MaterialIcons-Regular.otf'))).load();

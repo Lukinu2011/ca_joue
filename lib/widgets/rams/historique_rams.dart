@@ -15,6 +15,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_typography.dart';
 import '../etiquette.dart';
+import '../historique_joueurs.dart';
 import '../icone_pomme.dart';
 
 class PanneauHistoriqueRams extends StatelessWidget {
@@ -29,24 +30,15 @@ class PanneauHistoriqueRams extends StatelessWidget {
     required this.penalite,
   });
 
-  Widget _buildEntete(BuildContext context) => Container(
-    width: double.infinity,
-    padding: const EdgeInsets.all(AppSpacing.lg),
-    color: Theme.of(context).primaryColor,
-    child: Text(
-      context.l10n.historiquedelapartie,
-      style: AppTypography.title.copyWith(
-        color: Theme.of(context).colorScheme.onPrimary,
-      ),
-    ),
-  );
-
   Widget _buildLigne(BuildContext context, int joueur, TourRams tour) {
     final l = context.l10n;
     final (texte, couleur) = switch (tour.plis[joueur]) {
       null => (l.passe, AppColors.discret),
       0 => ('$symbolePomme ${-penalite} ${l.pts}', AppColors.danger),
-      final plis => ('+$plis ${l.pts}', null),
+      final plis => (
+        '${plis == ScoresRams.plisParTour ? '$symboleOiseau ' : ''}+$plis ${l.pts}',
+        couleurGain(context, plis),
+      ),
     };
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxs),
@@ -103,7 +95,7 @@ class PanneauHistoriqueRams extends StatelessWidget {
     child: SafeArea(
       child: Column(
         children: [
-          _buildEntete(context),
+          const EnteteHistorique(),
           const SizedBox(height: AppSpacing.sm),
           Expanded(
             child: tours.isEmpty
@@ -164,6 +156,7 @@ class StatsRams extends StatelessWidget {
                 _buildCellule(l.joueur, gras: true, debut: true),
                 for (final titre in [
                   l.plis,
+                  symboleOiseau,
                   symbolePomme,
                   l.passes,
                   l.blind,
@@ -181,6 +174,7 @@ class StatsRams extends StatelessWidget {
                 children: [
                   _buildCellule(noms[j], debut: true),
                   _buildCellule('${scores.plis(j)}'),
+                  _buildCellule('${scores.oiseaux(j)}'),
                   _buildCellule('${scores.pommes(j)}'),
                   _buildCellule('${scores.passes(j)}'),
                   _buildCellule('${scores.blinds(j)}'),

@@ -81,18 +81,37 @@ class CarteJoueurPomme extends StatelessWidget {
           ],
         ),
         const SizedBox(height: AppSpacing.sm),
-        PointsEnBarres(points: points, pommes: pommes),
-        const SizedBox(height: AppSpacing.sm),
         Row(
           children: [
-            Expanded(child: _buildBoutonPoint(context)),
+            _buildBoutonRond(context.l10n.point, _iconePoint, onPoint),
             const SizedBox(width: AppSpacing.sm),
-            Expanded(child: _buildBoutonPomme(context)),
+            _buildBoutonRond(
+              nomPomme(context.l10n),
+              const IconePomme(),
+              onPomme,
+            ),
+            const SizedBox(width: AppSpacing.md),
+            Expanded(child: PointsEnBarres(points: points, pommes: pommes)),
           ],
         ),
       ],
     ),
   );
+
+  static const Widget _iconePoint = Icon(
+    Icons.add_circle_outline,
+    size: AppIconSize.md,
+    color: AppColors.succes,
+  );
+
+  /// Affichage barres : seulement l'icône.
+  Widget _buildBoutonRond(String nom, Widget icone, VoidCallback onTap) =>
+      IconButton(
+        onPressed: bloque ? null : onTap,
+        tooltip: nom,
+        style: IconButton.styleFrom(backgroundColor: AppColors.voile),
+        icon: icone,
+      );
 
   Widget _buildPuceBlind(BuildContext context) => PuceAtout(
     nom: context.l10n.blind,
@@ -166,11 +185,7 @@ class CarteJoueurPomme extends StatelessWidget {
   Widget _buildBoutonPoint(BuildContext context) => _buildBouton(
     onTap: onPoint,
     children: [
-      const Icon(
-        Icons.add_circle_outline,
-        size: AppIconSize.md,
-        color: AppColors.succes,
-      ),
+      _iconePoint,
       const SizedBox(width: AppSpacing.sm),
       Text(context.l10n.point, style: AppTypography.subtitle),
     ],
@@ -178,14 +193,17 @@ class CarteJoueurPomme extends StatelessWidget {
 
   Widget _buildBoutonPomme(BuildContext context) => _buildBouton(
     onTap: onPomme,
-    children: const [
-      Icon(
-        Icons.add_circle_outline,
-        size: AppIconSize.md,
-        color: AppColors.danger,
+    children: [
+      const IconePomme(),
+      const SizedBox(width: AppSpacing.sm),
+      Flexible(
+        child: Text(
+          nomPomme(context.l10n),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: AppTypography.subtitle,
+        ),
       ),
-      SizedBox(width: AppSpacing.sm),
-      IconePomme(),
     ],
   );
 

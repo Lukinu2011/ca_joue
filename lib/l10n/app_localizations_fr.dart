@@ -1478,7 +1478,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get regleramsordre => 'De la plus forte à la plus faible : as, roi, dame, valet, 10, 9, 8, 7. C\'est pareil à l\'atout. Souvent, le 7 de carreau (grelots) est aussi un atout, juste après l\'as ; à certaines tables, il est même le plus fort.';
 
   @override
-  String get regleramspoints => 'Chaque pli vaut 1 point. Celui qui joue sans faire de pli reçoit une pomme : il perd 5 points (réglable avant la partie). Celui qui passe ne gagne et ne perd rien.';
+  String get regleramspoints => 'Chaque pli vaut 1 point. Celui qui joue sans faire de pli reçoit une pomme : il perd 5 points (réglable avant la partie). Celui qui passe ne gagne et ne perd rien. Celui qui fait les 5 plis du tour a un oiseau.';
 
   @override
   String get reglescartesordre => 'Ordre des cartes';
@@ -1550,6 +1550,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get progressionfond => 'Fond de la carte';
+
+  @override
+  String get patate => 'Patate';
+
+  @override
+  String get oiseau => 'Oiseau';
+
+  @override
+  String get tarteauxpommes => 'Tarte aux pommes';
+
+  @override
+  String get skinpommes => 'Apparence des pommes';
+
+  @override
+  String get skinpommesaide => 'Commun à la Pomme et au Ram\'s';
 }
 
 /// The translations for French, as used in Switzerland (`fr_CH`).
@@ -3026,7 +3041,7 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
   String get regleramsordre => 'De la plus forte à la plus faible : as, roi, dame, valet, 10, 9, 8, 7. C\'est pareil à l\'atout. Souvent, le 7 de carreau (grelots) est aussi un atout, juste après l\'as ; à certaines tables, il est même le plus fort.';
 
   @override
-  String get regleramspoints => 'Chaque pli vaut 1 point. Celui qui joue sans faire de pli reçoit une pomme : il perd 5 points (réglable avant la partie). Celui qui passe ne gagne et ne perd rien.';
+  String get regleramspoints => 'Chaque pli vaut 1 point. Celui qui joue sans faire de pli reçoit une pomme : il perd 5 points (réglable avant la partie). Celui qui passe ne gagne et ne perd rien. Celui qui fait les 5 plis du tour a un oiseau.';
 
   @override
   String get reglescartesordre => 'Ordre des cartes';
@@ -3098,4 +3113,19 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
 
   @override
   String get progressionfond => 'Fond de la carte';
+
+  @override
+  String get patate => 'Patate';
+
+  @override
+  String get oiseau => 'Oiseau';
+
+  @override
+  String get tarteauxpommes => 'Tarte aux pommes';
+
+  @override
+  String get skinpommes => 'Apparence des pommes';
+
+  @override
+  String get skinpommesaide => 'Commun à la Pomme et au Ram\'s';
 }

@@ -794,6 +794,10 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
         onBarres: (v) => setState(() {
           AffichageJeu.definirBarres('pomme', v);
         }),
+        progression: AffichageJeu.progression('pomme'),
+        onProgression: (v) => setState(() {
+          AffichageJeu.definirProgression('pomme', v);
+        }),
       ),
     ],
   );

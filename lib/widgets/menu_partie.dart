@@ -32,6 +32,8 @@ class MenuPartie extends StatelessWidget {
   final ValueChanged<Disposition>? onDisposition;
   final bool barres;
   final ValueChanged<bool>? onBarres;
+  final Progression progression; // Pomme, Ram's
+  final ValueChanged<Progression>? onProgression;
   final bool atout; // suivi du joueur qui fait atout
   final VoidCallback? onAtout;
   final VoidCallback? onTable; // null : aucun joueur
@@ -52,6 +54,8 @@ class MenuPartie extends StatelessWidget {
     this.onDisposition,
     this.barres = false,
     this.onBarres,
+    this.progression = Progression.barre,
+    this.onProgression,
     this.atout = false,
     this.onAtout,
     this.onTable,
@@ -136,6 +140,16 @@ class MenuPartie extends StatelessWidget {
                 onChoix: choisir,
                 large: true,
               ),
+        ),
+      if (onProgression != null)
+        _liste<Progression>(
+          l.progression,
+          onProgression!,
+          (choisir) => ListeProgression(
+            valeur: progression,
+            onChoix: choisir,
+            large: true,
+          ),
         ),
       if (onAtout != null)
         _option(blind ? l.suividelablind : l.suividelatout, atout, onAtout!),

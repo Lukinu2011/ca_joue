@@ -508,6 +508,10 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
         onBarres: (v) => setState(() {
           AffichageJeu.definirBarres('rams', v);
         }),
+        progression: AffichageJeu.progression('rams'),
+        onProgression: (v) => setState(() {
+          AffichageJeu.definirProgression('rams', v);
+        }),
       ),
     ],
   );
@@ -535,6 +539,7 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
       score: scores.score(j),
       plis: scores.plis(j),
       pommes: scores.pommes(j),
+      oiseaux: scores.oiseaux(j),
       barres: AffichageJeu.barres('rams'),
       modeProgression: AffichageJeu.progression('rams'),
       progression: (scores.score(j) / _objectif).clamp(0.0, 1.0),

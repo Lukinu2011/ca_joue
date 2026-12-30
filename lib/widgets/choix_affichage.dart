@@ -3,6 +3,7 @@
 ///
 /// Contenu principal :
 ///  - ListeDisposition : normal, face à face ou même sens.
+///  - ListeProgression : avancée des joueurs (Pomme, Ram's).
 ///  - ListeVuePoints : cercles (ou chiffres) ou barres.
 ///
 /// Utilisées dans les paramètres et dans le menu de partie.
@@ -43,6 +44,39 @@ class ListeDisposition extends StatelessWidget {
     ],
     onChanged: (d) {
       if (d != null) onChoix(d);
+    },
+  );
+}
+
+class ListeProgression extends StatelessWidget {
+  final Progression valeur;
+  final ValueChanged<Progression> onChoix;
+  final bool large; // prend toute la largeur
+
+  const ListeProgression({
+    super.key,
+    required this.valeur,
+    required this.onChoix,
+    this.large = false,
+  });
+
+  @override
+  Widget build(BuildContext context) => DropdownButton<Progression>(
+    value: valeur,
+    isExpanded: large,
+    items: [
+      for (final p in Progression.values)
+        DropdownMenuItem(
+          value: p,
+          child: Text(switch (p) {
+            Progression.barre => context.l10n.progressionbarre,
+            Progression.fond => context.l10n.progressionfond,
+            Progression.desactivee => context.l10n.desactive,
+          }),
+        ),
+    ],
+    onChanged: (p) {
+      if (p != null) onChoix(p);
     },
   );
 }

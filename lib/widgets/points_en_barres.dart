@@ -3,7 +3,7 @@
 ///
 /// Contenu principal :
 ///  - PointsEnBarres : une barre par point à gauche, une icône par pomme à
-///    droite ; le total n'est pas montré.
+///    droite (une tarte pour dix) ; le total n'est pas montré.
 /// ============================================================================
 library;
 
@@ -41,17 +41,20 @@ class PointsEnBarres extends StatelessWidget {
 
   Widget _buildPommes() => Wrap(
     alignment: WrapAlignment.end,
+    crossAxisAlignment: WrapCrossAlignment.center,
     spacing: AppSpacing.xs,
     runSpacing: AppSpacing.xs,
     children: [
-      for (var i = 0; i < pommes; i++) const IconePomme(taille: _hauteur * 0.8),
+      for (var i = 0; i < pommes ~/ IconeTarte.pommes; i++)
+        const IconeTarte(taille: _hauteur),
+      for (var i = 0; i < pommes % IconeTarte.pommes; i++) const IconePomme(),
     ],
   );
 
   @override
   Widget build(BuildContext context) => Semantics(
     label:
-        '$points ${context.l10n.points}, $pommes ${context.l10n.pommes}',
+        '$points ${context.l10n.points}, $pommes ${nomPomme(context.l10n)}',
     excludeSemantics: true,
     child: ConstrainedBox(
       constraints: const BoxConstraints(minHeight: _hauteur),

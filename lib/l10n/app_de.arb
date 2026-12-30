@@ -785,7 +785,7 @@
   "regleramsblindertexte": "Ein zusätzliches Blatt aus 5 Karten, ausser zu sechst. Der Reihe nach, rechts vom Geber beginnend, darf jeder sein ganzes Blatt dagegen tauschen. Wer ihn nimmt, muss spielen.",
   "regleramsderoulement": "Jeder sagt, ob er spielt oder passt. Die Farbe muss bedient werden. Wer sie nicht hat, muss mit Trumpf stechen.",
   "regleramsordre": "Von der höchsten zur tiefsten: Ass, König, Dame, Bube, 10, 9, 8, 7. Beim Trumpf gilt dieselbe Reihenfolge. Oft ist auch die Ecken-7 (Schellen) ein Trumpf, gleich nach dem Ass; an manchen Tischen ist sie sogar die höchste Karte.",
-  "regleramspoints": "Jeder Stich zählt 1 Punkt. Wer spielt und keinen Stich macht, erhält einen Apfel und verliert 5 Punkte (vor der Partie einstellbar). Wer passt, gewinnt und verliert nichts.",
+  "regleramspoints": "Jeder Stich zählt 1 Punkt. Wer spielt und keinen Stich macht, erhält einen Apfel und verliert 5 Punkte (vor der Partie einstellbar). Wer passt, gewinnt und verliert nichts. Wer alle 5 Stiche einer Runde macht, erhält einen Vogel.",
   "reglescartesordre": "Reihenfolge der Karten",
   "pommevaut": "1 🍎 = {n} Pkt.",
   "@pommevaut": {
@@ -834,5 +834,10 @@
   "progression": "Fortschritt der Spieler",
   "progressionaide": "Fortschritt zum Ziel, auf der Karte jedes Spielers",
   "progressionbarre": "Balken",
-  "progressionfond": "Kartenhintergrund"
+  "progressionfond": "Kartenhintergrund",
+  "patate": "Kartoffel",
+  "oiseau": "Vogel",
+  "tarteauxpommes": "Apfelkuchen",
+  "skinpommes": "Aussehen der Äpfel",
+  "skinpommesaide": "Für Pomme und Ram's"
 }

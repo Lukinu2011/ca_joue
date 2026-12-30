@@ -28,6 +28,16 @@ abstract final class AppColors {
   static const Color transparent = Colors.transparent;
 
   // Symboles des cartes, toujours sur fond blanc
+  static const Color patate = Color(0xFFC99A5B);
+  static const Color patateOmbre = Color(0xFF7F5529);
+  static const Color tartePate = Color(0xFFD08A3E);
+  static const Color tarteGarniture = Color(0xFFFFD27A);
+
+  /// Or lisible sur le fond du thème.
+  static const Color _orSurClair = Color(0xFFA87400);
+  static Color couleurOr(Brightness fond) =>
+      fond == Brightness.dark ? couronne : _orSurClair;
+
   static const Color carteRouge = Color(0xFFD8393B);
   static const Color carteNoire = Color(0xFF24272E);
   static const Color carteJaune = Color(0xFFF4B830);

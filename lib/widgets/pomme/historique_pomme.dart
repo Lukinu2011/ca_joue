@@ -17,6 +17,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_typography.dart';
 import '../couleurs_cartes.dart';
+import '../historique_joueurs.dart';
 import '../icone_pomme.dart';
 
 typedef TourPomme = ({
@@ -101,7 +102,9 @@ class ListeToursPomme extends StatelessWidget {
       ),
       trailing: TextePomme(
         pomme ? l.nombrepommes(valeur) : '${l.point}: $valeur',
-        style: AppTypography.captionStrong,
+        style: AppTypography.captionStrong.copyWith(
+          color: pomme ? AppColors.danger : couleurGain(context, valeur),
+        ),
       ),
     );
   }
@@ -170,25 +173,13 @@ class PanneauHistoriquePomme extends StatelessWidget {
 
   const PanneauHistoriquePomme({super.key, required this.historique});
 
-  Widget _buildEntete(BuildContext context) => Container(
-    width: double.infinity,
-    padding: const EdgeInsets.all(AppSpacing.lg),
-    color: Theme.of(context).primaryColor,
-    child: Text(
-      context.l10n.historiquedelapartie,
-      style: AppTypography.title.copyWith(
-        color: Theme.of(context).colorScheme.onPrimary,
-      ),
-    ),
-  );
-
   @override
   Widget build(BuildContext context) => Drawer(
     width: MediaQuery.sizeOf(context).width * 0.9,
     child: SafeArea(
       child: Column(
         children: [
-          _buildEntete(context),
+          const EnteteHistorique(),
           const SizedBox(height: AppSpacing.sm),
           Expanded(
             child: CustomScrollView(slivers: [ListeToursPomme(historique)]),

@@ -2815,7 +2815,7 @@ abstract class AppLocalizations {
   /// No description provided for @regleramspoints.
   ///
   /// In en, this message translates to:
-  /// **'Each trick is worth 1 point. Whoever plays without taking a trick gets an apple and loses 5 points (set before the game). Whoever passes neither wins nor loses points.'**
+  /// **'Each trick is worth 1 point. Whoever plays without taking a trick gets an apple and loses 5 points (set before the game). Whoever passes neither wins nor loses points. Whoever takes all 5 tricks of a round gets a bird.'**
   String get regleramspoints;
 
   /// No description provided for @reglescartesordre.
@@ -2943,6 +2943,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Card background'**
   String get progressionfond;
+
+  /// No description provided for @patate.
+  ///
+  /// In en, this message translates to:
+  /// **'Potato'**
+  String get patate;
+
+  /// No description provided for @oiseau.
+  ///
+  /// In en, this message translates to:
+  /// **'Bird'**
+  String get oiseau;
+
+  /// No description provided for @tarteauxpommes.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple pie'**
+  String get tarteauxpommes;
+
+  /// No description provided for @skinpommes.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple look'**
+  String get skinpommes;
+
+  /// No description provided for @skinpommesaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared by Pomme and Ram\'s'**
+  String get skinpommesaide;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -11,6 +11,7 @@
 ///  - _buildForcerInfos() / _buildDesignationObligatoire() : informations
 ///    obligatoires.
 ///  - _buildAtout() : suivi du joueur qui fait atout (Jass / Mise).
+///  - _buildSkinPomme() : pommes ou patates.
 ///  - _buildTailleCartes() : cartes du comptage avancé.
 ///  - _buildJoueursVisibles() / _buildChoixAffichage() : réglages communs.
 ///  - _buildObjectifBase() : objectif quand il est laissé vide.
@@ -33,6 +34,7 @@ import '../widgets/barre_app.dart';
 import '../widgets/choix_affichage.dart';
 import '../widgets/confirmation.dart';
 import '../widgets/couleurs_cartes.dart';
+import '../widgets/icone_pomme.dart';
 import 'Page_Theme_Personnalise.dart';
 import '../models/affichage_jeu.dart';
 import '../models/couleur_carte.dart';
@@ -411,21 +413,10 @@ class _Page_ParametreState extends State<Page_Parametre> {
     leading: const Icon(Icons.linear_scale),
     title: Text(context.l10n.progression, style: AppTypography.body),
     subtitle: Text(context.l10n.progressionaide, style: AppTypography.caption),
-    trailing: DropdownButton<Progression>(
-      value: AffichageJeu.progression(mode),
-      items: [
-        for (final p in Progression.values)
-          DropdownMenuItem(
-            value: p,
-            child: Text(switch (p) {
-              Progression.barre => context.l10n.progressionbarre,
-              Progression.fond => context.l10n.progressionfond,
-              Progression.desactivee => context.l10n.desactive,
-            }),
-          ),
-      ],
-      onChanged: (p) => setState(() {
-        if (p != null) AffichageJeu.definirProgression(mode, p);
+    trailing: ListeProgression(
+      valeur: AffichageJeu.progression(mode),
+      onChoix: (p) => setState(() {
+        AffichageJeu.definirProgression(mode, p);
       }),
     ),
   );
@@ -569,6 +560,32 @@ class _Page_ParametreState extends State<Page_Parametre> {
     ),
   );
 
+  Widget _buildSkinPomme() => ListTile(
+    leading: const Icon(Icons.palette),
+    title: Text(context.l10n.skinpommes, style: AppTypography.body),
+    subtitle: Text(context.l10n.skinpommesaide, style: AppTypography.caption),
+    trailing: DropdownButton<SkinPomme>(
+      value: AffichageJeu.skinPomme,
+      items: [
+        for (final s in SkinPomme.values)
+          DropdownMenuItem(
+            value: s,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconePomme(skin: s),
+                const SizedBox(width: AppSpacing.sm),
+                Text(nomPomme(context.l10n, s)),
+              ],
+            ),
+          ),
+      ],
+      onChanged: (s) => setState(() {
+        if (s != null) AffichageJeu.definirSkinPomme(s);
+      }),
+    ),
+  );
+
   Widget _buildTailleCartes() => ListTile(
     leading: const Icon(Icons.photo_size_select_large),
     title: Text(context.l10n.taillecartes, style: AppTypography.body),
@@ -597,6 +614,7 @@ class _Page_ParametreState extends State<Page_Parametre> {
   List<Widget> _buildAffichageCommun() => [
     _buildCartes(),
     _buildTailleCartes(),
+    _buildSkinPomme(),
     _buildJoueursVisibles(),
     _buildChoixAffichage(
       icone: Icons.person,

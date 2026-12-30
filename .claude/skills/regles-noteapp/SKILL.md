@@ -121,7 +121,7 @@ Couleur : `AppTypography.body.copyWith(color: …)`.
 
 ## 7. Textes et traductions
 
-- Une pomme comptée s'affiche en icône : `🍎` dans la traduction et `TextePomme` (`widgets/icone_pomme.dart`). Le nom du jeu et les règles restent en texte.
+- Une pomme comptée s'affiche en icône : `🍎` (et `🐦` pour l'oiseau du Ram's) dans la traduction et `TextePomme`, qui suit l'apparence réglée (pomme ou patate) (`widgets/icone_pomme.dart`). Le nom du jeu et les règles restent en texte.
 
 - Aucun texte visible en dur : `context.l10n.maCle` (import `l10n/l10n_ext.dart`).
 - Ajouter la clé dans **les cinq** `.arb`, sinon le texte s'affiche en anglais en romanche :

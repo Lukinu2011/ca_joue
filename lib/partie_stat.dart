@@ -27,6 +27,7 @@ class PartieStat {
   final int nbPlis;
   final int passes;
   final int blinds; // blinds prises
+  final int oiseaux; // tours avec tous les plis
 
   // Détail de toutes les annonces
   final int troisCartes;
@@ -56,6 +57,7 @@ class PartieStat {
     this.nbPlis = 0,
     this.passes = 0,
     this.blinds = 0,
+    this.oiseaux = 0,
     this.nbTours = 0,
     this.troisCartes = 0,
     this.cinquante = 0,

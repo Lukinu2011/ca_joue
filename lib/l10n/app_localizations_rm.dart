@@ -1477,7 +1477,7 @@ class AppLocalizationsRm extends AppLocalizations {
   String get regleramsordre => 'Da la pli ferma a la pli flaivla: ass, retg, dama, bur, 10, 9, 8, 7. Tar il trumf èsi il medem. Savens è er il 7 da carro (stgellins) in trumf, gist suenter l\'ass; a tschertas maisas è el schizunt la pli ferma carta.';
 
   @override
-  String get regleramspoints => 'Mintga stitg vala 1 punct. Tgi che gioga senza far in stitg survegn in pom e perda 5 puncts (reglabel avant la partida). Tgi che passa na gudogna e na perda nagut.';
+  String get regleramspoints => 'Mintga stitg vala 1 punct. Tgi che gioga senza far in stitg survegn in pom e perda 5 puncts (reglabel avant la partida). Tgi che passa na gudogna e na perda nagut. Tgi che fa tut ils 5 stitgs da la runda survegn in utschè.';
 
   @override
   String get reglescartesordre => 'Successiun da las cartas';
@@ -1549,4 +1549,19 @@ class AppLocalizationsRm extends AppLocalizations {
 
   @override
   String get progressionfond => 'Fund da la carta';
+
+  @override
+  String get patate => 'Tartuffel';
+
+  @override
+  String get oiseau => 'Utschè';
+
+  @override
+  String get tarteauxpommes => 'Turta da maila';
+
+  @override
+  String get skinpommes => 'Aspect dals poms';
+
+  @override
+  String get skinpommesaide => 'Cuminaivel a Pomme e Ram\'s';
 }

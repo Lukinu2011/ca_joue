@@ -785,7 +785,7 @@
   "regleramsblindertexte": "An extra hand of 5 cards, except with 6 players. In turn, starting to the dealer's right, each player may swap their whole hand for it. Whoever takes it must play.",
   "regleramsderoulement": "Everyone says whether they play or pass. You must follow suit. If you cannot, you must play a trump.",
   "regleramsordre": "From highest to lowest: ace, king, queen, jack, 10, 9, 8, 7. Trump follows the same order. Often the 7 of diamonds (bells) is also a trump, just below the ace; at some tables it is even the highest.",
-  "regleramspoints": "Each trick is worth 1 point. Whoever plays without taking a trick gets an apple and loses 5 points (set before the game). Whoever passes neither wins nor loses points.",
+  "regleramspoints": "Each trick is worth 1 point. Whoever plays without taking a trick gets an apple and loses 5 points (set before the game). Whoever passes neither wins nor loses points. Whoever takes all 5 tricks of a round gets a bird.",
   "reglescartesordre": "Card order",
   "pommevaut": "1 🍎 = {n} pts",
   "@pommevaut": {
@@ -834,5 +834,10 @@
   "progression": "Player progress",
   "progressionaide": "Progress towards the target, on each player's card",
   "progressionbarre": "Bar",
-  "progressionfond": "Card background"
+  "progressionfond": "Card background",
+  "patate": "Potato",
+  "oiseau": "Bird",
+  "tarteauxpommes": "Apple pie",
+  "skinpommes": "Apple look",
+  "skinpommesaide": "Shared by Pomme and Ram's"
 }

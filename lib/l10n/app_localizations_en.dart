@@ -1475,7 +1475,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get regleramsordre => 'From highest to lowest: ace, king, queen, jack, 10, 9, 8, 7. Trump follows the same order. Often the 7 of diamonds (bells) is also a trump, just below the ace; at some tables it is even the highest.';
 
   @override
-  String get regleramspoints => 'Each trick is worth 1 point. Whoever plays without taking a trick gets an apple and loses 5 points (set before the game). Whoever passes neither wins nor loses points.';
+  String get regleramspoints => 'Each trick is worth 1 point. Whoever plays without taking a trick gets an apple and loses 5 points (set before the game). Whoever passes neither wins nor loses points. Whoever takes all 5 tricks of a round gets a bird.';
 
   @override
   String get reglescartesordre => 'Card order';
@@ -1547,4 +1547,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get progressionfond => 'Card background';
+
+  @override
+  String get patate => 'Potato';
+
+  @override
+  String get oiseau => 'Bird';
+
+  @override
+  String get tarteauxpommes => 'Apple pie';
+
+  @override
+  String get skinpommes => 'Apple look';
+
+  @override
+  String get skinpommesaide => 'Shared by Pomme and Ram\'s';
 }

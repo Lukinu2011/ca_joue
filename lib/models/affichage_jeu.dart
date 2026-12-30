@@ -6,6 +6,7 @@
 ///    face (équipes en miroir) ou même sens.
 ///  - AffichageJeu.barres() / definirBarres() : points en barres, ou en
 ///    cercles (Jass, Mise) et en chiffres (Pomme, Ram's).
+///  - AffichageJeu.skinPomme : pommes ou patates.
 ///  - AffichageJeu.progression() : avancée des joueurs (Pomme, Ram's).
 ///  - AffichageJeu.atout() / definirAtout() : suivi du joueur qui fait atout.
 ///  - AffichageJeu.nomsEquipes / nomsJoueurs : affichés, cachés ou auto.
@@ -34,6 +35,9 @@ enum AffichageNom { actif, desactive, auto }
 /// ecran : les cartes remplissent la place libre.
 enum TailleCartes { ecran, petite, moyenne, grande }
 
+/// Dessin des pommes de pénalité (Pomme, Ram's). Noms enregistrés.
+enum SkinPomme { pomme, patate }
+
 /// Avancée d'un joueur sur sa carte (Pomme, Ram's). Noms enregistrés.
 enum Progression { barre, fond, desactivee }
 
@@ -60,6 +64,13 @@ abstract final class AffichageJeu {
 
   static Future<void> definirBarres(String mode, bool valeur) =>
       _box.put('barres_$mode', valeur);
+
+  static SkinPomme get skinPomme => SkinPomme.values.firstWhere(
+    (s) => s.name == _box.get('skinPomme'),
+    orElse: () => SkinPomme.pomme,
+  );
+  static Future<void> definirSkinPomme(SkinPomme valeur) =>
+      _box.put('skinPomme', valeur.name);
 
   static Progression progression(String mode) => Progression.values.firstWhere(
     (p) => p.name == _box.get('progression_$mode'),

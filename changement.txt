@@ -79,3 +79,8 @@
 30.12.2026 18:15 - Pomme et Ram's : joueurs placés autour de la table, comme au Jass, sans équipes
 30.12.2026 18:15 - Tous les jeux : on peut lancer sans désigner qui a l'atout ou la blind (suivi désactivé) ; la variante « Avec la blind » disparaît
 30.12.2026 18:15 - Paramètres : « Forcer les informations non essentielles » active ou désactive « Désigner l'atout ou la blind » et « Atout obligatoire »
+30.12.2026 18:40 - Ram's : celui qui fait les 5 plis du tour a un oiseau (carte, historique, fin de partie, statistiques)
+30.12.2026 18:40 - Paramètres : apparence des pommes (pomme ou patate) ; en affichage barres, 10 pommes deviennent une tarte
+30.12.2026 18:40 - Pomme : en barres, boutons à gauche avec seulement l'icône ; en chiffres, icône et mot « Pomme » ; pommes de même taille dans les deux affichages
+30.12.2026 18:40 - Pomme et Ram's : progression réglable depuis le menu de la partie, barre animée
+30.12.2026 18:40 - Historique Pomme et Ram's : points gagnés en vert, +5 en or, titre en blanc sur les thèmes sombres

@@ -1916,6 +1916,7 @@ class _StatsGlobalesDuJoueur extends StatelessWidget {
             for (final (nom, valeur) in [
               (context.l10n.points, totalPlies),
               (context.l10n.plis, parties.fold(0, (s, p) => s + p.nbPlis)),
+              (symboleOiseau, parties.fold(0, (s, p) => s + p.oiseaux)),
               (symbolePomme, parties.fold(0, (s, p) => s + p.pommes)),
               (context.l10n.passes, parties.fold(0, (s, p) => s + p.passes)),
               (
@@ -2139,6 +2140,7 @@ class _CartePartieStat extends StatelessWidget {
                   for (final (nom, valeur) in [
                     (context.l10n.points, partie.pointsPlies),
                     (context.l10n.plis, partie.nbPlis),
+                    (symboleOiseau, partie.oiseaux),
                     (symbolePomme, partie.pommes),
                     (context.l10n.passes, partie.passes),
                     (context.l10n.blindsprises, partie.blinds),

@@ -26,6 +26,8 @@ class CarteProgression extends StatelessWidget {
     required this.child,
   });
 
+  static const Duration _duree = Duration(milliseconds: 600);
+
   Widget _buildFond(BuildContext context) {
     final couleur = Theme.of(
       context,
@@ -40,15 +42,21 @@ class CarteProgression extends StatelessWidget {
         percent: valeur,
         animateFromLastPercent: true,
         animation: true,
-        animationDuration: 600,
+        animationDuration: _duree.inMilliseconds,
         curve: Curves.easeOutCubic,
       ),
     );
   }
 
-  Widget _buildBarre(BuildContext context) => LinearProgressIndicator(
-    value: valeur,
-    backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+  /// Glisse de l'ancienne avancée à la nouvelle.
+  Widget _buildBarre(BuildContext context) => TweenAnimationBuilder<double>(
+    tween: Tween(begin: 0, end: valeur),
+    duration: _duree,
+    curve: Curves.easeOutCubic,
+    builder: (context, avancee, _) => LinearProgressIndicator(
+      value: avancee,
+      backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+    ),
   );
 
   @override

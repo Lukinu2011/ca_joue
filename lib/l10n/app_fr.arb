@@ -785,7 +785,7 @@
   "regleramsblindertexte": "Un jeu de 5 cartes en plus, sauf à 6 joueurs. Chacun à son tour, en commençant à droite du donneur, peut l'échanger contre toute sa main. Celui qui la prend doit jouer.",
   "regleramsderoulement": "Chacun dit s'il joue ou s'il passe. Il faut suivre la couleur demandée. Celui qui n'en a pas doit couper avec l'atout.",
   "regleramsordre": "De la plus forte à la plus faible : as, roi, dame, valet, 10, 9, 8, 7. C'est pareil à l'atout. Souvent, le 7 de carreau (grelots) est aussi un atout, juste après l'as ; à certaines tables, il est même le plus fort.",
-  "regleramspoints": "Chaque pli vaut 1 point. Celui qui joue sans faire de pli reçoit une pomme : il perd 5 points (réglable avant la partie). Celui qui passe ne gagne et ne perd rien.",
+  "regleramspoints": "Chaque pli vaut 1 point. Celui qui joue sans faire de pli reçoit une pomme : il perd 5 points (réglable avant la partie). Celui qui passe ne gagne et ne perd rien. Celui qui fait les 5 plis du tour a un oiseau.",
   "reglescartesordre": "Ordre des cartes",
   "pommevaut": "1 🍎 = {n} pts",
   "@pommevaut": {
@@ -834,5 +834,10 @@
   "progression": "Progression du joueur",
   "progressionaide": "Avancée vers l'objectif, sur la carte de chaque joueur",
   "progressionbarre": "Barre",
-  "progressionfond": "Fond de la carte"
+  "progressionfond": "Fond de la carte",
+  "patate": "Patate",
+  "oiseau": "Oiseau",
+  "tarteauxpommes": "Tarte aux pommes",
+  "skinpommes": "Apparence des pommes",
+  "skinpommesaide": "Commun à la Pomme et au Ram's"
 }

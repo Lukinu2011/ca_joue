@@ -69,6 +69,10 @@ class ScoresRams {
 
   /// Une pomme : un tour joué sans faire de pli.
   int pommes(int joueur) => tours.where((t) => t.plis[joueur] == 0).length;
+
+  /// Un oiseau : tous les plis d'un tour.
+  int oiseaux(int joueur) =>
+      tours.where((t) => t.plis[joueur] == plisParTour).length;
   int passes(int joueur) => tours.where((t) => t.plis[joueur] == null).length;
   int blinds(int joueur) => tours.where((t) => t.blind == joueur).length;
 

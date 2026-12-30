@@ -4,6 +4,7 @@
 /// Contenu principal :
 ///  - Calcul : plis, pommes, passe, places à égalité.
 ///  - Partie : blind, carte du plot, saisie d'un tour, annulation, sauvegarde, fin, statistiques.
+///  - Oiseau, patates, couleurs de l'historique, progression en partie.
 ///  - CAPTURES=/dossier dans l'environnement : enregistre aussi des images.
 /// ============================================================================
 library;
@@ -20,6 +21,8 @@ import 'package:ca_joue/pages/Page_Statistique.dart';
 import 'package:ca_joue/pages/rams/Page_Rams_game.dart';
 import 'package:ca_joue/pages/rams/Page_Rams_setup.dart';
 import 'package:ca_joue/partie_enregistree.dart';
+import 'package:ca_joue/theme/app_colors.dart';
+import 'package:ca_joue/widgets/icone_pomme.dart';
 import 'package:ca_joue/widgets/jeu_equipes/saisie.dart';
 import 'package:ca_joue/widgets/jeu_equipes/table_joueurs.dart';
 import 'package:ca_joue/widgets/points_en_barres.dart';
@@ -134,6 +137,15 @@ void main() {
       2,
     ]);
     expect(lus[1].plis, [2, 3, null, 0]);
+    const cinq = ScoresRams(
+      tours: [
+        TourRams([5, null]),
+        TourRams([1, 4]),
+      ],
+      nbJoueurs: 2,
+      penalite: 5,
+    );
+    expect([cinq.oiseaux(0), cinq.oiseaux(1), cinq.score(0)], [1, 0, 6]);
     expect(scores.atteint(5), isTrue);
     expect(scores.atteint(6), isFalse);
   });
@@ -328,7 +340,11 @@ void main() {
     await tester.pump(const Duration(seconds: 6));
     await tester.pumpAndSettle();
     expect([score(tester, 'Anna'), score(tester, 'Bob')], [3, 2]);
-    await tour(tester, {'Anna': '2', 'Bob': '3'});
+    // Les cinq plis : un oiseau, puis on annule
+    await tour(tester, {'Anna': 'Passe', 'Bob': '5'});
+    await capture(tester, 'o1_fin');
+    await toucher(tester, find.text('Annuler la dernière action'));
+    await tour(tester, {'Bob': '3', 'Anna': '2'});
     expect(find.text('Égalité ! Anna, Bob'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await capture(tester, 'r8_egalite');
@@ -336,5 +352,55 @@ void main() {
     await toucher(tester, choix('Anna', 'Passe'));
     await toucher(tester, choix('Bob', 'Passe'));
     expect(validable(tester), isTrue, reason: 'tout le monde passe');
+  });
+
+  testWidgets('Oiseau, patates et thème sombre', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    AffichageJeu.definirSkinPomme(SkinPomme.patate);
+    addTearDown(() {
+      AffichageJeu.definirSkinPomme(SkinPomme.pomme);
+      AffichageJeu.definirBarres('rams', false);
+    });
+    await ouvrir(
+      tester,
+      Theme(
+        data: construireTheme(palettesThemes[ThemeApp.sombre]!),
+        child: const Page_Rams_game(
+          nompartie: 'Test',
+          objectif: '',
+          penalite: '',
+          joueurs: [
+            {'id': 'invite_a', 'nom': 'Anna'},
+            {'id': 'invite_b', 'nom': 'Bob'},
+          ],
+        ),
+      ),
+    );
+    await tour(tester, {'Anna': '5', 'Bob': '0'});
+    await tour(tester, {'Anna': '3', 'Bob': '2'});
+    expect(find.byType(IconeOiseau), findsOneWidget);
+    await capture(tester, 'o2_chiffres');
+    await toucher(tester, find.text('Historique'));
+    expect(
+      tester.widget<Text>(find.text('Historique de la partie')).style!.color,
+      AppColors.surAccent,
+    );
+    Color? couleur(String texte) =>
+        tester.widget<Text>(find.text(texte)).style!.color;
+    expect(couleur('\uFFFC +5 pts'), AppColors.couronne);
+    expect(couleur('+3 pts'), AppColors.succes);
+    await capture(tester, 'o3_historique');
+    await tester.tapAt(const Offset(355, 300));
+    await tester.pumpAndSettle();
+
+    // Affichage changé pendant la partie
+    await toucher(tester, find.byIcon(Icons.menu));
+    await toucher(tester, find.text('Affichage'));
+    await capture(tester, 'o4_menu');
+    await toucher(tester, find.text('Barre'));
+    await toucher(tester, find.text('Fond de la carte').last);
+    expect(AffichageJeu.progression('rams'), Progression.fond);
+    AffichageJeu.definirProgression('rams', Progression.barre);
+    expect(tester.takeException(), isNull);
   });
 }
