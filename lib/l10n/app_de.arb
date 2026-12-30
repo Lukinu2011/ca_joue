@@ -385,7 +385,7 @@
   "plissansmatchs": "Stiche ohne Match",
   "points": "Punkte",
   "pointsdesplis": "Stichpunkte",
-  "pointsetpommes": "{points} Pkt. · {pommes} Äpfel",
+  "pointsetpommes": "{points} Pkt. · {pommes} 🍎",
   "@pointsetpommes": {
     "description": "Paramètres : points, pommes",
     "placeholders": {
@@ -405,7 +405,7 @@
   "pommes": "Äpfel",
   "pourcentfrequence": "% Häuf.",
   "quantite": "Anz.",
-  "ratiopommes": "Apfelquote",
+  "ratiopommes": "🍎-Quote",
   "rechercherjoueur": "Spieler suchen",
   "rechercherpartie": "Partie suchen",
   "reinitialiser": "Zurücksetzen",
@@ -517,7 +517,7 @@
   "themesysteme": "System",
   "themetapis": "Grüner Teppich",
   "themeviolet": "Violett",
-  "totalpointspommes": "Total: {points} Punkte, {pommes} Äpfel",
+  "totalpointspommes": "Total: {points} Punkte, {pommes} 🍎",
   "@totalpointspommes": {
     "description": "Paramètres : points, pommes",
     "placeholders": {
@@ -765,12 +765,9 @@
   "tournontermine": "Runde nicht beendet",
   "tournonterminemessage": "In dieser Runde sind schon Weise notiert. Wenn ihr den Trumpf ändert, werden ihre Punkte neu berechnet.",
   "regledelavariante": "Regel der Variante",
-  "variantepommeblind": "Mit Blind",
-  "variantepommeblindtexte": "Ein Blind für den Tisch, den der Reihe nach jeder nehmen darf. Die App zeigt, wer dran ist: Die Reihenfolge wählt ihr beim Start, danach geht es mit „Nächste Runde“ zum nächsten Spieler. Vor allem zu zweit oder zu dritt.",
-  "variantesuivie": "Von der App verfolgt",
   "rams": "Ram's",
   "partiederams": "Ram's-Partie",
-  "penalitesanspli": "Punktverlust pro Apfel",
+  "penalitesanspli": "Punktverlust pro 🍎",
   "passe": "Passe",
   "passes": "Passen",
   "plisarepartir": "Stiche zu verteilen: {n}",
@@ -790,7 +787,7 @@
   "regleramsordre": "Von der höchsten zur tiefsten: Ass, König, Dame, Bube, 10, 9, 8, 7. Beim Trumpf gilt dieselbe Reihenfolge. Oft ist auch die Ecken-7 (Schellen) ein Trumpf, gleich nach dem Ass; an manchen Tischen ist sie sogar die höchste Karte.",
   "regleramspoints": "Jeder Stich zählt 1 Punkt. Wer spielt und keinen Stich macht, erhält einen Apfel und verliert 5 Punkte (vor der Partie einstellbar). Wer passt, gewinnt und verliert nichts.",
   "reglescartesordre": "Reihenfolge der Karten",
-  "pommevaut": "1 Apfel = {n} Pkt.",
+  "pommevaut": "1 🍎 = {n} Pkt.",
   "@pommevaut": {
     "placeholders": {
       "n": {
@@ -798,7 +795,7 @@
       }
     }
   },
-  "nombrepommes": "{n, plural, =1{1 Apfel} other{{n} Äpfel}}",
+  "nombrepommes": "{n} 🍎",
   "@nombrepommes": {
     "placeholders": {
       "n": {
@@ -825,5 +822,17 @@
     }
   },
   "blindprise": "Blind genommen",
-  "blindsprises": "Genommene Blinds"
+  "blindsprises": "Genommene Blinds",
+  "affichagechiffres": "Zahlen",
+  "quiprendblind": "Wer darf den Blind zuerst nehmen?",
+  "sansdesignation": "Ohne ausgewählte Person ist die Anzeige aus.",
+  "forcerinfos": "Nicht notwendige Angaben verlangen",
+  "forcerinfosaide": "Schaltet die beiden folgenden Einstellungen zusammen ein oder aus.",
+  "designationobligatoire": "Trumpf- oder Blind-Spieler wählen",
+  "designationobligatoireaide": "Vor dem Start muss gewählt werden, wer beginnt (Trumpf oder Blind). Sonst kann man starten, ohne jemanden zu wählen: Die Anzeige ist dann für diese Partie aus.",
+  "tousjeux": "Für alle Spiele",
+  "progression": "Fortschritt der Spieler",
+  "progressionaide": "Fortschritt zum Ziel, auf der Karte jedes Spielers",
+  "progressionbarre": "Balken",
+  "progressionfond": "Kartenhintergrund"
 }

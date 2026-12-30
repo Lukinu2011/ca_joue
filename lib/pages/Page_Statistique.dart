@@ -32,6 +32,7 @@ import '../theme/retour_haptique.dart';
 import '../widgets/choix_variante.dart';
 import '../widgets/couleurs_cartes.dart';
 import '../widgets/etiquette.dart';
+import '../widgets/icone_pomme.dart';
 
 // ============================================================================
 //  CONVENTION DE CE FICHIER
@@ -1015,7 +1016,7 @@ class _BoutonTri extends StatelessWidget {
           size: 16,
           color: selectionne ? couleurIconeSelectionnee : null,
         ),
-        label: Text(label),
+        label: TextePomme(label),
         selected: selectionne,
         labelStyle: TextStyle(
           fontWeight: selectionne ? FontWeight.bold : FontWeight.normal,
@@ -1064,7 +1065,7 @@ class _BarreTriJoueurs extends StatelessWidget {
               bouton(langue.parties, CritereTri.parties, Icons.sports_esports),
               bouton(langue.defaites, CritereTri.defaites, Icons.close),
               bouton(langue.nuls, CritereTri.nuls, Icons.remove),
-              bouton(langue.pommes, CritereTri.totalPommesRams, Icons.apple),
+              bouton(symbolePomme, CritereTri.totalPommesRams, Icons.tag),
               bouton(
                 langue.ratiodevictoire,
                 CritereTri.ratioVictoires,
@@ -1081,7 +1082,7 @@ class _BarreTriJoueurs extends StatelessWidget {
                 CritereTri.totalPointsPomme,
                 Icons.stars,
               ),
-              bouton(context.l10n.pommes, CritereTri.totalPommes, Icons.apple),
+              bouton(symbolePomme, CritereTri.totalPommes, Icons.tag),
               bouton(context.l10n.pointsnet, CritereTri.totalNet, Icons.calculate),
               bouton(
                 langue.ratiodevictoire,
@@ -1454,7 +1455,7 @@ class _ElementStat extends StatelessWidget {
           valeur,
           style: AppTypography.subtitle.copyWith(color: couleur),
         ),
-        Text(
+        TextePomme(
           titre,
           style: AppTypography.caption.copyWith(color: AppColors.texteSecondaire),
         ),
@@ -1502,7 +1503,7 @@ List<Widget> _elementsRams(BuildContext context, int points, int pommes) => [
     couleur: AppColors.statPoints,
   ),
   _ElementStat(
-    titre: context.l10n.pommes,
+    titre: symbolePomme,
     valeur: '$pommes',
     couleur: AppColors.statPommes,
   ),
@@ -1572,7 +1573,7 @@ class _StatsGlobalesJoueurs extends StatelessWidget {
             couleur: AppColors.statPoints,
           ),
           _ElementStat(
-            titre: context.l10n.pommes,
+            titre: symbolePomme,
             valeur: "$totalPommes (${_pourcentage(totalPommes, totalPomme)}%)",
             couleur: AppColors.statPommes,
           ),
@@ -1657,7 +1658,7 @@ class _StatsGlobalesParties extends StatelessWidget {
             couleur: AppColors.statPoints,
           ),
           _ElementStat(
-            titre: context.l10n.pommes,
+            titre: symbolePomme,
             valeur: '$pommes (${_pourcentage(pommes, totalPomme)}%)',
             couleur: AppColors.statPommes,
           ),
@@ -1915,14 +1916,14 @@ class _StatsGlobalesDuJoueur extends StatelessWidget {
             for (final (nom, valeur) in [
               (context.l10n.points, totalPlies),
               (context.l10n.plis, parties.fold(0, (s, p) => s + p.nbPlis)),
-              (context.l10n.pommes, parties.fold(0, (s, p) => s + p.pommes)),
+              (symbolePomme, parties.fold(0, (s, p) => s + p.pommes)),
               (context.l10n.passes, parties.fold(0, (s, p) => s + p.passes)),
               (
                 context.l10n.blindsprises,
                 parties.fold(0, (s, p) => s + p.blinds),
               ),
             ])
-              Text('• $nom : $valeur')
+              TextePomme('• $nom : $valeur')
           else ...[
             Text(
               "• ${context.l10n.pointsdesplis} : $totalPlies (${propPlis.toStringAsFixed(1)}%)",
@@ -2138,15 +2139,15 @@ class _CartePartieStat extends StatelessWidget {
                   for (final (nom, valeur) in [
                     (context.l10n.points, partie.pointsPlies),
                     (context.l10n.plis, partie.nbPlis),
-                    (context.l10n.pommes, partie.pommes),
+                    (symbolePomme, partie.pommes),
                     (context.l10n.passes, partie.passes),
                     (context.l10n.blindsprises, partie.blinds),
                     (context.l10n.objectif, partie.objectif),
                   ])
-                    Text('$nom : $valeur'),
+                    TextePomme('$nom : $valeur'),
                 ] else if (modePomme) ...[
                   Text("${context.l10n.points} : ${partie.pointsPlies}"),
-                  Text("${context.l10n.pommes} : ${partie.pommes}"),
+                  TextePomme('$symbolePomme : ${partie.pommes}'),
                   Text("${context.l10n.objectif} : ${partie.objectif}"),
                 ] else ...[
                   Text("${context.l10n.equipe} : ${partie.equipe}"),
@@ -2338,7 +2339,7 @@ class _LigneClassementPomme extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           Expanded(child: Text(nom, overflow: TextOverflow.ellipsis)),
-          Text(detail, style: AppTypography.caption),
+          TextePomme(detail, style: AppTypography.caption),
         ],
       ),
     );
@@ -2371,7 +2372,7 @@ class _ClassementPomme extends StatelessWidget {
             detail: context.l10n.pointsetpommes(classes[i].points, classes[i].pommes),
           ),
         const SizedBox(height: 4),
-        Text(
+        TextePomme(
           '${context.l10n.objectif} ${partie.objectif} · ${context.l10n.ratiopommes} ${partie.ratioPommes.toStringAsFixed(1)}%',
           style: AppTypography.caption,
         ),
@@ -2403,7 +2404,7 @@ class _ClassementRams extends StatelessWidget {
             detail: l.pointsetpommes(scores.score(i), scores.pommes(i)),
           ),
         const SizedBox(height: 4),
-        Text(
+        TextePomme(
           '${l.objectif} ${partie.objectif} · ${l.pommevaut(-partie.penaliteRams)} · ${l.nombretours(partie.toursRams.length)}',
           style: AppTypography.caption,
         ),

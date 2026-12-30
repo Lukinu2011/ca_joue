@@ -15,6 +15,7 @@ import '../../l10n/l10n_ext.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_typography.dart';
+import '../icone_pomme.dart';
 
 class ResultatJoueur {
   final String nom;
@@ -178,7 +179,7 @@ class StatsPomme extends StatelessWidget {
           l.actionsjouees(actions),
           l.totalpointspommes(points, pommes),
         ])
-          Text(texte, textAlign: TextAlign.center),
+          TextePomme(texte, textAlign: TextAlign.center),
       ],
     );
   }
@@ -186,7 +187,7 @@ class StatsPomme extends StatelessWidget {
   Widget _buildCellule(String texte, {bool gras = false, bool debut = false}) =>
       Padding(
         padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxs),
-        child: Text(
+        child: TextePomme(
           texte,
           textAlign: debut ? TextAlign.start : TextAlign.center,
           maxLines: 1,
@@ -209,7 +210,7 @@ class StatsPomme extends StatelessWidget {
           children: [
             _buildCellule(l.joueur, gras: true, debut: true),
             _buildCellule(l.points, gras: true),
-            _buildCellule(l.pommes, gras: true),
+            _buildCellule(symbolePomme, gras: true),
             _buildCellule(l.net, gras: true),
           ],
         ),

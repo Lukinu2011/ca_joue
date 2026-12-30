@@ -4,11 +4,15 @@
 /// Contenu principal :
 ///  - AffichageJeu.disposition() / definirDisposition() : écran normal, face à
 ///    face (équipes en miroir) ou même sens.
-///  - AffichageJeu.barres() / definirBarres() : points en barres ou en cercles.
+///  - AffichageJeu.barres() / definirBarres() : points en barres, ou en
+///    cercles (Jass, Mise) et en chiffres (Pomme, Ram's).
+///  - AffichageJeu.progression() : avancée des joueurs (Pomme, Ram's).
 ///  - AffichageJeu.atout() / definirAtout() : suivi du joueur qui fait atout.
 ///  - AffichageJeu.nomsEquipes / nomsJoueurs : affichés, cachés ou auto.
 ///  - AffichageJeu.objectifBase() : objectif quand il est laissé vide.
 ///  - AffichageJeu.atoutObligatoire : choisir l'atout avant de valider.
+///  - AffichageJeu.designationObligatoire : désigner l'atout ou la blind.
+///  - AffichageJeu.forcerInfos : les deux réglages précédents ensemble.
 ///  - AffichageJeu.variante() / definirVariante() : variante du jeu.
 ///  - AffichageJeu.saisieObjectif : objectif demandé au lancement.
 ///  - AffichageJeu.cartesAllemandes : symboles des couleurs d'atout.
@@ -16,7 +20,7 @@
 ///  - AffichageJeu.joueursVisibles : lignes des listes de préparation.
 ///
 /// Stockés dans Hive `settings_box`. Ceux qui prennent un mode sont séparés
-/// pour 'jass' et 'mise' ; les autres sont communs.
+/// pour chaque jeu ; les autres sont communs.
 /// ============================================================================
 library;
 
@@ -29,6 +33,9 @@ enum AffichageNom { actif, desactive, auto }
 
 /// ecran : les cartes remplissent la place libre.
 enum TailleCartes { ecran, petite, moyenne, grande }
+
+/// Avancée d'un joueur sur sa carte (Pomme, Ram's). Noms enregistrés.
+enum Progression { barre, fond, desactivee }
 
 /// Écran de jeu Jass / Mise. faceAFace et memeSens : une moitié par équipe,
 /// celle du haut étant retournée en face à face. Noms enregistrés.
@@ -54,6 +61,13 @@ abstract final class AffichageJeu {
   static Future<void> definirBarres(String mode, bool valeur) =>
       _box.put('barres_$mode', valeur);
 
+  static Progression progression(String mode) => Progression.values.firstWhere(
+    (p) => p.name == _box.get('progression_$mode'),
+    orElse: () => mode == 'rams' ? Progression.barre : Progression.fond,
+  );
+  static Future<void> definirProgression(String mode, Progression valeur) =>
+      _box.put('progression_$mode', valeur.name);
+
   static bool atout(String mode) =>
       _box.get('atout_$mode', defaultValue: true) == true;
 
@@ -65,6 +79,19 @@ abstract final class AffichageJeu {
       _box.get('atoutObligatoire', defaultValue: false) == true;
   static Future<void> definirAtoutObligatoire(bool valeur) =>
       _box.put('atoutObligatoire', valeur);
+
+  /// Tous les jeux : pas de partie sans désigner qui a l'atout ou la blind.
+  static bool get designationObligatoire =>
+      _box.get('designationObligatoire', defaultValue: false) == true;
+  static Future<void> definirDesignationObligatoire(bool valeur) =>
+      _box.put('designationObligatoire', valeur);
+
+  /// Les deux réglages précédents ensemble.
+  static bool get forcerInfos => atoutObligatoire && designationObligatoire;
+  static Future<void> definirForcerInfos(bool valeur) => Future.wait([
+    definirAtoutObligatoire(valeur),
+    definirDesignationObligatoire(valeur),
+  ]);
 
   /// Variante choisie en préparation ; la partie garde ensuite la sienne.
   static Variante variante(String mode) =>

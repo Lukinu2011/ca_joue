@@ -385,7 +385,7 @@
   "plissansmatchs": "Tricks excl. matches",
   "points": "Points",
   "pointsdesplis": "Trick points",
-  "pointsetpommes": "{points} pts · {pommes} apples",
+  "pointsetpommes": "{points} pts · {pommes} 🍎",
   "@pointsetpommes": {
     "description": "Paramètres : points, pommes",
     "placeholders": {
@@ -405,7 +405,7 @@
   "pommes": "Apples",
   "pourcentfrequence": "% Freq.",
   "quantite": "Qty",
-  "ratiopommes": "Apple ratio",
+  "ratiopommes": "🍎 ratio",
   "rechercherjoueur": "Search for a player",
   "rechercherpartie": "Search for a game",
   "reinitialiser": "Reset",
@@ -517,7 +517,7 @@
   "themesysteme": "System",
   "themetapis": "Green felt",
   "themeviolet": "Purple",
-  "totalpointspommes": "Total: {points} points, {pommes} apples",
+  "totalpointspommes": "Total: {points} points, {pommes} 🍎",
   "@totalpointspommes": {
     "description": "Paramètres : points, pommes",
     "placeholders": {
@@ -765,12 +765,9 @@
   "tournontermine": "Round not finished",
   "tournonterminemessage": "Melds have already been scored in this round. If you change trump, their points will be recalculated.",
   "regledelavariante": "Rule of the variant",
-  "variantepommeblind": "With the blind",
-  "variantepommeblindtexte": "One blind for the table, and each player in turn may take it. The app shows whose turn it is: you choose the player order at the start, then “Next round” moves on to the next player. Mostly with two or three players.",
-  "variantesuivie": "Tracked by the app",
   "rams": "Ram's",
   "partiederams": "Ram's game",
-  "penalitesanspli": "Points lost per apple",
+  "penalitesanspli": "Points lost per 🍎",
   "passe": "Pass",
   "passes": "Passes",
   "plisarepartir": "Tricks left to assign: {n}",
@@ -790,7 +787,7 @@
   "regleramsordre": "From highest to lowest: ace, king, queen, jack, 10, 9, 8, 7. Trump follows the same order. Often the 7 of diamonds (bells) is also a trump, just below the ace; at some tables it is even the highest.",
   "regleramspoints": "Each trick is worth 1 point. Whoever plays without taking a trick gets an apple and loses 5 points (set before the game). Whoever passes neither wins nor loses points.",
   "reglescartesordre": "Card order",
-  "pommevaut": "1 apple = {n} pts",
+  "pommevaut": "1 🍎 = {n} pts",
   "@pommevaut": {
     "placeholders": {
       "n": {
@@ -798,7 +795,7 @@
       }
     }
   },
-  "nombrepommes": "{n, plural, =1{1 apple} other{{n} apples}}",
+  "nombrepommes": "{n} 🍎",
   "@nombrepommes": {
     "placeholders": {
       "n": {
@@ -825,5 +822,17 @@
     }
   },
   "blindprise": "Took blind",
-  "blindsprises": "Blinds taken"
+  "blindsprises": "Blinds taken",
+  "affichagechiffres": "Numbers",
+  "quiprendblind": "Who may take the blind first?",
+  "sansdesignation": "If nobody is chosen, tracking is off.",
+  "forcerinfos": "Require non-essential information",
+  "forcerinfosaide": "Turns both settings below on or off at once.",
+  "designationobligatoire": "Choose trump or blind player",
+  "designationobligatoireaide": "You must choose who starts (trump or blind) to begin the game. Otherwise you can start without choosing anyone, and tracking is off for that game.",
+  "tousjeux": "Shared by all games",
+  "progression": "Player progress",
+  "progressionaide": "Progress towards the target, on each player's card",
+  "progressionbarre": "Bar",
+  "progressionfond": "Card background"
 }

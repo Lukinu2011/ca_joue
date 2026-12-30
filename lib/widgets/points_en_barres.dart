@@ -1,0 +1,67 @@
+/// ============================================================================
+/// points_en_barres.dart — Points d'un joueur sans chiffres (Pomme, Ram's).
+///
+/// Contenu principal :
+///  - PointsEnBarres : une barre par point à gauche, une icône par pomme à
+///    droite ; le total n'est pas montré.
+/// ============================================================================
+library;
+
+import 'package:flutter/material.dart';
+
+import '../l10n/l10n_ext.dart';
+import '../theme/app_dimensions.dart';
+import 'icone_pomme.dart';
+import 'jeu_equipes/score.dart';
+
+class PointsEnBarres extends StatelessWidget {
+  final int points; // gagnés, sans enlever les pommes
+  final int pommes;
+
+  const PointsEnBarres({super.key, required this.points, required this.pommes});
+
+  static const double _hauteur = AppIconSize.lg;
+
+  /// Un groupe par cinq points, pour passer à la ligne s'il y en a beaucoup.
+  Widget _buildPoints(BuildContext context) => Wrap(
+    spacing: AppSpacing.xs,
+    runSpacing: AppSpacing.xs,
+    children: [
+      for (var reste = points; reste > 0; reste -= 5)
+        CustomPaint(
+          size: const Size(_hauteur, _hauteur),
+          painter: PeintreBarres(
+            reste < 5 ? reste : 5,
+            _hauteur,
+            Theme.of(context).colorScheme.onSurface,
+          ),
+        ),
+    ],
+  );
+
+  Widget _buildPommes() => Wrap(
+    alignment: WrapAlignment.end,
+    spacing: AppSpacing.xs,
+    runSpacing: AppSpacing.xs,
+    children: [
+      for (var i = 0; i < pommes; i++) const IconePomme(taille: _hauteur * 0.8),
+    ],
+  );
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label:
+        '$points ${context.l10n.points}, $pommes ${context.l10n.pommes}',
+    excludeSemantics: true,
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: _hauteur),
+      child: Row(
+        children: [
+          Expanded(flex: 3, child: _buildPoints(context)),
+          const SizedBox(width: AppSpacing.sm),
+          Expanded(flex: 2, child: _buildPommes()),
+        ],
+      ),
+    ),
+  );
+}

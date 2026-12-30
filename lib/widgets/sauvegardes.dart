@@ -23,6 +23,7 @@ import '../theme/app_dimensions.dart';
 import '../theme/app_theme.dart';
 import '../theme/app_typography.dart';
 import 'choix_variante.dart';
+import 'icone_pomme.dart';
 import 'messages.dart';
 
 /// ⚠️ Les valeurs des clés ne doivent pas changer (données déjà enregistrées).
@@ -416,7 +417,7 @@ class _CarteSauvegarde extends StatelessWidget {
       color: AppColors.voile,
       borderRadius: BorderRadius.circular(AppRadius.sm),
     ),
-    child: Text(encadre, style: AppTypography.captionStrong),
+    child: TextePomme(encadre, style: AppTypography.captionStrong),
   );
 
   Widget _buildBoutonCharger(BuildContext context) => Align(

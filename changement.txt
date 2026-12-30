@@ -73,3 +73,9 @@
 30.12.2026 17:32 - Nouveau jeu : Ram's (Autres jeux), avec préparation, partie, règles, sauvegardes et statistiques
 30.12.2026 17:42 - Ram's : un tour sans pli s'appelle une pomme (1 pomme = -5 pts)
 30.12.2026 17:42 - Ram's : suivi de qui peut prendre la carte du plot et la blind en premier, bouton « Blind prise », et un tour où tout le monde passe peut se valider
+30.12.2026 18:15 - Pomme et Ram's : les pommes comptées sont affichées avec l'icône
+30.12.2026 18:15 - Pomme et Ram's : affichage des points en barres (menu et paramètres), pommes en icônes à droite, total caché
+30.12.2026 18:15 - Pomme et Ram's : paramètre « Progression du joueur » (barre, fond de la carte ou désactivé)
+30.12.2026 18:15 - Pomme et Ram's : joueurs placés autour de la table, comme au Jass, sans équipes
+30.12.2026 18:15 - Tous les jeux : on peut lancer sans désigner qui a l'atout ou la blind (suivi désactivé) ; la variante « Avec la blind » disparaît
+30.12.2026 18:15 - Paramètres : « Forcer les informations non essentielles » active ou désactive « Désigner l'atout ou la blind » et « Atout obligatoire »

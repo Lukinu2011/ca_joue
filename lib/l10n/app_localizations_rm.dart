@@ -734,7 +734,7 @@ class AppLocalizationsRm extends AppLocalizations {
 
   @override
   String pointsetpommes(int points, int pommes) {
-    return '$points pts · $pommes poms';
+    return '$points pts · $pommes 🍎';
   }
 
   @override
@@ -762,7 +762,7 @@ class AppLocalizationsRm extends AppLocalizations {
   String get quantite => 'Quant.';
 
   @override
-  String get ratiopommes => 'Quota da poms';
+  String get ratiopommes => 'Quota da 🍎';
 
   @override
   String get rechercherjoueur => 'Tschertgar in giugader';
@@ -892,7 +892,7 @@ class AppLocalizationsRm extends AppLocalizations {
 
   @override
   String totalpointspommes(int points, int pommes) {
-    return 'Total: $points puncts, $pommes poms';
+    return 'Total: $points puncts, $pommes 🍎';
   }
 
   @override
@@ -1436,22 +1436,13 @@ class AppLocalizationsRm extends AppLocalizations {
   String get regledelavariante => 'Regla da la varianta';
 
   @override
-  String get variantepommeblind => 'Cun il blind';
-
-  @override
-  String get variantepommeblindtexte => 'In blind per la maisa, e mintgin po prender el in suenter l\'auter. L\'app mussa tgi che è a la roda: ins tscherna la successiun dals giugaders a l\'entschatta, silsuenter passa «Proxima runda» al proxim. Surtut en dus u en trais.';
-
-  @override
-  String get variantesuivie => 'Survegliada da l\'app';
-
-  @override
   String get rams => 'Ram\'s';
 
   @override
   String get partiederams => 'Partida da Ram\'s';
 
   @override
-  String get penalitesanspli => 'Puncts pers per pom';
+  String get penalitesanspli => 'Puncts pers per 🍎';
 
   @override
   String get passe => 'Passa';
@@ -1493,18 +1484,12 @@ class AppLocalizationsRm extends AppLocalizations {
 
   @override
   String pommevaut(int n) {
-    return '1 pom = $n pcts';
+    return '1 🍎 = $n pcts';
   }
 
   @override
   String nombrepommes(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n poms',
-      one: '1 pom',
-    );
-    return '$_temp0';
+    return '$n 🍎';
   }
 
   @override
@@ -1528,4 +1513,40 @@ class AppLocalizationsRm extends AppLocalizations {
 
   @override
   String get blindsprises => 'Blinds prendids';
+
+  @override
+  String get affichagechiffres => 'Cifras';
+
+  @override
+  String get quiprendblind => 'Tgi po prender l\'emprim il blind?';
+
+  @override
+  String get sansdesignation => 'Senza giugader tschernì è la survista deactivada.';
+
+  @override
+  String get forcerinfos => 'Pretender infurmaziuns betg essenzialas';
+
+  @override
+  String get forcerinfosaide => 'Activescha u deactivescha ensemen ils dus parameters sutvart.';
+
+  @override
+  String get designationobligatoire => 'Tscherner trumf u blind';
+
+  @override
+  String get designationobligatoireaide => 'Ins sto tscherner tgi che cumenza (trumf u blind) per cumenzar la partida. Uschiglio pon ins cumenzar senza tscherner insatgi: la survista è lura deactivada per questa partida.';
+
+  @override
+  String get tousjeux => 'Cuminaivel a tut ils gieus';
+
+  @override
+  String get progression => 'Progress dal giugader';
+
+  @override
+  String get progressionaide => 'Progress vers la finamira, sin la carta da mintga giugader';
+
+  @override
+  String get progressionbarre => 'Travs';
+
+  @override
+  String get progressionfond => 'Fund da la carta';
 }

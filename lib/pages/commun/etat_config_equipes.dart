@@ -244,6 +244,7 @@ abstract class EtatConfigEquipes<T extends StatefulWidget>
       objectifs: _objectifsADemander(avecAtout: true),
     );
     if (!valide) return false;
+    if (_idAtout == null) return true; // personne : pas de suivi
     final joueur = OrdreAtout.sieges(equipe1.length, equipe2.length).firstWhere(
       (s) => (s.equipe == 1 ? equipe1 : equipe2)[s.index]['id'] == _idAtout,
     );

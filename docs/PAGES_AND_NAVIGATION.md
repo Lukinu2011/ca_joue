@@ -36,7 +36,7 @@ Page_Regles : ouverte depuis les 4 pages de préparation et les 4 parties
 | `Page_Statistiques` | Statistiques et parties enregistrées | Hive `comptes_box`, `parties_box` | vue parties / joueurs, mode, tri, recherche, filtres |
 | `Page_Regles` | Règles et variantes d'un jeu, avec l'avertissement « Vos règles avant tout ! » | textes de `models/regles_jeu.dart` et `models/variante.dart` | lecture seule, variantes dépliables |
 | `Page_Compte` | Créer, modifier, supprimer des joueurs | Hive `comptes_box` | chargement, recherche, liste vide |
-| `Page_Parametre` | Partie « Affichage » : thème (« Système » : couleurs d'Android 12+), langue, retour haptique, menus Commun, Jass, Mise ; partie « Règles » : menus Commun, Jass, Mise, Pomme ; puis Ramasse 36 | Hive `settings_box` | thème choisi, interrupteurs |
+| `Page_Parametre` | Partie « Affichage » : thème (« Système » : couleurs d'Android 12+), langue, retour haptique, menus Commun, Jass, Mise, Pomme, Ram's ; partie « Règles » : menus Commun, Jass, Mise, Pomme ; puis Ramasse 36 | Hive `settings_box` | thème choisi, interrupteurs |
 | `Page_Theme_Personnalise` | Créer ou modifier un thème | palette de travail | aperçu en direct |
 
 ## Navigations
@@ -72,9 +72,10 @@ Page_Regles : ouverte depuis les 4 pages de préparation et les 4 parties
 |---|---|---|---|
 | Setup et parties | Sauvegarder | `dialogueSauvegarde()` | `bool` |
 | Setup et parties | Charger | `dialogueChargement()` | callback `onCharger(data)` |
+| Setup Pomme / Ram's | Joueurs autour de la table (ajout, retrait, échange, mélange, sens) | `dialogueBlind(onAjouter: …)` | `ChoixBlind?` |
 | Setup | Choix d'un joueur / invité | `choisirJoueur()`, `saisirInvite()` | callbacks |
 | Setup Jass / Mise (suivi de l'atout activé) | Nombre de joueurs invalide : moins de 4 (Jass) ou 3 (Mise), ou équipes mal réparties | `dialogueNombreJoueurs()` | continuer, compléter, changer les équipes (si déplacer des joueurs suffit) ou `null` |
-| Lancement, revanche, menu Pomme et Ram's | Table : ordre, sens, qui peut prendre la blind | `dialogueBlind()` | `ChoixBlind?` |
+| Lancement, revanche, menu Pomme et Ram's | Table : sens, qui peut prendre la blind (`seulementBlind` au lancement et à la revanche ; ordre aussi depuis le menu) | `dialogueBlind()` | `ChoixBlind?` ; `idBlind` null = pas de suivi |
 | Setup, lancement, revanche, menu Jass / Mise | Table : joueurs (ajout et retrait en setup seulement), équipes, sens, qui fait atout ; au lancement, objectif(s) | `dialogueTable()` | `ChoixTable?` |
 | Jass / Mise | Aperçu d'une partie à charger (toucher la carte) | `dialogueApercuPartie()` | lecture seule |
 | Pomme | Aperçu d'une partie à charger (toucher la carte) | `dialogueApercuPomme()` | lecture seule |
@@ -100,7 +101,7 @@ Page_Regles : ouverte depuis les 4 pages de préparation et les 4 parties
 | Stockage | Clés |
 |---|---|
 | Hive | `comptes_box`, `parties_box`, `settings_box` |
-| Affichage (dans `settings_box`) | `disposition_<mode>` (`normal` par défaut, `faceAFace`, `memeSens` ; sinon ancien `faceAFace_<mode>`, bool), `barres_<mode>`, `atout_<mode>` (`jass`, `mise`) ; `objectifBase_<mode>` ; `variante_<mode>` (`jass`, `mise`, `pomme` ; `classique` par défaut, noms de `models/variante.dart`) ; communs : `atoutObligatoire` (bool), `cartesAllemandes` (bool), `tailleCartes` (`ecran` par défaut, `petite`, `moyenne`, `grande`), `saisieObjectif`, `joueursVisibles`, `affichageNomsJoueurs`, `affichageNomsEquipes` (`actif`, `desactive`, `auto`) |
+| Affichage (dans `settings_box`) | `disposition_<mode>` (`normal` par défaut, `faceAFace`, `memeSens` ; sinon ancien `faceAFace_<mode>`, bool), `barres_<mode>` (aussi `pomme`, `rams`), `progression_<mode>` (`pomme` : `fond` par défaut, `rams` : `barre` ; `desactivee`), `atout_<mode>` (`jass`, `mise`) ; `objectifBase_<mode>` ; `variante_<mode>` (`jass`, `mise`, `pomme` ; `classique` par défaut, noms de `models/variante.dart`) ; communs : `atoutObligatoire` et `designationObligatoire` (bool, désactivés par défaut ; « Forcer les informations » change les deux), `cartesAllemandes` (bool), `tailleCartes` (`ecran` par défaut, `petite`, `moyenne`, `grande`), `saisieObjectif`, `joueursVisibles`, `affichageNomsJoueurs`, `affichageNomsEquipes` (`actif`, `desactive`, `auto`) |
 | Ramasse 36 (dans `settings_box`) | `chute_<réglage>` (entiers) : `cartes` (0 à 36) ; en % : `poidsBoutons`, `poidsCartes`, `gravite`, `rebond`, `secousses`, `impulsion` |
 | Retour haptique (dans `settings_box`) | `retourHaptique` (bool, désactivé par défaut) |
 | Parties Jass / Mise | `<mode>_saved_games_index`, `<mode>_auto_save`, `<mode>_save_<nom>` |
@@ -110,5 +111,5 @@ Page_Regles : ouverte depuis les 4 pages de préparation et les 4 parties
 | Champs JSON de la couleur d'atout | `couleurAtout` (`pique`, `coeur`, `trefle`, `carreau`, quel que soit le jeu de cartes affiché) : partie en cours (tour actuel), pli (Jass, Mise, aussi dans `parties_box`), ligne `tour` (Pomme) |
 | Variante | partie, configuration et `parties_box` : `variante` (absent = `classique` ; absent d'une configuration = choix actuel gardé) |
 | Points doublés (Jass, Mise, selon la variante) | entrée d'historique (partie et `parties_box`) : `compteDouble` (absent = false), les points enregistrés sont déjà × 2 ; partie seulement : `atoutsRemplaces` (atouts changés pendant le tour, pour annuler) ; anciennes parties : entrée `special` séparée, description `Atout double` |
-| Champs JSON de la blind (Pomme) | partie : `suiviBlind`, `blind`, `blindAntiHoraire`, ligne d'historique `{'type': 'tour', 'avant', 'cartes'}` (`cartes` : points du comptage avancé par joueur, facultatif), action `comptage: true` (ajoutée par le comptage, annulée avec le tour) ; configuration : `blindAntiHoraire` ; ancien `suiviBlind: true` = variante `pommeBlind` |
+| Champs JSON de la blind (Pomme) | partie : `suiviBlind`, `blind`, `blindAntiHoraire`, ligne d'historique `{'type': 'tour', 'avant', 'cartes'}` (`cartes` : points du comptage avancé par joueur, facultatif), action `comptage: true` (ajoutée par le comptage, annulée avec le tour) ; configuration : `blindAntiHoraire` ; ancienne variante `pommeBlind` lue comme `classique` |
 | Configurations | `<mode>_config_saves_index`, `<mode>_config_auto_save`, `<mode>_config_save_<nom>` |

@@ -6,7 +6,7 @@
 ///  - CerclesScore / CercleEquipe : anneaux de score (vue numérique).
 ///  - Batons.depuis() : décompose les points en 100 / 50 / 20 / reste.
 ///  - VueBatons / Ardoise : ardoise à bâtons (vue classique).
-///  - _PeintreBarres / _PeintreCroix : dessin des bâtons et des croix.
+///  - PeintreBarres / _PeintreCroix : dessin des bâtons et des croix.
 /// ============================================================================
 library;
 
@@ -236,7 +236,7 @@ class Ardoise extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             CustomPaint(
-              painter: _PeintreBarres(batons.centaines, taille, couleur),
+              painter: PeintreBarres(batons.centaines, taille, couleur),
             ),
             ecart,
             CustomPaint(
@@ -244,7 +244,7 @@ class Ardoise extends StatelessWidget {
             ),
             ecart,
             CustomPaint(
-              painter: _PeintreBarres(batons.vingtaines, taille, couleur),
+              painter: PeintreBarres(batons.vingtaines, taille, couleur),
             ),
             SizedBox(height: taille * 0.8),
           ],
@@ -259,11 +259,11 @@ class Ardoise extends StatelessWidget {
 }
 
 /// Bâtons groupés par cinq (le cinquième barre les quatre autres).
-class _PeintreBarres extends CustomPainter {
+class PeintreBarres extends CustomPainter {
   final int total;
   final double taille;
   final Color couleur;
-  _PeintreBarres(this.total, this.taille, this.couleur);
+  const PeintreBarres(this.total, this.taille, this.couleur);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -293,7 +293,7 @@ class _PeintreBarres extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_PeintreBarres old) =>
+  bool shouldRepaint(PeintreBarres old) =>
       old.total != total || old.couleur != couleur || old.taille != taille;
 }
 

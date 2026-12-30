@@ -19,6 +19,7 @@ import '../../theme/app_dimensions.dart';
 import '../../theme/app_typography.dart';
 import '../cadre_apercu.dart';
 import '../jeu_equipes/table_joueurs.dart';
+import '../icone_pomme.dart';
 import 'classement.dart';
 import 'historique_pomme.dart';
 
@@ -110,8 +111,8 @@ class _ApercuPomme extends StatelessWidget {
         LigneClassement(place: i + 1, joueur: j),
         Padding(
           padding: const EdgeInsets.only(left: AppSpacing.xl + AppSpacing.md),
-          child: Text(
-            '${l.points}: ${j.points}   |   ${l.pommes}: ${j.pommes}',
+          child: TextePomme(
+            '${l.points}: ${j.points}   |   ${l.nombrepommes(j.pommes)}',
             style: AppTypography.caption,
           ),
         ),

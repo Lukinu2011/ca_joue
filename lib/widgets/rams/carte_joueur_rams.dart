@@ -11,17 +11,24 @@ library;
 import 'package:flutter/material.dart';
 
 import '../../l10n/l10n_ext.dart';
+import '../../models/affichage_jeu.dart';
 import '../../models/rams.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_typography.dart';
+import '../carte_progression.dart';
+import '../icone_pomme.dart';
 import '../jeu_equipes/ordre_atout.dart';
+import '../points_en_barres.dart';
 import '../pomme/classement.dart';
 
 class CarteJoueurRams extends StatelessWidget {
   final String nom;
   final int score;
+  final int plis;
   final int pommes;
+  final bool barres; // points en barres, sans le total
   final double progression; // 0 à 1
+  final Progression modeProgression;
   final int? place; // null : pas encore de tour
   final bool cartePlot; // le donneur : peut prendre la carte retournée
   final bool blindPremier; // peut prendre la blind en premier
@@ -33,8 +40,11 @@ class CarteJoueurRams extends StatelessWidget {
     super.key,
     required this.nom,
     required this.score,
+    required this.plis,
     required this.pommes,
+    this.barres = false,
     required this.progression,
+    this.modeProgression = Progression.barre,
     required this.place,
     this.cartePlot = false,
     this.blindPremier = false,
@@ -57,11 +67,12 @@ class CarteJoueurRams extends StatelessWidget {
           style: AppTypography.title,
         ),
       ),
-      if (pommes > 0) ...[
-        Text(context.l10n.nombrepommes(pommes), style: AppTypography.caption),
+      if (!barres && pommes > 0) ...[
+        TextePomme(context.l10n.nombrepommes(pommes), style: AppTypography.caption),
         const SizedBox(width: AppSpacing.md),
       ],
-      Text('$score ${context.l10n.pts}', style: AppTypography.headline),
+      if (!barres)
+        Text('$score ${context.l10n.pts}', style: AppTypography.headline),
     ],
   );
 
@@ -98,31 +109,26 @@ class CarteJoueurRams extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => Card(
-    clipBehavior: Clip.antiAlias,
-    margin: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Padding(
-          padding: const EdgeInsets.all(AppSpacing.sm),
-          child: Column(
-            children: [
-              _buildEntete(context),
-              const SizedBox(height: AppSpacing.xs),
-              if (cartePlot || blindPremier || onBlind != null) ...[
-                _buildBlind(context),
-                const SizedBox(height: AppSpacing.xs),
-              ],
-              saisie,
-            ],
-          ),
-        ),
-        LinearProgressIndicator(
-          value: progression,
-          backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
-        ),
-      ],
+  Widget build(BuildContext context) => CarteProgression(
+    mode: modeProgression,
+    valeur: progression,
+    child: Padding(
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      child: Column(
+        children: [
+          _buildEntete(context),
+          const SizedBox(height: AppSpacing.xs),
+          if (barres) ...[
+            PointsEnBarres(points: plis, pommes: pommes),
+            const SizedBox(height: AppSpacing.xs),
+          ],
+          if (cartePlot || blindPremier || onBlind != null) ...[
+            _buildBlind(context),
+            const SizedBox(height: AppSpacing.xs),
+          ],
+          saisie,
+        ],
+      ),
     ),
   );
 }

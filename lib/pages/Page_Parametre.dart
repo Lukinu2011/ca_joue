@@ -6,7 +6,10 @@
 ///  - _buildSelecteurTheme() / _buildThemeActif() / _buildSelecteurLangue()
 ///  - _buildRetourHaptique() : vibration des boutons.
 ///  - _buildSectionMode() : menu dépliant d'un mode de jeu.
-///  - _buildDisposition() / _buildVuePoints() : affichage Jass / Mise.
+///  - _buildDisposition() / _buildVuePoints() / _buildProgression() :
+///    affichage de chaque jeu.
+///  - _buildForcerInfos() / _buildDesignationObligatoire() : informations
+///    obligatoires.
 ///  - _buildAtout() : suivi du joueur qui fait atout (Jass / Mise).
 ///  - _buildTailleCartes() : cartes du comptage avancé.
 ///  - _buildJoueursVisibles() / _buildChoixAffichage() : réglages communs.
@@ -397,10 +400,57 @@ class _Page_ParametreState extends State<Page_Parametre> {
     title: Text(context.l10n.affichagedespoints, style: AppTypography.body),
     trailing: ListeVuePoints(
       barres: AffichageJeu.barres(mode),
+      chiffres: mode == 'pomme' || mode == 'rams',
       onChoix: (v) => setState(() {
         AffichageJeu.definirBarres(mode, v);
       }),
     ),
+  );
+
+  Widget _buildProgression(String mode) => ListTile(
+    leading: const Icon(Icons.linear_scale),
+    title: Text(context.l10n.progression, style: AppTypography.body),
+    subtitle: Text(context.l10n.progressionaide, style: AppTypography.caption),
+    trailing: DropdownButton<Progression>(
+      value: AffichageJeu.progression(mode),
+      items: [
+        for (final p in Progression.values)
+          DropdownMenuItem(
+            value: p,
+            child: Text(switch (p) {
+              Progression.barre => context.l10n.progressionbarre,
+              Progression.fond => context.l10n.progressionfond,
+              Progression.desactivee => context.l10n.desactive,
+            }),
+          ),
+      ],
+      onChanged: (p) => setState(() {
+        if (p != null) AffichageJeu.definirProgression(mode, p);
+      }),
+    ),
+  );
+
+  /// Interrupteur général des deux suivants.
+  Widget _buildForcerInfos() => _buildInterrupteur(
+    titre: context.l10n.forcerinfos,
+    sousTitre: context.l10n.tousjeux,
+    aide: context.l10n.forcerinfosaide,
+    icone: Icons.fact_check,
+    valeur: AffichageJeu.forcerInfos,
+    onChanged: (v) => setState(() {
+      AffichageJeu.definirForcerInfos(v);
+    }),
+  );
+
+  Widget _buildDesignationObligatoire() => _buildInterrupteur(
+    titre: context.l10n.designationobligatoire,
+    sousTitre: context.l10n.tousjeux,
+    aide: context.l10n.designationobligatoireaide,
+    icone: Icons.person_pin,
+    valeur: AffichageJeu.designationObligatoire,
+    onChanged: (v) => setState(() {
+      AffichageJeu.definirDesignationObligatoire(v);
+    }),
   );
 
   Widget _buildAtoutObligatoire() => _buildInterrupteur(
@@ -706,10 +756,19 @@ class _Page_ParametreState extends State<Page_Parametre> {
     _buildVuePoints(mode),
   ];
 
-  /// Règles communes au Jass et à la Mise.
+  /// Affichage d'un jeu sans équipes ('pomme' ou 'rams').
+  List<Widget> _buildAffichageJoueurs(String mode) => [
+    _buildVuePoints(mode),
+    _buildProgression(mode),
+  ];
+
+  /// Règles communes à plusieurs jeux.
   List<Widget> _buildReglesCommunes() => [
-    _buildEgalite(),
+    _buildForcerInfos(),
+    _buildDesignationObligatoire(),
     _buildAtoutObligatoire(),
+    const Divider(),
+    _buildEgalite(),
     _buildChoixAffichage(
       icone: Icons.emoji_events,
       titre: context.l10n.saisieobjectif,
@@ -750,6 +809,8 @@ class _Page_ParametreState extends State<Page_Parametre> {
           _buildSectionMode(l.commun, _buildAffichageCommun()),
           _buildSectionMode(l.jass, _buildAffichageEquipes('jass')),
           _buildSectionMode(l.mise, _buildAffichageEquipes('mise')),
+          _buildSectionMode(l.pomme, _buildAffichageJoueurs('pomme')),
+          _buildSectionMode(l.rams, _buildAffichageJoueurs('rams')),
           _buildTitre(l.regles),
           _buildSectionMode(l.commun, _buildReglesCommunes()),
           _buildSectionMode(l.jass, _buildReglesEquipes('jass')),

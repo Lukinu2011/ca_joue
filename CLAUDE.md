@@ -62,7 +62,7 @@ Announcement counts match on the exact French `description` strings defined in `
 
 ### Jass and Mise share their code
 
-`Page_Jass_game` / `Page_Mise_game` and their setup pages are thin subclasses (~100 lines) of the shared states in `lib/pages/commun/` (`EtatJeuEquipes`, `EtatConfigEquipes`, itself built on `etat_config_partie.dart`, which Pomme's setup also uses). Shared widgets are in `lib/widgets/jeu_equipes/`. Make changes there; express intended differences through abstract members such as `objectifsSepares`.
+`Page_Jass_game` / `Page_Mise_game` and their setup pages are thin subclasses (~100 lines) of the shared states in `lib/pages/commun/` (`EtatJeuEquipes`, `EtatConfigEquipes`, itself built on `etat_config_partie.dart`; Pomme and Ram's setups use `etat_config_table.dart`, also built on it). Shared widgets are in `lib/widgets/jeu_equipes/`. Make changes there; express intended differences through abstract members such as `objectifsSepares`.
 
 `ModeJeu` is declared in both `partie_stat.dart` and `Page_Statistique.dart`; `PartieEnregistree.mode` is a string to avoid that conflict.
 

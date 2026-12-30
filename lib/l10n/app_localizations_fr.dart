@@ -734,7 +734,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String pointsetpommes(int points, int pommes) {
-    return '$points pts · $pommes pommes';
+    return '$points pts · $pommes 🍎';
   }
 
   @override
@@ -762,7 +762,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get quantite => 'Qté';
 
   @override
-  String get ratiopommes => 'Ratio pommes';
+  String get ratiopommes => 'Ratio 🍎';
 
   @override
   String get rechercherjoueur => 'Rechercher un joueur';
@@ -892,7 +892,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String totalpointspommes(int points, int pommes) {
-    return 'Total : $points points, $pommes pommes';
+    return 'Total : $points points, $pommes 🍎';
   }
 
   @override
@@ -1437,22 +1437,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get regledelavariante => 'Règle de la variante';
 
   @override
-  String get variantepommeblind => 'Avec la blind';
-
-  @override
-  String get variantepommeblindtexte => 'Une blind pour la table, et chacun à son tour peut la prendre. L\'app montre à qui c\'est le tour : on choisit l\'ordre des joueurs au lancement, puis « Tour suivant » passe au prochain. Surtout à deux ou trois joueurs.';
-
-  @override
-  String get variantesuivie => 'Suivie par l\'app';
-
-  @override
   String get rams => 'Ram\'s';
 
   @override
   String get partiederams => 'Partie de Ram\'s';
 
   @override
-  String get penalitesanspli => 'Points perdus par pomme';
+  String get penalitesanspli => 'Points perdus par 🍎';
 
   @override
   String get passe => 'Passe';
@@ -1494,18 +1485,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String pommevaut(int n) {
-    return '1 pomme = $n pts';
+    return '1 🍎 = $n pts';
   }
 
   @override
   String nombrepommes(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n pommes',
-      one: '1 pomme',
-    );
-    return '$_temp0';
+    return '$n 🍎';
   }
 
   @override
@@ -1529,6 +1514,42 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get blindsprises => 'Blinds prises';
+
+  @override
+  String get affichagechiffres => 'Chiffres';
+
+  @override
+  String get quiprendblind => 'Qui peut prendre la blind en premier ?';
+
+  @override
+  String get sansdesignation => 'Sans joueur désigné, le suivi est désactivé.';
+
+  @override
+  String get forcerinfos => 'Forcer les informations non essentielles';
+
+  @override
+  String get forcerinfosaide => 'Active ou désactive d\'un coup les deux réglages ci-dessous.';
+
+  @override
+  String get designationobligatoire => 'Désigner l\'atout ou la blind';
+
+  @override
+  String get designationobligatoireaide => 'Il faut choisir qui commence (atout ou blind) pour lancer la partie. Sinon, on peut lancer sans désigner personne : le suivi est alors désactivé pour cette partie.';
+
+  @override
+  String get tousjeux => 'Commun à tous les jeux';
+
+  @override
+  String get progression => 'Progression du joueur';
+
+  @override
+  String get progressionaide => 'Avancée vers l\'objectif, sur la carte de chaque joueur';
+
+  @override
+  String get progressionbarre => 'Barre';
+
+  @override
+  String get progressionfond => 'Fond de la carte';
 }
 
 /// The translations for French, as used in Switzerland (`fr_CH`).
@@ -2261,7 +2282,7 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
 
   @override
   String pointsetpommes(int points, int pommes) {
-    return '$points pts · $pommes pommes';
+    return '$points pts · $pommes 🍎';
   }
 
   @override
@@ -2289,7 +2310,7 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
   String get quantite => 'Qté';
 
   @override
-  String get ratiopommes => 'Ratio pommes';
+  String get ratiopommes => 'Ratio 🍎';
 
   @override
   String get rechercherjoueur => 'Rechercher un joueur';
@@ -2419,7 +2440,7 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
 
   @override
   String totalpointspommes(int points, int pommes) {
-    return 'Total : $points points, $pommes pommes';
+    return 'Total : $points points, $pommes 🍎';
   }
 
   @override
@@ -2964,22 +2985,13 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
   String get regledelavariante => 'Règle de la variante';
 
   @override
-  String get variantepommeblind => 'Avec la blind';
-
-  @override
-  String get variantepommeblindtexte => 'Une blind pour la table, et chacun à son tour peut la prendre. L\'app montre à qui c\'est le tour : on choisit l\'ordre des joueurs au lancement, puis « Tour suivant » passe au prochain. Surtout à deux ou trois joueurs.';
-
-  @override
-  String get variantesuivie => 'Suivie par l\'app';
-
-  @override
   String get rams => 'Ram\'s';
 
   @override
   String get partiederams => 'Partie de Ram\'s';
 
   @override
-  String get penalitesanspli => 'Points perdus par pomme';
+  String get penalitesanspli => 'Points perdus par 🍎';
 
   @override
   String get passe => 'Passe';
@@ -3021,18 +3033,12 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
 
   @override
   String pommevaut(int n) {
-    return '1 pomme = $n pts';
+    return '1 🍎 = $n pts';
   }
 
   @override
   String nombrepommes(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n pommes',
-      one: '1 pomme',
-    );
-    return '$_temp0';
+    return '$n 🍎';
   }
 
   @override
@@ -3056,4 +3062,40 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
 
   @override
   String get blindsprises => 'Blinds prises';
+
+  @override
+  String get affichagechiffres => 'Chiffres';
+
+  @override
+  String get quiprendblind => 'Qui peut prendre la blind en premier ?';
+
+  @override
+  String get sansdesignation => 'Sans joueur désigné, le suivi est désactivé.';
+
+  @override
+  String get forcerinfos => 'Forcer les informations non essentielles';
+
+  @override
+  String get forcerinfosaide => 'Active ou désactive d\'un coup les deux réglages ci-dessous.';
+
+  @override
+  String get designationobligatoire => 'Désigner l\'atout ou la blind';
+
+  @override
+  String get designationobligatoireaide => 'Il faut choisir qui commence (atout ou blind) pour lancer la partie. Sinon, on peut lancer sans désigner personne : le suivi est alors désactivé pour cette partie.';
+
+  @override
+  String get tousjeux => 'Commun à tous les jeux';
+
+  @override
+  String get progression => 'Progression du joueur';
+
+  @override
+  String get progressionaide => 'Avancée vers l\'objectif, sur la carte de chaque joueur';
+
+  @override
+  String get progressionbarre => 'Barre';
+
+  @override
+  String get progressionfond => 'Fond de la carte';
 }

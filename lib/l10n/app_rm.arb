@@ -385,7 +385,7 @@
   "plissansmatchs": "Stitgs senza matchs",
   "points": "Puncts",
   "pointsdesplis": "Puncts dals stitgs",
-  "pointsetpommes": "{points} pts · {pommes} poms",
+  "pointsetpommes": "{points} pts · {pommes} 🍎",
   "@pointsetpommes": {
     "description": "Paramètres : points, pommes",
     "placeholders": {
@@ -405,7 +405,7 @@
   "pommes": "Poms",
   "pourcentfrequence": "% Freq.",
   "quantite": "Quant.",
-  "ratiopommes": "Quota da poms",
+  "ratiopommes": "Quota da 🍎",
   "rechercherjoueur": "Tschertgar in giugader",
   "rechercherpartie": "Tschertgar ina partida",
   "reinitialiser": "Reinizialisar",
@@ -517,7 +517,7 @@
   "themesysteme": "Sistem",
   "themetapis": "Tarpun verd",
   "themeviolet": "Violet",
-  "totalpointspommes": "Total: {points} puncts, {pommes} poms",
+  "totalpointspommes": "Total: {points} puncts, {pommes} 🍎",
   "@totalpointspommes": {
     "description": "Paramètres : points, pommes",
     "placeholders": {
@@ -765,12 +765,9 @@
   "tournontermine": "Runda betg terminada",
   "tournonterminemessage": "En questa runda èn gia notadas annunzias. Sche vus midais il trumf, vegnan lur puncts quintads da nov.",
   "regledelavariante": "Regla da la varianta",
-  "variantepommeblind": "Cun il blind",
-  "variantepommeblindtexte": "In blind per la maisa, e mintgin po prender el in suenter l'auter. L'app mussa tgi che è a la roda: ins tscherna la successiun dals giugaders a l'entschatta, silsuenter passa «Proxima runda» al proxim. Surtut en dus u en trais.",
-  "variantesuivie": "Survegliada da l'app",
   "rams": "Ram's",
   "partiederams": "Partida da Ram's",
-  "penalitesanspli": "Puncts pers per pom",
+  "penalitesanspli": "Puncts pers per 🍎",
   "passe": "Passa",
   "passes": "Passadas",
   "plisarepartir": "Stitgs da reparter: {n}",
@@ -790,7 +787,7 @@
   "regleramsordre": "Da la pli ferma a la pli flaivla: ass, retg, dama, bur, 10, 9, 8, 7. Tar il trumf èsi il medem. Savens è er il 7 da carro (stgellins) in trumf, gist suenter l'ass; a tschertas maisas è el schizunt la pli ferma carta.",
   "regleramspoints": "Mintga stitg vala 1 punct. Tgi che gioga senza far in stitg survegn in pom e perda 5 puncts (reglabel avant la partida). Tgi che passa na gudogna e na perda nagut.",
   "reglescartesordre": "Successiun da las cartas",
-  "pommevaut": "1 pom = {n} pcts",
+  "pommevaut": "1 🍎 = {n} pcts",
   "@pommevaut": {
     "placeholders": {
       "n": {
@@ -798,7 +795,7 @@
       }
     }
   },
-  "nombrepommes": "{n, plural, =1{1 pom} other{{n} poms}}",
+  "nombrepommes": "{n} 🍎",
   "@nombrepommes": {
     "placeholders": {
       "n": {
@@ -825,5 +822,17 @@
     }
   },
   "blindprise": "Blind prendì",
-  "blindsprises": "Blinds prendids"
+  "blindsprises": "Blinds prendids",
+  "affichagechiffres": "Cifras",
+  "quiprendblind": "Tgi po prender l'emprim il blind?",
+  "sansdesignation": "Senza giugader tschernì è la survista deactivada.",
+  "forcerinfos": "Pretender infurmaziuns betg essenzialas",
+  "forcerinfosaide": "Activescha u deactivescha ensemen ils dus parameters sutvart.",
+  "designationobligatoire": "Tscherner trumf u blind",
+  "designationobligatoireaide": "Ins sto tscherner tgi che cumenza (trumf u blind) per cumenzar la partida. Uschiglio pon ins cumenzar senza tscherner insatgi: la survista è lura deactivada per questa partida.",
+  "tousjeux": "Cuminaivel a tut ils gieus",
+  "progression": "Progress dal giugader",
+  "progressionaide": "Progress vers la finamira, sin la carta da mintga giugader",
+  "progressionbarre": "Travs",
+  "progressionfond": "Fund da la carta"
 }

@@ -3,7 +3,8 @@
 ///
 /// Contenu principal :
 ///  - Jass / Mise : joueurs manquants, « Compléter », « Changer les équipes ».
-///  - Pomme : variante « Avec la blind », ordre, « Tour suivant », annulation, sauvegarde.
+///  - Table sans équipes, lancement sans désigner personne.
+///  - Pomme : points en barres, progression ; blind : ordre, « Tour suivant », annulation, sauvegarde.
 ///  - Chargement d'une partie de Pomme : aperçu.
 ///  - Thèmes : un nouveau thème part de celui qui est utilisé.
 ///  - Couleur d'atout : boutons, historique, sauvegarde, statistiques.
@@ -37,11 +38,14 @@ import 'package:ca_joue/pages/pomme/Page_Pomme_game.dart';
 import 'package:ca_joue/pages/pomme/Page_Pomme_setup.dart';
 import 'package:ca_joue/partie_enregistree.dart';
 import 'package:ca_joue/widgets/couleurs_cartes.dart';
+import 'package:ca_joue/widgets/icone_pomme.dart';
 import 'package:ca_joue/widgets/jeu_equipes/face_a_face.dart';
 import 'package:ca_joue/widgets/jeu_equipes/ordre_atout.dart';
 import 'package:ca_joue/widgets/jeu_equipes/panneau_annonces.dart';
 import 'package:ca_joue/widgets/jeu_equipes/saisie.dart';
 import 'package:ca_joue/widgets/jeu_equipes/table_joueurs.dart';
+import 'package:ca_joue/widgets/joueurs.dart';
+import 'package:ca_joue/widgets/points_en_barres.dart';
 import 'package:ca_joue/widgets/pomme/carte_joueur.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -180,27 +184,16 @@ void main() {
   testWidgets('Pomme : suivi de la blind', (tester) async {
     await ouvrir(tester, const Page_Pomme_setup());
     final dynamic setup = tester.state(find.byType(Page_Pomme_setup));
-    addTearDown(
-      () => AffichageJeu.definirVariante('pomme', Variante.classique),
-    );
-    expect(find.byType(SwitchListTile), findsNothing);
-    setup.appliquerConfiguration({
-      'suiviBlind': true,
-      'variante': 'troisPommes',
-      'joueur': joueurs(['Anna', 'Bob']),
-    });
-    expect(AffichageJeu.variante('pomme'), Variante.troisPommes);
-    AffichageJeu.definirVariante('pomme', Variante.classique);
-    // Ancienne configuration : la blind était un interrupteur
+    // Ancienne configuration : la blind était une variante
     setup.appliquerConfiguration({
       'objectif': '2',
-      'suiviBlind': true,
+      'variante': 'pommeBlind',
       'joueur': joueurs(['Anna', 'Bob', 'Carl']),
     });
     await tester.pump(const Duration(seconds: 12));
     await tester.pumpAndSettle();
-    expect(find.text('Avec la blind'), findsOneWidget);
-    expect(find.text("Suivie par l'app"), findsOneWidget);
+    expect(AffichageJeu.variante('pomme'), Variante.classique);
+    expect(find.text('Joueurs (3)'), findsOneWidget);
     await capture(tester, 'b1_setup');
     await toucher(tester, find.text('Commencer'));
     await toucher(tester, find.widgetWithText(SiegeJoueur, 'Bob'));
@@ -235,7 +228,7 @@ void main() {
     final plus = find.descendant(
       of: find.widgetWithText(CarteJoueurPomme, 'Carl'),
       matching: find.byIcon(Icons.add_circle_outline),
-    );
+    ).first;
     await toucher(tester, plus);
     await toucher(tester, plus);
     await toucher(tester, find.text('Continuer la partie'));
@@ -251,6 +244,140 @@ void main() {
     expect(blind(), isNull);
     expect(find.text('Tour suivant'), findsNothing);
     expect(find.byType(PuceAtout), findsNothing);
+  });
+
+  testWidgets('Joueurs autour de la table, sans équipes', (tester) async {
+    await ouvrir(tester, const Page_Pomme_setup());
+    final dynamic setup = tester.state(find.byType(Page_Pomme_setup));
+    setup.appliquerConfiguration({
+      'joueur': joueurs(['Anna', 'Bob', 'Carl', 'Dora']),
+    });
+    await tester.pump(const Duration(seconds: 6));
+    await tester.pumpAndSettle();
+    await toucher(tester, find.text('Joueurs (4)'));
+    await toucher(tester, find.widgetWithText(SiegeJoueur, 'Anna'));
+    await toucher(tester, find.widgetWithText(SiegeJoueur, 'Bob'));
+    await capture(tester, 's1_table');
+    // Dans la liste : Bob, Anna, Carl, Dora ; Carl s'en va
+    await toucher(
+      tester,
+      find
+          .descendant(
+            of: find.byType(BoiteJoueurs),
+            matching: find.byType(InkResponse),
+          )
+          .at(2),
+    );
+    expect(find.widgetWithText(SiegeJoueur, 'Carl'), findsNothing);
+    await toucher(tester, find.text('Valider'));
+    expect(
+      [for (final j in setup.joueurs) j['nom']],
+      ['Bob', 'Anna', 'Dora'],
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  for (final obligatoire in [false, true]) {
+    testWidgets('Lancer sans désigner : obligatoire = $obligatoire', (
+      tester,
+    ) async {
+      AffichageJeu.definirDesignationObligatoire(obligatoire);
+      addTearDown(() => AffichageJeu.definirDesignationObligatoire(false));
+      bool validable() => tester
+          .widget<FilledButton>(find.widgetWithText(FilledButton, 'Valider'))
+          .enabled;
+
+      await ouvrir(tester, const Page_Pomme_setup());
+      await lancer(tester, Page_Pomme_setup, {
+        'joueur': joueurs(['Anna', 'Bob', 'Carl']),
+      });
+      expect(find.text('Qui peut prendre la blind en premier ?'), findsOneWidget);
+      await capture(tester, 's2_blind_$obligatoire');
+      expect(validable(), !obligatoire);
+      // Toucher deux fois : désigné, puis plus personne
+      await toucher(tester, find.widgetWithText(SiegeJoueur, 'Bob'));
+      expect(validable(), isTrue);
+      await toucher(tester, find.widgetWithText(SiegeJoueur, 'Bob'));
+      expect(validable(), !obligatoire);
+      if (obligatoire) return;
+      await toucher(tester, find.text('Valider'));
+      expect(find.byType(Page_Pomme_game), findsOneWidget);
+      expect(find.text('Tour suivant'), findsNothing);
+
+      await ouvrir(tester, const Page_Jass_setup());
+      await lancer(tester, Page_Jass_setup, {
+        'joueurequipe1': joueurs(['Anna', 'Bob']),
+        'joueurequipe2': joueurs(['Carl', 'Dora']),
+      });
+      await toucher(tester, find.text('Valider'));
+      expect(find.byType(Page_Jass_game), findsOneWidget);
+      expect(find.byType(PuceAtout), findsNothing);
+      // On peut l'activer plus tard, depuis le menu
+      await toucher(tester, find.byIcon(Icons.menu));
+      await toucher(tester, find.text('Affichage'));
+      await toucher(tester, find.text("Suivi de l'atout"));
+      await toucher(tester, find.widgetWithText(SiegeJoueur, 'Dora'));
+      await toucher(tester, find.text('Valider'));
+      expect(find.widgetWithText(PuceAtout, 'Dora'), findsWidgets);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('Pomme : points en barres et progression', (tester) async {
+    addTearDown(() {
+      AffichageJeu.definirBarres('pomme', false);
+      AffichageJeu.definirProgression('pomme', Progression.fond);
+    });
+    for (final p in Progression.values) {
+      AffichageJeu.definirBarres('pomme', false);
+      AffichageJeu.definirProgression('pomme', p);
+      await ouvrir(
+        tester,
+        Page_Pomme_game(
+          nompartie: 'Test',
+          objectif: '9',
+          joueurs: [
+            {'id': 'invite_a', 'nom': 'Anna', 'point': '7', 'pomme': '2'},
+            {'id': 'invite_b', 'nom': 'Bob', 'point': '3', 'pomme': '0'},
+          ],
+        ),
+      );
+      expect(find.text('5 pts'), findsOneWidget);
+      await capture(tester, 's3_chiffres_${p.name}');
+      await toucher(tester, find.byIcon(Icons.menu));
+      await toucher(tester, find.text('Affichage'));
+      await toucher(tester, find.text('Chiffres'));
+      await toucher(tester, find.text('Barres').last);
+      expect(AffichageJeu.barres('pomme'), isTrue);
+      expect(find.text('5 pts'), findsNothing);
+      final anna = tester.widget<PointsEnBarres>(
+        find.descendant(
+          of: find.widgetWithText(CarteJoueurPomme, 'Anna'),
+          matching: find.byType(PointsEnBarres),
+        ),
+      );
+      expect([anna.points, anna.pommes], [7, 2]);
+      expect(
+        find.descendant(
+          of: find.byType(PointsEnBarres),
+          matching: find.byType(IconePomme),
+        ),
+        findsNWidgets(2),
+      );
+      await capture(tester, 's3_barres_${p.name}');
+      expect(tester.takeException(), isNull);
+    }
+  });
+
+  test('Forcer les informations : interrupteur général', () async {
+    expect(AffichageJeu.forcerInfos, isFalse);
+    await AffichageJeu.definirForcerInfos(true);
+    expect(AffichageJeu.atoutObligatoire, isTrue);
+    expect(AffichageJeu.designationObligatoire, isTrue);
+    await AffichageJeu.definirAtoutObligatoire(false);
+    expect(AffichageJeu.forcerInfos, isFalse);
+    await AffichageJeu.definirForcerInfos(false);
+    expect(AffichageJeu.designationObligatoire, isFalse);
   });
 
   testWidgets('Paramètres : explication propre à chaque jeu', (tester) async {
@@ -276,9 +403,22 @@ void main() {
       await tester.pumpAndSettle();
       await toucher(tester, find.text(jeu).last);
     }
-    await toucher(tester, find.text('Pomme'));
+    await toucher(tester, find.text('Pomme').last);
     expect(find.text('Suivi de la blind'), findsNothing);
     await capture(tester, 'c1_param');
+    await toucher(tester, find.text('Pomme').last);
+    await toucher(tester, find.text('Commun').last);
+    await toucher(
+      tester,
+      find.widgetWithText(
+        SwitchListTile,
+        'Forcer les informations non essentielles',
+      ),
+    );
+    expect(AffichageJeu.atoutObligatoire, isTrue);
+    expect(AffichageJeu.designationObligatoire, isTrue);
+    await capture(tester, 'c2_forcer');
+    await AffichageJeu.definirForcerInfos(false);
     expect(find.byType(Page_Parametre), findsOneWidget);
   });
 
@@ -1259,7 +1399,7 @@ void main() {
 
     await compter();
     expect(find.text('+1 Point'), findsOneWidget);
-    expect(find.text('+1 Pomme'), findsNWidgets(3));
+    expect(find.text('+1 \uFFFC'), findsNWidgets(3));
     await capture(tester, 'h4_pomme');
     await toucher(tester, find.text('Utiliser ces points'));
     expect(joueur('Bob').points, 1);

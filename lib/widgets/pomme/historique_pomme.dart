@@ -9,7 +9,6 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../l10n/l10n_ext.dart';
 import '../../models/couleur_carte.dart';
@@ -18,6 +17,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_typography.dart';
 import '../couleurs_cartes.dart';
+import '../icone_pomme.dart';
 
 typedef TourPomme = ({
   List<Map<String, dynamic>> actions,
@@ -87,11 +87,7 @@ class ListeToursPomme extends StatelessWidget {
       dense: true,
       visualDensity: VisualDensity.compact,
       leading: pomme
-          ? const FaIcon(
-              FontAwesomeIcons.appleWhole,
-              size: AppIconSize.md,
-              color: AppColors.danger,
-            )
+          ? const IconePomme()
           : const Icon(
               Icons.add_circle_outline,
               size: AppIconSize.md,
@@ -103,8 +99,8 @@ class ListeToursPomme extends StatelessWidget {
         overflow: TextOverflow.ellipsis,
         style: AppTypography.body,
       ),
-      trailing: Text(
-        '${pomme ? l.pomme : l.point}: $valeur',
+      trailing: TextePomme(
+        pomme ? l.nombrepommes(valeur) : '${l.point}: $valeur',
         style: AppTypography.captionStrong,
       ),
     );

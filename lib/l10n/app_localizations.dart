@@ -1447,7 +1447,7 @@ abstract class AppLocalizations {
   /// Paramètres : points, pommes
   ///
   /// In en, this message translates to:
-  /// **'{points} pts · {pommes} apples'**
+  /// **'{points} pts · {pommes} 🍎'**
   String pointsetpommes(int points, int pommes);
 
   /// No description provided for @pointsnet.
@@ -1501,7 +1501,7 @@ abstract class AppLocalizations {
   /// No description provided for @ratiopommes.
   ///
   /// In en, this message translates to:
-  /// **'Apple ratio'**
+  /// **'🍎 ratio'**
   String get ratiopommes;
 
   /// No description provided for @rechercherjoueur.
@@ -1723,7 +1723,7 @@ abstract class AppLocalizations {
   /// Paramètres : points, pommes
   ///
   /// In en, this message translates to:
-  /// **'Total: {points} points, {pommes} apples'**
+  /// **'Total: {points} points, {pommes} 🍎'**
   String totalpointspommes(int points, int pommes);
 
   /// No description provided for @totalpts.
@@ -2734,24 +2734,6 @@ abstract class AppLocalizations {
   /// **'Rule of the variant'**
   String get regledelavariante;
 
-  /// No description provided for @variantepommeblind.
-  ///
-  /// In en, this message translates to:
-  /// **'With the blind'**
-  String get variantepommeblind;
-
-  /// No description provided for @variantepommeblindtexte.
-  ///
-  /// In en, this message translates to:
-  /// **'One blind for the table, and each player in turn may take it. The app shows whose turn it is: you choose the player order at the start, then “Next round” moves on to the next player. Mostly with two or three players.'**
-  String get variantepommeblindtexte;
-
-  /// No description provided for @variantesuivie.
-  ///
-  /// In en, this message translates to:
-  /// **'Tracked by the app'**
-  String get variantesuivie;
-
   /// No description provided for @rams.
   ///
   /// In en, this message translates to:
@@ -2767,7 +2749,7 @@ abstract class AppLocalizations {
   /// No description provided for @penalitesanspli.
   ///
   /// In en, this message translates to:
-  /// **'Points lost per apple'**
+  /// **'Points lost per 🍎'**
   String get penalitesanspli;
 
   /// No description provided for @passe.
@@ -2845,13 +2827,13 @@ abstract class AppLocalizations {
   /// No description provided for @pommevaut.
   ///
   /// In en, this message translates to:
-  /// **'1 apple = {n} pts'**
+  /// **'1 🍎 = {n} pts'**
   String pommevaut(int n);
 
   /// No description provided for @nombrepommes.
   ///
   /// In en, this message translates to:
-  /// **'{n, plural, =1{1 apple} other{{n} apples}}'**
+  /// **'{n} 🍎'**
   String nombrepommes(int n);
 
   /// No description provided for @carteduplot.
@@ -2889,6 +2871,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Blinds taken'**
   String get blindsprises;
+
+  /// No description provided for @affichagechiffres.
+  ///
+  /// In en, this message translates to:
+  /// **'Numbers'**
+  String get affichagechiffres;
+
+  /// No description provided for @quiprendblind.
+  ///
+  /// In en, this message translates to:
+  /// **'Who may take the blind first?'**
+  String get quiprendblind;
+
+  /// No description provided for @sansdesignation.
+  ///
+  /// In en, this message translates to:
+  /// **'If nobody is chosen, tracking is off.'**
+  String get sansdesignation;
+
+  /// No description provided for @forcerinfos.
+  ///
+  /// In en, this message translates to:
+  /// **'Require non-essential information'**
+  String get forcerinfos;
+
+  /// No description provided for @forcerinfosaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Turns both settings below on or off at once.'**
+  String get forcerinfosaide;
+
+  /// No description provided for @designationobligatoire.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose trump or blind player'**
+  String get designationobligatoire;
+
+  /// No description provided for @designationobligatoireaide.
+  ///
+  /// In en, this message translates to:
+  /// **'You must choose who starts (trump or blind) to begin the game. Otherwise you can start without choosing anyone, and tracking is off for that game.'**
+  String get designationobligatoireaide;
+
+  /// No description provided for @tousjeux.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared by all games'**
+  String get tousjeux;
+
+  /// No description provided for @progression.
+  ///
+  /// In en, this message translates to:
+  /// **'Player progress'**
+  String get progression;
+
+  /// No description provided for @progressionaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress towards the target, on each player\'s card'**
+  String get progressionaide;
+
+  /// No description provided for @progressionbarre.
+  ///
+  /// In en, this message translates to:
+  /// **'Bar'**
+  String get progressionbarre;
+
+  /// No description provided for @progressionfond.
+  ///
+  /// In en, this message translates to:
+  /// **'Card background'**
+  String get progressionfond;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

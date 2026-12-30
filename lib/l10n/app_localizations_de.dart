@@ -732,7 +732,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String pointsetpommes(int points, int pommes) {
-    return '$points Pkt. · $pommes Äpfel';
+    return '$points Pkt. · $pommes 🍎';
   }
 
   @override
@@ -760,7 +760,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get quantite => 'Anz.';
 
   @override
-  String get ratiopommes => 'Apfelquote';
+  String get ratiopommes => '🍎-Quote';
 
   @override
   String get rechercherjoueur => 'Spieler suchen';
@@ -890,7 +890,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String totalpointspommes(int points, int pommes) {
-    return 'Total: $points Punkte, $pommes Äpfel';
+    return 'Total: $points Punkte, $pommes 🍎';
   }
 
   @override
@@ -1434,22 +1434,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get regledelavariante => 'Regel der Variante';
 
   @override
-  String get variantepommeblind => 'Mit Blind';
-
-  @override
-  String get variantepommeblindtexte => 'Ein Blind für den Tisch, den der Reihe nach jeder nehmen darf. Die App zeigt, wer dran ist: Die Reihenfolge wählt ihr beim Start, danach geht es mit „Nächste Runde“ zum nächsten Spieler. Vor allem zu zweit oder zu dritt.';
-
-  @override
-  String get variantesuivie => 'Von der App verfolgt';
-
-  @override
   String get rams => 'Ram\'s';
 
   @override
   String get partiederams => 'Ram\'s-Partie';
 
   @override
-  String get penalitesanspli => 'Punktverlust pro Apfel';
+  String get penalitesanspli => 'Punktverlust pro 🍎';
 
   @override
   String get passe => 'Passe';
@@ -1491,18 +1482,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String pommevaut(int n) {
-    return '1 Apfel = $n Pkt.';
+    return '1 🍎 = $n Pkt.';
   }
 
   @override
   String nombrepommes(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n Äpfel',
-      one: '1 Apfel',
-    );
-    return '$_temp0';
+    return '$n 🍎';
   }
 
   @override
@@ -1526,4 +1511,40 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get blindsprises => 'Genommene Blinds';
+
+  @override
+  String get affichagechiffres => 'Zahlen';
+
+  @override
+  String get quiprendblind => 'Wer darf den Blind zuerst nehmen?';
+
+  @override
+  String get sansdesignation => 'Ohne ausgewählte Person ist die Anzeige aus.';
+
+  @override
+  String get forcerinfos => 'Nicht notwendige Angaben verlangen';
+
+  @override
+  String get forcerinfosaide => 'Schaltet die beiden folgenden Einstellungen zusammen ein oder aus.';
+
+  @override
+  String get designationobligatoire => 'Trumpf- oder Blind-Spieler wählen';
+
+  @override
+  String get designationobligatoireaide => 'Vor dem Start muss gewählt werden, wer beginnt (Trumpf oder Blind). Sonst kann man starten, ohne jemanden zu wählen: Die Anzeige ist dann für diese Partie aus.';
+
+  @override
+  String get tousjeux => 'Für alle Spiele';
+
+  @override
+  String get progression => 'Fortschritt der Spieler';
+
+  @override
+  String get progressionaide => 'Fortschritt zum Ziel, auf der Karte jedes Spielers';
+
+  @override
+  String get progressionbarre => 'Balken';
+
+  @override
+  String get progressionfond => 'Kartenhintergrund';
 }

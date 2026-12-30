@@ -304,7 +304,7 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
     ),
   );
 
-  Future<void> _ouvrirOrdre() async {
+  Future<void> _ouvrirOrdre({bool revanche = false}) async {
     final choix = await dialogueBlind(
       context,
       joueurs: [
@@ -313,6 +313,7 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
       ],
       antiHoraire: _antiHoraire,
       idBlind: _blindCourant,
+      seulementBlind: revanche,
     );
     if (choix == null || !mounted) return;
     setState(() {
@@ -322,6 +323,7 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
       ];
       _antiHoraire = choix.antiHoraire;
       _blind = choix.idBlind;
+      _suiviBlind = _blind != null; // personne de désigné : pas de suivi
     });
     _autoSauvegarder();
   }
@@ -764,7 +766,7 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
         });
         await _autoSauvegarder();
         if (ctx.mounted) Navigator.of(ctx).pop();
-        if (_suiviBlind && mounted) await _ouvrirOrdre();
+        if (_suiviBlind && mounted) await _ouvrirOrdre(revanche: true);
       },
       child: Text(context.l10n.revanche, style: AppTypography.button),
     ),
@@ -787,7 +789,11 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
         blind: true,
         atout: _suiviBlind,
         onAtout: _basculerBlind,
-        onTable: _suiviBlind ? _ouvrirOrdre : null,
+        onTable: _ouvrirOrdre,
+        barres: AffichageJeu.barres('pomme'),
+        onBarres: (v) => setState(() {
+          AffichageJeu.definirBarres('pomme', v);
+        }),
       ),
     ],
   );
@@ -803,6 +809,8 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
     final resultat = _resultat(joueur);
     return CarteJoueurPomme(
       nom: resultat.nom,
+      barres: AffichageJeu.barres('pomme'),
+      modeProgression: AffichageJeu.progression('pomme'),
       points: resultat.points,
       pommes: resultat.pommes,
       progression: (_scoreNet(joueur) / _objectifMax).clamp(0.0, 1.0),
@@ -816,7 +824,7 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
 
   Widget _buildListeJoueurs() => ListView.builder(
     itemCount: listejoueurs.length,
-    itemExtent: 100,
+    itemExtent: AffichageJeu.barres('pomme') ? null : 100,
     itemBuilder: (context, i) => _buildCarte(listejoueurs[i]),
   );
 

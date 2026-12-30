@@ -257,13 +257,14 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
       seulementAtout: seulementAtout,
       idAtout: _joueurAtout?['id'],
     );
-    final joueur = choix?.joueur;
-    if (choix == null || joueur == null || !mounted) return;
+    if (choix == null || !mounted) return;
+    final joueur = choix.joueur;
     _modifier(() {
       _joueurs1 = choix.equipe1;
       _joueurs2 = choix.equipe2;
-      // Suivi coupé : on demandera le joueur quand il sera réactivé
-      _atout = !suivi
+      // Suivi coupé, ou personne de désigné : on demandera le joueur quand il
+      // sera réactivé
+      _atout = !suivi || joueur == null
           ? null
           : OrdreAtout.pour(
               joueur,
@@ -275,8 +276,12 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
     });
   }
 
+  /// Coché dans le menu : pas si personne n'a été désigné.
+  bool get _suiviAtout =>
+      AffichageJeu.atout(mode) && (_atout != null || !_atoutPossible);
+
   void _basculerAtout() {
-    final actif = !AffichageJeu.atout(mode);
+    final actif = !_suiviAtout;
     setState(() {
       AffichageJeu.definirAtout(mode, actif);
     });
@@ -962,7 +967,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
     onDisposition: _changerDisposition,
     barres: _barres,
     onBarres: _changerBarres,
-    atout: AffichageJeu.atout(mode),
+    atout: _suiviAtout,
     onAtout: _basculerAtout,
     onTable: _joueurs1.isEmpty && _joueurs2.isEmpty ? null : _ouvrirTable,
   );

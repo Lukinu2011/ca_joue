@@ -27,6 +27,7 @@ import '../../theme/app_typography.dart';
 import '../../widgets/barre_app.dart';
 import '../../widgets/carte_a_jouer.dart';
 import '../../widgets/couleurs_cartes.dart';
+import '../../widgets/icone_pomme.dart';
 
 class Page_Comptage extends StatefulWidget {
   final Comptage comptage; // modifié sur place
@@ -262,7 +263,7 @@ class _Page_ComptageState extends State<Page_Comptage> {
   /// Nombre de cartes, match, ou résultat du tour à la Pomme.
   Widget _buildDetail(String cle) {
     final l = context.l10n;
-    Widget texte(String t, Color? couleur) => Text(
+    Widget texte(String t, Color? couleur) => TextePomme(
       t,
       style: couleur == null
           ? AppTypography.caption
@@ -274,7 +275,7 @@ class _Page_ComptageState extends State<Page_Comptage> {
         return texte('+1 ${l.point}', AppColors.succes);
       }
       if (_comptage.aPomme(cle, _atout)) {
-        return texte('+1 ${l.pomme}', AppColors.danger);
+        return texte('+1 $symbolePomme', AppColors.danger);
       }
     }
     return _comptage.aMatch(cle)

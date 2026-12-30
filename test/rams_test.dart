@@ -14,6 +14,7 @@ import 'dart:ui' as ui;
 
 import 'package:ca_joue/gestionnaire_comptes.dart';
 import 'package:ca_joue/main.dart';
+import 'package:ca_joue/models/affichage_jeu.dart';
 import 'package:ca_joue/models/rams.dart';
 import 'package:ca_joue/pages/Page_Statistique.dart';
 import 'package:ca_joue/pages/rams/Page_Rams_game.dart';
@@ -21,6 +22,7 @@ import 'package:ca_joue/pages/rams/Page_Rams_setup.dart';
 import 'package:ca_joue/partie_enregistree.dart';
 import 'package:ca_joue/widgets/jeu_equipes/saisie.dart';
 import 'package:ca_joue/widgets/jeu_equipes/table_joueurs.dart';
+import 'package:ca_joue/widgets/points_en_barres.dart';
 import 'package:ca_joue/widgets/rams/carte_joueur_rams.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -194,6 +196,14 @@ void main() {
       [4, 1, -3],
     );
     await capture(tester, 'r3_partie');
+    AffichageJeu.definirBarres('rams', true);
+    // ignore: invalid_use_of_protected_member
+    tester.state(find.byType(Page_Rams_game)).setState(() {});
+    await tester.pumpAndSettle();
+    expect(find.text('4 pts'), findsNothing);
+    expect(find.byType(PointsEnBarres), findsNWidgets(3));
+    await capture(tester, 'r3_barres');
+    AffichageJeu.definirBarres('rams', false);
     expect(qui((c) => c.blindPremier), ['Anna']);
     expect(qui((c) => c.cartePlot), ['Bob']);
     expect(qui((c) => c.blindPrise), isEmpty);
@@ -208,7 +218,7 @@ void main() {
     await toucher(tester, find.text('Valider les points'));
 
     await toucher(tester, find.text('Historique'));
-    expect(find.text('Pomme : -3 pts'), findsOneWidget);
+    expect(find.text('\uFFFC -3 pts'), findsOneWidget);
     await capture(tester, 'r4_historique');
     await tester.tapAt(const Offset(355, 300));
     await tester.pumpAndSettle();
@@ -284,8 +294,8 @@ void main() {
     final titre = find.text('Vendredi');
     if (titre.evaluate().isNotEmpty) await toucher(tester, titre);
     await capture(tester, 'r7_stats_parties');
-    expect(find.text('7 pts · 0 pommes'), findsOneWidget);
-    expect(find.text('-2 pts · 1 pommes'), findsOneWidget);
+    expect(find.text('7 pts · 0 \uFFFC'), findsOneWidget);
+    expect(find.text('-2 pts · 1 \uFFFC'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

@@ -57,9 +57,9 @@ library;
 |---|---|---|
 | Jass + Mise (jeu) | `EtatJeuEquipes._buildDisposition()` | équipes, variante, objectif, scores, couleur d'atout, saisie, validation, annonces ; historique fixe en bas |
 | Jass + Mise (setup) | `EtatConfigEquipes.construireElements()` | nom, objectif(s), noms d'équipes, joueurs (ou bouton de la table si le suivi de l'atout est activé), actions partie, actions configuration, variante |
-| Pomme (setup) | `_Page_Pomme_setupState.construireElements()` | nom, objectif, joueurs, actions, variante |
+| Pomme (setup) | `_Page_Pomme_setupState.construireElements()` | nom, objectif, bouton de la table (joueurs), actions, variante |
 | Pomme (jeu) | `_Page_Pomme_gameState._buildDisposition()` | objectif, variante, couleur d'atout, liste des joueurs, « Tour suivant » (si la blind est suivie), historique |
-| Ram's (setup) | `_Page_Rams_setupState.construireElements()` | nom, objectif, points par pomme, joueurs, actions |
+| Ram's (setup) | `_Page_Rams_setupState.construireElements()` | nom, objectif, points par pomme, bouton de la table (joueurs), actions |
 | Ram's (jeu) | `_Page_Rams_gameState._buildDisposition()` | objectif et valeur d'une pomme, joueurs (blind et plis), validation, historique |
 | Comptage avancé | `Page_Comptage.build()` | atout, cartes, équipes ou joueurs, état, bouton |
 | Accueil | `Page_Acceuil._buildMenu()` | titre, boutons |
@@ -120,6 +120,8 @@ Couleur : `AppTypography.body.copyWith(color: …)`.
 - **Interdit** : valeur hors charte. S'il en manque une, l'ajouter d'abord dans `theme/`. Exception : dimensions de dessin (bâtons, podium, proportions d'écran).
 
 ## 7. Textes et traductions
+
+- Une pomme comptée s'affiche en icône : `🍎` dans la traduction et `TextePomme` (`widgets/icone_pomme.dart`). Le nom du jeu et les règles restent en texte.
 
 - Aucun texte visible en dur : `context.l10n.maCle` (import `l10n/l10n_ext.dart`).
 - Ajouter la clé dans **les cinq** `.arb`, sinon le texte s'affiche en anglais en romanche :

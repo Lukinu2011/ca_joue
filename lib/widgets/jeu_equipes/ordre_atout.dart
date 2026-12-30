@@ -84,7 +84,8 @@ class EmplacementAtout extends StatelessWidget {
 /// Un objectif vide ou nul n'est pas un objectif.
 bool objectifRempli(String texte) => (int.tryParse(texte.trim()) ?? 0) > 0;
 
-/// Choix validé dans [dialogueTable] ; `joueur` est null sans aucun joueur.
+/// Choix validé dans [dialogueTable] ; `joueur` est null si personne
+/// n'est désigné : l'atout (ou la blind) n'est alors pas suivi.
 typedef ChoixTable = ({
   Joueurs equipe1,
   Joueurs equipe2,
@@ -163,6 +164,8 @@ Future<ChoixBlind?> dialogueBlind(
   required Joueurs joueurs,
   required bool antiHoraire,
   String? idBlind,
+  bool seulementBlind = false, // lancement, revanche
+  AjoutJoueur? onAjouter, // préparation : joueurs, sans désigner la blind
 }) async {
   // Un joueur sur deux dans chaque liste : le tour de table suit leur ordre
   final choix = await dialogueTable(
@@ -175,6 +178,10 @@ Future<ChoixBlind?> dialogueBlind(
     idAtout: idBlind,
     changerEquipe: true,
     blind: true,
+    avecAtout: onAjouter == null,
+    seulementAtout: seulementBlind,
+    onAjouter: onAjouter,
+    placesMin: 3,
   );
   if (choix == null) return null;
   Map<String, String> assis(Siege s) =>
@@ -273,15 +280,21 @@ class _DialogueTableState extends State<_DialogueTable> {
   Joueurs get _plusPetite =>
       _equipe2.length < _equipe1.length ? _equipe2 : _equipe1;
 
-  /// Joueur désigné ; le premier de la table par défaut.
-  Siege? get _siegeAtout {
-    final places = OrdreAtout.sieges(_equipe1.length, _equipe2.length);
-    if (places.isEmpty) return null;
-    return places.firstWhere(
-      (s) => _joueur(s)!['id'] == _idAtout,
-      orElse: () => places.first,
-    );
-  }
+  List<Siege> get _occupees =>
+      OrdreAtout.sieges(_equipe1.length, _equipe2.length);
+
+  /// Joueur désigné, s'il y en a un.
+  Siege? get _siegeAtout => _idAtout == null
+      ? null
+      : _occupees.where((s) => _joueur(s)!['id'] == _idAtout).firstOrNull;
+
+  /// Il manque le joueur désigné, et le réglage l'exige.
+  bool get _designationManquante =>
+      AffichageJeu.designationObligatoire &&
+      widget.avecAtout &&
+      widget.avecTable &&
+      _total > 0 &&
+      _siegeAtout == null;
 
   /// Places occupées, complétées par des places libres en préparation.
   List<Siege> get _places {
@@ -319,9 +332,6 @@ class _DialogueTableState extends State<_DialogueTable> {
   void _animer(VoidCallback changement, {bool tous = false}) {
     final nbPlaces = _places.length;
     final avant = _positions();
-    // L'atout suit le joueur, même s'il n'était désigné que par défaut
-    final atout = _siegeAtout;
-    if (atout != null) _idAtout = _joueur(atout)!['id'];
     setState(() {
       changement();
       _choisi = null;
@@ -350,6 +360,19 @@ class _DialogueTableState extends State<_DialogueTable> {
 
   void _retirer(int equipe, int index) => setState(() {
     _liste(equipe).removeAt(index);
+    _choisi = null;
+    _mouvements = {};
+  });
+
+  /// Sans équipes : [place] dans l'ordre de la table. Les autres gardent leur
+  /// ordre, un sur deux dans chaque liste.
+  void _retirerPlace(int place) => setState(() {
+    final tous = _occupees.map((s) => _joueur(s)!).toList()..removeAt(place);
+    _equipe1.clear();
+    _equipe2.clear();
+    for (final (i, j) in tous.indexed) {
+      (i.isEven ? _equipe1 : _equipe2).add(j);
+    }
     _choisi = null;
     _mouvements = {};
   });
@@ -387,6 +410,7 @@ class _DialogueTableState extends State<_DialogueTable> {
 
   /// Le joueur choisi peut s'asseoir à une place libre de l'autre équipe.
   bool _peutRejoindre(int equipe) =>
+      !widget.blind &&
       _changerEquipe && _choisi != null && _choisi!.equipe != equipe;
 
   void _rejoindre(int equipe) => setState(() {
@@ -399,7 +423,9 @@ class _DialogueTableState extends State<_DialogueTable> {
   void _toucher(Siege siege) {
     final premier = _choisi;
     if (_modeAtout) {
-      setState(() => _idAtout = _joueur(siege)!['id']);
+      // Toucher le joueur désigné l'enlève
+      final id = _joueur(siege)!['id'];
+      setState(() => _idAtout = _idAtout == id ? null : id);
     } else if (premier != null &&
         premier != siege &&
         (_changerEquipe || premier.equipe == siege.equipe)) {
@@ -523,7 +549,7 @@ class _DialogueTableState extends State<_DialogueTable> {
           _peutRejoindre(s.equipe) ? Icons.swap_horiz : Icons.person_add,
           size: AppIconSize.md,
         ),
-        nomEquipe: _nomEquipe(s.equipe),
+        nomEquipe: widget.blind ? null : _nomEquipe(s.equipe),
       );
     }
     return SiegeJoueur(
@@ -604,9 +630,13 @@ class _DialogueTableState extends State<_DialogueTable> {
   String get _texteAide {
     final l = context.l10n;
     if (_modeAtout) {
-      return widget.blind ? l.toucherjoueurblind : l.toucherjoueuratout;
+      return [
+        widget.blind ? l.toucherjoueurblind : l.toucherjoueuratout,
+        if (!AffichageJeu.designationObligatoire) l.sansdesignation,
+      ].join('\n');
     }
-    return _changerEquipe && _places.length > _total
+    return !widget.blind &&
+            _changerEquipe && _places.length > _total
         ? l.toucherplacelibre
         : l.toucherdeuxjoueurs;
   }
@@ -628,6 +658,14 @@ class _DialogueTableState extends State<_DialogueTable> {
       ),
       onRetirer: widget.onAjouter == null ? null : (i) => _retirer(equipe, i),
     ),
+  );
+
+  /// Sans équipes : une seule liste, pour retirer des joueurs.
+  Widget _buildListeJoueurs() => BoiteJoueurs(
+    titre: context.l10n.joueurs,
+    joueurs: [for (final s in _occupees) _joueur(s)!],
+    lignes: min(AffichageJeu.joueursVisibles, max(1, _total)),
+    onRetirer: _retirerPlace,
   );
 
   Widget _buildEquipes() => Row(
@@ -659,6 +697,9 @@ class _DialogueTableState extends State<_DialogueTable> {
           if (!widget.blind) ...[
             const SizedBox(height: AppSpacing.sm),
             _buildEquipes(),
+          ] else if (widget.onAjouter != null) ...[
+            const SizedBox(height: AppSpacing.sm),
+            _buildListeJoueurs(),
           ],
         ],
       ],
@@ -679,7 +720,11 @@ class _DialogueTableState extends State<_DialogueTable> {
     actionsPadding: const EdgeInsets.all(AppSpacing.sm),
     title: Text(
       widget.blind
-          ? context.l10n.ordreetblind
+          ? widget.onAjouter != null
+                ? context.l10n.joueurs
+                : widget.seulementAtout
+                ? context.l10n.quiprendblind
+                : context.l10n.ordreetblind
           : !widget.avecTable
           ? context.l10n.objectif
           : widget.seulementAtout
@@ -697,7 +742,8 @@ class _DialogueTableState extends State<_DialogueTable> {
         child: Text(context.l10n.annuler),
       ),
       FilledButton(
-        onPressed: widget.objectifs.any(_manque) ? null : _valider,
+        onPressed: widget.objectifs.any(_manque) || _designationManquante
+            ? null : _valider,
         child: Text(context.l10n.valider),
       ),
     ],

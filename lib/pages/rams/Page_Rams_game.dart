@@ -20,12 +20,14 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../../gestionnaire_comptes.dart';
 import '../../l10n/l10n_ext.dart';
+import '../../models/affichage_jeu.dart';
 import '../../models/rams.dart';
 import '../../partie_enregistree.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_typography.dart';
 import '../../widgets/barre_app.dart';
 import '../../widgets/confirmation.dart';
+import '../../widgets/icone_pomme.dart';
 import '../../widgets/jeu_equipes/ordre_atout.dart';
 import '../../widgets/jeu_equipes/saisie.dart';
 import '../../widgets/menu_partie.dart';
@@ -158,12 +160,13 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
     if (_saisie[joueur] == null) _saisie.remove(joueur);
   });
 
-  Future<void> _ouvrirOrdre() async {
+  Future<void> _ouvrirOrdre({bool revanche = false}) async {
     final choix = await dialogueBlind(
       context,
       joueurs: _joueurs,
       antiHoraire: _antiHoraire,
       idBlind: _premier,
+      seulementBlind: revanche,
     );
     if (choix == null || !mounted) return;
     final ordre = [
@@ -461,7 +464,7 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
     });
     await _autoSauvegarder();
     if (ctx.mounted) Navigator.of(ctx).pop();
-    if (mounted) await _ouvrirOrdre();
+    if (_premierIndex != null && mounted) await _ouvrirOrdre(revanche: true);
   }
 
   // ================= QUITTER =================
@@ -501,6 +504,10 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
         onQuitter: _quitterSansSauver,
         blind: true,
         onTable: _ouvrirOrdre,
+        barres: AffichageJeu.barres('rams'),
+        onBarres: (v) => setState(() {
+          AffichageJeu.definirBarres('rams', v);
+        }),
       ),
     ],
   );
@@ -513,7 +520,7 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
           '${l.objectif} : $_objectif ${l.pts}',
           style: AppTypography.title,
         ),
-        Text(
+        TextePomme(
           l.pommevaut(-_penalite),
           style: AppTypography.caption,
         ),
@@ -526,7 +533,10 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
     return CarteJoueurRams(
       nom: _noms[j],
       score: scores.score(j),
+      plis: scores.plis(j),
       pommes: scores.pommes(j),
+      barres: AffichageJeu.barres('rams'),
+      modeProgression: AffichageJeu.progression('rams'),
       progression: (scores.score(j) / _objectif).clamp(0.0, 1.0),
       place: _tours.isEmpty ? null : scores.place(j),
       cartePlot: _donneur == j,

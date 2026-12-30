@@ -27,7 +27,7 @@ class MenuPartie extends StatelessWidget {
   final VoidCallback onTerminer;
   final VoidCallback onQuitterEtSauver;
   final VoidCallback onQuitter;
-  // Affichage (Pomme : seulement le suivi de la blind)
+  // Affichage
   final Disposition disposition;
   final ValueChanged<Disposition>? onDisposition;
   final bool barres;
@@ -130,7 +130,12 @@ class MenuPartie extends StatelessWidget {
           l.affichagedespoints,
           onBarres!,
           (choisir) =>
-              ListeVuePoints(barres: barres, onChoix: choisir, large: true),
+              ListeVuePoints(
+                barres: barres,
+                chiffres: blind,
+                onChoix: choisir,
+                large: true,
+              ),
         ),
       if (onAtout != null)
         _option(blind ? l.suividelablind : l.suividelatout, atout, onAtout!),

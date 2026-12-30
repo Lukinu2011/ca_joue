@@ -15,6 +15,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_typography.dart';
 import '../etiquette.dart';
+import '../icone_pomme.dart';
 
 class PanneauHistoriqueRams extends StatelessWidget {
   final List<String> noms;
@@ -44,7 +45,7 @@ class PanneauHistoriqueRams extends StatelessWidget {
     final l = context.l10n;
     final (texte, couleur) = switch (tour.plis[joueur]) {
       null => (l.passe, AppColors.discret),
-      0 => ('${l.pomme} : ${-penalite} ${l.pts}', AppColors.danger),
+      0 => ('$symbolePomme ${-penalite} ${l.pts}', AppColors.danger),
       final plis => ('+$plis ${l.pts}', null),
     };
     return Padding(
@@ -63,7 +64,10 @@ class PanneauHistoriqueRams extends StatelessWidget {
             Etiquette(l.blindprise),
             const SizedBox(width: AppSpacing.sm),
           ],
-          Text(texte, style: AppTypography.bodyStrong.copyWith(color: couleur)),
+          TextePomme(
+            texte,
+            style: AppTypography.bodyStrong.copyWith(color: couleur),
+          ),
         ],
       ),
     );
@@ -130,7 +134,7 @@ class StatsRams extends StatelessWidget {
   Widget _buildCellule(String texte, {bool gras = false, bool debut = false}) =>
       Padding(
         padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxs),
-        child: Text(
+        child: TextePomme(
           texte,
           textAlign: debut ? TextAlign.start : TextAlign.center,
           maxLines: 1,
@@ -160,7 +164,7 @@ class StatsRams extends StatelessWidget {
                 _buildCellule(l.joueur, gras: true, debut: true),
                 for (final titre in [
                   l.plis,
-                  l.pommes,
+                  symbolePomme,
                   l.passes,
                   l.blind,
                   l.points,

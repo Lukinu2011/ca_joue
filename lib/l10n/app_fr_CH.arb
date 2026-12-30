@@ -385,7 +385,7 @@
   "plissansmatchs": "Plis sans matchs",
   "points": "Points",
   "pointsdesplis": "Points des plis",
-  "pointsetpommes": "{points} pts · {pommes} pommes",
+  "pointsetpommes": "{points} pts · {pommes} 🍎",
   "@pointsetpommes": {
     "description": "Paramètres : points, pommes",
     "placeholders": {
@@ -405,7 +405,7 @@
   "pommes": "Pommes",
   "pourcentfrequence": "% Fréq.",
   "quantite": "Qté",
-  "ratiopommes": "Ratio pommes",
+  "ratiopommes": "Ratio 🍎",
   "rechercherjoueur": "Rechercher un joueur",
   "rechercherpartie": "Rechercher une partie",
   "reinitialiser": "Réinitialiser",
@@ -517,7 +517,7 @@
   "themesysteme": "Système",
   "themetapis": "Tapis vert",
   "themeviolet": "Violet",
-  "totalpointspommes": "Total : {points} points, {pommes} pommes",
+  "totalpointspommes": "Total : {points} points, {pommes} 🍎",
   "@totalpointspommes": {
     "description": "Paramètres : points, pommes",
     "placeholders": {
@@ -765,12 +765,9 @@
   "tournontermine": "Tour non terminé",
   "tournonterminemessage": "Des annonces sont déjà notées dans ce tour. Si vous changez l'atout, leurs points seront recalculés.",
   "regledelavariante": "Règle de la variante",
-  "variantepommeblind": "Avec la blind",
-  "variantepommeblindtexte": "Une blind pour la table, et chacun à son tour peut la prendre. L'app montre à qui c'est le tour : on choisit l'ordre des joueurs au lancement, puis « Tour suivant » passe au prochain. Surtout à deux ou trois joueurs.",
-  "variantesuivie": "Suivie par l'app",
   "rams": "Ram's",
   "partiederams": "Partie de Ram's",
-  "penalitesanspli": "Points perdus par pomme",
+  "penalitesanspli": "Points perdus par 🍎",
   "passe": "Passe",
   "passes": "Passes",
   "plisarepartir": "Plis à répartir : {n}",
@@ -790,7 +787,7 @@
   "regleramsordre": "De la plus forte à la plus faible : as, roi, dame, valet, 10, 9, 8, 7. C'est pareil à l'atout. Souvent, le 7 de carreau (grelots) est aussi un atout, juste après l'as ; à certaines tables, il est même le plus fort.",
   "regleramspoints": "Chaque pli vaut 1 point. Celui qui joue sans faire de pli reçoit une pomme : il perd 5 points (réglable avant la partie). Celui qui passe ne gagne et ne perd rien.",
   "reglescartesordre": "Ordre des cartes",
-  "pommevaut": "1 pomme = {n} pts",
+  "pommevaut": "1 🍎 = {n} pts",
   "@pommevaut": {
     "placeholders": {
       "n": {
@@ -798,7 +795,7 @@
       }
     }
   },
-  "nombrepommes": "{n, plural, =1{1 pomme} other{{n} pommes}}",
+  "nombrepommes": "{n} 🍎",
   "@nombrepommes": {
     "placeholders": {
       "n": {
@@ -825,5 +822,17 @@
     }
   },
   "blindprise": "Blind prise",
-  "blindsprises": "Blinds prises"
+  "blindsprises": "Blinds prises",
+  "affichagechiffres": "Chiffres",
+  "quiprendblind": "Qui peut prendre la blind en premier ?",
+  "sansdesignation": "Sans joueur désigné, le suivi est désactivé.",
+  "forcerinfos": "Forcer les informations non essentielles",
+  "forcerinfosaide": "Active ou désactive d'un coup les deux réglages ci-dessous.",
+  "designationobligatoire": "Désigner l'atout ou la blind",
+  "designationobligatoireaide": "Il faut choisir qui commence (atout ou blind) pour lancer la partie. Sinon, on peut lancer sans désigner personne : le suivi est alors désactivé pour cette partie.",
+  "tousjeux": "Commun à tous les jeux",
+  "progression": "Progression du joueur",
+  "progressionaide": "Avancée vers l'objectif, sur la carte de chaque joueur",
+  "progressionbarre": "Barre",
+  "progressionfond": "Fond de la carte"
 }

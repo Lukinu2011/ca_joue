@@ -3,7 +3,6 @@
 ///
 /// Contenu principal :
 ///  - sauvegarderlaconfigauto() : dernière configuration jouée.
-///  - avantDeCommencer() : ordre des joueurs et première blind.
 ///  - construireElements() : ORDRE des blocs à l'écran.
 ///  - construirePartie() : ouvre Page_Rams_game.
 /// ============================================================================
@@ -13,10 +12,9 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/l10n_ext.dart';
 import '../../models/rams.dart';
-import '../../widgets/jeu_equipes/ordre_atout.dart';
 import '../../widgets/joueurs.dart';
 import '../../widgets/sauvegardes.dart';
-import '../commun/etat_config_partie.dart';
+import '../commun/etat_config_table.dart';
 import 'Page_Rams_game.dart';
 
 class Page_Rams_setup extends StatefulWidget {
@@ -42,21 +40,20 @@ class Page_Rams_setup extends StatefulWidget {
   State<Page_Rams_setup> createState() => _Page_Rams_setupState();
 }
 
-class _Page_Rams_setupState extends EtatConfigPartie<Page_Rams_setup> {
-  List<Map<String, String>> joueurs = [];
+class _Page_Rams_setupState extends EtatConfigTable<Page_Rams_setup> {
   final _objectif = TextEditingController();
   final _penalite = TextEditingController();
-  bool _antiHoraire = true; // le donneur est suivi par son voisin de droite
-  String? _idBlind; // joueur désigné au lancement
+
+  @override
+  void initState() {
+    super.initState();
+    antiHoraire = true; // le donneur est suivi par son voisin de droite
+  }
 
   @override
   String get mode => 'rams';
   @override
   String get titre => context.l10n.rams;
-  @override
-  List<List<Map<String, String>>> get listesJoueurs => [joueurs];
-  @override
-  bool get peutCommencer => joueurs.length >= 2;
 
   @override
   void dispose() {
@@ -70,7 +67,7 @@ class _Page_Rams_setupState extends EtatConfigPartie<Page_Rams_setup> {
     'objectif': _objectif.text.trim(),
     'penalite': _penalite.text.trim(),
     'joueur': joueurs,
-    'antiHoraire': _antiHoraire,
+    'antiHoraire': antiHoraire,
   };
 
   @override
@@ -78,24 +75,7 @@ class _Page_Rams_setupState extends EtatConfigPartie<Page_Rams_setup> {
     _objectif.text = data['objectif'] ?? '';
     _penalite.text = data['penalite'] ?? '';
     joueurs = traiterJoueurs(data['joueur']);
-    _antiHoraire = data['antiHoraire'] != false;
-  }
-
-  @override
-  Future<bool> avantDeCommencer() async {
-    final choix = await dialogueBlind(
-      context,
-      joueurs: joueurs,
-      antiHoraire: _antiHoraire,
-      idBlind: _idBlind,
-    );
-    if (choix == null || !mounted) return false;
-    setState(() {
-      joueurs = choix.joueurs;
-      _antiHoraire = choix.antiHoraire;
-      _idBlind = choix.idBlind;
-    });
-    return true;
+    antiHoraire = data['antiHoraire'] != false;
   }
 
   @override
@@ -131,7 +111,7 @@ class _Page_Rams_setupState extends EtatConfigPartie<Page_Rams_setup> {
         objectif: _objectif.text.trim(),
         penalite: _penalite.text.trim(),
         joueur: joueurs,
-        antiHoraire: _antiHoraire,
+        antiHoraire: antiHoraire,
       );
 
   @override
@@ -141,15 +121,8 @@ class _Page_Rams_setupState extends EtatConfigPartie<Page_Rams_setup> {
     objectif: _objectif.text.trim(),
     penalite: _penalite.text.trim(),
     joueurs: joueurs,
-    antiHoraire: _antiHoraire,
-    premier: _idBlind,
-  );
-
-  Widget construireBoiteJoueurs() => BoiteJoueurs(
-    titre: context.l10n.joueurs,
-    joueurs: joueurs,
-    onRetirer: (i) => setState(() => joueurs.removeAt(i)),
-    onAjouter: () => ajouterJoueur(joueurs),
+    antiHoraire: antiHoraire,
+    premier: idBlind,
   );
 
   Widget construireChampPenalite() => construireChampNombre(
@@ -168,7 +141,7 @@ class _Page_Rams_setupState extends EtatConfigPartie<Page_Rams_setup> {
     espace,
     construireChampPenalite(),
     espace,
-    construireBoiteJoueurs(),
+    construireBoutonTable(),
     espace,
     construireActionsPartie(),
     espace,

@@ -3,7 +3,7 @@
 ///
 /// Contenu principal :
 ///  - ListeDisposition : normal, face à face ou même sens.
-///  - ListeVuePoints : cercles ou barres.
+///  - ListeVuePoints : cercles (ou chiffres) ou barres.
 ///
 /// Utilisées dans les paramètres et dans le menu de partie.
 /// ============================================================================
@@ -49,12 +49,14 @@ class ListeDisposition extends StatelessWidget {
 
 class ListeVuePoints extends StatelessWidget {
   final bool barres;
+  final bool chiffres; // Pomme, Ram's : au lieu des cercles
   final ValueChanged<bool> onChoix;
   final bool large; // prend toute la largeur
 
   const ListeVuePoints({
     super.key,
     required this.barres,
+    this.chiffres = false,
     required this.onChoix,
     this.large = false,
   });
@@ -68,7 +70,11 @@ class ListeVuePoints extends StatelessWidget {
         DropdownMenuItem(
           value: b,
           child: Text(
-            b ? context.l10n.affichagebarres : context.l10n.affichagecercles,
+            b
+                ? context.l10n.affichagebarres
+                : chiffres
+                ? context.l10n.affichagechiffres
+                : context.l10n.affichagecercles,
           ),
         ),
     ],

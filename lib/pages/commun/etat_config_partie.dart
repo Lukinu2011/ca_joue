@@ -28,6 +28,7 @@ import '../../theme/app_dimensions.dart';
 import '../../theme/app_typography.dart';
 import '../../widgets/barre_app.dart';
 import '../../widgets/choix_variante.dart';
+import '../../widgets/icone_pomme.dart';
 import '../../widgets/joueurs.dart';
 import '../../widgets/messages.dart';
 import '../../widgets/sauvegardes.dart';
@@ -236,7 +237,7 @@ abstract class EtatConfigPartie<T extends StatefulWidget> extends State<T> {
       // Rétrécit au lieu d'être coupé
       label: FittedBox(
         fit: BoxFit.scaleDown,
-        child: Text(label, maxLines: 1),
+        child: TextePomme(label, maxLines: 1),
       ),
       hintText: indice,
       suffixText: suffixe,

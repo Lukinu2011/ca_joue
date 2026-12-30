@@ -1,0 +1,67 @@
+/// ============================================================================
+/// etat_config_table.dart — Préparation d'un jeu sans équipes (Pomme, Ram's).
+///
+/// Contenu principal :
+///  - construireBoutonTable() / _ouvrirTable() : joueurs autour de la table.
+///  - avantDeCommencer() : qui peut prendre la blind en premier.
+/// ============================================================================
+library;
+
+import 'package:flutter/material.dart';
+
+import '../../l10n/l10n_ext.dart';
+import '../../theme/app_dimensions.dart';
+import '../../theme/app_typography.dart';
+import '../../widgets/jeu_equipes/ordre_atout.dart';
+import 'etat_config_partie.dart';
+
+abstract class EtatConfigTable<T extends StatefulWidget>
+    extends EtatConfigPartie<T> {
+  /// Dans l'ordre de la table.
+  List<Map<String, String>> joueurs = [];
+  bool antiHoraire = false;
+
+  /// Désigné au lancement ; null : la blind n'est pas suivie.
+  String? idBlind;
+
+  @override
+  List<List<Map<String, String>>> get listesJoueurs => [joueurs];
+  @override
+  bool get peutCommencer => joueurs.length >= 2;
+
+  /// `false` si la fenêtre est annulée.
+  Future<bool> _ouvrirTable({bool lancement = false}) async {
+    final choix = await dialogueBlind(
+      context,
+      joueurs: joueurs,
+      antiHoraire: antiHoraire,
+      idBlind: idBlind,
+      seulementBlind: lancement,
+      onAjouter: lancement
+          ? null
+          : (liste, listes, apres) =>
+                ajouterJoueur(liste, listes: listes, apres: apres),
+    );
+    if (choix == null || !mounted) return false;
+    setState(() {
+      joueurs = choix.joueurs;
+      antiHoraire = choix.antiHoraire;
+      if (lancement) idBlind = choix.idBlind;
+    });
+    return true;
+  }
+
+  @override
+  Future<bool> avantDeCommencer() => _ouvrirTable(lancement: true);
+
+  Widget construireBoutonTable() => OutlinedButton.icon(
+    onPressed: _ouvrirTable,
+    icon: const Icon(Icons.table_restaurant, size: AppIconSize.md),
+    label: Text(
+      '${context.l10n.joueurs} (${joueurs.length})',
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: AppTypography.button,
+    ),
+  );
+}

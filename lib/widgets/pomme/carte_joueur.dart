@@ -10,14 +10,15 @@ library;
 
 import 'package:adaptive_text/adaptive_text.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:percent_indicator/percent_indicator.dart';
 import '../../l10n/l10n_ext.dart';
+import '../../models/affichage_jeu.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_dimensions.dart';
-import '../../theme/app_theme.dart';
 import '../../theme/app_typography.dart';
+import '../carte_progression.dart';
+import '../icone_pomme.dart';
 import '../jeu_equipes/ordre_atout.dart';
+import '../points_en_barres.dart';
 import 'classement.dart';
 
 class CarteJoueurPomme extends StatelessWidget {
@@ -25,6 +26,8 @@ class CarteJoueurPomme extends StatelessWidget {
   final int points;
   final int pommes;
   final double progression; // 0 à 1
+  final Progression modeProgression;
+  final bool barres; // points en barres, sans le total
   final int? place;
   final bool bloque; // objectif atteint
   final bool blind; // peut prendre la blind
@@ -37,6 +40,8 @@ class CarteJoueurPomme extends StatelessWidget {
     required this.points,
     required this.pommes,
     required this.progression,
+    this.modeProgression = Progression.fond,
+    this.barres = false,
     required this.place,
     required this.bloque,
     this.blind = false,
@@ -46,13 +51,61 @@ class CarteJoueurPomme extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return CarteProgression(
+      mode: modeProgression,
+      valeur: progression,
+      child: barres ? _buildEnBarres(context) : _buildEnChiffres(context),
+    );
+  }
+
+  Widget _buildEnBarres(BuildContext context) => Padding(
+    padding: const EdgeInsets.all(AppSpacing.sm),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            if (place != null) ...[
+              PastillePlace(place: place!, taille: 26),
+              const SizedBox(width: AppSpacing.sm),
+            ],
+            Expanded(
+              child: Text(
+                nom,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTypography.title,
+              ),
+            ),
+            if (blind) _buildPuceBlind(context),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        PointsEnBarres(points: points, pommes: pommes),
+        const SizedBox(height: AppSpacing.sm),
+        Row(
+          children: [
+            Expanded(child: _buildBoutonPoint(context)),
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(child: _buildBoutonPomme(context)),
+          ],
+        ),
+      ],
+    ),
+  );
+
+  Widget _buildPuceBlind(BuildContext context) => PuceAtout(
+    nom: context.l10n.blind,
+    message: context.l10n.peutprendreblind(nom),
+  );
+
+  Widget _buildEnChiffres(BuildContext context) {
     final largeur = MediaQuery.sizeOf(context).width;
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      margin: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+    // Toute la hauteur de la ligne, pour centrer
+    return SizedBox.expand(
       child: Stack(
+        alignment: Alignment.center,
         children: [
-          Positioned.fill(child: _buildProgression(context)),
           if (place != null)
             Positioned(
               top: AppSpacing.xs,
@@ -74,26 +127,6 @@ class CarteJoueurPomme extends StatelessWidget {
     );
   }
 
-  Widget _buildProgression(BuildContext context) {
-    final couleur = Theme.of(
-      context,
-    ).extension<ThemeCouleurs>()!.couleurprogressioncustom!;
-    return IgnorePointer(
-      child: LinearPercentIndicator(
-        lineHeight: double.infinity,
-        padding: EdgeInsets.zero,
-        fillColor: AppColors.transparent,
-        backgroundColor: AppColors.transparent,
-        progressColor: couleur.withAlpha(50),
-        percent: progression,
-        animateFromLastPercent: true,
-        animation: true,
-        animationDuration: 600,
-        curve: Curves.easeOutCubic,
-      ),
-    );
-  }
-
   Widget _buildNom(BuildContext context, double largeur) => SizedBox(
     width: largeur * 0.23,
     child: Column(
@@ -107,11 +140,7 @@ class CarteJoueurPomme extends StatelessWidget {
           style: AppTypography.title,
           maxScaleReduction: 10,
         ),
-        if (blind)
-          PuceAtout(
-            nom: context.l10n.blind,
-            message: context.l10n.peutprendreblind(nom),
-          ),
+        if (blind) _buildPuceBlind(context),
       ],
     ),
   );
@@ -120,66 +149,62 @@ class CarteJoueurPomme extends StatelessWidget {
     mainAxisAlignment: MainAxisAlignment.center,
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      _buildBouton(
-        context,
-        largeur,
-        icone: const Icon(
-          Icons.add_circle_outline,
-          size: AppIconSize.md,
-          color: AppColors.succes,
-        ),
-        libelle: context.l10n.point,
-        valeur: points,
-        onTap: onPoint,
-      ),
+      _buildCompteur(_buildBoutonPoint(context), largeur, points),
       const SizedBox(height: AppSpacing.xs),
-      _buildBouton(
-        context,
-        largeur,
-        icone: const FaIcon(
-          FontAwesomeIcons.appleWhole,
-          size: AppIconSize.md,
-          color: AppColors.danger,
-        ),
-        libelle: context.l10n.pomme,
-        valeur: pommes,
-        onTap: onPomme,
-      ),
+      _buildCompteur(_buildBoutonPomme(context), largeur, pommes),
     ],
   );
 
-  Widget _buildBouton(
-    BuildContext context,
-    double largeur, {
-    required Widget icone,
-    required String libelle,
-    required int valeur,
-    required VoidCallback onTap,
-  }) => Row(
+  Widget _buildCompteur(Widget bouton, double largeur, int valeur) => Row(
     children: [
-      Material(
-        shape: const StadiumBorder(),
-        color: AppColors.voile,
-        child: InkWell(
-          customBorder: const StadiumBorder(),
-          onTap: bloque ? null : onTap,
-          child: SizedBox(
-            width: largeur * 0.35,
-            height: 36,
-            child: Row(
-              children: [
-                const SizedBox(width: AppSpacing.sm),
-                icone,
-                const SizedBox(width: AppSpacing.sm),
-                Text(libelle, style: AppTypography.subtitle),
-              ],
-            ),
-          ),
-        ),
-      ),
+      SizedBox(width: largeur * 0.35, child: bouton),
       const SizedBox(width: AppSpacing.sm),
       Text('$valeur', style: AppTypography.body),
     ],
+  );
+
+  Widget _buildBoutonPoint(BuildContext context) => _buildBouton(
+    onTap: onPoint,
+    children: [
+      const Icon(
+        Icons.add_circle_outline,
+        size: AppIconSize.md,
+        color: AppColors.succes,
+      ),
+      const SizedBox(width: AppSpacing.sm),
+      Text(context.l10n.point, style: AppTypography.subtitle),
+    ],
+  );
+
+  Widget _buildBoutonPomme(BuildContext context) => _buildBouton(
+    onTap: onPomme,
+    children: const [
+      Icon(
+        Icons.add_circle_outline,
+        size: AppIconSize.md,
+        color: AppColors.danger,
+      ),
+      SizedBox(width: AppSpacing.sm),
+      IconePomme(),
+    ],
+  );
+
+  Widget _buildBouton({
+    required VoidCallback onTap,
+    required List<Widget> children,
+  }) => Material(
+    shape: const StadiumBorder(),
+    color: AppColors.voile,
+    child: InkWell(
+      customBorder: const StadiumBorder(),
+      onTap: bloque ? null : onTap,
+      child: SizedBox(
+        height: 36,
+        child: Row(
+          children: [const SizedBox(width: AppSpacing.sm), ...children],
+        ),
+      ),
+    ),
   );
 
   Widget _buildTotal(BuildContext context) => Text(
