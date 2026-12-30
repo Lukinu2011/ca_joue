@@ -40,6 +40,9 @@ abstract final class AppElevation {
 
 abstract final class AppIconSize {
   static const double sm = 16, md = 20, lg = 24, xl = 30;
+
+  /// Pins : à côté d'un nom, dans l'annonce, dans leur page.
+  static const double pin = 22, pinMoyen = 56, pinGrand = 72;
 }
 
 abstract final class AppSizes {

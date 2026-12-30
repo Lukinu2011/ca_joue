@@ -21,6 +21,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/app_typography.dart';
+import '../pins_joueur.dart';
 
 class CadreSiege extends StatelessWidget {
   final Widget haut;
@@ -77,6 +78,8 @@ class CadreSiege extends StatelessWidget {
 }
 
 class SiegeJoueur extends StatelessWidget {
+  final String? id; // null : sans pins
+  final String? mode;
   final String nom;
   final int equipe;
   final String? nomEquipe;
@@ -88,6 +91,8 @@ class SiegeJoueur extends StatelessWidget {
 
   const SiegeJoueur({
     super.key,
+    this.id,
+    this.mode,
     required this.nom,
     required this.equipe,
     required this.nomEquipe,
@@ -116,12 +121,24 @@ class SiegeJoueur extends StatelessWidget {
       texte: texte,
       nomEquipe: nomEquipe,
       onTap: onTap,
-      haut: Text(
-        // Sans « [Invité] » : les places sont étroites
-        nom.replaceAll(RegExp(r'\s*\[.*?\]'), ''),
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: AppTypography.bodyStrong.copyWith(color: texte),
+      haut: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            // Sans « [Invité] » : les places sont étroites
+            nom.replaceAll(RegExp(r'\s*\[.*?\]'), ''),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTypography.bodyStrong.copyWith(color: texte),
+          ),
+          PinsJoueur(
+            id: id,
+            mode: mode,
+            taille: AppIconSize.sm,
+            alignement: Alignment.center,
+            couleurReste: texte,
+          ),
+        ],
       ),
     );
   }

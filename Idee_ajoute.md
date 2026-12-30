@@ -1,7 +1,24 @@
 # Idée ajout 
+## pins
 
-## Ajouter 4 bouton pour indiquer l'atout dans le tour (visible) dans l'historique et dans les statisiques
+- **Nombre** de match
 
-## Ajouter des variante dans les modes de jeu:
-1. Jass et mise
-* Pique double: Quand l'atout = Pique alors les points du tour vaut double
+- **Match** à Rebours
+
+- **nombre** de point
+
+- **nombre** de point annonce
+
+- **nombre** de point pli
+
+- **200** les bougs
+
+- **150** les neels
+
+- **Gagner** 5 partie d'affillé
+
+- **Perdre** 5 partie d'affillé
+
+- **Gagner** 5 partie avec la même personne
+
+- **...**

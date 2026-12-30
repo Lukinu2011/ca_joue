@@ -13,7 +13,7 @@ MyApp (main.dart)
    ├─ Page_Autres_Jeux_Selection ─┬─> Page_Mise_setup ──> Page_Mise_game
    │                              └─> Page_Rams_setup ──> Page_Rams_game
    ├─ Page_Statistiques
-   └─ Page_Compte          (aussi ouverte depuis les 4 pages de préparation)
+   └─ Page_Compte ──> Page_Pins   (Page_Compte : aussi ouverte depuis les 4 pages de préparation)
 
 Page_Regles : ouverte depuis les 4 pages de préparation et les 4 parties
 ```
@@ -36,6 +36,7 @@ Page_Regles : ouverte depuis les 4 pages de préparation et les 4 parties
 | `Page_Statistiques` | Statistiques et parties enregistrées | Hive `comptes_box`, `parties_box` | vue parties / joueurs, mode, tri, recherche, filtres |
 | `Page_Regles` | Règles et variantes d'un jeu, avec l'avertissement « Vos règles avant tout ! » | textes de `models/regles_jeu.dart` et `models/variante.dart` | lecture seule, variantes dépliables |
 | `Page_Compte` | Créer, modifier, supprimer des joueurs | Hive `comptes_box` | chargement, recherche, liste vide |
+| `Page_Pins` | Pins d'un joueur : obtenus en relief, les autres gris, secrets en silhouette ; toucher un pin obtenu le met en premier à côté du nom | `CalculPins` (calculé depuis `parties_box`), choix dans `comptes_box` | niveau, avancée, pin choisi |
 | `Page_Parametre` | Partie « Affichage » : thème (« Système » : couleurs d'Android 12+), langue, retour haptique, menus Commun, Jass, Mise, Pomme, Ram's ; partie « Règles » : menus Commun, Jass, Mise, Pomme ; partie « Autre » : Pomme · Ram's (apparence, tartes et chips), Ramasse 36 | Hive `settings_box` | thème choisi, interrupteurs |
 | `Page_Theme_Personnalise` | Créer ou modifier un thème | palette de travail | aperçu en direct |
 
@@ -47,6 +48,7 @@ Page_Regles : ouverte depuis les 4 pages de préparation et les 4 parties
 | Accueil | Jass / Pomme / Autres jeux / Statistiques / Joueurs | boutons | aucun | aucun |
 | Autres jeux | Mise setup, Rams setup | boutons « Mise », « Ram's » | aucun | aucun |
 | Paramètres | Thème personnalisé | « Ajouter un thème » ou ✏ | `existant` (`ThemePerso?`), `depart` (palette du thème utilisé), `onThemeChanged` | `String?` : id du thème enregistré |
+| `Page_Compte` | `Page_Pins` | toucher un joueur (si les pins sont activés) | `compte` | au retour : recharge les comptes |
 | Setup (×3) | Partie | « Commencer » (mémorise d'abord la configuration) | voir ci-dessous, `ouvrirchargementauto: false` | au retour : revérifie les sauvegardes |
 | Setup (×3) | Partie | « Charger » (bloc Partie) | mêmes champs, `ouvrirchargementauto: true` | idem |
 | Setup (×3) | `Page_Compte` | feuille de choix › « Ajouter un joueur » | `ouvrirCreationAuto: true` | au retour : recharge les comptes |
@@ -93,6 +95,7 @@ Page_Regles : ouverte depuis les 4 pages de préparation et les 4 parties
 | Ram's | Fin de partie | `_dialogueFin()` | accueil, annuler/reprendre, revanche |
 | Toutes les parties | Terminer / quitter | `confirmer()` | `bool` |
 | Statistiques | Filtres parties / joueurs, suppression | `_Dialogue….ouvrir()` | filtres choisis ou `bool?` |
+| Accueil | Nouveaux pins, au retour d'une partie | `annoncerNouveauxPins()` | aucun |
 | Joueurs | Formulaire, suppression | `_ouvrirPopupCompte()`, `confirmer()` | enregistrement Hive |
 | Thème | Sélecteur de couleur | `_choisir()` | `Color?` |
 
@@ -101,7 +104,7 @@ Page_Regles : ouverte depuis les 4 pages de préparation et les 4 parties
 | Stockage | Clés |
 |---|---|
 | Hive | `comptes_box`, `parties_box`, `settings_box` |
-| Affichage (dans `settings_box`) | `disposition_<mode>` (`normal` par défaut, `faceAFace`, `memeSens` ; sinon ancien `faceAFace_<mode>`, bool), `barres_<mode>` (aussi `pomme`, `rams`), `progression_<mode>` (`pomme` : `fond` par défaut, `rams` : `barre` ; `desactivee`), `atout_<mode>` (`jass`, `mise`) ; `objectifBase_<mode>` ; `variante_<mode>` (`jass`, `mise`, `pomme` ; `classique` par défaut, noms de `models/variante.dart`) ; communs : `atoutObligatoire` et `designationObligatoire` (bool, désactivés par défaut ; « Forcer les informations » change les deux), `cartesAllemandes` (bool), `skinPomme` (`pomme` par défaut, `patate`), `tartesEtChips` (bool, activé par défaut), `tailleCartes` (`ecran` par défaut, `petite`, `moyenne`, `grande`), `saisieObjectif`, `joueursVisibles`, `affichageNomsJoueurs`, `affichageNomsEquipes` (`actif`, `desactive`, `auto`) |
+| Affichage (dans `settings_box`) | `disposition_<mode>` (`normal` par défaut, `faceAFace`, `memeSens` ; sinon ancien `faceAFace_<mode>`, bool), `barres_<mode>` (aussi `pomme`, `rams`), `progression_<mode>` (`pomme` : `fond` par défaut, `rams` : `barre` ; `desactivee`), `atout_<mode>` (`jass`, `mise`) ; `objectifBase_<mode>` ; `variante_<mode>` (`jass`, `mise`, `pomme` ; `classique` par défaut, noms de `models/variante.dart`) ; communs : `atoutObligatoire` et `designationObligatoire` (bool, désactivés par défaut ; « Forcer les informations » change les deux), `cartesAllemandes` (bool), `skinPomme` (`pomme` par défaut, `patate`), `tartesEtChips` (bool, activé par défaut), `tailleCartes` (`ecran` par défaut, `petite`, `moyenne`, `grande`), `saisieObjectif`, `joueursVisibles`, `pinsJoueurs` (bool, activé par défaut ; désactivé : aucun calcul), `nombrePins` (1 à 5, 3 par défaut), `affichageNomsJoueurs`, `affichageNomsEquipes` (`actif`, `desactive`, `auto`) |
 | Ramasse 36 (dans `settings_box`) | `chute_<réglage>` (entiers) : `cartes` (0 à 36) ; en % : `poidsBoutons`, `poidsCartes`, `gravite`, `rebond`, `secousses`, `impulsion` |
 | Retour haptique (dans `settings_box`) | `retourHaptique` (bool, désactivé par défaut) |
 | Parties Jass / Mise | `<mode>_saved_games_index`, `<mode>_auto_save`, `<mode>_save_<nom>` |
@@ -110,6 +113,7 @@ Page_Regles : ouverte depuis les 4 pages de préparation et les 4 parties
 | Champs JSON de l'atout | partie : `atout` (`depart`, `antiHoraire`) ; pli : `atoutPar` (id du joueur), `atoutEquipe` (1 ou 2) ; configuration : `atoutAntiHoraire` |
 | Champs JSON de la couleur d'atout | `couleurAtout` (`pique`, `coeur`, `trefle`, `carreau`, quel que soit le jeu de cartes affiché) : partie en cours (tour actuel), pli (Jass, Mise, aussi dans `parties_box`), ligne `tour` (Pomme) |
 | Variante | partie, configuration et `parties_box` : `variante` (absent = `classique` ; absent d'une configuration = choix actuel gardé) |
+| Pins | jamais enregistrés : calculés par `calcul_pins.dart`. `comptes_box` : `pinsChoisis` (ids de `models/pins.dart`, à ne pas renommer ; absent si vide). `parties_box`, Mise : `objectifBase` (absent s'il vaut 1000) |
 | Points doublés (Jass, Mise, selon la variante) | entrée d'historique (partie et `parties_box`) : `compteDouble` (absent = false), les points enregistrés sont déjà × 2 ; partie seulement : `atoutsRemplaces` (atouts changés pendant le tour, pour annuler) ; anciennes parties : entrée `special` séparée, description `Atout double` |
 | Champs JSON de la blind (Pomme) | partie : `suiviBlind`, `blind`, `blindAntiHoraire`, ligne d'historique `{'type': 'tour', 'avant', 'cartes'}` (`cartes` : points du comptage avancé par joueur, facultatif), action `comptage: true` (ajoutée par le comptage, annulée avec le tour) ; configuration : `blindAntiHoraire` ; ancienne variante `pommeBlind` lue comme `classique` |
 | Configurations | `<mode>_config_saves_index`, `<mode>_config_auto_save`, `<mode>_config_save_<nom>` |

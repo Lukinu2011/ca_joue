@@ -14,6 +14,7 @@
 ///  - _buildSkinPomme() / _buildTartesEtChips() : pommes ou patates,
 ///    regroupées ou non.
 ///  - _buildTailleCartes() : cartes du comptage avancé.
+///  - _buildPins() / _buildNombrePins() : pins à côté des noms.
 ///  - _buildJoueursVisibles() / _buildChoixAffichage() : réglages communs.
 ///  - _buildObjectifBase() : objectif quand il est laissé vide.
 ///  - _buildCurseurChute() / _buildReglagesChute() : « Ramasse 36 ».
@@ -491,6 +492,40 @@ class _Page_ParametreState extends State<Page_Parametre> {
     ),
   );
 
+  Widget _buildPins() => _buildInterrupteur(
+    titre: context.l10n.pinsjoueurs,
+    sousTitre: context.l10n.tousjeux,
+    aide: context.l10n.pinsjoueursaide,
+    icone: Icons.military_tech,
+    valeur: AffichageJeu.pins,
+    onChanged: (v) => setState(() {
+      AffichageJeu.definirPins(v);
+    }),
+  );
+
+  Widget _buildNombrePins() => ListTile(
+    leading: const Icon(Icons.filter_3),
+    enabled: AffichageJeu.pins,
+    title: Text(context.l10n.nombrepins, style: AppTypography.body),
+    subtitle: Text(context.l10n.nombrepinsaide, style: AppTypography.caption),
+    trailing: DropdownButton<int>(
+      value: AffichageJeu.nombrePins,
+      items: [
+        for (
+          var n = AffichageJeu.nombrePinsMin;
+          n <= AffichageJeu.nombrePinsMax;
+          n++
+        )
+          DropdownMenuItem(value: n, child: Text('$n')),
+      ],
+      onChanged: !AffichageJeu.pins
+          ? null
+          : (v) => setState(() {
+              if (v != null) AffichageJeu.definirNombrePins(v);
+            }),
+    ),
+  );
+
   Widget _buildChoixAffichage({
     required IconData icone,
     required String titre,
@@ -613,6 +648,8 @@ class _Page_ParametreState extends State<Page_Parametre> {
     _buildCartes(),
     _buildTailleCartes(),
     _buildJoueursVisibles(),
+    _buildPins(),
+    _buildNombrePins(),
     _buildChoixAffichage(
       icone: Icons.person,
       titre: context.l10n.affichernomsjoueurs,

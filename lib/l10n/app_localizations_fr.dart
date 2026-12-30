@@ -1589,6 +1589,440 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get plot => 'Plot';
+
+  @override
+  String get pinhabituenom => 'Habitué';
+
+  @override
+  String get pinhabitueaide => 'Parties jouées';
+
+  @override
+  String get pinvainqueurnom => 'Vainqueur';
+
+  @override
+  String get pinvainqueuraide => 'Parties gagnées';
+
+  @override
+  String get pinenfeunom => 'En feu';
+
+  @override
+  String get pinenfeuaide => 'Plus longue série de victoires';
+
+  @override
+  String get pinfidelenom => 'Fidèle';
+
+  @override
+  String get pinfideleaide => 'Jours différents avec une partie';
+
+  @override
+  String get pincompagnienom => 'Bonne compagnie';
+
+  @override
+  String get pincompagnieaide => 'Joueurs différents rencontrés';
+
+  @override
+  String get pintoucheatoutnom => 'Touche-à-tout';
+
+  @override
+  String get pintoucheatoutaide => 'Parties dans chacun des quatre jeux';
+
+  @override
+  String get pinbienvenuenom => 'Bienvenue';
+
+  @override
+  String get pinbienvenueaide => 'Jouer sa première partie';
+
+  @override
+  String get pingrandchelemnom => 'Grand chelem';
+
+  @override
+  String get pingrandchelemaide => 'Gagner dans chacun des quatre jeux';
+
+  @override
+  String get pinmarathonnom => 'Marathon';
+
+  @override
+  String get pinmarathonaide => 'Jouer cinq parties le même jour';
+
+  @override
+  String get pinbonneanneenom => 'Bonne année';
+
+  @override
+  String get pinbonneanneeaide => 'Jouer un 1er janvier';
+
+  @override
+  String get pinexplorateurnom => 'Explorateur';
+
+  @override
+  String get pinexplorateuraide => 'Jouer cinq variantes différentes';
+
+  @override
+  String get pinroijassnom => 'Roi du Jass';
+
+  @override
+  String get pinroijassaide => 'Victoires au Jass';
+
+  @override
+  String get pinmaitreatoutnom => 'Maître de l\'atout';
+
+  @override
+  String get pinmaitreatoutaide => 'Fois où le joueur a fait atout';
+
+  @override
+  String get pinecrasantnom => 'Écrasant';
+
+  @override
+  String get pinecrasantaide => 'Victoires avec le double de points';
+
+  @override
+  String get pinparoletenuenom => 'Parole tenue';
+
+  @override
+  String get pinparoletenueaide => 'Victoires à la Mise';
+
+  @override
+  String get pingrossemisenom => 'Grosse mise';
+
+  @override
+  String get pingrossemiseaide => 'Victoires avec l\'objectif le plus haut';
+
+  @override
+  String get pinsurencherenom => 'Surenchère';
+
+  @override
+  String get pinsurenchereaide => 'Victoires de l\'équipe la plus nombreuse avec plus que l\'objectif de base';
+
+  @override
+  String get pinseulcontretousnom => 'Seul contre tous';
+
+  @override
+  String get pinseulcontretousaide => 'Victoires en équipe moins nombreuse';
+
+  @override
+  String get pinmoulinnom => 'Moulin à points';
+
+  @override
+  String get pinmoulinaide => 'Total des points';
+
+  @override
+  String get pingrandegueulenom => 'Grande gueule';
+
+  @override
+  String get pingrandegueuleaide => 'Points d\'annonces';
+
+  @override
+  String get pinramasseurnom => 'Ramasseur';
+
+  @override
+  String get pinramasseuraide => 'Points de plis';
+
+  @override
+  String get pinbuursnom => 'Les Buurs';
+
+  @override
+  String get pinbuursaide => 'Annonces « deux cents les Buurs »';
+
+  @override
+  String get pinnellsnom => 'Les Nells';
+
+  @override
+  String get pinnellsaide => 'Annonces « cent cinquante les Nells »';
+
+  @override
+  String get pincarrenom => 'Carré';
+
+  @override
+  String get pincarreaide => 'Quatre As, Rois, Dames ou dix annoncés';
+
+  @override
+  String get pinbellesuitenom => 'Belle suite';
+
+  @override
+  String get pinbellesuiteaide => 'Trois cartes, cinquante et cent annoncés';
+
+  @override
+  String get pinstocknom => 'Stöck';
+
+  @override
+  String get pinstockaide => 'Stöck annoncés';
+
+  @override
+  String get pinmatchnom => 'Match';
+
+  @override
+  String get pinmatchaide => 'Matchs réussis';
+
+  @override
+  String get pinareboursnom => 'À rebours';
+
+  @override
+  String get pinareboursaide => 'Matchs sur l\'atout de l\'adversaire';
+
+  @override
+  String get pinbeauparleurnom => 'Beau parleur';
+
+  @override
+  String get pinbeauparleuraide => 'Record : % de points venant d\'annonces dans une partie';
+
+  @override
+  String get pinsansunmotnom => 'Sans un mot';
+
+  @override
+  String get pinsansunmotaide => 'Victoires sans aucune annonce de l\'équipe';
+
+  @override
+  String get pinduonom => 'Meilleur duo';
+
+  @override
+  String get pinduoaide => 'Victoires de suite avec le même coéquipier';
+
+  @override
+  String get pinjackpotnom => 'Jackpot';
+
+  @override
+  String get pinjackpotaide => 'Buurs et Nells dans la même partie';
+
+  @override
+  String get pincollectionnom => 'Collection';
+
+  @override
+  String get pincollectionaide => 'Annoncer les six carrés au moins une fois';
+
+  @override
+  String get pinremontadanom => 'Remontada';
+
+  @override
+  String get pinremontadaaide => 'Gagner après 300 points de retard';
+
+  @override
+  String get pinarcencielnom => 'Arc-en-ciel';
+
+  @override
+  String get pinarcencielaide => 'Faire atout dans les quatre couleurs';
+
+  @override
+  String get pingoliathnom => 'David et Goliath';
+
+  @override
+  String get pingoliathaide => 'Gagner avec un objectif au moins double';
+
+  @override
+  String get pinroivergernom => 'Roi du verger';
+
+  @override
+  String get pinroivergeraide => 'Victoires à la Pomme';
+
+  @override
+  String get pincroqueurnom => 'Croqueur';
+
+  @override
+  String get pincroqueuraide => 'Points marqués';
+
+  @override
+  String get pincueilleurnom => 'Cueilleur';
+
+  @override
+  String get pincueilleuraide => '🍎 reçues';
+
+  @override
+  String get pinsanspepinnom => 'Sans pépin';
+
+  @override
+  String get pinsanspepinaide => 'Victoires sans aucune 🍎';
+
+  @override
+  String get pinseulvergernom => 'Seul au verger';
+
+  @override
+  String get pinseulvergeraide => 'Gagner avec tous les autres à 0 ou moins';
+
+  @override
+  String get pinroiramsnom => 'Roi du Ram\'s';
+
+  @override
+  String get pinroiramsaide => 'Victoires au Ram\'s';
+
+  @override
+  String get pinchasseurnom => 'Chasseur de plis';
+
+  @override
+  String get pinchasseuraide => 'Plis ramassés';
+
+  @override
+  String get pinoiseleurnom => 'Oiseleur';
+
+  @override
+  String get pinoiseleuraide => '🐦 : les cinq plis d\'un tour';
+
+  @override
+  String get pintemerairenom => 'Téméraire';
+
+  @override
+  String get pintemeraireaide => 'Blinds prises';
+
+  @override
+  String get pinoiseauaveuglenom => 'Oiseau à l\'aveugle';
+
+  @override
+  String get pinoiseauaveugleaide => '🐦 en ayant pris la blind';
+
+  @override
+  String get pinprudentnom => 'Prudent';
+
+  @override
+  String get pinprudentaide => 'Tours passés';
+
+  @override
+  String get pinvolierenom => 'Volière';
+
+  @override
+  String get pinvoliereaide => 'Trois 🐦 dans la même partie';
+
+  @override
+  String get pinnoctambulenom => 'Noctambule';
+
+  @override
+  String get pinnoctambuleaide => 'Parties finies entre minuit et 5 h';
+
+  @override
+  String get pinpremieraoutnom => 'Premier août';
+
+  @override
+  String get pinpremieraoutaide => 'Parties jouées le jour de la fête nationale';
+
+  @override
+  String get pinphotofinishnom => 'Photo-finish';
+
+  @override
+  String get pinphotofinishaide => 'Victoires avec 10 points d\'écart ou moins';
+
+  @override
+  String get pincompotenom => 'Compote';
+
+  @override
+  String get pincompoteaide => 'Parties avec cinq 🍎 ou plus';
+
+  @override
+  String get pinsouszeronom => 'Sous zéro';
+
+  @override
+  String get pinsouszeroaide => 'Parties finies en négatif';
+
+  @override
+  String get pinsuperjackpotnom => 'Super Jackpot';
+
+  @override
+  String get pinsuperjackpotaide => 'Buurs et Nells dans le même tour';
+
+  @override
+  String get pindanslespommesnom => 'Tomber dans les pommes';
+
+  @override
+  String get pindanslespommesaide => 'Finir à l\'opposé de l\'objectif : −7 pour un objectif de 7';
+
+  @override
+  String get pinroivergerpatate => 'Roi du potager';
+
+  @override
+  String get pincroqueurpatate => 'Mangeur de frites';
+
+  @override
+  String get pincueilleurpatate => 'Arracheur';
+
+  @override
+  String get pinsanspepinpatate => 'Sans germe';
+
+  @override
+  String get pinseulvergerpatate => 'Seul au potager';
+
+  @override
+  String get pincompotepatate => 'Purée';
+
+  @override
+  String get pindanslespommespatate => 'Dans les patates';
+
+  @override
+  String get pins => 'Pins';
+
+  @override
+  String pinsde(String nom) {
+    return 'Pins de $nom';
+  }
+
+  @override
+  String pinsobtenus(int obtenus, int total) {
+    return '$obtenus sur $total pins';
+  }
+
+  @override
+  String get pinsaide => 'Touchez un pin obtenu pour l\'afficher en premier à côté du nom.';
+
+  @override
+  String get pinsgeneraux => 'Généraux';
+
+  @override
+  String get pinssecrets => 'Secrets';
+
+  @override
+  String get pinsecret => 'Pin secret';
+
+  @override
+  String get pinchoisi => 'Affiché à côté du nom';
+
+  @override
+  String get sansniveau => 'Sans niveau';
+
+  @override
+  String get niveaumaximum => 'Niveau maximum';
+
+  @override
+  String get nouveauxpins => 'Nouveaux pins';
+
+  @override
+  String pinobtenu(String pin) {
+    return '$pin obtenu';
+  }
+
+  @override
+  String pinniveau(String pin, String niveau) {
+    return '$pin : niveau $niveau';
+  }
+
+  @override
+  String get niveaubois => 'bois';
+
+  @override
+  String get niveaualu => 'alu';
+
+  @override
+  String get niveaubronze => 'bronze';
+
+  @override
+  String get niveauargent => 'argent';
+
+  @override
+  String get niveauor => 'or';
+
+  @override
+  String get niveausilicium => 'silicium';
+
+  @override
+  String get niveaurubis => 'rubis';
+
+  @override
+  String get niveaudiamant => 'diamant';
+
+  @override
+  String get pinsjoueurs => 'Pins des joueurs';
+
+  @override
+  String get pinsjoueursaide => 'Récompenses gagnées grâce aux parties, affichées à côté des noms. Désactivé : les pins ne sont plus calculés ni affichés ; ils sont recalculés dès la réactivation.';
+
+  @override
+  String get nombrepins => 'Pins à côté du nom';
+
+  @override
+  String get nombrepinsaide => 'Les autres sont résumés par « +N »';
 }
 
 /// The translations for French, as used in Switzerland (`fr_CH`).
@@ -3176,4 +3610,438 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
 
   @override
   String get plot => 'Plot';
+
+  @override
+  String get pinhabituenom => 'Habitué';
+
+  @override
+  String get pinhabitueaide => 'Parties jouées';
+
+  @override
+  String get pinvainqueurnom => 'Vainqueur';
+
+  @override
+  String get pinvainqueuraide => 'Parties gagnées';
+
+  @override
+  String get pinenfeunom => 'En feu';
+
+  @override
+  String get pinenfeuaide => 'Plus longue série de victoires';
+
+  @override
+  String get pinfidelenom => 'Fidèle';
+
+  @override
+  String get pinfideleaide => 'Jours différents avec une partie';
+
+  @override
+  String get pincompagnienom => 'Bonne compagnie';
+
+  @override
+  String get pincompagnieaide => 'Joueurs différents rencontrés';
+
+  @override
+  String get pintoucheatoutnom => 'Touche-à-tout';
+
+  @override
+  String get pintoucheatoutaide => 'Parties dans chacun des quatre jeux';
+
+  @override
+  String get pinbienvenuenom => 'Bienvenue';
+
+  @override
+  String get pinbienvenueaide => 'Jouer sa première partie';
+
+  @override
+  String get pingrandchelemnom => 'Grand chelem';
+
+  @override
+  String get pingrandchelemaide => 'Gagner dans chacun des quatre jeux';
+
+  @override
+  String get pinmarathonnom => 'Marathon';
+
+  @override
+  String get pinmarathonaide => 'Jouer cinq parties le même jour';
+
+  @override
+  String get pinbonneanneenom => 'Bonne année';
+
+  @override
+  String get pinbonneanneeaide => 'Jouer un 1er janvier';
+
+  @override
+  String get pinexplorateurnom => 'Explorateur';
+
+  @override
+  String get pinexplorateuraide => 'Jouer cinq variantes différentes';
+
+  @override
+  String get pinroijassnom => 'Roi du Jass';
+
+  @override
+  String get pinroijassaide => 'Victoires au Jass';
+
+  @override
+  String get pinmaitreatoutnom => 'Maître de l\'atout';
+
+  @override
+  String get pinmaitreatoutaide => 'Fois où le joueur a fait atout';
+
+  @override
+  String get pinecrasantnom => 'Écrasant';
+
+  @override
+  String get pinecrasantaide => 'Victoires avec le double de points';
+
+  @override
+  String get pinparoletenuenom => 'Parole tenue';
+
+  @override
+  String get pinparoletenueaide => 'Victoires à la Mise';
+
+  @override
+  String get pingrossemisenom => 'Grosse mise';
+
+  @override
+  String get pingrossemiseaide => 'Victoires avec l\'objectif le plus haut';
+
+  @override
+  String get pinsurencherenom => 'Surenchère';
+
+  @override
+  String get pinsurenchereaide => 'Victoires de l\'équipe la plus nombreuse avec plus que l\'objectif de base';
+
+  @override
+  String get pinseulcontretousnom => 'Seul contre tous';
+
+  @override
+  String get pinseulcontretousaide => 'Victoires en équipe moins nombreuse';
+
+  @override
+  String get pinmoulinnom => 'Moulin à points';
+
+  @override
+  String get pinmoulinaide => 'Total des points';
+
+  @override
+  String get pingrandegueulenom => 'Grande gueule';
+
+  @override
+  String get pingrandegueuleaide => 'Points d\'annonces';
+
+  @override
+  String get pinramasseurnom => 'Ramasseur';
+
+  @override
+  String get pinramasseuraide => 'Points de plis';
+
+  @override
+  String get pinbuursnom => 'Les Buurs';
+
+  @override
+  String get pinbuursaide => 'Annonces « deux cents les Buurs »';
+
+  @override
+  String get pinnellsnom => 'Les Nells';
+
+  @override
+  String get pinnellsaide => 'Annonces « cent cinquante les Nells »';
+
+  @override
+  String get pincarrenom => 'Carré';
+
+  @override
+  String get pincarreaide => 'Quatre As, Rois, Dames ou dix annoncés';
+
+  @override
+  String get pinbellesuitenom => 'Belle suite';
+
+  @override
+  String get pinbellesuiteaide => 'Trois cartes, cinquante et cent annoncés';
+
+  @override
+  String get pinstocknom => 'Stöck';
+
+  @override
+  String get pinstockaide => 'Stöck annoncés';
+
+  @override
+  String get pinmatchnom => 'Match';
+
+  @override
+  String get pinmatchaide => 'Matchs réussis';
+
+  @override
+  String get pinareboursnom => 'À rebours';
+
+  @override
+  String get pinareboursaide => 'Matchs sur l\'atout de l\'adversaire';
+
+  @override
+  String get pinbeauparleurnom => 'Beau parleur';
+
+  @override
+  String get pinbeauparleuraide => 'Record : % de points venant d\'annonces dans une partie';
+
+  @override
+  String get pinsansunmotnom => 'Sans un mot';
+
+  @override
+  String get pinsansunmotaide => 'Victoires sans aucune annonce de l\'équipe';
+
+  @override
+  String get pinduonom => 'Meilleur duo';
+
+  @override
+  String get pinduoaide => 'Victoires de suite avec le même coéquipier';
+
+  @override
+  String get pinjackpotnom => 'Jackpot';
+
+  @override
+  String get pinjackpotaide => 'Buurs et Nells dans la même partie';
+
+  @override
+  String get pincollectionnom => 'Collection';
+
+  @override
+  String get pincollectionaide => 'Annoncer les six carrés au moins une fois';
+
+  @override
+  String get pinremontadanom => 'Remontada';
+
+  @override
+  String get pinremontadaaide => 'Gagner après 300 points de retard';
+
+  @override
+  String get pinarcencielnom => 'Arc-en-ciel';
+
+  @override
+  String get pinarcencielaide => 'Faire atout dans les quatre couleurs';
+
+  @override
+  String get pingoliathnom => 'David et Goliath';
+
+  @override
+  String get pingoliathaide => 'Gagner avec un objectif au moins double';
+
+  @override
+  String get pinroivergernom => 'Roi du verger';
+
+  @override
+  String get pinroivergeraide => 'Victoires à la Pomme';
+
+  @override
+  String get pincroqueurnom => 'Croqueur';
+
+  @override
+  String get pincroqueuraide => 'Points marqués';
+
+  @override
+  String get pincueilleurnom => 'Cueilleur';
+
+  @override
+  String get pincueilleuraide => '🍎 reçues';
+
+  @override
+  String get pinsanspepinnom => 'Sans pépin';
+
+  @override
+  String get pinsanspepinaide => 'Victoires sans aucune 🍎';
+
+  @override
+  String get pinseulvergernom => 'Seul au verger';
+
+  @override
+  String get pinseulvergeraide => 'Gagner avec tous les autres à 0 ou moins';
+
+  @override
+  String get pinroiramsnom => 'Roi du Ram\'s';
+
+  @override
+  String get pinroiramsaide => 'Victoires au Ram\'s';
+
+  @override
+  String get pinchasseurnom => 'Chasseur de plis';
+
+  @override
+  String get pinchasseuraide => 'Plis ramassés';
+
+  @override
+  String get pinoiseleurnom => 'Oiseleur';
+
+  @override
+  String get pinoiseleuraide => '🐦 : les cinq plis d\'un tour';
+
+  @override
+  String get pintemerairenom => 'Téméraire';
+
+  @override
+  String get pintemeraireaide => 'Blinds prises';
+
+  @override
+  String get pinoiseauaveuglenom => 'Oiseau à l\'aveugle';
+
+  @override
+  String get pinoiseauaveugleaide => '🐦 en ayant pris la blind';
+
+  @override
+  String get pinprudentnom => 'Prudent';
+
+  @override
+  String get pinprudentaide => 'Tours passés';
+
+  @override
+  String get pinvolierenom => 'Volière';
+
+  @override
+  String get pinvoliereaide => 'Trois 🐦 dans la même partie';
+
+  @override
+  String get pinnoctambulenom => 'Noctambule';
+
+  @override
+  String get pinnoctambuleaide => 'Parties finies entre minuit et 5 h';
+
+  @override
+  String get pinpremieraoutnom => 'Premier août';
+
+  @override
+  String get pinpremieraoutaide => 'Parties jouées le jour de la fête nationale';
+
+  @override
+  String get pinphotofinishnom => 'Photo-finish';
+
+  @override
+  String get pinphotofinishaide => 'Victoires avec 10 points d\'écart ou moins';
+
+  @override
+  String get pincompotenom => 'Compote';
+
+  @override
+  String get pincompoteaide => 'Parties avec cinq 🍎 ou plus';
+
+  @override
+  String get pinsouszeronom => 'Sous zéro';
+
+  @override
+  String get pinsouszeroaide => 'Parties finies en négatif';
+
+  @override
+  String get pinsuperjackpotnom => 'Super Jackpot';
+
+  @override
+  String get pinsuperjackpotaide => 'Buurs et Nells dans le même tour';
+
+  @override
+  String get pindanslespommesnom => 'Tomber dans les pommes';
+
+  @override
+  String get pindanslespommesaide => 'Finir à l\'opposé de l\'objectif : −7 pour un objectif de 7';
+
+  @override
+  String get pinroivergerpatate => 'Roi du potager';
+
+  @override
+  String get pincroqueurpatate => 'Mangeur de frites';
+
+  @override
+  String get pincueilleurpatate => 'Arracheur';
+
+  @override
+  String get pinsanspepinpatate => 'Sans germe';
+
+  @override
+  String get pinseulvergerpatate => 'Seul au potager';
+
+  @override
+  String get pincompotepatate => 'Purée';
+
+  @override
+  String get pindanslespommespatate => 'Dans les patates';
+
+  @override
+  String get pins => 'Pins';
+
+  @override
+  String pinsde(String nom) {
+    return 'Pins de $nom';
+  }
+
+  @override
+  String pinsobtenus(int obtenus, int total) {
+    return '$obtenus sur $total pins';
+  }
+
+  @override
+  String get pinsaide => 'Touchez un pin obtenu pour l\'afficher en premier à côté du nom.';
+
+  @override
+  String get pinsgeneraux => 'Généraux';
+
+  @override
+  String get pinssecrets => 'Secrets';
+
+  @override
+  String get pinsecret => 'Pin secret';
+
+  @override
+  String get pinchoisi => 'Affiché à côté du nom';
+
+  @override
+  String get sansniveau => 'Sans niveau';
+
+  @override
+  String get niveaumaximum => 'Niveau maximum';
+
+  @override
+  String get nouveauxpins => 'Nouveaux pins';
+
+  @override
+  String pinobtenu(String pin) {
+    return '$pin obtenu';
+  }
+
+  @override
+  String pinniveau(String pin, String niveau) {
+    return '$pin : niveau $niveau';
+  }
+
+  @override
+  String get niveaubois => 'bois';
+
+  @override
+  String get niveaualu => 'alu';
+
+  @override
+  String get niveaubronze => 'bronze';
+
+  @override
+  String get niveauargent => 'argent';
+
+  @override
+  String get niveauor => 'or';
+
+  @override
+  String get niveausilicium => 'silicium';
+
+  @override
+  String get niveaurubis => 'rubis';
+
+  @override
+  String get niveaudiamant => 'diamant';
+
+  @override
+  String get pinsjoueurs => 'Pins des joueurs';
+
+  @override
+  String get pinsjoueursaide => 'Récompenses gagnées grâce aux parties, affichées à côté des noms. Désactivé : les pins ne sont plus calculés ni affichés ; ils sont recalculés dès la réactivation.';
+
+  @override
+  String get nombrepins => 'Pins à côté du nom';
+
+  @override
+  String get nombrepinsaide => 'Les autres sont résumés par « +N »';
 }

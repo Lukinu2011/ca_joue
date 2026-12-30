@@ -4,12 +4,14 @@
 /// Contenu principal :
 ///  - sauvegarderCompte() / trouverJoueurParId() / recupererTousLesComptes() / supprimerCompte().
 ///  - enregistrerPartie() / recupererToutesLesParties() / supprimerPartie().
+///  - revisionParties : change avec les parties enregistrées.
 ///  - recupererTousLesComptesAvecStats() / trouverJoueurParIdAvecStats().
 ///  - recupererTousLesJoueursAvecStats() : comptes + invités (affichage seulement).
 /// ============================================================================
 library;
 
 import 'package:hive_flutter/hive_flutter.dart';
+import 'calcul_pins.dart';
 import 'compte_joueur.dart';
 import 'partie_enregistree.dart';
 import 'partie_stat.dart';
@@ -43,9 +45,15 @@ class GestionComptes {
 
   // ================= PARTIES =================
 
+  /// Change à chaque partie ajoutée ou supprimée (calcul des pins).
+  static int revisionParties = 0;
+
   /// Sauvegarde une partie complète. Les stats seront décomposées plus tard.
   static Future<void> enregistrerPartie(PartieEnregistree partie) async {
-    await _boxParties.put(partie.id, partie.toMap());
+    await CalculPins.suivreEnregistrement(partie, () async {
+      await _boxParties.put(partie.id, partie.toMap());
+      revisionParties++;
+    });
   }
 
   static List<PartieEnregistree> recupererToutesLesParties() {
@@ -56,6 +64,7 @@ class GestionComptes {
 
   static Future<void> supprimerPartie(String partieId) async {
     await _boxParties.delete(partieId);
+    revisionParties++;
   }
 
   // ================= STATISTIQUES (décomposées) =================

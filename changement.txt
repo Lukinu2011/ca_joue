@@ -93,3 +93,8 @@
 30.12.2026 19:32 - Paramètres en trois parties : Affichage, Règles et Autre (apparence des pommes, tartes et chips, Ramasse 36)
 30.12.2026 19:42 - Ram's : au lancement on choisit qui a le plot (la blind en premier va au suivant), le plot est noté dans l'historique, étiquettes du plot et de la blind de couleurs différentes
 30.12.2026 19:49 - Ram's : le joueur désigné pour le plot est en bleu dans la fenêtre, comme en partie
+31.12.2026 00:36 - Pins des joueurs : 71 récompenses calculées depuis les parties (8 niveaux, du bois au diamant, ou sans niveau), dont 7 secrètes
+31.12.2026 00:36 - Page des pins en touchant un joueur dans la page Joueurs : avancée, paliers et choix des pins à montrer
+31.12.2026 00:36 - Pins à côté des noms (page Joueurs, ajout, préparation, table et parties), nouveaux pins annoncés au retour à l'accueil
+31.12.2026 00:36 - Paramètres : activer ou non les pins, et leur nombre à côté du nom (1 à 5)
+31.12.2026 00:36 - Mise : l'objectif de base est enregistré avec la partie s'il n'est pas de 1000

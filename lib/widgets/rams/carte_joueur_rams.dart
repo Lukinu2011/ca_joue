@@ -18,10 +18,12 @@ import '../../theme/app_typography.dart';
 import '../carte_progression.dart';
 import '../icone_pomme.dart';
 import '../jeu_equipes/ordre_atout.dart';
+import '../pins_joueur.dart';
 import '../points_en_barres.dart';
 import '../pomme/classement.dart';
 
 class CarteJoueurRams extends StatelessWidget {
+  final String? id; // pins à afficher
   final String nom;
   final int score;
   final int plis;
@@ -39,6 +41,7 @@ class CarteJoueurRams extends StatelessWidget {
 
   const CarteJoueurRams({
     super.key,
+    this.id,
     required this.nom,
     required this.score,
     required this.plis,
@@ -68,11 +71,17 @@ class CarteJoueurRams extends StatelessWidget {
         const SizedBox(width: AppSpacing.sm),
       ],
       Expanded(
-        child: Text(
-          nom,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: AppTypography.title,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              nom,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTypography.title,
+            ),
+            PinsJoueur(id: id, mode: 'rams', taille: AppIconSize.md),
+          ],
         ),
       ),
       if (oiseaux > 0) ...[

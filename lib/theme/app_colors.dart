@@ -62,6 +62,46 @@ abstract final class AppColors {
     Color(0xFF546E7A),
   ];
 
+  // Pins : centre de chaque groupe
+  static const Color pinGeneral = Color(0xFF2563B8);
+  static const Color pinJass = Color(0xFF7A3AA0);
+  static const Color pinMise = Color(0xFFC25A00);
+  static const Color pinPomme = Color(0xFF2F7D32);
+  static const Color pinPatate = Color(0xFF8A5A22);
+  static const Color pinRams = Color(0xFF0F7C8A);
+  static const Color pinSecret = Color(0xFF2B2F3A);
+
+  // Pins : bord de chaque niveau (haut, bas, tranche), du bois au rubis
+  static const List<(Color, Color, Color)> pinNiveaux = [
+    (Color(0xFFB98A5A), Color(0xFF6D4727), Color(0xFF4A2C14)),
+    (Color(0xFFC3CBD0), Color(0xFF87939A), Color(0xFF566068)),
+    (Color(0xFFE2A06A), Color(0xFF94552A), Color(0xFF5E3214)),
+    (Color(0xFFFFFFFF), Color(0xFF9AA5AC), Color(0xFF646E75)),
+    (Color(0xFFFFE27A), Color(0xFFC68A12), Color(0xFF855705)),
+    (Color(0xFF8FE0E8), Color(0xFF7A3FC4), Color(0xFF432076)),
+    (Color(0xFFFF6B7D), Color(0xFF9C0621), Color(0xFF5C0010)),
+  ];
+  static const (Color, Color, Color) pinTissu = (
+    Color(0xFFA8433F),
+    Color(0xFF7C2528),
+    Color(0xFF4A1013),
+  );
+  static const Color pinTrameClaire = Color(0x80FFB9A6);
+  static const Color pinTrameSombre = Color(0x803D0A10);
+  static const Color pinCouture = Color(0xFFFFE3D2);
+  static const Color pinRubisOmbre = Color(0x55440000);
+
+  // Diamant : contour, tranche, puis facettes de l'ombre à la lumière
+  static const Color pinDiamantContour = Color(0xFF0C2F6B);
+  static const Color pinDiamantTranche = Color(0xFF071D45);
+  static const List<Color> pinDiamantFacettes = [
+    Color(0xFF1669C9),
+    Color(0xFF1F8FE6),
+    Color(0xFF35B6F7),
+    Color(0xFF7DDCFF),
+    Color(0xFFD8F8FF),
+  ];
+
   // Icônes du menu de partie
   static const Color menuAnnuler = Color(0xFF4CAF50);
   static const Color menuSauver = Color(0xFF26A8E3);

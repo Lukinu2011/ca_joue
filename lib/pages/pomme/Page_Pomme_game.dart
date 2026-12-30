@@ -43,6 +43,7 @@ import '../../widgets/jeu_equipes/saisie.dart';
 import '../../widgets/menu_partie.dart';
 import '../../widgets/messages.dart';
 import '../../widgets/pomme/apercu_pomme.dart';
+import '../../widgets/pins_joueur.dart';
 import '../../widgets/pomme/carte_joueur.dart';
 import '../../widgets/pomme/classement.dart';
 import '../../widgets/pomme/historique_pomme.dart';
@@ -307,6 +308,7 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
   Future<void> _ouvrirOrdre({bool revanche = false}) async {
     final choix = await dialogueBlind(
       context,
+      mode: 'pomme',
       joueurs: [
         for (final j in listejoueurs)
           {'id': _cle(j), 'nom': j['nom']?.toString() ?? ''},
@@ -815,6 +817,7 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
   Widget _buildCarte(Map<String, dynamic> joueur) {
     final resultat = _resultat(joueur);
     return CarteJoueurPomme(
+      id: joueur['id']?.toString(),
       nom: resultat.nom,
       barres: AffichageJeu.barres('pomme'),
       modeProgression: AffichageJeu.progression('pomme'),
@@ -831,7 +834,14 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
 
   Widget _buildListeJoueurs() => ListView.builder(
     itemCount: listejoueurs.length,
-    itemExtent: AffichageJeu.barres('pomme') ? null : 100,
+    itemExtent: AffichageJeu.barres('pomme')
+        ? null
+        : PinsJoueur.presents(
+            listejoueurs.map((j) => j['id']?.toString()),
+            mode: 'pomme',
+          )
+        ? 100 + AppIconSize.md
+        : 100,
     itemBuilder: (context, i) => _buildCarte(listejoueurs[i]),
   );
 

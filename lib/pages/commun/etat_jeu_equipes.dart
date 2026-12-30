@@ -248,6 +248,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
     final suivi = AffichageJeu.atout(mode) && _atoutPossible;
     final choix = await dialogueTable(
       context,
+      mode: mode,
       equipe1: _joueurs1,
       equipe2: _joueurs2,
       nom1: _nomEquipe(1),
@@ -379,9 +380,14 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
   }
 
   /// Joueurs de l'équipe à l'écran, ou null s'ils sont cachés.
-  List<String>? _joueursVisibles(int equipe) {
-    final noms = nomsDe(equipe == 1 ? _joueurs1 : _joueurs2);
-    return _visible(AffichageJeu.nomsJoueurs, noms.isNotEmpty) ? noms : null;
+  List<Map<String, String>>? _joueursVisibles(int equipe) {
+    final joueurs = [
+      for (final j in equipe == 1 ? _joueurs1 : _joueurs2)
+        if ((j['nom'] ?? '').trim().isNotEmpty) j,
+    ];
+    return _visible(AffichageJeu.nomsJoueurs, joueurs.isNotEmpty)
+        ? joueurs
+        : null;
   }
 
   bool get _equipesVisibles =>
@@ -722,6 +728,9 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
         nom: _nompartie,
         objectif: int.tryParse(texteObjectif1) ?? 1000,
         objectif2: objectifsSepares ? int.tryParse(texteObjectif2) ?? 1000 : 0,
+        objectifBase: objectifsSepares
+            ? AffichageJeu.objectifBase(mode)
+            : AffichageJeu.objectifBaseInitial,
         finManuelle: _finManuelle,
         variante: _variante.name,
         equipe1: joueurs(_joueurs1),
@@ -986,6 +995,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
       equipe: equipe,
       nom: _nomVisible(equipe),
       joueurs: _joueursVisibles(equipe),
+      mode: mode,
       suiviAtout: _siegeAtout != null,
       joueurAtout: _nomAtout(equipe),
     ),
@@ -1125,6 +1135,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
     return MoitieEquipe(
       nom: _nomVisible(equipe),
       joueurs: _joueursVisibles(equipe),
+      mode: mode,
       suiviAtout: _siegeAtout != null,
       joueurAtout: _nomAtout(equipe),
       total: un ? _total1 : _total2,

@@ -2,7 +2,7 @@
 /// Page_Acceuil.dart — Page d'accueil (menu principal).
 ///
 /// Contenu principal :
-///  - _ouvrir() : navigation vers une page.
+///  - _ouvrir() : navigation vers une page ; au retour, nouveaux pins.
 ///  - _buildBarre() : barre avec accès aux paramètres.
 ///  - _buildTitre() : nom de l'application.
 ///  - _buildBouton() : un bouton de menu.
@@ -18,6 +18,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_typography.dart';
 import '../widgets/barre_app.dart';
 import '../widgets/boutons.dart';
+import '../widgets/pins_joueur.dart';
 import 'Page_Autres_Jeux_Selection.dart';
 import 'Page_Parametre.dart';
 import 'Page_Statistique.dart';
@@ -43,8 +44,10 @@ class Page_Acceuil extends StatelessWidget {
     required this.onEgaliterAObjectifChanged,
   });
 
-  void _ouvrir(BuildContext context, Widget page) =>
-      Navigator.push(context, MaterialPageRoute(builder: (_) => page));
+  Future<void> _ouvrir(BuildContext context, Widget page) async {
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => page));
+    if (context.mounted) await annoncerNouveauxPins(context);
+  }
 
   Widget _buildParametres() => Page_Parametre(
     onThemeChanged: onThemeChanged,

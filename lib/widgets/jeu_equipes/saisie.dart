@@ -2,7 +2,7 @@
 /// saisie.dart — Éléments d'action de l'écran de jeu Jass / Mise.
 ///
 /// Contenu principal :
-///  - CarteEquipe : nom et joueurs (carte qui se déplie), atout dessous.
+///  - CarteEquipe : nom, joueurs et leurs pins (carte qui se déplie), atout dessous.
 ///  - ChampPoints : saisie des points de plis.
 ///  - BoutonValider : valide les points saisis.
 ///  - ZoneAnnonces : un bouton d'annonce par équipe.
@@ -18,6 +18,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/app_typography.dart';
+import '../pins_joueur.dart';
 import 'ordre_atout.dart';
 
 /// Une seule carte : elle s'agrandit pour montrer les joueurs sous le nom de
@@ -25,7 +26,8 @@ import 'ordre_atout.dart';
 class CarteEquipe extends StatefulWidget {
   final int equipe;
   final String? nom; // null : caché
-  final List<String>? joueurs; // null : cachés
+  final List<Map<String, String>>? joueurs; // null : cachés
+  final String mode; // pins à afficher
   final bool suiviAtout;
   final String? joueurAtout; // joueur de l'équipe qui doit faire atout
 
@@ -34,6 +36,7 @@ class CarteEquipe extends StatefulWidget {
     required this.equipe,
     required this.nom,
     required this.joueurs,
+    required this.mode,
     this.suiviAtout = false,
     this.joueurAtout,
   });
@@ -83,6 +86,16 @@ class _CarteEquipeState extends State<CarteEquipe> {
     ],
   );
 
+  /// Nom, puis ses pins dessous.
+  List<Widget> _buildJoueur(Map<String, String> joueur) => [
+    Text(
+      joueur['nom'] ?? '',
+      textAlign: widget.equipe == 1 ? TextAlign.left : TextAlign.right,
+      style: AppTypography.body,
+    ),
+    PinsJoueur(id: joueur['id'], mode: widget.mode, alignement: _cote),
+  ];
+
   Widget _buildListe() {
     final joueurs = widget.joueurs!;
     return ClipRect(
@@ -96,10 +109,15 @@ class _CarteEquipeState extends State<CarteEquipe> {
           child: Container(
             width: double.infinity,
             padding: const EdgeInsets.only(top: AppSpacing.xs),
-            child: Text(
-              joueurs.isEmpty ? context.l10n.aucunjoueur : joueurs.join('\n'),
-              textAlign: widget.equipe == 1 ? TextAlign.left : TextAlign.right,
-              style: AppTypography.body,
+            child: Column(
+              crossAxisAlignment: widget.equipe == 1
+                  ? CrossAxisAlignment.start
+                  : CrossAxisAlignment.end,
+              children: [
+                if (joueurs.isEmpty)
+                  Text(context.l10n.aucunjoueur, style: AppTypography.body),
+                for (final j in joueurs) ..._buildJoueur(j),
+              ],
             ),
           ),
         ),

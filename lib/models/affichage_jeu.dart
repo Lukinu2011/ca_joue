@@ -19,6 +19,7 @@
 ///  - AffichageJeu.saisieObjectif : objectif demandé au lancement.
 ///  - AffichageJeu.cartesAllemandes : symboles des couleurs d'atout.
 ///  - AffichageJeu.tailleCartes : cartes du comptage avancé.
+///  - AffichageJeu.pins / nombrePins : pins à côté des noms.
 ///  - AffichageJeu.joueursVisibles : lignes des listes de préparation.
 ///
 /// Stockés dans Hive `settings_box`. Ceux qui prennent un mode sont séparés
@@ -161,6 +162,20 @@ abstract final class AffichageJeu {
   );
   static Future<void> definirTailleCartes(TailleCartes valeur) =>
       _box.put('tailleCartes', valeur.name);
+
+  /// Pins des joueurs ; désactivés, ils ne sont même plus calculés.
+  static bool get pins => _box.get('pinsJoueurs', defaultValue: true) == true;
+  static Future<void> definirPins(bool valeur) =>
+      _box.put('pinsJoueurs', valeur);
+
+  static const int nombrePinsMin = 1, nombrePinsMax = 5;
+
+  /// Pins à côté d'un nom ; les autres sont résumés par « +N ».
+  static int get nombrePins => (_box.get('nombrePins', defaultValue: 3) as num)
+      .toInt()
+      .clamp(nombrePinsMin, nombrePinsMax);
+  static Future<void> definirNombrePins(int valeur) =>
+      _box.put('nombrePins', valeur);
 
   static const int joueursVisiblesMin = 2, joueursVisiblesMax = 10;
 

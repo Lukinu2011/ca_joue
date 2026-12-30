@@ -3,6 +3,7 @@
 ///
 /// Contenu principal :
 ///  - toMap() / fromMap() : enregistrement (anciens formats acceptés).
+///  - objectifBase : réglage de la Mise au moment de la partie.
 ///  - scoreEquipe(), points*Equipe(), nbTours.
 ///  - scoresRams, statPourJoueurRams() : Ram's.
 ///  - equipeGagnante, ratio*, joueursPommeClasses.
@@ -10,6 +11,7 @@
 /// ============================================================================
 library;
 
+import 'models/affichage_jeu.dart';
 import 'models/annonces.dart';
 import 'models/couleur_carte.dart';
 import 'models/rams.dart';
@@ -143,6 +145,7 @@ class PartieEnregistree {
   final String nom;
   final int objectif;
   final int objectif2; // Mise : objectif de l'équipe 2 (0 = identique à objectif)
+  final int objectifBase; // Mise : réglage au moment de la partie
   final String variante; // voir models/variante.dart
   final bool finManuelle; // partie terminée depuis le menu (gagnant aux points)
 
@@ -159,12 +162,16 @@ class PartieEnregistree {
   final List<TourRams> toursRams; // dans l'ordre de joueursRams
   final int penaliteRams;
 
+  /// Valeur d'origine du réglage, supposée pour les anciennes parties.
+  static const int _objectifBaseInitial = AffichageJeu.objectifBaseInitial;
+
   const PartieEnregistree({
     required this.mode,
     required this.id,
     required this.dateInt,
     required this.objectif,
     this.objectif2 = 0,
+    this.objectifBase = _objectifBaseInitial,
     this.finManuelle = false,
     this.variante = 'classique',
     this.nom = '',
@@ -189,6 +196,7 @@ class PartieEnregistree {
     'nom': nom,
     'objectif': objectif,
     'objectif2': objectif2,
+    if (objectifBase != _objectifBaseInitial) 'objectifBase': objectifBase,
     'finManuelle': finManuelle,
     if (variante != 'classique') 'variante': variante,
     'equipe1': equipe1.map((j) => j.toMap()).toList(),
@@ -223,6 +231,7 @@ class PartieEnregistree {
       nom: map['nom'] ?? '',
       objectif: map['objectif'] ?? 0,
       objectif2: map['objectif2'] ?? 0,
+      objectifBase: map['objectifBase'] ?? _objectifBaseInitial,
       finManuelle: map['finManuelle'] ?? false,
       variante: map['variante'] ?? 'classique',
       equipe1: lireEquipe('equipe1', 'joueursEquipe1'),

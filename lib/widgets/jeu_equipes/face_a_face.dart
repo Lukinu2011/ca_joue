@@ -17,6 +17,7 @@ import '../../l10n/l10n_ext.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/app_typography.dart';
+import '../pins_joueur.dart';
 import 'ordre_atout.dart';
 import 'saisie.dart';
 import 'score.dart';
@@ -29,7 +30,8 @@ double margeSymetrique(BuildContext context) {
 
 class MoitieEquipe extends StatelessWidget {
   final String? nom; // null : caché
-  final List<String>? joueurs; // null : cachés
+  final List<Map<String, String>>? joueurs; // null : cachés
+  final String mode; // pins à afficher
   final bool suiviAtout;
   final String? joueurAtout; // joueur de l'équipe qui doit faire atout
   final double total;
@@ -47,6 +49,7 @@ class MoitieEquipe extends StatelessWidget {
     super.key,
     required this.nom,
     required this.joueurs,
+    required this.mode,
     this.suiviAtout = false,
     this.joueurAtout,
     required this.total,
@@ -96,12 +99,33 @@ class MoitieEquipe extends StatelessWidget {
         ),
       if (joueurs != null && joueurs!.isNotEmpty)
         Text(
-          joueurs!.join(' · '),
+          joueurs!.map((j) => j['nom']).join(' · '),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: AppTypography.caption,
         ),
+      if (joueurs != null) _buildPins(),
       if (suiviAtout) EmplacementAtout(nom: joueurAtout),
+    ],
+  );
+
+  /// Dans l'ordre des noms ; un seul par joueur dès trois joueurs.
+  Widget _buildPins() => Row(
+    mainAxisAlignment: MainAxisAlignment.center,
+    children: [
+      for (final j in joueurs!)
+        Flexible(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+            child: PinsJoueur(
+              id: j['id'],
+              mode: mode,
+              maximum: joueurs!.length > 2 ? 1 : null,
+              taille: AppIconSize.md,
+              alignement: Alignment.center,
+            ),
+          ),
+        ),
     ],
   );
 

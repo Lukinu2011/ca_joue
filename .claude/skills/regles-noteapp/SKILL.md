@@ -22,7 +22,7 @@ lib/
     pomme/                   composants Pomme
     rams/                    composants Ram's
   pages/                     écrans ; jass/, mise/, pomme/, rams/, commun/ (bases partagées)
-  compte_joueur, gestionnaire_comptes, partie_enregistree, partie_stat
+  compte_joueur, gestionnaire_comptes, partie_enregistree, partie_stat, calcul_pins
 ```
 
 ## 2. Créer un fichier
@@ -64,7 +64,8 @@ library;
 | Comptage avancé | `Page_Comptage.build()` | atout, cartes, équipes ou joueurs, état, bouton |
 | Accueil | `Page_Acceuil._buildMenu()` | titre, boutons |
 | Paramètres | `build()` | « Affichage » (thème, langue, retour haptique, menus), « Règles » (menus), « Autre » (réglages pour s'amuser : pommes, Ramasse 36) |
-| Joueurs | `build()` | recherche, liste, bouton « + » |
+| Joueurs | `build()` | recherche, liste (toucher un joueur ouvre ses pins), bouton « + » |
+| Pins d'un joueur | `Page_Pins.build()` | nombre et aide, puis un groupe par jeu ; ordre dans `models/pins.dart` |
 | Thème | `build()` | aperçu, nom, mode sombre, couleurs, cercles, atout, boutons |
 | Statistiques | `Page_Statistiques.build()` | sélecteurs, tri, filtres, liste |
 | Jass + Mise (face à face) | `EtatJeuEquipes._buildFaceAFace()` | équipe 2 retournée, `BandeCentrale`, équipe 1 |
@@ -147,6 +148,10 @@ Garder le plus d'information possible en prenant le moins de place :
 - ne jamais enregistrer ce qui se déduit du reste (totaux, ratios, vainqueur) : le calculer à la lecture dans `PartieEnregistree` ;
 - pour un nouveau champ, omettre de `toMap` les valeurs vides ou par défaut ;
 - garder les anciennes parties lisibles.
+
+### Pins
+
+Un pin est calculé depuis les parties, jamais enregistré, et ne doit pas pouvoir être perdu en jouant : un total, un record ou un exploit, pas un pourcentage qui redescend. Pour en ajouter un : `models/pins.dart` (dessin, paliers), `calcul_pins.dart` (valeur), `models/textes_pins.dart` et les cinq `.arb` (`pin<cle>nom`, `pin<cle>aide`), puis un test dans `test/pins_test.dart`. Idées : `Idees_pins.md`.
 
 ## 10. Vérifier avant de rendre
 

@@ -4,6 +4,7 @@
 /// Contenu principal :
 ///  - CompteJoueur.nbParties* / nbVictoires* / nbDefaites* / nbNuls* : compteurs par mode.
 ///  - CompteJoueur.total* / ratio* / moyenne* : totaux et pourcentages.
+///  - CompteJoueur.pinsChoisis : pins affichés en premier.
 ///  - toMap() / fromMap() : enregistrement Hive.
 /// ============================================================================
 library;
@@ -21,6 +22,9 @@ class CompteJoueur {
   List<PartieStat> partiesMise;
   List<PartieStat> partiesPomme;
 
+  /// Ids des pins à montrer en premier à côté du nom (models/pins.dart).
+  List<String> pinsChoisis;
+
   /// Toujours calculées à la lecture : absentes de toMap().
   final List<PartieStat> partiesRams = [];
 
@@ -32,9 +36,11 @@ class CompteJoueur {
     List<PartieStat>? partiesJass,
     List<PartieStat>? partiesMise,
     List<PartieStat>? partiesPomme,
+    List<String>? pinsChoisis,
   }) : partiesJass = partiesJass ?? [],
        partiesMise = partiesMise ?? [],
-       partiesPomme = partiesPomme ?? [];
+       partiesPomme = partiesPomme ?? [],
+       pinsChoisis = pinsChoisis ?? [];
 
   // ================= JASS =================
   int get nbPartiesJass => partiesJass.length;
@@ -113,6 +119,7 @@ class CompteJoueur {
     'partiesJass': partiesJass.map((p) => p.toMap()).toList(),
     'partiesMise': partiesMise.map((p) => p.toMap()).toList(),
     'partiesPomme': partiesPomme.map((p) => p.toMap()).toList(),
+    if (pinsChoisis.isNotEmpty) 'pinsChoisis': pinsChoisis,
   };
 
   factory CompteJoueur.fromMap(Map<dynamic, dynamic> map) {
@@ -120,6 +127,7 @@ class CompteJoueur {
       id: map['id'] ?? '',
       prenom: map['prenom'] ?? '',
       nom: map['nom'] ?? '',
+      pinsChoisis: List<String>.from(map['pinsChoisis'] ?? const []),
       partiesJass:
           (map['partiesJass'] as List?)
               ?.map((e) => PartieStat.fromMap(Map<dynamic, dynamic>.from(e)))

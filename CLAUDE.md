@@ -52,6 +52,10 @@ When a game ends, the game page saves one full `PartieEnregistree` through `Gest
 - `GestionComptes.*AvecStats()` methods return accounts with derived stats merged in, for display only. Never pass those objects to `sauvegarderCompte`, or the stats get duplicated. To edit an account, use `trouverJoueurParId` / `recupererTousLesComptes`.
 - Guests have ids starting with `invite_` and no account; statistics group them by lowercase name.
 
+### Pins (player rewards)
+
+71 pins defined in `lib/models/pins.dart`, computed from saved games in `lib/calcul_pins.dart` and cached in memory until `GestionComptes.revisionParties` changes. Only the player's choice of displayed pins is stored (`CompteJoueur.pinsChoisis`); pin ids are stored data, don't rename them. `PinsJoueur` shows them next to a name, filtered by game mode; guests have none.
+
 ### Scoring rules live in two places
 
 The winner is decided live in `EtatJeuEquipes._verifierVictoire` (Jass, Mise) and `Page_Pomme_game` (`verifierVictoire`), and again in `PartieEnregistree.statPourEquipe` / `statPourJoueurPomme`. Change both together. In Mise, each team has its own target and the winner is whoever exceeds theirs by the most, unless the game was ended manually (`finManuelle`), in which case raw points decide. The `egaliteraobjectif` rule (both teams reaching the target is a draw) is applied only in `EtatJeuEquipes` and is not saved with the game, so statistics don't reflect it.

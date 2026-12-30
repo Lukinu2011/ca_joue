@@ -167,6 +167,7 @@ abstract class EtatConfigEquipes<T extends StatefulWidget>
   }) async {
     final choix = await dialogueTable(
       context,
+      mode: mode,
       equipe1: equipe1,
       equipe2: equipe2,
       nom1: _nomAffiche1,
@@ -298,6 +299,7 @@ abstract class EtatConfigEquipes<T extends StatefulWidget>
         child: BoiteJoueurs(
           titre: context.l10n.joueursequipenumero(numero),
           joueurs: liste,
+          mode: mode,
           onRetirer: (i) => setState(() => liste.removeAt(i)),
           onAjouter: () => ajouterJoueur(liste),
         ),

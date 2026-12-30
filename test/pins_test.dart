@@ -1,0 +1,811 @@
+/// ============================================================================
+/// pins_test.dart — Calcul et affichage des pins des joueurs.
+///
+/// Contenu principal :
+///  - catalogue : identifiants uniques, paliers croissants.
+///  - calcul : chaque pin compte ce qu'il annonce ; rien pour les invités.
+///  - suppression, réglage désactivé, pins choisis, nouveaux pins.
+///  - écrans : page des pins et parties avec des pins, sans débordement.
+///  - CAPTURES=/dossier : enregistre aussi des images.
+/// ============================================================================
+library;
+
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:ca_joue/calcul_pins.dart';
+import 'package:ca_joue/compte_joueur.dart';
+import 'package:ca_joue/gestionnaire_comptes.dart';
+import 'package:ca_joue/l10n/l10n_ext.dart';
+import 'package:ca_joue/main.dart';
+import 'package:ca_joue/models/affichage_jeu.dart';
+import 'package:ca_joue/models/annonces.dart';
+import 'package:ca_joue/models/couleur_carte.dart';
+import 'package:ca_joue/models/pins.dart';
+import 'package:ca_joue/models/rams.dart';
+import 'package:ca_joue/models/textes_pins.dart';
+import 'package:ca_joue/pages/Page_Pins.dart';
+import 'package:ca_joue/pages/Page_compte.dart';
+import 'package:ca_joue/pages/jass/Page_Jass_game.dart';
+import 'package:ca_joue/pages/pomme/Page_Pomme_game.dart';
+import 'package:ca_joue/pages/rams/Page_Rams_game.dart';
+import 'package:ca_joue/partie_enregistree.dart';
+import 'package:ca_joue/partie_stat.dart';
+import 'package:ca_joue/widgets/jeu_equipes/table_joueurs.dart';
+import 'package:ca_joue/widgets/joueurs.dart';
+import 'package:ca_joue/widgets/medaille_pin.dart';
+import 'package:ca_joue/widgets/pins_joueur.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'adaptation_ecran_test.dart' show chargerPolices, ecrans;
+
+int _numero = 0;
+
+JoueurPartie j(String id) => JoueurPartie(id: id, nom: id.toUpperCase());
+List<JoueurPartie> equipe(String ids) => [for (final i in ids.split('')) j(i)];
+
+EntreeHistorique pli(
+  double p1,
+  double p2, {
+  String? par,
+  int? eq,
+  CouleurCarte? couleur,
+}) => EntreeHistorique(
+  ptsEquipe1: p1,
+  ptsEquipe2: p2,
+  estAnnonce: false,
+  description: p1 == 257 || p2 == 257 ? Annonces.match : null,
+  atoutPar: par,
+  atoutEquipe: eq,
+  couleurAtout: couleur,
+);
+
+EntreeHistorique annonce(int eq, String cle) {
+  final v = cle == Annonces.stock ? 20.0 : Annonces.valeurs[cle]!;
+  return EntreeHistorique(
+    ptsEquipe1: eq == 1 ? v : 0,
+    ptsEquipe2: eq == 2 ? v : 0,
+    estAnnonce: true,
+    description: cle,
+  );
+}
+
+PartieEnregistree partie(
+  String mode,
+  String e1,
+  String e2,
+  List<EntreeHistorique> historique, {
+  DateTime? date,
+  int objectif = 1000,
+  int objectif2 = 0,
+  int objectifBase = 1000,
+  bool manuelle = false,
+  String variante = 'classique',
+}) => PartieEnregistree(
+  mode: mode,
+  id: '${_numero++}',
+  dateInt: (date ?? DateTime(2026, 3, 1 + _numero % 28, 14))
+      .millisecondsSinceEpoch,
+  objectif: objectif,
+  objectif2: objectif2,
+  objectifBase: objectifBase,
+  finManuelle: manuelle,
+  variante: variante,
+  equipe1: equipe(e1),
+  equipe2: equipe(e2),
+  historique: historique,
+);
+
+/// [scores] : id → (points, pommes), dans l'ordre du classement.
+PartieEnregistree pomme(Map<String, (int, int)> scores, {int objectif = 7}) =>
+    PartieEnregistree(
+      mode: 'pomme',
+      id: '${_numero++}',
+      dateInt: DateTime(2026, 4, 2, 15).millisecondsSinceEpoch,
+      objectif: objectif,
+      joueursPomme: [
+        for (final (i, e) in scores.entries.indexed)
+          JoueurPommePartie(
+            id: e.key,
+            points: e.value.$1,
+            pommes: e.value.$2,
+            place: i + 1,
+          ),
+      ],
+    );
+
+PartieEnregistree rams(String ids, List<TourRams> tours) => PartieEnregistree(
+  mode: 'rams',
+  id: '${_numero++}',
+  dateInt: DateTime(2026, 5, 2, 15).millisecondsSinceEpoch,
+  objectif: 21,
+  joueursRams: equipe(ids),
+  toursRams: tours,
+);
+
+Future<void> jouer(List<PartieEnregistree> parties) async {
+  for (final p in parties) {
+    await GestionComptes.enregistrerPartie(p);
+  }
+}
+
+int v(String id, String pin) => CalculPins.valeurs(id)[pin] ?? 0;
+
+Future<void> vider() async {
+  for (final b in ['comptes_box', 'parties_box', 'settings_box']) {
+    await Hive.box(b).clear();
+  }
+  GestionComptes.revisionParties++;
+  CalculPins.prendreNouveaux();
+}
+
+void main() {
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized()
+        .defaultBinaryMessenger
+        .setMockMessageHandler(
+          'dev.flutter.pigeon.wakelock_plus_platform_interface'
+          '.WakelockPlusApi.toggle',
+          (_) async => const StandardMessageCodec().encodeMessage([null]),
+        );
+    await chargerPolices();
+    for (final b in ['comptes_box', 'parties_box', 'settings_box']) {
+      await Hive.openBox(b, bytes: Uint8List(0));
+    }
+    SharedPreferences.setMockInitialValues({});
+  });
+  tearDownAll(Hive.close);
+
+  group('Catalogue', () {
+    test('Identifiants uniques et paliers croissants', () {
+      expect(pinsDisponibles.length, 71);
+      expect({for (final p in pinsDisponibles) p.id}.length, 71);
+      for (final p in pinsDisponibles) {
+        expect(p.paliers.length, anyOf(1, 8), reason: p.id);
+        for (var i = 1; i < p.paliers.length; i++) {
+          expect(p.paliers[i], greaterThan(p.paliers[i - 1]), reason: p.id);
+        }
+        expect((p.icone == null) != (p.texte == null), isTrue, reason: p.id);
+      }
+    });
+
+    test('Niveau et prochain palier', () {
+      final p = pinsDisponibles.firstWhere((p) => p.id == 'vainqueur');
+      expect(p.niveau(0), isNull);
+      expect(p.niveau(1), NiveauPin.bois);
+      expect(p.niveau(14), NiveauPin.alu);
+      expect(p.niveau(600), NiveauPin.diamant);
+      expect(p.prochainPalier(14), 15);
+      expect(p.prochainPalier(600), isNull);
+    });
+
+    test('Textes traduits, aussi pour les patates', () async {
+      for (final langue in AppLocalizations.supportedLocales) {
+        final l = await AppLocalizations.delegate.load(langue);
+        for (final skin in SkinPomme.values) {
+          await AffichageJeu.definirSkinPomme(skin);
+          for (final p in pinsDisponibles) {
+            expect(nomPin(l, p), isNot(p.cle), reason: '$langue ${p.id}');
+            expect(aidePin(l, p), isNotEmpty, reason: '$langue ${p.id}');
+          }
+        }
+      }
+      await AffichageJeu.definirSkinPomme(SkinPomme.pomme);
+    });
+  });
+
+  group('Calcul', () {
+    setUp(vider);
+
+    test('Jass : points, annonces, matchs et atout', () async {
+      await jouer([
+        partie('jass', 'ab', 'cd', [
+          annonce(1, Annonces.troisCartes),
+          pli(100, 57, par: 'a', eq: 1, couleur: CouleurCarte.pique),
+          annonce(1, Annonces.centRois),
+          annonce(2, Annonces.stock),
+          pli(257, 0, par: 'c', eq: 2, couleur: CouleurCarte.coeur),
+          pli(257, 0, par: 'a', eq: 1, couleur: CouleurCarte.trefle),
+        ]),
+      ]);
+      expect(v('a', 'jass_roijass'), 1);
+      expect(v('c', 'jass_roijass'), 0);
+      expect(v('a', 'jass_ramasseur'), 614);
+      expect(v('a', 'jass_grandegueule'), 120);
+      expect(v('a', 'jass_moulin'), 734);
+      expect(v('a', 'jass_match'), 2);
+      expect(v('a', 'jass_arebours'), 1);
+      expect(v('b', 'jass_arebours'), 1);
+      expect(v('c', 'jass_arebours'), 0);
+      expect(v('a', 'jass_carre'), 1);
+      expect(v('a', 'jass_bellesuite'), 1);
+      expect(v('c', 'jass_stock'), 1);
+      expect(v('a', 'jass_maitreatout'), 2);
+      expect(v('b', 'jass_maitreatout'), 0);
+      expect(v('a', 'jass_arcenciel'), 2);
+      expect(v('a', 'jass_ecrasant'), 1);
+      expect(v('a', 'jass_beauparleur'), 16);
+      expect(v('c', 'jass_beauparleur'), 25);
+      // Rien pour la Mise
+      expect(v('a', 'mise_match'), 0);
+    });
+
+    test('Jackpot, Super Jackpot et Collection', () async {
+      await jouer([
+        partie('jass', 'a', 'b', [
+          annonce(1, Annonces.deuxCentsBuurs),
+          pli(100, 57),
+          annonce(1, Annonces.centCinquanteNells),
+          pli(100, 57),
+        ]),
+      ]);
+      expect(v('a', 'jass_jackpot'), 1);
+      expect(v('a', 'superjackpot'), 0);
+      expect(v('a', 'jass_collection'), 2);
+      await jouer([
+        partie('jass', 'a', 'b', [
+          annonce(1, Annonces.deuxCentsBuurs),
+          annonce(1, Annonces.centCinquanteNells),
+          annonce(1, Annonces.centAs),
+          pli(100, 57),
+        ]),
+      ]);
+      expect(v('a', 'jass_jackpot'), 2);
+      expect(v('a', 'superjackpot'), 1);
+      expect(v('b', 'superjackpot'), 0);
+      expect(v('a', 'jass_buurs'), 2);
+      expect(v('a', 'jass_nells'), 2);
+      expect(v('a', 'jass_carre'), 1);
+      expect(v('a', 'jass_collection'), 3);
+    });
+
+    test('Sans un mot et Beau parleur : pas si arrêtée à la main', () async {
+      final sans = [pli(157, 0), pli(100, 57)];
+      await jouer([partie('jass', 'a', 'b', sans, manuelle: true)]);
+      expect(v('a', 'jass_sansunmot'), 0);
+      await jouer([
+        partie('jass', 'a', 'b', sans),
+        partie('jass', 'a', 'b', [
+          annonce(1, Annonces.cent),
+        ], manuelle: true),
+      ]);
+      expect(v('a', 'jass_sansunmot'), 1);
+      expect(v('a', 'jass_beauparleur'), 0);
+    });
+
+    test('Remontada et Photo-finish', () async {
+      await jouer([
+        partie('jass', 'a', 'b', [
+          pli(0, 157),
+          pli(0, 157),
+          pli(157, 0),
+          pli(157, 0),
+          pli(81, 76),
+        ]),
+      ]);
+      expect(v('a', 'jass_remontada'), 1);
+      expect(v('a', 'photofinish'), 1);
+      expect(v('b', 'photofinish'), 0);
+    });
+
+    test('Mise : objectifs et tailles des équipes', () async {
+      // Trois contre un : l'équipe nombreuse mise 1200, l'autre 500
+      await jouer([
+        partie(
+          'mise',
+          'abc',
+          'd',
+          [pli(1300, 200)],
+          objectif: 1200,
+          objectif2: 500,
+        ),
+      ]);
+      expect(v('a', 'mise_paroletenue'), 1);
+      expect(v('a', 'mise_grossemise'), 1);
+      expect(v('a', 'mise_goliath'), 1);
+      expect(v('a', 'mise_surenchere'), 1);
+      expect(v('a', 'mise_seulcontretous'), 0);
+      expect(v('a', 'jass_roijass'), 0);
+      // Objectif de base déjà à 1200 : pas de surenchère
+      await jouer([
+        partie(
+          'mise',
+          'abc',
+          'd',
+          [pli(1300, 200)],
+          objectif: 1200,
+          objectif2: 900,
+          objectifBase: 1200,
+        ),
+        partie(
+          'mise',
+          'abc',
+          'd',
+          [pli(500, 700)],
+          objectif: 1000,
+          objectif2: 600,
+        ),
+      ]);
+      expect(v('a', 'mise_surenchere'), 1);
+      expect(v('a', 'mise_goliath'), 1);
+      expect(v('d', 'mise_seulcontretous'), 1);
+      expect(v('d', 'mise_grossemise'), 0);
+    });
+
+    test('Objectif de base : relu, et absent quand il vaut 1000', () {
+      final p = partie('mise', 'a', 'b', [], objectifBase: 1500);
+      expect(PartieEnregistree.fromMap(p.toMap()).objectifBase, 1500);
+      final normale = partie('mise', 'a', 'b', []);
+      expect(normale.toMap().containsKey('objectifBase'), isFalse);
+      expect(PartieEnregistree.fromMap(normale.toMap()).objectifBase, 1000);
+    });
+
+    test('Meilleur duo et En feu : séries', () async {
+      final gagne = [pli(157, 0)], perd = [pli(0, 157)];
+      DateTime d(int jour) => DateTime(2026, 6, jour, 12);
+      await jouer([
+        partie('jass', 'ab', 'cd', gagne, date: d(1)),
+        partie('jass', 'ac', 'bd', gagne, date: d(2)),
+        partie('jass', 'ab', 'cd', gagne, date: d(3)),
+        partie('jass', 'ab', 'cd', perd, date: d(4)),
+        partie('jass', 'ab', 'cd', gagne, date: d(5)),
+      ]);
+      expect(v('a', 'jass_duo'), 2); // avec b, la partie avec c à part
+      expect(v('a', 'enfeu'), 3);
+      expect(v('a', 'compagnie'), 3);
+      expect(v('a', 'fidele'), 5);
+    });
+
+    test('Pomme', () async {
+      await jouer([
+        pomme({'a': (7, 0), 'b': (2, 6), 'c': (1, 8)}),
+        pomme({'a': (9, 2), 'b': (4, 0)}),
+      ]);
+      expect(v('a', 'roiverger'), 2);
+      expect(v('a', 'croqueur'), 16);
+      expect(v('a', 'cueilleur'), 2);
+      expect(v('a', 'sanspepin'), 1);
+      expect(v('a', 'seulverger'), 1);
+      expect(v('b', 'compote'), 1);
+      expect(v('b', 'danslespommes'), 0); // −4
+      expect(v('c', 'danslespommes'), 1); // −7
+    });
+
+    test("Ram's", () async {
+      await jouer([
+        rams('ab', const [
+          TourRams([5, 0], blind: 0),
+          TourRams([5, 0], blind: 1),
+          TourRams([5, null]),
+          TourRams([3, 2]),
+        ]),
+      ]);
+      expect(v('a', 'roirams'), 1);
+      expect(v('a', 'chasseur'), 18);
+      expect(v('a', 'oiseleur'), 3);
+      expect(v('a', 'oiseauaveugle'), 1);
+      expect(v('a', 'voliere'), 3);
+      expect(v('a', 'temeraire'), 1);
+      expect(v('b', 'prudent'), 1);
+      expect(v('b', 'souszero'), 1);
+    });
+
+    test('Généraux et dates', () async {
+      final h = [pli(157, 0)];
+      await jouer([
+        for (var i = 0; i < 5; i++)
+          partie('jass', 'a', 'b', h, date: DateTime(2026, 1, 1, 10 + i)),
+        partie('mise', 'a', 'b', h, date: DateTime(2026, 8, 1, 2)),
+        for (final variante in ['obenabe', 'slalom'])
+          partie('jass', 'a', 'b', h, variante: variante),
+        pomme({'a': (7, 0), 'b': (0, 0)}),
+        rams('ab', const [TourRams([5, 0])]),
+      ]);
+      expect(v('a', 'habitue'), 10);
+      expect(v('a', 'vainqueur'), 10);
+      expect(v('a', 'marathon'), 5);
+      expect(v('a', 'bonneannee'), 5);
+      expect(v('a', 'premieraout'), 1);
+      expect(v('a', 'noctambule'), 1);
+      expect(v('a', 'explorateur'), 2);
+      expect(v('a', 'toucheatout'), 1);
+      expect(v('a', 'grandchelem'), 4);
+      expect(v('b', 'grandchelem'), 0);
+      expect(v('b', 'bienvenue'), 10);
+    });
+
+    test('Anciennes statistiques gardées dans le compte', () async {
+      await GestionComptes.sauvegarderCompte(
+        CompteJoueur(
+          id: 'z',
+          prenom: 'Zoé',
+          nom: '',
+          partiesJass: [
+            PartieStat(
+              dateInt: DateTime(2024, 5, 5, 12).millisecondsSinceEpoch,
+              resultat: 'victoire',
+              pointsPlies: 900,
+              pointsAnnonces: 200,
+              deuxCentsLesBuugs: 1,
+            ),
+          ],
+        ),
+      );
+      GestionComptes.revisionParties++;
+      expect(v('z', 'habitue'), 1);
+      expect(v('z', 'jass_moulin'), 1100);
+      expect(v('z', 'jass_buurs'), 1);
+    });
+
+    test('Invités ignorés ; partie supprimée : pins perdus', () async {
+      final p = partie('jass', 'a', 'b', [pli(157, 0)]);
+      await jouer([p]);
+      await GestionComptes.enregistrerPartie(
+        PartieEnregistree(
+          mode: 'jass',
+          id: 'inv',
+          dateInt: DateTime(2026, 2, 2, 12).millisecondsSinceEpoch,
+          objectif: 1000,
+          equipe1: const [JoueurPartie(id: 'invite_1', nom: 'Paul')],
+          equipe2: [j('a')],
+          historique: [pli(157, 0)],
+        ),
+      );
+      expect(CalculPins.affiches('invite_1').pins, isEmpty);
+      expect(v('a', 'compagnie'), 1);
+      expect(v('a', 'vainqueur'), 1);
+      await GestionComptes.supprimerPartie(p.id);
+      expect(v('a', 'vainqueur'), 0);
+      expect(v('a', 'habitue'), 1);
+    });
+  });
+
+  group('Affichage', () {
+    setUp(vider);
+
+    Future<void> compte(String id) => GestionComptes.sauvegarderCompte(
+      CompteJoueur(id: id, prenom: id.toUpperCase(), nom: 'Test'),
+    );
+
+    test('Pins du jeu et généraux, puis ceux choisis en premier', () async {
+      await compte('a');
+      await jouer([
+        for (var i = 0; i < 6; i++)
+          partie('jass', 'ab', 'cd', [annonce(1, Annonces.stock), pli(157, 0)]),
+        pomme({'a': (7, 0), 'b': (0, 0)}),
+      ]);
+      final enPomme = CalculPins.affiches('a', mode: 'pomme', maximum: 99).pins;
+      expect(
+        enPomme.every((o) => o.pin.modes.isEmpty || o.pin.modes.contains('pomme')),
+        isTrue,
+      );
+      expect(enPomme.any((o) => o.pin.id == 'roiverger'), isTrue);
+
+      final tous = CalculPins.affiches('a');
+      expect(tous.pins.length, 3);
+      expect(tous.reste, CalculPins.obtenus('a').length - 3);
+
+      final c = GestionComptes.trouverJoueurParId('a')!
+        ..pinsChoisis = ['bienvenue', 'jass_stock'];
+      await GestionComptes.sauvegarderCompte(c);
+      expect(
+        CalculPins.affiches('a').pins.take(2).map((o) => o.pin.id),
+        ['bienvenue', 'jass_stock'],
+      );
+      // Le pin du Jass ne suit pas à la Pomme
+      expect(
+        CalculPins.affiches('a', mode: 'pomme').pins.map((o) => o.pin.id),
+        isNot(contains('jass_stock')),
+      );
+      await AffichageJeu.definirNombrePins(5);
+      expect(CalculPins.affiches('a').pins.length, 5);
+    });
+
+    test('Désactivés : rien, puis recalculés', () async {
+      await compte('a');
+      await AffichageJeu.definirPins(false);
+      await jouer([partie('jass', 'a', 'b', [pli(157, 0)])]);
+      expect(CalculPins.valeurs('a'), isEmpty);
+      expect(CalculPins.affiches('a').pins, isEmpty);
+      await AffichageJeu.definirPins(true);
+      expect(CalculPins.prendreNouveaux(), isEmpty);
+      expect(v('a', 'vainqueur'), 1);
+    });
+
+    test('Nouveaux pins : le dernier niveau, une seule fois', () async {
+      await jouer([
+        for (var i = 0; i < 5; i++) partie('jass', 'a', 'b', [pli(157, 0)]),
+      ]);
+      final nouveaux = CalculPins.prendreNouveaux();
+      final victoires = nouveaux.where(
+        (n) => n.idJoueur == 'a' && n.obtenu.pin.id == 'vainqueur',
+      );
+      expect(victoires.single.obtenu.niveau, NiveauPin.alu);
+      expect(CalculPins.prendreNouveaux(), isEmpty);
+      await jouer([partie('jass', 'a', 'b', [pli(157, 0)])]);
+      expect(
+        CalculPins.prendreNouveaux().map((n) => n.obtenu.pin.id),
+        isNot(contains('vainqueur')),
+      );
+    });
+
+    test('Rapide avec 2000 parties', () async {
+      await Hive.box('parties_box').putAll({
+        for (var i = 0; i < 2000; i++)
+          'p$i': partie('jass', 'ab', 'cd', [
+            for (var t = 0; t < 12; t++) ...[
+              annonce(1 + t % 2, Annonces.cinquante),
+              pli(100, 57, par: 'a', eq: 1),
+            ],
+          ]).toMap(),
+      });
+      GestionComptes.revisionParties++;
+      final chrono = Stopwatch()..start();
+      CalculPins.valeurs('a');
+      debugPrint('2000 parties : ${chrono.elapsedMilliseconds} ms');
+      chrono.reset();
+      CalculPins.valeurs('b');
+      debugPrint('Ensuite : ${chrono.elapsedMicroseconds} µs');
+      expect(chrono.elapsedMilliseconds, lessThan(50));
+    });
+  });
+
+  // ================= ÉCRANS =================
+  const joueurs = [
+    {'id': 'a', 'nom': 'Alexandre Dupont'},
+    {'id': 'b', 'nom': 'Marie-Claude-Bernadette'},
+    {'id': 'c', 'nom': 'Jo'},
+    {'id': 'invite_1', 'nom': 'Paul [Invité]'},
+  ];
+
+  Widget jass() => Page_Jass_game(
+    nompartie: 'Test',
+    objectif: '1000',
+    nomequipe1: 'Les Montagnards',
+    nomequipe2: 'Les Vaudois',
+    joueurequipe1: joueurs.sublist(0, 2),
+    joueurequipe2: joueurs.sublist(2),
+  );
+
+  for (final ecran in ecrans) {
+    final nom = '${ecran.width.toInt()}x${ecran.height.toInt()}';
+    testWidgets('Pins sans débordement : $nom', (tester) async {
+      tester.view
+        ..devicePixelRatio = 1
+        ..physicalSize = ecran;
+      addTearDown(tester.view.reset);
+      await tester.runAsync(() async {
+        await vider();
+        await Hive.box('settings_box').put('languageCode', 'fr');
+        await AffichageJeu.definirNombrePins(5);
+        for (final p in joueurs.take(3)) {
+          await GestionComptes.sauvegarderCompte(
+            CompteJoueur(id: p['id']!, prenom: p['nom']!, nom: 'Test'),
+          );
+        }
+        await Hive.box('parties_box').putAll({
+          for (var i = 0; i < 700; i++)
+            'p$i': partie('jass', 'ab', 'c', [
+              annonce(1, Annonces.stock),
+              pli(257, 0, par: 'c', eq: 2),
+            ]).toMap(),
+          for (var i = 0; i < 30; i++) ...{
+            'q$i': pomme({'a': (9, 1), 'b': (3, 6), 'c': (0, 8)}).toMap(),
+            'r$i': rams('abc', const [
+              TourRams([5, 0, 0], blind: 0),
+            ]).toMap(),
+          },
+        });
+        GestionComptes.revisionParties++;
+      });
+      await tester.pumpWidget(const RepaintBoundary(child: MyApp()));
+      await tester.pumpAndSettle();
+      final nav = tester.state<NavigatorState>(find.byType(Navigator));
+
+      Future<void> verifier(String page) async {
+        await tester.pumpAndSettle();
+        final erreurs = [];
+        for (Object? e; (e = tester.takeException()) != null;) {
+          erreurs.add(e);
+        }
+        final sortie = Platform.environment['CAPTURES'];
+        if (sortie != null) {
+          final zone = tester.renderObject<RenderRepaintBoundary>(
+            find.byType(RepaintBoundary).first,
+          );
+          await tester.runAsync(() async {
+            final image = await zone.toImage(pixelRatio: 2);
+            final png = await image.toByteData(format: ui.ImageByteFormat.png);
+            File(
+              '$sortie/pins_${nom}_$page.png',
+            ).writeAsBytesSync(png!.buffer.asUint8List());
+          });
+        }
+        expect(erreurs, isEmpty, reason: page);
+      }
+
+      Future<void> ouvrir(String page, Widget w) async {
+        nav.push(MaterialPageRoute(builder: (_) => w));
+        await verifier(page);
+      }
+
+      await ouvrir('joueurs', const Page_Compte());
+      expect(find.byType(MedaillePin), findsWidgets);
+      await tester.tap(find.textContaining('Alexandre'));
+      await verifier('page1');
+      expect(find.byType(Page_Pins), findsOneWidget);
+      for (var i = 2; i < 7; i++) {
+        await tester.drag(find.byType(ListView).last, const Offset(0, -500));
+        await verifier('page$i');
+      }
+      await tester.drag(find.byType(ListView).last, const Offset(0, -9000));
+      await tester.pumpAndSettle();
+      await tester.drag(find.byType(ListView).last, const Offset(0, -9000));
+      await verifier('page_fin');
+      expect(find.text('???'), findsWidgets);
+      nav
+        ..pop()
+        ..pop();
+      await tester.pumpAndSettle();
+
+      for (final d in Disposition.values) {
+        await tester.runAsync(() => AffichageJeu.definirDisposition('jass', d));
+        await ouvrir('jass_${d.name}', jass());
+        expect(find.byType(PinsJoueur), findsWidgets);
+        if (d == Disposition.normal) {
+          await tester.tap(find.text('Les Montagnards').last);
+          await verifier('jass_deplie');
+          expect(find.byType(MedaillePin), findsWidgets);
+        }
+        nav.pop();
+        await tester.pumpAndSettle();
+      }
+
+      for (final barres in [false, true]) {
+        await tester.runAsync(() async {
+          await AffichageJeu.definirBarres('pomme', barres);
+          await AffichageJeu.definirBarres('rams', barres);
+        });
+        await ouvrir(
+          'pomme_$barres',
+          Page_Pomme_game(
+            nompartie: 'Test',
+            objectif: '7',
+            joueurs: joueurs,
+            suiviBlind: true,
+            blind: 'b',
+          ),
+        );
+        expect(find.byType(MedaillePin), findsWidgets);
+        nav.pop();
+        await ouvrir(
+          'rams_$barres',
+          const Page_Rams_game(
+            nompartie: 'Test',
+            objectif: '',
+            penalite: '',
+            joueurs: joueurs,
+            donneur: 'b',
+          ),
+        );
+        expect(find.byType(MedaillePin), findsWidgets);
+        nav.pop();
+        await tester.pumpAndSettle();
+      }
+
+      // Préparation : liste, feuille de choix et table
+      await ouvrir(
+        'preparation',
+        Scaffold(
+          body: Column(
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: BoiteJoueurs(
+                      titre: 'Équipe 1',
+                      joueurs: joueurs,
+                      mode: 'jass',
+                      onRetirer: (_) {},
+                      onAjouter: () => choisirJoueur(
+                        tester.element(find.byType(BoiteJoueurs).first),
+                        comptes: GestionComptes.recupererTousLesComptes(),
+                        dejaPris: (id) => id == 'c',
+                        onChoisi: (_) {},
+                        onCreerCompte: () {},
+                        onInvite: () {},
+                        mode: 'jass',
+                      ),
+                    ),
+                  ),
+                  const Expanded(child: SizedBox()),
+                ],
+              ),
+              Row(
+                children: [
+                  for (final p in joueurs)
+                    Expanded(
+                      child: SiegeJoueur(
+                        id: p['id'],
+                        mode: 'jass',
+                        nom: p['nom']!,
+                        equipe: 1,
+                        nomEquipe: 'Les Montagnards',
+                        atout: p['id'] == 'b',
+                      ),
+                    ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      );
+      await tester.tap(find.text('Ajouter'));
+      await verifier('choix');
+      nav
+        ..pop()
+        ..pop();
+      await tester.pumpAndSettle();
+
+      // Au retour à l'accueil : la fenêtre des nouveaux pins
+      await tester.tap(find.text('Joueurs'));
+      await tester.pumpAndSettle();
+      await tester.runAsync(
+        () => GestionComptes.enregistrerPartie(
+          partie('mise', 'ab', 'c', [
+            annonce(1, Annonces.deuxCentsBuurs),
+            pli(1100, 57),
+          ], objectif: 1000, objectif2: 500),
+        ),
+      );
+      nav.pop();
+      await verifier('nouveaux');
+      expect(find.text('Nouveaux pins'), findsOneWidget);
+      expect(find.text('Les Buurs : niveau bois'), findsWidgets);
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+      expect(find.text('Nouveaux pins'), findsNothing);
+    });
+  }
+
+  testWidgets('Toucher un pin obtenu le choisit', (tester) async {
+    tester.view
+      ..devicePixelRatio = 1
+      ..physicalSize = const Size(360, 760);
+    addTearDown(tester.view.reset);
+    await tester.runAsync(() async {
+      await vider();
+      await Hive.box('settings_box').put('languageCode', 'fr');
+      await GestionComptes.sauvegarderCompte(
+        CompteJoueur(id: 'a', prenom: 'Anna', nom: 'Test'),
+      );
+      await jouer([partie('jass', 'a', 'b', [pli(157, 0)])]);
+      CalculPins.prendreNouveaux();
+    });
+    await tester.pumpWidget(const MyApp());
+    await tester.pumpAndSettle();
+    tester
+        .state<NavigatorState>(find.byType(Navigator))
+        .push(MaterialPageRoute(builder: (_) => const Page_Compte()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining('Anna'));
+    await tester.pumpAndSettle();
+    Future<void> toucher(String nom) => tester.runAsync(() async {
+      await tester.tap(find.text(nom));
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+    });
+    await toucher('Vainqueur');
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.check_circle), findsOneWidget);
+    expect(GestionComptes.trouverJoueurParId('a')!.pinsChoisis, ['vainqueur']);
+    await toucher('Habitué'); // pas obtenu : sans effet
+    await toucher('Vainqueur');
+    await tester.pumpAndSettle();
+    expect(GestionComptes.trouverJoueurParId('a')!.pinsChoisis, isEmpty);
+  });
+}

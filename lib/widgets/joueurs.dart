@@ -4,7 +4,7 @@
 /// Contenu principal :
 ///  - nomsDe() : noms des joueurs d'une liste sauvegardée.
 ///  - nomParId() : nom d'un joueur d'après son id.
-///  - BoiteJoueurs : cadre compact (titre, liste, bouton « Ajouter »).
+///  - BoiteJoueurs : cadre compact (titre, liste avec pins, bouton « Ajouter »).
 ///  - choisirJoueur() : feuille de choix (recherche, compte, invité).
 ///  - saisirInvite() : saisie du prénom d'un invité.
 /// ============================================================================
@@ -19,6 +19,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_dimensions.dart';
 import '../theme/app_theme.dart';
 import '../theme/app_typography.dart';
+import 'pins_joueur.dart';
 
 List<String> nomsDe(dynamic liste) => ((liste as List?) ?? const [])
     .map((j) => (j['nom'] ?? '').toString())
@@ -39,6 +40,7 @@ class BoiteJoueurs extends StatelessWidget {
   final int? lignes; // null : réglage « joueurs visibles »
   final ValueChanged<int>? onRetirer; // null : pas de suppression
   final VoidCallback? onAjouter; // null : pas d'ajout
+  final String mode; // pins à afficher
 
   const BoiteJoueurs({
     super.key,
@@ -47,6 +49,7 @@ class BoiteJoueurs extends StatelessWidget {
     this.lignes,
     this.onRetirer,
     this.onAjouter,
+    required this.mode,
   });
 
   @override
@@ -78,9 +81,13 @@ class BoiteJoueurs extends StatelessWidget {
 
   Widget _buildListe(BuildContext context) {
     // Suit la taille de texte du téléphone
-    final hauteur = MediaQuery.textScalerOf(
-      context,
-    ).scale(AppSizes.ligneJoueur);
+    final avecPins = PinsJoueur.presents(
+      joueurs.map((j) => j['id']),
+      mode: mode,
+    );
+    final hauteur =
+        MediaQuery.textScalerOf(context).scale(AppSizes.ligneJoueur) +
+        (avecPins ? AppIconSize.sm + AppSpacing.xxs : 0);
     return SizedBox(
       height: hauteur * (lignes ?? AffichageJeu.joueursVisibles),
       child: ListView.builder(
@@ -112,11 +119,22 @@ class BoiteJoueurs extends StatelessWidget {
     children: [
       const SizedBox(width: AppSpacing.sm),
       Expanded(
-        child: Text(
-          joueurs[i]['nom']!,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: AppTypography.body,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              joueurs[i]['nom']!,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTypography.body,
+            ),
+            PinsJoueur(
+              id: joueurs[i]['id'],
+              mode: mode,
+              taille: AppIconSize.sm,
+            ),
+          ],
         ),
       ),
       if (onRetirer != null)
@@ -160,6 +178,7 @@ void choisirJoueur(
   required ValueChanged<CompteJoueur> onChoisi,
   required VoidCallback onCreerCompte,
   required VoidCallback onInvite,
+  required String mode, // pins à afficher
 }) {
   showModalBottomSheet<void>(
     context: context,
@@ -200,7 +219,7 @@ void choisirJoueur(
                       ),
                       const Divider(),
                       for (final c in filtres)
-                        _ligneCompte(ctx, c, dejaPris(c.id), onChoisi),
+                        _ligneCompte(ctx, c, mode, dejaPris(c.id), onChoisi),
                       _ligneAction(Icons.person, ctx.l10n.ajouteruninvite, () {
                         Navigator.pop(ctx);
                         onInvite();
@@ -246,6 +265,7 @@ Widget _ligneAction(IconData icone, String libelle, VoidCallback onTap) =>
 Widget _ligneCompte(
   BuildContext context,
   CompteJoueur compte,
+  String mode,
   bool pris,
   ValueChanged<CompteJoueur> onChoisi,
 ) {
@@ -260,6 +280,9 @@ Widget _ligneCompte(
       overflow: TextOverflow.ellipsis,
       style: AppTypography.body,
     ),
+    subtitle: PinsJoueur.presents([compte.id], mode: mode)
+        ? PinsJoueur(id: compte.id, mode: mode)
+        : null,
     enabled: !pris,
     trailing: pris
         ? const Icon(Icons.check_circle, color: AppColors.discret)

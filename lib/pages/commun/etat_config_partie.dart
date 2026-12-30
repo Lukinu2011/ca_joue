@@ -108,6 +108,7 @@ abstract class EtatConfigPartie<T extends StatefulWidget> extends State<T> {
     choisirJoueur(
       context,
       comptes: comptes,
+      mode: mode,
       dejaPris: (id) =>
           (listes ?? listesJoueurs).any((l) => l.any((j) => j['id'] == id)),
       onChoisi: (c) =>

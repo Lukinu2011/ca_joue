@@ -3,6 +3,7 @@
 ///
 /// Contenu principal :
 ///  - CarteJoueurPomme._buildProgression() : remplissage vers l'objectif.
+///  - CarteJoueurPomme._buildPins() : pins sous le nom.
 ///  - CarteJoueurPomme._buildNom() / _buildCompteurs() / _buildTotal()
 ///  - CarteJoueurPomme._buildBouton() : bouton « + » (point ou pomme).
 /// ============================================================================
@@ -18,10 +19,12 @@ import '../../theme/app_typography.dart';
 import '../carte_progression.dart';
 import '../icone_pomme.dart';
 import '../jeu_equipes/ordre_atout.dart';
+import '../pins_joueur.dart';
 import '../points_en_barres.dart';
 import 'classement.dart';
 
 class CarteJoueurPomme extends StatelessWidget {
+  final String? id; // pins à afficher
   final String nom;
   final int points;
   final int pommes;
@@ -36,6 +39,7 @@ class CarteJoueurPomme extends StatelessWidget {
 
   const CarteJoueurPomme({
     super.key,
+    this.id,
     required this.nom,
     required this.points,
     required this.pommes,
@@ -58,6 +62,9 @@ class CarteJoueurPomme extends StatelessWidget {
     );
   }
 
+  Widget _buildPins() =>
+      PinsJoueur(id: id, mode: 'pomme', taille: AppIconSize.md);
+
   Widget _buildEnBarres(BuildContext context) => Padding(
     padding: const EdgeInsets.all(AppSpacing.sm),
     child: Column(
@@ -70,11 +77,17 @@ class CarteJoueurPomme extends StatelessWidget {
               const SizedBox(width: AppSpacing.sm),
             ],
             Expanded(
-              child: Text(
-                nom,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTypography.title,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    nom,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.title,
+                  ),
+                  _buildPins(),
+                ],
               ),
             ),
             if (blind) _buildPuceBlind(context),
@@ -159,6 +172,7 @@ class CarteJoueurPomme extends StatelessWidget {
           style: AppTypography.title,
           maxScaleReduction: 10,
         ),
+        _buildPins(),
         if (blind) _buildPuceBlind(context),
       ],
     ),

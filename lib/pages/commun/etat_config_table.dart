@@ -39,6 +39,7 @@ abstract class EtatConfigTable<T extends StatefulWidget>
   Future<bool> _ouvrirTable({bool lancement = false}) async {
     final choix = await dialogueBlind(
       context,
+      mode: mode,
       joueurs: joueurs,
       antiHoraire: antiHoraire,
       idBlind: idDesigne,

@@ -178,6 +178,7 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
     final donneur = _donneur;
     final choix = await dialogueBlind(
       context,
+      mode: 'rams',
       joueurs: _joueurs,
       antiHoraire: _antiHoraire,
       idBlind: donneur == null ? null : _joueurs[donneur]['id'],
@@ -556,6 +557,7 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
   Widget _buildJoueur(BuildContext context, int j) {
     final scores = _scores;
     return CarteJoueurRams(
+      id: _joueurs[j]['id'],
       nom: _noms[j],
       score: scores.score(j),
       plis: scores.plis(j),

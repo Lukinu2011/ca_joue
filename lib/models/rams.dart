@@ -82,6 +82,11 @@ class ScoresRams {
   int passes(int joueur) => tours.where((t) => t.plis[joueur] == null).length;
   int blinds(int joueur) => tours.where((t) => t.blind == joueur).length;
 
+  /// Oiseaux faits en ayant pris la blind.
+  int oiseauxAveugles(int joueur) => tours
+      .where((t) => t.blind == joueur && t.plis[joueur] == plisParTour)
+      .length;
+
   int score(int joueur) => plis(joueur) - pommes(joueur) * penalite;
 
   /// 1 = premier ; à points égaux, la même place.

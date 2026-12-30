@@ -4,6 +4,7 @@
 /// Contenu principal :
 ///  - _chargerComptes() : lit les comptes enregistrés.
 ///  - _confirmerSuppression() : supprime un joueur.
+///  - _ouvrirPins() : pins d'un joueur, en touchant sa carte.
 ///  - _ouvrirPopupCompte() : création / modification.
 ///  - _buildRecherche() / _buildListe() / _buildCarteJoueur()
 ///  - _buildBoutonAjout() : bouton flottant « + ».
@@ -17,12 +18,15 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../compte_joueur.dart';
 import '../gestionnaire_comptes.dart';
 import '../l10n/l10n_ext.dart';
+import '../models/affichage_jeu.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_dimensions.dart';
 import '../theme/app_theme.dart';
 import '../theme/app_typography.dart';
 import '../widgets/barre_app.dart';
 import '../widgets/confirmation.dart';
+import '../widgets/pins_joueur.dart';
+import 'Page_Pins.dart';
 
 class Page_Compte extends StatefulWidget {
   final bool ouvrirCreationAuto;
@@ -65,6 +69,14 @@ class _Page_CompteState extends State<Page_Compte> {
   }
 
   // ================= ACTIONS =================
+  Future<void> _ouvrirPins(CompteJoueur compte) async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => Page_Pins(compte: compte)),
+    );
+    if (mounted) _chargerComptes();
+  }
+
   Future<void> _confirmerSuppression(CompteJoueur compte) async {
     final l = context.l10n;
     final ok = await confirmer(
@@ -225,6 +237,10 @@ class _Page_CompteState extends State<Page_Compte> {
         style: AppTypography.bodyStrong,
         softWrap: false,
       ),
+      subtitle: PinsJoueur.presents([compte.id])
+          ? PinsJoueur(id: compte.id)
+          : null,
+      onTap: AffichageJeu.pins ? () => _ouvrirPins(compte) : null,
       trailing: _buildActions(compte),
     ),
   );

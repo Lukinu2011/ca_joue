@@ -127,6 +127,7 @@ typedef AjoutJoueur =
 ///  - [plot] : avec [blind], on désigne celui qui a la carte du plot.
 Future<ChoixTable?> dialogueTable(
   BuildContext context, {
+  required String mode, // pins à afficher
   required Joueurs equipe1,
   required Joueurs equipe2,
   required String nom1,
@@ -147,6 +148,7 @@ Future<ChoixTable?> dialogueTable(
   context: context,
   barrierDismissible: false,
   builder: (_) => _DialogueTable(
+    mode: mode,
     equipe1: equipe1,
     equipe2: equipe2,
     nom1: nom1,
@@ -172,6 +174,7 @@ typedef ChoixBlind = ({Joueurs joueurs, bool antiHoraire, String? idBlind});
 /// Retourne `null` si la fenêtre est annulée.
 Future<ChoixBlind?> dialogueBlind(
   BuildContext context, {
+  required String mode, // pins à afficher
   required Joueurs joueurs,
   required bool antiHoraire,
   String? idBlind,
@@ -183,6 +186,7 @@ Future<ChoixBlind?> dialogueBlind(
   // Un joueur sur deux dans chaque liste : le tour de table suit leur ordre
   final choix = await dialogueTable(
     context,
+    mode: mode,
     equipe1: [for (var i = 0; i < joueurs.length; i += 2) joueurs[i]],
     equipe2: [for (var i = 1; i < joueurs.length; i += 2) joueurs[i]],
     nom1: '',
@@ -210,6 +214,7 @@ Future<ChoixBlind?> dialogueBlind(
 }
 
 class _DialogueTable extends StatefulWidget {
+  final String mode;
   final Joueurs equipe1;
   final Joueurs equipe2;
   final String nom1;
@@ -228,6 +233,7 @@ class _DialogueTable extends StatefulWidget {
   final bool plot;
 
   const _DialogueTable({
+    required this.mode,
     required this.equipe1,
     required this.equipe2,
     required this.nom1,
@@ -573,6 +579,8 @@ class _DialogueTableState extends State<_DialogueTable> {
       );
     }
     return SiegeJoueur(
+      id: joueur['id'],
+      mode: widget.mode,
       nom: joueur['nom'] ?? '',
       equipe: widget.blind ? 1 : s.equipe, // Pomme : même contour pour tous
       nomEquipe: widget.blind ? null : _nomEquipe(s.equipe),
@@ -676,6 +684,7 @@ class _DialogueTableState extends State<_DialogueTable> {
     child: BoiteJoueurs(
       titre: _nomEquipe(equipe),
       joueurs: _liste(equipe),
+      mode: widget.mode,
       // Pas de lignes vides : la fenêtre reste courte
       lignes: min(
         AffichageJeu.joueursVisibles,
@@ -689,6 +698,7 @@ class _DialogueTableState extends State<_DialogueTable> {
   Widget _buildListeJoueurs() => BoiteJoueurs(
     titre: context.l10n.joueurs,
     joueurs: [for (final s in _occupees) _joueur(s)!],
+    mode: widget.mode,
     lignes: min(AffichageJeu.joueursVisibles, max(1, _total)),
     onRetirer: _retirerPlace,
   );
