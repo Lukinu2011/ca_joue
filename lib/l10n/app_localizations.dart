@@ -2062,12 +2062,6 @@ abstract class AppLocalizations {
   /// **'Blind tracking'**
   String get suividelablind;
 
-  /// No description provided for @suividelablindaide.
-  ///
-  /// In en, this message translates to:
-  /// **'Highlights the player who may take the blind. Auto: on with 2 or 3 players, off from 4 players.'**
-  String get suividelablindaide;
-
   /// No description provided for @ordreetblind.
   ///
   /// In en, this message translates to:
@@ -2739,6 +2733,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rule of the variant'**
   String get regledelavariante;
+
+  /// No description provided for @variantepommeblind.
+  ///
+  /// In en, this message translates to:
+  /// **'With the blind'**
+  String get variantepommeblind;
+
+  /// No description provided for @variantepommeblindtexte.
+  ///
+  /// In en, this message translates to:
+  /// **'One blind for the table, and each player in turn may take it. The app shows whose turn it is: you choose the player order at the start, then “Next round” moves on to the next player. Mostly with two or three players.'**
+  String get variantepommeblindtexte;
+
+  /// No description provided for @variantesuivie.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracked by the app'**
+  String get variantesuivie;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

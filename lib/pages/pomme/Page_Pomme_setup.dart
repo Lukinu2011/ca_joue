@@ -4,8 +4,6 @@
 /// Contenu principal :
 ///  - Page_Pomme_setup.sauvegarderlaconfigauto() : mémorise la dernière config.
 ///  - construireBoiteJoueurs() : liste des joueurs.
-///  - construireInterrupteurBlind() : suivi de la blind pour cette partie,
-///    avec la variante.
 ///  - avantDeCommencer() : ordre des joueurs et première blind.
 ///  - construireElements() : ORDRE des blocs à l'écran.
 ///  - construirePartie() : ouvre Page_Pomme_game.
@@ -15,9 +13,7 @@ library;
 import 'package:flutter/material.dart';
 import '../../l10n/l10n_ext.dart';
 import '../../models/affichage_jeu.dart';
-import '../../theme/app_dimensions.dart';
-import '../../theme/app_typography.dart';
-import '../../theme/retour_haptique.dart';
+import '../../models/variante.dart';
 import '../../widgets/jeu_equipes/ordre_atout.dart';
 import '../../widgets/joueurs.dart';
 import '../../widgets/sauvegardes.dart';
@@ -51,13 +47,10 @@ class _Page_Pomme_setupState extends EtatConfigPartie<Page_Pomme_setup> {
   List<Map<String, String>> joueurs = [];
   final TextEditingController _objectif = TextEditingController();
 
-  /// Choix fait avec l'interrupteur ; null = selon le nombre de joueurs.
-  bool? _choixBlind;
   bool _antiHoraire = false;
   String? _idBlind; // joueur désigné au lancement
 
-  bool get _suiviBlind =>
-      _choixBlind ?? AffichageJeu.blindParDefaut(joueurs.length);
+  bool get _suiviBlind => AffichageJeu.variante(mode).suitBlind;
 
   @override
   String get mode => 'pomme';
@@ -78,7 +71,6 @@ class _Page_Pomme_setupState extends EtatConfigPartie<Page_Pomme_setup> {
   Map<String, dynamic> donneesSpecifiques() => {
     'objectif': _objectif.text.trim(),
     'joueur': joueurs,
-    'suiviBlind': ?_choixBlind,
     if (_antiHoraire) 'blindAntiHoraire': true,
   };
 
@@ -86,8 +78,19 @@ class _Page_Pomme_setupState extends EtatConfigPartie<Page_Pomme_setup> {
   void appliquerSpecifiques(Map<String, dynamic> data) {
     _objectif.text = data['objectif'] ?? '';
     joueurs = traiterJoueurs(data['joueur']);
-    _choixBlind = data['suiviBlind'] as bool?;
     _antiHoraire = data['blindAntiHoraire'] == true;
+  }
+
+  /// La blind était un réglage à part : elle ouvre maintenant sa variante.
+  @override
+  void appliquerConfiguration(Map<String, dynamic> data) {
+    final sansVariante =
+        Variante.depuis(mode, data['variante']) == Variante.classique;
+    super.appliquerConfiguration({
+      ...data,
+      if (data['suiviBlind'] == true && sansVariante)
+        'variante': Variante.pommeBlind.name,
+    });
   }
 
   @override
@@ -134,7 +137,7 @@ class _Page_Pomme_setupState extends EtatConfigPartie<Page_Pomme_setup> {
         nompartie: nomPartie.text.trim(),
         objectif: _objectif.text.trim(),
         joueur: joueurs,
-        suiviBlind: _choixBlind,
+        suiviBlind: _suiviBlind,
         blindAntiHoraire: _antiHoraire,
       );
 
@@ -156,17 +159,6 @@ class _Page_Pomme_setupState extends EtatConfigPartie<Page_Pomme_setup> {
     onAjouter: () => ajouterJoueur(joueurs),
   );
 
-  Widget construireInterrupteurBlind() => SwitchListTile(
-    dense: true,
-    contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
-    title: Text(context.l10n.suividelablind, style: AppTypography.body),
-    value: _suiviBlind,
-    onChanged: (v) {
-      setState(() => _choixBlind = v);
-      RetourHaptique.vibrer();
-    },
-  );
-
   /// ORDRE des blocs : déplacer une ligne pour réorganiser la page.
   @override
   List<Widget> construireElements(BuildContext context) => [
@@ -181,6 +173,5 @@ class _Page_Pomme_setupState extends EtatConfigPartie<Page_Pomme_setup> {
     construireActionsConfig(),
     espace,
     construireChoixVariante(),
-    construireInterrupteurBlind(),
   ];
 }

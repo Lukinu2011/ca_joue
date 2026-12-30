@@ -1070,9 +1070,6 @@ class AppLocalizationsRm extends AppLocalizations {
   String get suividelablind => 'Survista dal blind';
 
   @override
-  String get suividelablindaide => 'Mussa tgi che po prender il blind. Auto: activà cun 2 u 3 giugaders, deactivà a partir da 4.';
-
-  @override
   String get ordreetblind => 'Successiun e blind';
 
   @override
@@ -1437,4 +1434,13 @@ class AppLocalizationsRm extends AppLocalizations {
 
   @override
   String get regledelavariante => 'Regla da la varianta';
+
+  @override
+  String get variantepommeblind => 'Cun il blind';
+
+  @override
+  String get variantepommeblindtexte => 'In blind per la maisa, e mintgin po prender el in suenter l\'auter. L\'app mussa tgi che è a la roda: ins tscherna la successiun dals giugaders a l\'entschatta, silsuenter passa «Proxima runda» al proxim. Surtut en dus u en trais.';
+
+  @override
+  String get variantesuivie => 'Survegliada da l\'app';
 }

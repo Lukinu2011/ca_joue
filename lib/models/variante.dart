@@ -29,6 +29,7 @@ enum Variante {
   miseCinq,
   miseSecret,
   miseRenoncer,
+  pommeBlind,
   pommeDeux,
   pommeTrois,
   pommeQuatre,
@@ -38,9 +39,11 @@ enum Variante {
   final List<CouleurCarte> doubles;
   const Variante([this.doubles = const []]);
 
-  /// L'app change le calcul des points et a besoin de l'atout ; sinon la
-  /// variante est un rappel.
+  /// L'app change le calcul des points et a besoin de l'atout.
   bool get comptee => doubles.isNotEmpty;
+
+  /// L'app suit le joueur qui peut prendre la blind (Pomme).
+  bool get suitBlind => this == pommeBlind;
 
   /// [classique] en premier.
   static List<Variante> pour(String mode) => switch (mode) {
@@ -54,6 +57,7 @@ enum Variante {
     ],
     'pomme' => const [
       classique,
+      pommeBlind,
       pommeDeux,
       pommeTrois,
       pommeQuatre,
@@ -92,6 +96,7 @@ enum Variante {
     miseCinq => l.variantemisecinq,
     miseSecret => l.variantemisesecret,
     miseRenoncer => l.variantemiserenoncer,
+    pommeBlind => l.variantepommeblind,
     pommeDeux => l.variantepommedeux,
     pommeTrois => l.variantepommetrois,
     pommeQuatre => l.variantepommequatre,
@@ -111,6 +116,7 @@ enum Variante {
     miseCinq => l.variantemisecinqtexte,
     miseSecret => l.variantemisesecrettexte,
     miseRenoncer => l.variantemiserenoncertexte,
+    pommeBlind => l.variantepommeblindtexte,
     pommeDeux => l.variantepommedeuxtexte,
     pommeTrois => l.variantepommetroistexte,
     pommeQuatre => l.variantepommequatretexte,

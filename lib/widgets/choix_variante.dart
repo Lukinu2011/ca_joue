@@ -3,7 +3,7 @@
 ///
 /// Contenu principal :
 ///  - ChoixVariante : sélecteur et bouton des règles (pages de préparation).
-///  - EtiquetteVariante : calculée par l'app, ou à appliquer soi-même.
+///  - EtiquetteVariante : calculée ou suivie par l'app, ou à appliquer soi-même.
 ///  - dialogueVariante() : règle d'une variante.
 ///  - RappelVariante : nom et bouton des règles (partie, chargement,
 ///    statistiques).
@@ -86,7 +86,7 @@ class ChoixVariante extends StatelessWidget {
   }
 }
 
-/// Dit si l'app calcule la variante. Rien pour la version classique.
+/// Dit si l'app s'occupe de la variante. Rien pour la version classique.
 class EtiquetteVariante extends StatelessWidget {
   final Variante variante;
 
@@ -97,8 +97,12 @@ class EtiquetteVariante extends StatelessWidget {
     if (variante == Variante.classique) return const SizedBox.shrink();
     final l = context.l10n;
     return Etiquette(
-      variante.comptee ? l.variantecomptee : l.variantenoncomptee,
-      active: variante.comptee,
+      variante.comptee
+          ? l.variantecomptee
+          : variante.suitBlind
+          ? l.variantesuivie
+          : l.variantenoncomptee,
+      active: variante.comptee || variante.suitBlind,
     );
   }
 }

@@ -608,7 +608,6 @@
   "toucherplacelibre": "Tap a player, then another player or a free seat.",
   "blind": "Blind",
   "suividelablind": "Blind tracking",
-  "suividelablindaide": "Highlights the player who may take the blind. Auto: on with 2 or 3 players, off from 4 players.",
   "ordreetblind": "Order and blind",
   "toucherjoueurblind": "Tap the player who may take the blind.",
   "peutprendreblind": "{nom} may take the blind",
@@ -765,5 +764,8 @@
   "variantetroispommestexte": "Whoever gets a third apple loses at once. End the game from the menu when it happens.",
   "tournontermine": "Round not finished",
   "tournonterminemessage": "Melds have already been scored in this round. If you change trump, their points will be recalculated.",
-  "regledelavariante": "Rule of the variant"
+  "regledelavariante": "Rule of the variant",
+  "variantepommeblind": "With the blind",
+  "variantepommeblindtexte": "One blind for the table, and each player in turn may take it. The app shows whose turn it is: you choose the player order at the start, then “Next round” moves on to the next player. Mostly with two or three players.",
+  "variantesuivie": "Tracked by the app"
 }

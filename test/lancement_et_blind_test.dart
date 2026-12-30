@@ -3,7 +3,7 @@
 ///
 /// Contenu principal :
 ///  - Jass / Mise : joueurs manquants, « Compléter », « Changer les équipes ».
-///  - Pomme : interrupteur, ordre, « Tour suivant », annulation, sauvegarde.
+///  - Pomme : variante « Avec la blind », ordre, « Tour suivant », annulation, sauvegarde.
 ///  - Chargement d'une partie de Pomme : aperçu.
 ///  - Thèmes : un nouveau thème part de celui qui est utilisé.
 ///  - Couleur d'atout : boutons, historique, sauvegarde, statistiques.
@@ -180,20 +180,27 @@ void main() {
   testWidgets('Pomme : suivi de la blind', (tester) async {
     await ouvrir(tester, const Page_Pomme_setup());
     final dynamic setup = tester.state(find.byType(Page_Pomme_setup));
-    bool actif() =>
-        tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value;
+    addTearDown(
+      () => AffichageJeu.definirVariante('pomme', Variante.classique),
+    );
+    expect(find.byType(SwitchListTile), findsNothing);
     setup.appliquerConfiguration({
-      'joueur': joueurs(['Anna', 'Bob', 'Carl', 'Dora']),
+      'suiviBlind': true,
+      'variante': 'troisPommes',
+      'joueur': joueurs(['Anna', 'Bob']),
     });
-    await tester.pumpAndSettle();
-    expect(actif(), isFalse);
+    expect(AffichageJeu.variante('pomme'), Variante.troisPommes);
+    AffichageJeu.definirVariante('pomme', Variante.classique);
+    // Ancienne configuration : la blind était un interrupteur
     setup.appliquerConfiguration({
       'objectif': '2',
+      'suiviBlind': true,
       'joueur': joueurs(['Anna', 'Bob', 'Carl']),
     });
     await tester.pump(const Duration(seconds: 12));
     await tester.pumpAndSettle();
-    expect(actif(), isTrue);
+    expect(find.text('Avec la blind'), findsOneWidget);
+    expect(find.text("Suivie par l'app"), findsOneWidget);
     await capture(tester, 'b1_setup');
     await toucher(tester, find.text('Commencer'));
     await toucher(tester, find.widgetWithText(SiegeJoueur, 'Bob'));
@@ -270,8 +277,7 @@ void main() {
       await toucher(tester, find.text(jeu).last);
     }
     await toucher(tester, find.text('Pomme'));
-    await tester.ensureVisible(find.text('Suivi de la blind'));
-    await tester.pumpAndSettle();
+    expect(find.text('Suivi de la blind'), findsNothing);
     await capture(tester, 'c1_param');
     expect(find.byType(Page_Parametre), findsOneWidget);
   });
@@ -759,12 +765,6 @@ void main() {
         tester.getTopLeft(liste).dy,
         greaterThan(tester.getBottomLeft(find.text('Sauvegarder')).dy),
       );
-      if (mode == 'pomme') {
-        expect(
-          tester.getTopLeft(find.text('Suivi de la blind')).dy,
-          greaterThan(tester.getBottomLeft(liste).dy),
-        );
-      }
       await toucher(tester, liste);
       await toucher(tester, find.text(titre).last);
       expect(AffichageJeu.variante(mode).titre(tester.element(liste).l10n), titre);

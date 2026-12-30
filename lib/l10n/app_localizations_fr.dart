@@ -1070,9 +1070,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get suividelablind => 'Suivi de la blind';
 
   @override
-  String get suividelablindaide => 'Met en évidence le joueur qui peut prendre la blind. Auto : activé avec 2 ou 3 joueurs, désactivé à partir de 4.';
-
-  @override
   String get ordreetblind => 'Ordre et blind';
 
   @override
@@ -1438,6 +1435,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get regledelavariante => 'Règle de la variante';
+
+  @override
+  String get variantepommeblind => 'Avec la blind';
+
+  @override
+  String get variantepommeblindtexte => 'Une blind pour la table, et chacun à son tour peut la prendre. L\'app montre à qui c\'est le tour : on choisit l\'ordre des joueurs au lancement, puis « Tour suivant » passe au prochain. Surtout à deux ou trois joueurs.';
+
+  @override
+  String get variantesuivie => 'Suivie par l\'app';
 }
 
 /// The translations for French, as used in Switzerland (`fr_CH`).
@@ -2506,9 +2512,6 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
   String get suividelablind => 'Suivi de la blind';
 
   @override
-  String get suividelablindaide => 'Met en évidence le joueur qui peut prendre la blind. Auto : activé avec 2 ou 3 joueurs, désactivé à partir de 4.';
-
-  @override
   String get ordreetblind => 'Ordre et blind';
 
   @override
@@ -2874,4 +2877,13 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
 
   @override
   String get regledelavariante => 'Règle de la variante';
+
+  @override
+  String get variantepommeblind => 'Avec la blind';
+
+  @override
+  String get variantepommeblindtexte => 'Une blind pour la table, et chacun à son tour peut la prendre. L\'app montre à qui c\'est le tour : on choisit l\'ordre des joueurs au lancement, puis « Tour suivant » passe au prochain. Surtout à deux ou trois joueurs.';
+
+  @override
+  String get variantesuivie => 'Suivie par l\'app';
 }

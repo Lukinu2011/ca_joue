@@ -608,7 +608,6 @@
   "toucherplacelibre": "Touchez un joueur, puis un autre joueur ou une place libre.",
   "blind": "Blind",
   "suividelablind": "Suivi de la blind",
-  "suividelablindaide": "Met en évidence le joueur qui peut prendre la blind. Auto : activé avec 2 ou 3 joueurs, désactivé à partir de 4.",
   "ordreetblind": "Ordre et blind",
   "toucherjoueurblind": "Touchez le joueur qui peut prendre la blind.",
   "peutprendreblind": "{nom} peut prendre la blind",
@@ -765,5 +764,8 @@
   "variantetroispommestexte": "Celui qui reçoit sa troisième pomme perd tout de suite. Terminez alors la partie depuis le menu.",
   "tournontermine": "Tour non terminé",
   "tournonterminemessage": "Des annonces sont déjà notées dans ce tour. Si vous changez l'atout, leurs points seront recalculés.",
-  "regledelavariante": "Règle de la variante"
+  "regledelavariante": "Règle de la variante",
+  "variantepommeblind": "Avec la blind",
+  "variantepommeblindtexte": "Une blind pour la table, et chacun à son tour peut la prendre. L'app montre à qui c'est le tour : on choisit l'ordre des joueurs au lancement, puis « Tour suivant » passe au prochain. Surtout à deux ou trois joueurs.",
+  "variantesuivie": "Suivie par l'app"
 }

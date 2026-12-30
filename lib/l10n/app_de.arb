@@ -608,7 +608,6 @@
   "toucherplacelibre": "Tippe auf einen Spieler, dann auf einen anderen Spieler oder einen freien Platz.",
   "blind": "Blind",
   "suividelablind": "Blind-Anzeige",
-  "suividelablindaide": "Hebt hervor, wer den Blind nehmen darf. Auto: an mit 2 oder 3 Spielern, aus ab 4 Spielern.",
   "ordreetblind": "Reihenfolge und Blind",
   "toucherjoueurblind": "Tippe auf die Person, die den Blind nehmen darf.",
   "peutprendreblind": "{nom} darf den Blind nehmen",
@@ -765,5 +764,8 @@
   "variantetroispommestexte": "Wer den dritten Apfel erhält, verliert sofort. Beendet die Partie dann über das Menü.",
   "tournontermine": "Runde nicht beendet",
   "tournonterminemessage": "In dieser Runde sind schon Weise notiert. Wenn ihr den Trumpf ändert, werden ihre Punkte neu berechnet.",
-  "regledelavariante": "Regel der Variante"
+  "regledelavariante": "Regel der Variante",
+  "variantepommeblind": "Mit Blind",
+  "variantepommeblindtexte": "Ein Blind für den Tisch, den der Reihe nach jeder nehmen darf. Die App zeigt, wer dran ist: Die Reihenfolge wählt ihr beim Start, danach geht es mit „Nächste Runde“ zum nächsten Spieler. Vor allem zu zweit oder zu dritt.",
+  "variantesuivie": "Von der App verfolgt"
 }

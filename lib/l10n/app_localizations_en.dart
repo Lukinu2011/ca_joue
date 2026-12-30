@@ -1068,9 +1068,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get suividelablind => 'Blind tracking';
 
   @override
-  String get suividelablindaide => 'Highlights the player who may take the blind. Auto: on with 2 or 3 players, off from 4 players.';
-
-  @override
   String get ordreetblind => 'Order and blind';
 
   @override
@@ -1435,4 +1432,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get regledelavariante => 'Rule of the variant';
+
+  @override
+  String get variantepommeblind => 'With the blind';
+
+  @override
+  String get variantepommeblindtexte => 'One blind for the table, and each player in turn may take it. The app shows whose turn it is: you choose the player order at the start, then “Next round” moves on to the next player. Mostly with two or three players.';
+
+  @override
+  String get variantesuivie => 'Tracked by the app';
 }

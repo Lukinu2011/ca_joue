@@ -1068,9 +1068,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get suividelablind => 'Blind-Anzeige';
 
   @override
-  String get suividelablindaide => 'Hebt hervor, wer den Blind nehmen darf. Auto: an mit 2 oder 3 Spielern, aus ab 4 Spielern.';
-
-  @override
   String get ordreetblind => 'Reihenfolge und Blind';
 
   @override
@@ -1435,4 +1432,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get regledelavariante => 'Regel der Variante';
+
+  @override
+  String get variantepommeblind => 'Mit Blind';
+
+  @override
+  String get variantepommeblindtexte => 'Ein Blind für den Tisch, den der Reihe nach jeder nehmen darf. Die App zeigt, wer dran ist: Die Reihenfolge wählt ihr beim Start, danach geht es mit „Nächste Runde“ zum nächsten Spieler. Vor allem zu zweit oder zu dritt.';
+
+  @override
+  String get variantesuivie => 'Von der App verfolgt';
 }

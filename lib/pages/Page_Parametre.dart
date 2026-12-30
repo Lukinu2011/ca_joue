@@ -455,12 +455,11 @@ class _Page_ParametreState extends State<Page_Parametre> {
     required String aide,
     required AffichageNom valeur,
     required ValueChanged<AffichageNom> onChanged,
-    bool commun = true, // Jass et Mise
   }) => ListTile(
     leading: Icon(icone),
     title: Text(titre, style: AppTypography.body),
     subtitle: Text(
-      commun ? '${context.l10n.communjassmise}. $aide' : aide,
+      '${context.l10n.communjassmise}. $aide',
       style: AppTypography.caption,
     ),
     trailing: DropdownButton<AffichageNom>(
@@ -617,15 +616,6 @@ class _Page_ParametreState extends State<Page_Parametre> {
     },
   );
 
-  Widget _buildBlind() => _buildChoixAffichage(
-    icone: Icons.sync,
-    titre: context.l10n.suividelablind,
-    aide: context.l10n.suividelablindaide,
-    valeur: AffichageJeu.suiviBlind,
-    onChanged: AffichageJeu.definirSuiviBlind,
-    commun: false,
-  );
-
   Widget _buildCurseurChute(
     ReglageChute reglage,
     IconData icone,
@@ -764,7 +754,7 @@ class _Page_ParametreState extends State<Page_Parametre> {
           _buildSectionMode(l.commun, _buildReglesCommunes()),
           _buildSectionMode(l.jass, _buildReglesEquipes('jass')),
           _buildSectionMode(l.mise, _buildReglesEquipes('mise')),
-          _buildSectionMode(l.pomme, [_buildClassementPomme(), _buildBlind()]),
+          _buildSectionMode(l.pomme, [_buildClassementPomme()]),
           const SizedBox(height: AppSpacing.xl),
           _buildSectionMode(l.ramasse36, _buildReglagesChute()),
         ],

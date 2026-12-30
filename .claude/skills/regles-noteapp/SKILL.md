@@ -56,7 +56,7 @@ library;
 |---|---|---|
 | Jass + Mise (jeu) | `EtatJeuEquipes._buildDisposition()` | équipes, variante, objectif, scores, couleur d'atout, saisie, validation, annonces ; historique fixe en bas |
 | Jass + Mise (setup) | `EtatConfigEquipes.construireElements()` | nom, objectif(s), noms d'équipes, joueurs (ou bouton de la table si le suivi de l'atout est activé), actions partie, actions configuration, variante |
-| Pomme (setup) | `_Page_Pomme_setupState.construireElements()` | nom, objectif, joueurs, actions, variante, suivi de la blind |
+| Pomme (setup) | `_Page_Pomme_setupState.construireElements()` | nom, objectif, joueurs, actions, variante |
 | Pomme (jeu) | `_Page_Pomme_gameState._buildDisposition()` | objectif, variante, couleur d'atout, liste des joueurs, « Tour suivant » (si la blind est suivie), historique |
 | Comptage avancé | `Page_Comptage.build()` | atout, cartes, équipes ou joueurs, état, bouton |
 | Accueil | `Page_Acceuil._buildMenu()` | titre, boutons |

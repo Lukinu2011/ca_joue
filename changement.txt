@@ -69,3 +69,4 @@
 30.12.2026 17:02 - Variantes : étiquette « Calculée par l'app » ou « À appliquer vous-mêmes », bouton des règles à côté du nom, variante affichée au chargement et dans les statistiques, avec un filtre
 30.12.2026 17:02 - Règles des variantes corrigées : Sidi Barrani, Coiffeur, Renoncer à un tour (Mise)
 30.12.2026 17:09 - Préparation Pomme : l'interrupteur « Suivi de la blind » est avec la variante, sous les boutons
+30.12.2026 17:16 - Pomme : l'interrupteur et le paramètre « Suivi de la blind » sont remplacés par la variante « Avec la blind »

@@ -6,7 +6,6 @@
 ///    face (équipes en miroir) ou même sens.
 ///  - AffichageJeu.barres() / definirBarres() : points en barres ou en cercles.
 ///  - AffichageJeu.atout() / definirAtout() : suivi du joueur qui fait atout.
-///  - AffichageJeu.suiviBlind / blindParDefaut() : suivi de la blind (Pomme).
 ///  - AffichageJeu.nomsEquipes / nomsJoueurs : affichés, cachés ou auto.
 ///  - AffichageJeu.objectifBase() : objectif quand il est laissé vide.
 ///  - AffichageJeu.atoutObligatoire : choisir l'atout avant de valider.
@@ -80,18 +79,6 @@ abstract final class AffichageJeu {
     (v) => v.name == _box.get(cle),
     orElse: () => defaut,
   );
-
-  /// Pomme ; auto : selon le nombre de joueurs.
-  static AffichageNom get suiviBlind =>
-      _nom('suiviBlind', defaut: AffichageNom.auto);
-  static Future<void> definirSuiviBlind(AffichageNom valeur) =>
-      _box.put('suiviBlind', valeur.name);
-
-  static bool blindParDefaut(int nbJoueurs) => switch (suiviBlind) {
-    AffichageNom.actif => true,
-    AffichageNom.desactive => false,
-    AffichageNom.auto => nbJoueurs <= 3,
-  };
 
   static AffichageNom get nomsEquipes => _nom('affichageNomsEquipes');
   static Future<void> definirNomsEquipes(AffichageNom valeur) =>
