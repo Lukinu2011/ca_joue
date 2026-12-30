@@ -2979,6 +2979,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bag of plain crisps'**
   String get paquetdechips;
+
+  /// No description provided for @tartesetchips.
+  ///
+  /// In en, this message translates to:
+  /// **'Pies and crisps'**
+  String get tartesetchips;
+
+  /// No description provided for @tartesetchipsaide.
+  ///
+  /// In en, this message translates to:
+  /// **'With tally marks, groups apples into a pie, or potatoes into a bag of crisps: 10 in Pomme, 5 in Ram\'s. Off: one icon per apple.'**
+  String get tartesetchipsaide;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

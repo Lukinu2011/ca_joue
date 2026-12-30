@@ -11,7 +11,8 @@
 ///  - _buildForcerInfos() / _buildDesignationObligatoire() : informations
 ///    obligatoires.
 ///  - _buildAtout() : suivi du joueur qui fait atout (Jass / Mise).
-///  - _buildSkinPomme() : pommes ou patates.
+///  - _buildSkinPomme() / _buildTartesEtChips() : pommes ou patates,
+///    regroupées ou non.
 ///  - _buildTailleCartes() : cartes du comptage avancé.
 ///  - _buildJoueursVisibles() / _buildChoixAffichage() : réglages communs.
 ///  - _buildObjectifBase() : objectif quand il est laissé vide.
@@ -571,6 +572,17 @@ class _Page_ParametreState extends State<Page_Parametre> {
     ),
   );
 
+  Widget _buildTartesEtChips() => _buildInterrupteur(
+    titre: context.l10n.tartesetchips,
+    sousTitre: context.l10n.skinpommesaide,
+    aide: context.l10n.tartesetchipsaide,
+    icone: Icons.pie_chart,
+    valeur: AffichageJeu.tartesEtChips,
+    onChanged: (v) => setState(() {
+      AffichageJeu.definirTartesEtChips(v);
+    }),
+  );
+
   Widget _buildTailleCartes() => ListTile(
     leading: const Icon(Icons.photo_size_select_large),
     title: Text(context.l10n.taillecartes, style: AppTypography.body),
@@ -600,6 +612,7 @@ class _Page_ParametreState extends State<Page_Parametre> {
     _buildCartes(),
     _buildTailleCartes(),
     _buildSkinPomme(),
+    _buildTartesEtChips(),
     _buildJoueursVisibles(),
     _buildChoixAffichage(
       icone: Icons.person,

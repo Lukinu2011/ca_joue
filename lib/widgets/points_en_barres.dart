@@ -11,6 +11,7 @@ library;
 import 'package:flutter/material.dart';
 
 import '../l10n/l10n_ext.dart';
+import '../models/affichage_jeu.dart';
 import '../theme/app_dimensions.dart';
 import 'icone_pomme.dart';
 import 'jeu_equipes/score.dart';
@@ -26,6 +27,8 @@ class PointsEnBarres extends StatelessWidget {
     required this.pommes,
     this.pommesParLot = 10,
   });
+
+  int get _lots => AffichageJeu.tartesEtChips ? pommes ~/ pommesParLot : 0;
 
   static const double _hauteur = AppIconSize.lg;
 
@@ -52,9 +55,9 @@ class PointsEnBarres extends StatelessWidget {
     spacing: AppSpacing.xs,
     runSpacing: AppSpacing.xs,
     children: [
-      for (var i = 0; i < pommes ~/ pommesParLot; i++)
+      for (var i = 0; i < _lots; i++)
         const IconeLot(taille: _hauteur),
-      for (var i = 0; i < pommes % pommesParLot; i++) const IconePomme(),
+      for (var i = 0; i < pommes - _lots * pommesParLot; i++) const IconePomme(),
     ],
   );
 

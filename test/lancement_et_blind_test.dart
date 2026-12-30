@@ -437,6 +437,15 @@ void main() {
     expect(find.text('Suivi de la blind'), findsNothing);
     await capture(tester, 'c1_param');
     await toucher(tester, find.text('Pomme').last);
+    await toucher(tester, find.text('Commun').first);
+    await toucher(
+      tester,
+      find.widgetWithText(SwitchListTile, 'Tartes et chips'),
+    );
+    expect(AffichageJeu.tartesEtChips, isFalse);
+    await capture(tester, 'c3_tartes');
+    await AffichageJeu.definirTartesEtChips(true);
+    await toucher(tester, find.text('Commun').first);
     await toucher(tester, find.text('Commun').last);
     await toucher(
       tester,

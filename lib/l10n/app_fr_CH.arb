@@ -840,5 +840,7 @@
   "tarteauxpommes": "Tarte aux pommes",
   "skinpommes": "Apparence des pommes",
   "skinpommesaide": "Commun à la Pomme et au Ram's",
-  "paquetdechips": "Paquet de chips nature"
+  "paquetdechips": "Paquet de chips nature",
+  "tartesetchips": "Tartes et chips",
+  "tartesetchipsaide": "En affichage barres, regroupe les pommes en une tarte, ou les patates en un paquet de chips : 10 à la Pomme, 5 au Ram's. Désactivé : une icône par pomme."
 }

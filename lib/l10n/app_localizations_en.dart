@@ -1565,4 +1565,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paquetdechips => 'Bag of plain crisps';
+
+  @override
+  String get tartesetchips => 'Pies and crisps';
+
+  @override
+  String get tartesetchipsaide => 'With tally marks, groups apples into a pie, or potatoes into a bag of crisps: 10 in Pomme, 5 in Ram\'s. Off: one icon per apple.';
 }

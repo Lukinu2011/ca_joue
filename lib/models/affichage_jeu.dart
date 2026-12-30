@@ -7,6 +7,7 @@
 ///  - AffichageJeu.barres() / definirBarres() : points en barres, ou en
 ///    cercles (Jass, Mise) et en chiffres (Pomme, Ram's).
 ///  - AffichageJeu.skinPomme : pommes ou patates.
+///  - AffichageJeu.tartesEtChips : pommes regroupées en affichage barres.
 ///  - AffichageJeu.progression() : avancée des joueurs (Pomme, Ram's).
 ///  - AffichageJeu.atout() / definirAtout() : suivi du joueur qui fait atout.
 ///  - AffichageJeu.nomsEquipes / nomsJoueurs : affichés, cachés ou auto.
@@ -75,6 +76,12 @@ abstract final class AffichageJeu {
       _box.listenable(keys: const ['skinPomme']);
   static Future<void> definirSkinPomme(SkinPomme valeur) =>
       _box.put('skinPomme', valeur.name);
+
+  /// Affichage barres : plusieurs pommes regroupées (tarte, chips).
+  static bool get tartesEtChips =>
+      _box.get('tartesEtChips', defaultValue: true) == true;
+  static Future<void> definirTartesEtChips(bool valeur) =>
+      _box.put('tartesEtChips', valeur);
 
   static Progression progression(String mode) => Progression.values.firstWhere(
     (p) => p.name == _box.get('progression_$mode'),

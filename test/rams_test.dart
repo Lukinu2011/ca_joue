@@ -435,6 +435,14 @@ void main() {
     addTearDown(() => AffichageJeu.definirSkinPomme(SkinPomme.pomme));
     await tester.pumpAndSettle();
     await capture(tester, 'o5_chips');
+    // Regroupement désactivé : une icône par pomme
+    AffichageJeu.definirTartesEtChips(false);
+    addTearDown(() => AffichageJeu.definirTartesEtChips(true));
+    // ignore: invalid_use_of_protected_member
+    tester.state(find.byType(Page_Rams_game)).setState(() {});
+    await tester.pumpAndSettle();
+    expect(find.byType(IconeLot), findsNothing);
+    expect(pommes(), 6);
     expect(tester.takeException(), isNull);
   });
 }
