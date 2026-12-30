@@ -24,6 +24,7 @@ class EntreeHistorique {
   final String? atoutPar; // pli : id du joueur qui a fait atout
   final int? atoutEquipe; // son équipe à ce moment (1 ou 2)
   final CouleurCarte? couleurAtout; // pli : couleur choisie
+  final bool compteDouble; // variante : les points ci-dessus sont déjà × 2
 
   const EntreeHistorique({
     required this.ptsEquipe1,
@@ -34,7 +35,12 @@ class EntreeHistorique {
     this.atoutPar,
     this.atoutEquipe,
     this.couleurAtout,
+    this.compteDouble = false,
   });
+
+  /// Points notés par les joueurs, avant doublement.
+  double brut(int equipe) =>
+      (equipe == 1 ? ptsEquipe1 : ptsEquipe2) / (compteDouble ? 2 : 1);
 
   Map<String, dynamic> toMap() => {
     'ptsEquipe1': ptsEquipe1,
@@ -45,6 +51,7 @@ class EntreeHistorique {
     if (atoutPar != null) 'atoutPar': atoutPar,
     if (atoutEquipe != null) 'atoutEquipe': atoutEquipe,
     if (couleurAtout != null) 'couleurAtout': couleurAtout!.name,
+    if (compteDouble) 'compteDouble': true,
   };
 
   /// Match réussi contre l'équipe qui a fait atout.
@@ -65,6 +72,7 @@ class EntreeHistorique {
       atoutPar: map['atoutPar'],
       atoutEquipe: (map['atoutEquipe'] as num?)?.toInt(),
       couleurAtout: CouleurCarte.depuis(map['couleurAtout']),
+      compteDouble: map['compteDouble'] == true,
     );
   }
 }
@@ -267,6 +275,17 @@ class PartieEnregistree {
     }).length;
   }
 
+  /// Annonces et matchs comptés double : description → nombre.
+  Map<String, int> _doubles(int equipe) {
+    final nombres = <String, int>{};
+    for (final e in historique) {
+      final cle = e.description;
+      if (!e.compteDouble || cle == null || e.brut(equipe) <= 0) continue;
+      nombres[cle] = (nombres[cle] ?? 0) + 1;
+    }
+    return nombres;
+  }
+
   // ================= AFFICHAGE / TRI / FILTRES =================
 
   DateTime get date => DateTime.fromMillisecondsSinceEpoch(dateInt);
@@ -403,6 +422,7 @@ class PartieEnregistree {
       centCinquanteLesNells: _compter(equipe, 'Cent cinquante les Nells'),
       stock: _compter(equipe, 'Stöck'),
       match: _compter(equipe, 'Match'),
+      doubles: _doubles(equipe),
     );
   }
 }

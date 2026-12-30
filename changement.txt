@@ -63,3 +63,8 @@
 30.12.2026 00:14 - Jass et Mise : variante « Points doublés » dans les paramètres (Pique, ou Pique et trèfle), le pli et les annonces du tour comptent double ; désactivée par défaut
 30.12.2026 00:24 - Préparation Jass, Mise et Pomme : sélecteur de variante sous les boutons, avec explication ; la variante est gardée avec la partie et la configuration, et affichée en partie
 30.12.2026 00:24 - Paramètres : « Points doublés » retiré, remplacé par les variantes « Pique double » et « Pique et trèfle double » du sélecteur
+30.12.2026 17:02 - Mise : variante « À trois » retirée (c'est déjà le jeu habituel)
+30.12.2026 17:02 - Variantes « Pique double » : le pli et les annonces sont directement doublés (étiquette « Points ×2 »), sans ligne « Spécial » en plus ; les points spéciaux ne doublent pas ; barres corrigées
+30.12.2026 17:02 - Variantes « Pique double » : atout obligatoire pour noter un pli ou une annonce ; le changer après une annonce ouvre « Tour non terminé », recalcule le tour et peut s'annuler
+30.12.2026 17:02 - Variantes : étiquette « Calculée par l'app » ou « À appliquer vous-mêmes », bouton des règles à côté du nom, variante affichée au chargement et dans les statistiques, avec un filtre
+30.12.2026 17:02 - Règles des variantes corrigées : Sidi Barrani, Coiffeur, Renoncer à un tour (Mise)

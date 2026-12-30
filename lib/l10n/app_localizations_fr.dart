@@ -1299,13 +1299,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get variantepiquedouble => 'Pique double';
 
   @override
-  String get variantepiquedoubletexte => 'Quand l\'atout est pique (écussons), tous les points du tour comptent double, annonces comprises.';
+  String get variantepiquedoubletexte => 'Quand l\'atout est pique (écussons), les plis et les annonces du tour comptent double. Les points spéciaux ne sont pas doublés.';
 
   @override
   String get variantenoirsdouble => 'Pique et trèfle double';
 
   @override
-  String get variantenoirsdoubletexte => 'Les deux couleurs noires comptent double, cœur et carreau comptent simple. Fréquent dans les longues parties en 2500 points.';
+  String get variantenoirsdoubletexte => 'Quand l\'atout est pique ou trèfle, les plis et les annonces du tour comptent double. Cœur et carreau comptent simple, comme les points spéciaux. Fréquent dans les longues parties en 2500 points.';
 
   @override
   String get varianteobenabe => 'Obenabe et Undenufe';
@@ -1323,7 +1323,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get variantecoiffeur => 'Coiffeur';
 
   @override
-  String get variantecoiffeurtexte => 'Chaque équipe doit jouer une seule fois chaque type de tour : les quatre couleurs, Obenabe, Undenufe et parfois Slalom ou un joker. Chaque type a son multiplicateur (par exemple de 1 à 8). Le meilleur total gagne.';
+  String get variantecoiffeurtexte => 'Chaque équipe doit jouer une seule fois chaque type de tour : les quatre couleurs, Obenabe, Undenufe et parfois Slalom ou un joker. Chaque type a son multiplicateur (par exemple de 1 à 8). On joue en général sans annonces. Le meilleur total gagne.';
 
   @override
   String get variantedifferentiel => 'Différentiel (Differenzler)';
@@ -1335,7 +1335,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get variantesidi => 'Sidi Barrani';
 
   @override
-  String get variantesiditexte => 'Les équipes misent à tour de rôle un nombre de points et un atout. La plus haute mise choisit l\'atout, et son équipe doit atteindre les points annoncés. Sinon, l\'équipe adverse les reçoit.';
+  String get variantesiditexte => 'Les équipes misent à tour de rôle un nombre de points et un atout. La plus haute mise choisit l\'atout. Si son équipe atteint les points annoncés, elle les marque en plus de ses points. Sinon, l\'équipe adverse les marque en plus des siens.';
 
   @override
   String get variantemolotow => 'Molotow';
@@ -1356,12 +1356,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reglemisederoulement => 'Le roi joue la première carte du premier tour. Les cartes, les annonces et la façon de jouer sont celles du Jass. Dès le deuxième tour, l\'atout est la couleur de la dernière carte distribuée, montrée à tous.';
 
   @override
-  String get variantemisetrois => 'À trois';
-
-  @override
-  String get variantemisetroistexte => 'La forme classique : le roi, seul, contre deux joueurs.';
-
-  @override
   String get variantemisecinq => 'À cinq, avec un partenaire';
 
   @override
@@ -1377,7 +1371,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get variantemiserenoncer => 'Renoncer à un tour';
 
   @override
-  String get variantemiserenoncertexte => 'Si le roi pense ne faire aucun pli, il peut renoncer à jouer le tour : les autres marquent 157 points au lieu de risquer le match à 257.';
+  String get variantemiserenoncertexte => 'Si le roi pense ne faire aucun pli, il peut renoncer à jouer le tour : les autres marquent 157 points au lieu de risquer le match à 257. À certaines tables, renoncer coûte 257 points.';
 
   @override
   String get reglepommebut => 'Chacun pour soi, de 2 à 4 joueurs. Le premier qui atteint l\'objectif, souvent 7 points, gagne la partie.';
@@ -1416,7 +1410,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bonusatoutdouble => 'Atout double';
 
   @override
-  String get tourdouble => 'Tour compté double';
+  String get tourdouble => 'Points ×2';
 
   @override
   String get variante => 'Variante';
@@ -1428,13 +1422,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String get varianteclassiquetexte => 'Le jeu habituel, sans variante.';
 
   @override
-  String get variantecomptee => 'L\'app calcule cette variante : indiquez la couleur d\'atout à chaque tour.';
+  String get variantecomptee => 'Calculée par l\'app';
 
   @override
-  String get variantenoncomptee => 'L\'app ne change pas le calcul des points : appliquez cette variante vous-mêmes.';
+  String get variantenoncomptee => 'À appliquer vous-mêmes';
 
   @override
   String get variantetroispommestexte => 'Celui qui reçoit sa troisième pomme perd tout de suite. Terminez alors la partie depuis le menu.';
+
+  @override
+  String get tournontermine => 'Tour non terminé';
+
+  @override
+  String get tournonterminemessage => 'Des annonces sont déjà notées dans ce tour. Si vous changez l\'atout, leurs points seront recalculés.';
+
+  @override
+  String get regledelavariante => 'Règle de la variante';
 }
 
 /// The translations for French, as used in Switzerland (`fr_CH`).
@@ -2732,13 +2735,13 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
   String get variantepiquedouble => 'Pique double';
 
   @override
-  String get variantepiquedoubletexte => 'Quand l\'atout est pique (écussons), tous les points du tour comptent double, annonces comprises.';
+  String get variantepiquedoubletexte => 'Quand l\'atout est pique (écussons), les plis et les annonces du tour comptent double. Les points spéciaux ne sont pas doublés.';
 
   @override
   String get variantenoirsdouble => 'Pique et trèfle double';
 
   @override
-  String get variantenoirsdoubletexte => 'Les deux couleurs noires comptent double, cœur et carreau comptent simple. Fréquent dans les longues parties en 2500 points.';
+  String get variantenoirsdoubletexte => 'Quand l\'atout est pique ou trèfle, les plis et les annonces du tour comptent double. Cœur et carreau comptent simple, comme les points spéciaux. Fréquent dans les longues parties en 2500 points.';
 
   @override
   String get varianteobenabe => 'Obenabe et Undenufe';
@@ -2756,7 +2759,7 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
   String get variantecoiffeur => 'Coiffeur';
 
   @override
-  String get variantecoiffeurtexte => 'Chaque équipe doit jouer une seule fois chaque type de tour : les quatre couleurs, Obenabe, Undenufe et parfois Slalom ou un joker. Chaque type a son multiplicateur (par exemple de 1 à 8). Le meilleur total gagne.';
+  String get variantecoiffeurtexte => 'Chaque équipe doit jouer une seule fois chaque type de tour : les quatre couleurs, Obenabe, Undenufe et parfois Slalom ou un joker. Chaque type a son multiplicateur (par exemple de 1 à 8). On joue en général sans annonces. Le meilleur total gagne.';
 
   @override
   String get variantedifferentiel => 'Différentiel (Differenzler)';
@@ -2768,7 +2771,7 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
   String get variantesidi => 'Sidi Barrani';
 
   @override
-  String get variantesiditexte => 'Les équipes misent à tour de rôle un nombre de points et un atout. La plus haute mise choisit l\'atout, et son équipe doit atteindre les points annoncés. Sinon, l\'équipe adverse les reçoit.';
+  String get variantesiditexte => 'Les équipes misent à tour de rôle un nombre de points et un atout. La plus haute mise choisit l\'atout. Si son équipe atteint les points annoncés, elle les marque en plus de ses points. Sinon, l\'équipe adverse les marque en plus des siens.';
 
   @override
   String get variantemolotow => 'Molotow';
@@ -2789,12 +2792,6 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
   String get reglemisederoulement => 'Le roi joue la première carte du premier tour. Les cartes, les annonces et la façon de jouer sont celles du Jass. Dès le deuxième tour, l\'atout est la couleur de la dernière carte distribuée, montrée à tous.';
 
   @override
-  String get variantemisetrois => 'À trois';
-
-  @override
-  String get variantemisetroistexte => 'La forme classique : le roi, seul, contre deux joueurs.';
-
-  @override
   String get variantemisecinq => 'À cinq, avec un partenaire';
 
   @override
@@ -2810,7 +2807,7 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
   String get variantemiserenoncer => 'Renoncer à un tour';
 
   @override
-  String get variantemiserenoncertexte => 'Si le roi pense ne faire aucun pli, il peut renoncer à jouer le tour : les autres marquent 157 points au lieu de risquer le match à 257.';
+  String get variantemiserenoncertexte => 'Si le roi pense ne faire aucun pli, il peut renoncer à jouer le tour : les autres marquent 157 points au lieu de risquer le match à 257. À certaines tables, renoncer coûte 257 points.';
 
   @override
   String get reglepommebut => 'Chacun pour soi, de 2 à 4 joueurs. Le premier qui atteint l\'objectif, souvent 7 points, gagne la partie.';
@@ -2849,7 +2846,7 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
   String get bonusatoutdouble => 'Atout double';
 
   @override
-  String get tourdouble => 'Tour compté double';
+  String get tourdouble => 'Points ×2';
 
   @override
   String get variante => 'Variante';
@@ -2861,11 +2858,20 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
   String get varianteclassiquetexte => 'Le jeu habituel, sans variante.';
 
   @override
-  String get variantecomptee => 'L\'app calcule cette variante : indiquez la couleur d\'atout à chaque tour.';
+  String get variantecomptee => 'Calculée par l\'app';
 
   @override
-  String get variantenoncomptee => 'L\'app ne change pas le calcul des points : appliquez cette variante vous-mêmes.';
+  String get variantenoncomptee => 'À appliquer vous-mêmes';
 
   @override
   String get variantetroispommestexte => 'Celui qui reçoit sa troisième pomme perd tout de suite. Terminez alors la partie depuis le menu.';
+
+  @override
+  String get tournontermine => 'Tour non terminé';
+
+  @override
+  String get tournonterminemessage => 'Des annonces sont déjà notées dans ce tour. Si vous changez l\'atout, leurs points seront recalculés.';
+
+  @override
+  String get regledelavariante => 'Règle de la variante';
 }

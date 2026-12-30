@@ -11,8 +11,10 @@ library;
 import 'package:flutter/material.dart';
 
 import '../l10n/l10n_ext.dart';
+import '../models/variante.dart';
 import '../theme/app_dimensions.dart';
 import '../theme/app_typography.dart';
+import 'choix_variante.dart';
 
 class CadreApercu extends StatelessWidget {
   final Map<String, dynamic> data; // partie telle qu'elle est sauvegardée
@@ -28,9 +30,15 @@ class CadreApercu extends StatelessWidget {
       titlePadding: const EdgeInsets.all(AppSpacing.lg),
       contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
       actionsPadding: const EdgeInsets.all(AppSpacing.sm),
-      title: Text(
-        nom.isEmpty ? context.l10n.nouvellepartie : nom,
-        style: AppTypography.title,
+      title: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            nom.isEmpty ? context.l10n.nouvellepartie : nom,
+            style: AppTypography.title,
+          ),
+          RappelVariante(Variante.parNom(data['variante'])),
+        ],
       ),
       content: SizedBox(
         width: double.maxFinite,

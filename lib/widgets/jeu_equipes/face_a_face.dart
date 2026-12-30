@@ -5,7 +5,7 @@
 /// Contenu principal :
 ///  - margeSymetrique() : même marge en haut et en bas (encoche, barre système).
 ///  - MoitieEquipe : la moitié d'écran d'une équipe (score, saisie, annonces).
-///  - BandeCentrale : menu, « Valider les points », historique.
+///  - BandeCentrale : variante, couleurs, menu, « Valider les points », historique.
 /// ============================================================================
 library;
 
@@ -143,6 +143,7 @@ class MoitieEquipe extends StatelessWidget {
 
 class BandeCentrale extends StatelessWidget {
   final Widget menu;
+  final Widget? variante; // null : version classique
   final Widget couleurs;
   final Widget valider;
   final VoidCallback onHistorique;
@@ -150,6 +151,7 @@ class BandeCentrale extends StatelessWidget {
   const BandeCentrale({
     super.key,
     required this.menu,
+    this.variante,
     required this.couleurs,
     required this.valider,
     required this.onHistorique,
@@ -164,6 +166,7 @@ class BandeCentrale extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          ?variante,
           couleurs,
           const SizedBox(height: AppSpacing.xs),
           _buildActions(context),

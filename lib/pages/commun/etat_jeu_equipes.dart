@@ -6,8 +6,9 @@
 ///               _verifierVictoire(), _confirmerTerminer(), _completer().
 ///  Atout      : _siegeAtout, _nomAtout(), _nomAtoutDuPli(),
 ///               _ouvrirTable(), _basculerAtout().
-///  Couleur    : _choisirCouleur(), _buildCouleurs() (atout du tour).
-///  Variante   : _tourDouble, _bonusDouble() (tour compté double).
+///  Couleur    : _choisirCouleur(), _changerCouleur() (atout du tour),
+///               _atoutPret(), _buildCouleurs().
+///  Variante   : _tourDouble, _recalculerTour() (tour compté double).
 ///  Comptage   : _ouvrirComptage() (cartes distribuées, points repris).
 ///  Noms       : _nomVisible(), _joueursVisibles() (cachés ou non).
 ///  Historique : _tours, _annulerDerniere(), _confirmerRetour().
@@ -29,6 +30,8 @@
 /// ============================================================================
 library;
 
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
@@ -46,6 +49,7 @@ import '../../theme/app_dimensions.dart';
 import '../../theme/app_typography.dart';
 import '../../widgets/barre_app.dart';
 import '../../widgets/choix_variante.dart';
+import '../../widgets/etiquette.dart';
 import '../../widgets/confirmation.dart';
 import '../../widgets/couleurs_cartes.dart';
 import '../../widgets/jeu_equipes/annonces_dialogues.dart';
@@ -181,9 +185,10 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
   double _pointsDe(EntreePoint e, int equipe) =>
       equipe == 1 ? e.ptsEquipe1 : e.ptsEquipe2;
 
+  /// Avant doublement : comparée aux points d'une annonce à ajouter.
   double _plusGrosseAnnonce(int equipe) => _tourCourant
       .where(_comparable)
-      .fold(0.0, (m, e) => _pointsDe(e, equipe) > m ? _pointsDe(e, equipe) : m);
+      .fold(0.0, (m, e) => max(m, e.brut(equipe)));
 
   bool get _pointsValides =>
       !_invalide1 &&
@@ -192,7 +197,8 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
       _saisie2.text.trim().isNotEmpty;
 
   bool get _atoutManquant =>
-      AffichageJeu.atoutObligatoire && _couleurAtout == null;
+      (_variante.comptee || AffichageJeu.atoutObligatoire) &&
+      _couleurAtout == null;
 
   bool get _saisieValide => _pointsValides && !_atoutManquant;
 
@@ -278,8 +284,43 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
     if (actif && _atout == null && _atoutPossible) _ouvrirTable();
   }
 
-  void _choisirCouleur(CouleurCarte? couleur) =>
-      _modifier(() => _couleurAtout = couleur);
+  Future<void> _choisirCouleur(CouleurCarte? couleur) async {
+    // Des annonces recalculées peuvent faire gagner
+    if (await _changerCouleur(couleur) && _tourAnnonce) _verifierVictoire();
+  }
+
+  bool get _tourAnnonce => _tourCourant.any((e) => e.type == TypeGain.annonce);
+
+  /// Retourne false si le joueur renonce. Avec une variante qui dépend de
+  /// l'atout, le changer après une annonce demande confirmation, recalcule le
+  /// tour et peut s'annuler.
+  Future<bool> _changerCouleur(CouleurCarte? couleur) async {
+    final recalcul = _variante.comptee && _tourAnnonce;
+    // Atout retiré : en choisir un n'est pas un changement
+    if (recalcul && _couleurAtout != null) {
+      final l = context.l10n;
+      final ok = await confirmer(
+        context,
+        titre: l.tournontermine,
+        message: l.tournonterminemessage,
+        action: l.continuerquandmeme,
+      );
+      if (!ok || !mounted) return false;
+    }
+    _modifier(() {
+      if (recalcul) _historique.last.atoutsRemplaces.add(_couleurAtout);
+      _couleurAtout = couleur;
+      _recalculerTour();
+    });
+    return true;
+  }
+
+  /// La variante a besoin de l'atout pour noter une annonce.
+  bool _atoutPret() {
+    if (!_variante.comptee || _couleurAtout != null) return true;
+    afficherErreur(context, context.l10n.choisiratout);
+    return false;
+  }
 
   /// Cartes par pli. Sans joueurs dans les deux équipes : 4 au Jass, inconnu
   /// à la Mise (3, 5 ou 7).
@@ -292,6 +333,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
 
   /// Les points comptés vont dans la saisie ; il reste à les valider.
   Future<void> _ouvrirComptage() async {
+    final avant = _couleurAtout;
     final reprendre = await Navigator.of(context).push<bool>(
       MaterialPageRoute(
         builder: (_) => Page_Comptage(
@@ -300,17 +342,20 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
             for (final e in [1, 2]) (cle: '$e', nom: _nomEquipe(e)),
           ],
           atout: _couleurAtout,
-          onAtout: _choisirCouleur,
+          onAtout: _changerCouleur,
           nbJoueurs: _joueursParPli,
         ),
       ),
     );
-    if (reprendre != true || !mounted) return;
-    setState(() {
-      _viderSaisie();
-      _saisie1.text = '${_comptage.pointsEquipe('1', '2', _couleurAtout)}';
-      _saisie2.text = '${_comptage.pointsEquipe('2', '1', _couleurAtout)}';
-    });
+    if (!mounted) return;
+    if (reprendre == true) {
+      setState(() {
+        _viderSaisie();
+        _saisie1.text = '${_comptage.pointsEquipe('1', '2', _couleurAtout)}';
+        _saisie2.text = '${_comptage.pointsEquipe('2', '1', _couleurAtout)}';
+      });
+    }
+    if (_couleurAtout != avant && _tourAnnonce) _verifierVictoire();
   }
 
   // ================= NOMS AFFICHÉS =================
@@ -359,26 +404,18 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
   /// Selon la variante, l'atout du tour compte double.
   bool get _tourDouble => _variante.doubles.contains(_couleurAtout);
 
-  /// Points à ajouter pour doubler le tour : le pli et les annonces, pas les
-  /// points spéciaux. Enregistrés à part, les totaux restent de simples sommes.
-  EntreePoint _bonusDouble(double pli1, double pli2) {
-    double annonces(int equipe) => _tourCourant
-        .where((e) => e.type == TypeGain.annonce)
-        .fold(0.0, (s, e) => s + _pointsDe(e, equipe));
-    return EntreePoint(
-      ptsEquipe1: pli1 + annonces(1),
-      ptsEquipe2: pli2 + annonces(2),
-      type: TypeGain.special,
-      description: Annonces.atoutDouble,
-    );
+  /// Double ou non les annonces du tour en cours, selon l'atout actuel.
+  void _recalculerTour() {
+    final debut = _historique.length - _tourCourant.length;
+    for (var i = debut; i < _historique.length; i++) {
+      _historique[i] = _historique[i].avecDouble(_tourDouble);
+    }
   }
 
   void ajouterPli() {
     final p1 = double.tryParse(_saisie1.text) ?? 0.0;
     final p2 = double.tryParse(_saisie2.text) ?? 0.0;
     _modifier(() {
-      // Avant le pli, qui termine le tour
-      if (_tourDouble) _historique.add(_bonusDouble(p1, p2));
       _historique.add(
         EntreePoint(
           ptsEquipe1: p1,
@@ -388,7 +425,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
           atoutPar: _joueurAtout?['id'],
           atoutEquipe: _siegeAtout?.equipe,
           couleurAtout: _couleurAtout,
-        ),
+        ).avecDouble(_tourDouble),
       );
       _couleurAtout = null; // à choisir pour le tour suivant
       _comptage.effacer();
@@ -453,7 +490,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
           ptsEquipe2: equipe == 2 ? points : 0,
           type: TypeGain.annonce,
           description: cle,
-        ),
+        ).avecDouble(_tourDouble),
       ),
     );
     if (dialogue != null && dialogue.mounted) Navigator.of(dialogue).pop();
@@ -515,13 +552,22 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
   void _annulerDerniere() {
     if (_historique.isEmpty) return;
     _modifier(() {
+      final remplaces = _historique.last.atoutsRemplaces;
+      if (remplaces.isNotEmpty) {
+        // La dernière action est un changement d'atout
+        _couleurAtout = remplaces.removeLast();
+        _recalculerTour();
+        return;
+      }
       final annulee = _historique.removeLast();
       // Le tour annulé redevient le tour en cours
       if (annulee.type == TypeGain.plie) {
         _couleurAtout = annulee.couleurAtout;
+        // Anciennes parties : le doublement était une entrée à part
         if (_historique.lastOrNull?.description == Annonces.atoutDouble) {
           _historique.removeLast();
         }
+        _recalculerTour();
         _comptage.effacer();
       }
     });
@@ -627,6 +673,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
         _atout = OrdreAtout.fromJson(data['atout']);
         _couleurAtout = CouleurCarte.depuis(data['couleurAtout']);
         _variante = Variante.depuis(mode, data['variante']);
+        _recalculerTour(); // anciennes sauvegardes : annonces non doublées
         _comptage.effacer();
         _nompartie = data['nompartie'] ?? _nompartie;
         appliquerObjectif(data);
@@ -685,6 +732,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
               atoutPar: e.atoutPar,
               atoutEquipe: e.atoutEquipe,
               couleurAtout: e.couleurAtout,
+              compteDouble: e.compteDouble,
             ),
         ],
       ),
@@ -699,6 +747,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
 
   /// Deux moitiés : panneau dans celle de l'équipe. Sinon : dialogue.
   void _ouvrirAnnonces(int equipe) {
+    if (!_atoutPret()) return;
     if (_deuxMoities) {
       setState(() => _panneaux[equipe] = null);
       return;
@@ -718,6 +767,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
 
   /// Annonce touchée dans un panneau.
   void _choisirDansPanneau(int equipe, String cle) {
+    if (!_atoutPret()) return; // retiré depuis l'ouverture du panneau
     final points = _valeurAnnonce(cle);
     final adverse = _plusGrosseAnnonce(equipe == 1 ? 2 : 1);
     if (cle != Annonces.stock && adverse > 0) {
@@ -730,6 +780,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
   }
 
   void _validerConflit(int equipe, {required bool retirerAdverse}) {
+    if (!_atoutPret()) return;
     final cle = _panneaux.remove(equipe);
     if (cle == null) return;
     if (retirerAdverse) _retirerAnnonces(equipe == 1 ? 2 : 1);
@@ -738,13 +789,16 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
 
   void _ouvrirSpecial() => dialogueMenuSpecial(
     context,
-    onAnnonce: () => dialogueAnnonceForcee(
-      context,
-      nom1: _nomEquipe(1),
-      nom2: _nomEquipe(2),
-      onChoix: (equipe, cle, points) =>
-          _ajouterAnnonce(equipe, cle, points, forcer: true),
-    ),
+    onAnnonce: () {
+      if (!_atoutPret()) return;
+      dialogueAnnonceForcee(
+        context,
+        nom1: _nomEquipe(1),
+        nom2: _nomEquipe(2),
+        onChoix: (equipe, cle, points) =>
+            _ajouterAnnonce(equipe, cle, points, forcer: true),
+      );
+    },
     onPoints: () => dialoguePointsSpeciaux(
       context,
       nom1: _nomEquipe(1),
@@ -1000,8 +1054,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
     onComptage: _ouvrirComptage,
   );
 
-  Widget _buildTourDouble() =>
-      Text(context.l10n.tourdouble, style: AppTypography.captionStrong);
+  Widget _buildTourDouble() => Etiquette(context.l10n.tourdouble);
 
   Widget _buildAnnonces() => ZoneAnnonces(onAnnonce: _ouvrirAnnonces);
 
@@ -1035,7 +1088,10 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
                           petit,
                           separateur,
                           _buildCouleurs(),
-                          if (_tourDouble) _buildTourDouble(),
+                          if (_tourDouble) ...[
+                            const SizedBox(height: AppSpacing.xs),
+                            _buildTourDouble(),
+                          ],
                           petit,
                           _buildSaisie(),
                           petit,
@@ -1115,6 +1171,18 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
 
   Widget _buildBande() => BandeCentrale(
     menu: _buildMenu(),
+    variante: _variante == Variante.classique
+        ? null
+        : Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Flexible(child: RappelVariante(_variante)),
+              if (_tourDouble) ...[
+                const SizedBox(width: AppSpacing.sm),
+                _buildTourDouble(),
+              ],
+            ],
+          ),
     couleurs: _buildCouleurs(),
     valider: _buildBoutonValider(),
     onHistorique: () => _cleScaffold.currentState?.openDrawer(),

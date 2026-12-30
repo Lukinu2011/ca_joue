@@ -4,6 +4,7 @@
 /// Contenu principal :
 ///  - Variante.pour() : variantes d'un mode ('jass', 'mise', 'pomme').
 ///  - Variante.depuis() : lecture d'une valeur enregistrée.
+///  - Variante.parNom() : la même chose, sans connaître le mode.
 ///  - titre() / texte() : nom et explication traduits.
 ///
 /// Pour ajouter une variante : une valeur ici, dans pour(), titre() et texte(),
@@ -25,7 +26,6 @@ enum Variante {
   differentiel,
   sidiBarrani,
   molotow,
-  miseTrois,
   miseCinq,
   miseSecret,
   miseRenoncer,
@@ -38,7 +38,8 @@ enum Variante {
   final List<CouleurCarte> doubles;
   const Variante([this.doubles = const []]);
 
-  /// L'app change le calcul des points ; sinon la variante est un rappel.
+  /// L'app change le calcul des points et a besoin de l'atout ; sinon la
+  /// variante est un rappel.
   bool get comptee => doubles.isNotEmpty;
 
   /// [classique] en premier.
@@ -47,7 +48,6 @@ enum Variante {
       classique,
       piqueDouble,
       noirsDouble,
-      miseTrois,
       miseCinq,
       miseSecret,
       miseRenoncer,
@@ -75,6 +75,10 @@ enum Variante {
   static Variante depuis(String mode, dynamic nom) =>
       pour(mode).where((v) => v.name == nom).firstOrNull ?? classique;
 
+  /// Sans connaître le mode (sauvegardes, statistiques).
+  static Variante parNom(dynamic nom) =>
+      values.where((v) => v.name == nom).firstOrNull ?? classique;
+
   String titre(AppLocalizations l) => switch (this) {
     classique => l.varianteclassique,
     piqueDouble => l.variantepiquedouble,
@@ -85,7 +89,6 @@ enum Variante {
     differentiel => l.variantedifferentiel,
     sidiBarrani => l.variantesidi,
     molotow => l.variantemolotow,
-    miseTrois => l.variantemisetrois,
     miseCinq => l.variantemisecinq,
     miseSecret => l.variantemisesecret,
     miseRenoncer => l.variantemiserenoncer,
@@ -105,7 +108,6 @@ enum Variante {
     differentiel => l.variantedifferentieltexte,
     sidiBarrani => l.variantesiditexte,
     molotow => l.variantemolotowtexte,
-    miseTrois => l.variantemisetroistexte,
     miseCinq => l.variantemisecinqtexte,
     miseSecret => l.variantemisesecrettexte,
     miseRenoncer => l.variantemiserenoncertexte,

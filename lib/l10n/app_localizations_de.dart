@@ -1296,13 +1296,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get variantepiquedouble => 'Schaufel doppelt';
 
   @override
-  String get variantepiquedoubletexte => 'Ist Schaufel (Schilten) Trumpf, zählen alle Punkte der Runde doppelt, auch die Weise.';
+  String get variantepiquedoubletexte => 'Ist Schaufel (Schilten) Trumpf, zählen die Stiche und Weise der Runde doppelt. Spezialpunkte werden nicht verdoppelt.';
 
   @override
   String get variantenoirsdouble => 'Schaufel und Kreuz doppelt';
 
   @override
-  String get variantenoirsdoubletexte => 'Beide schwarzen Farben zählen doppelt, Herz und Ecken einfach. Häufig bei langen Partien auf 2500 Punkte.';
+  String get variantenoirsdoubletexte => 'Ist Schaufel oder Kreuz Trumpf, zählen die Stiche und Weise der Runde doppelt. Herz und Ecken zählen einfach, Spezialpunkte ebenso. Häufig bei langen Partien auf 2500 Punkte.';
 
   @override
   String get varianteobenabe => 'Obenabe und Undenufe';
@@ -1320,7 +1320,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get variantecoiffeur => 'Coiffeur';
 
   @override
-  String get variantecoiffeurtexte => 'Jedes Team muss jede Spielart genau einmal spielen: die vier Farben, Obenabe, Undenufe und manchmal Slalom oder einen Joker. Jede Art hat ihren Multiplikator (zum Beispiel 1 bis 8). Das höchste Total gewinnt.';
+  String get variantecoiffeurtexte => 'Jedes Team muss jede Spielart genau einmal spielen: die vier Farben, Obenabe, Undenufe und manchmal Slalom oder einen Joker. Jede Art hat ihren Multiplikator (zum Beispiel 1 bis 8). Das höchste Total gewinnt. Meist wird ohne Weise gespielt.';
 
   @override
   String get variantedifferentiel => 'Differenzler';
@@ -1332,7 +1332,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get variantesidi => 'Sidi Barrani';
 
   @override
-  String get variantesiditexte => 'Die Teams bieten abwechselnd eine Punktzahl und einen Trumpf. Das höchste Gebot bestimmt den Trumpf, und dieses Team muss die angesagten Punkte erreichen. Sonst erhält sie das andere Team.';
+  String get variantesiditexte => 'Die Teams bieten abwechselnd eine Punktzahl und einen Trumpf. Das höchste Gebot bestimmt den Trumpf. Erreicht dieses Team die angesagten Punkte, schreibt es sie zusätzlich zu seinen eigenen. Sonst schreibt sie das andere Team zusätzlich zu seinen.';
 
   @override
   String get variantemolotow => 'Molotow';
@@ -1353,12 +1353,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reglemisederoulement => 'Der König spielt in der ersten Runde aus. Karten, Weise und Spielweise sind wie beim Jass. Ab der zweiten Runde ist die Farbe der letzten ausgeteilten Karte Trumpf; sie wird allen gezeigt.';
 
   @override
-  String get variantemisetrois => 'Zu dritt';
-
-  @override
-  String get variantemisetroistexte => 'Die klassische Form: der König allein gegen zwei Spieler.';
-
-  @override
   String get variantemisecinq => 'Zu fünft, mit einem Partner';
 
   @override
@@ -1374,7 +1368,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get variantemiserenoncer => 'Auf eine Runde verzichten';
 
   @override
-  String get variantemiserenoncertexte => 'Glaubt der König, keinen Stich zu machen, kann er auf die Runde verzichten: Die anderen schreiben 157 Punkte statt eines möglichen Matchs mit 257.';
+  String get variantemiserenoncertexte => 'Glaubt der König, keinen Stich zu machen, kann er auf die Runde verzichten: Die anderen schreiben 157 Punkte statt eines möglichen Matchs mit 257. An manchen Tischen kostet der Verzicht 257 Punkte.';
 
   @override
   String get reglepommebut => 'Jeder für sich, mit 2 bis 4 Spielern. Wer zuerst das Ziel erreicht, oft 7 Punkte, gewinnt die Partie.';
@@ -1413,7 +1407,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bonusatoutdouble => 'Trumpf doppelt';
 
   @override
-  String get tourdouble => 'Runde zählt doppelt';
+  String get tourdouble => 'Punkte ×2';
 
   @override
   String get variante => 'Variante';
@@ -1425,11 +1419,20 @@ class AppLocalizationsDe extends AppLocalizations {
   String get varianteclassiquetexte => 'Das übliche Spiel, ohne Variante.';
 
   @override
-  String get variantecomptee => 'Die App rechnet diese Variante: Wählt in jeder Runde die Trumpffarbe.';
+  String get variantecomptee => 'Von der App berechnet';
 
   @override
-  String get variantenoncomptee => 'Die App ändert die Punktezählung nicht: Wendet diese Variante selbst an.';
+  String get variantenoncomptee => 'Selbst anwenden';
 
   @override
   String get variantetroispommestexte => 'Wer den dritten Apfel erhält, verliert sofort. Beendet die Partie dann über das Menü.';
+
+  @override
+  String get tournontermine => 'Runde nicht beendet';
+
+  @override
+  String get tournonterminemessage => 'In dieser Runde sind schon Weise notiert. Wenn ihr den Trumpf ändert, werden ihre Punkte neu berechnet.';
+
+  @override
+  String get regledelavariante => 'Regel der Variante';
 }

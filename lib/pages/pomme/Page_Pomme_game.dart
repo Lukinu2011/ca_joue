@@ -244,7 +244,10 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
           comptage: _comptage,
           participants: participants,
           atout: _couleurAtout,
-          onAtout: _choisirCouleur,
+          onAtout: (couleur) async {
+            _choisirCouleur(couleur);
+            return true;
+          },
           nbJoueurs: _nbJoueursEnJeu,
           pomme: true,
         ),

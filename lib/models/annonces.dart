@@ -27,7 +27,7 @@ abstract final class Annonces {
   static const String match = 'Match';
   static const String special = 'Special';
 
-  /// Points ajoutés quand la couleur d'atout compte double (variante).
+  /// Anciennes parties : points ajoutés à part pour doubler un tour.
   static const String atoutDouble = 'Atout double';
 
   static const double pointsStock = 20;

@@ -3,6 +3,7 @@
 ///
 /// Contenu principal :
 ///  - ModeJeu : modes de jeu.
+///  - PartieStat.pointsDe() : points d'un type d'annonce, ou des matchs.
 ///  - PartieStat.toMap() / fromMap().
 /// ============================================================================
 library;
@@ -35,6 +36,9 @@ class PartieStat {
   final int stock;
   final int match;
 
+  /// Parmi eux, ceux comptés double (variante) : description → nombre.
+  final Map<String, int> doubles;
+
   PartieStat({
     required this.dateInt,
     required this.resultat,
@@ -56,7 +60,12 @@ class PartieStat {
     this.centCinquanteLesNells = 0,
     this.stock = 0,
     this.match = 0,
+    this.doubles = const {},
   });
+
+  /// Points de [nombre] annonces (ou matchs), doublement compris.
+  int pointsDe(String description, int nombre, int valeur) =>
+      (nombre + (doubles[description] ?? 0)) * valeur;
 
   Map<String, dynamic> toMap() => {
     'dateInt': dateInt,
@@ -79,6 +88,7 @@ class PartieStat {
     'centCinquanteLesNells': centCinquanteLesNells,
     'stock': stock,
     'match': match,
+    if (doubles.isNotEmpty) 'doubles': doubles,
   };
 
   factory PartieStat.fromMap(Map<dynamic, dynamic> map) {
@@ -103,6 +113,7 @@ class PartieStat {
       centCinquanteLesNells: map['centCinquanteLesNells'] ?? 0,
       stock: map['stock'] ?? 0,
       match: map['match'] ?? 0,
+      doubles: Map<String, int>.from(map['doubles'] ?? const {}),
     );
   }
 }

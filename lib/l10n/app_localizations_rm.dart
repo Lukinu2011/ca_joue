@@ -1298,13 +1298,13 @@ class AppLocalizationsRm extends AppLocalizations {
   String get variantepiquedouble => 'Pic dubel';
 
   @override
-  String get variantepiquedoubletexte => 'Sch\'il trumf è pic (scuts), dumbran tut ils puncts da la runda dubel, era las annunzias.';
+  String get variantepiquedoubletexte => 'Sch\'il trumf è pic (scuts), dumbran ils stitgs e las annunzias da la runda dubel. Ils puncts spezials na vegnan betg dublegiads.';
 
   @override
   String get variantenoirsdouble => 'Pic e trefla dubel';
 
   @override
-  String get variantenoirsdoubletexte => 'Las duas colurs nairas dumbran dubel, cor e carro dumbran simpel. Frequent en partidas lungas sin 2500 puncts.';
+  String get variantenoirsdoubletexte => 'Sch\'il trumf è pic u trefla, dumbran ils stitgs e las annunzias da la runda dubel. Cor e carro dumbran simpel, sco ils puncts spezials. Frequent en partidas lungas sin 2500 puncts.';
 
   @override
   String get varianteobenabe => 'Obenabe ed Undenufe';
@@ -1322,7 +1322,7 @@ class AppLocalizationsRm extends AppLocalizations {
   String get variantecoiffeur => 'Coiffeur';
 
   @override
-  String get variantecoiffeurtexte => 'Mintga equipa sto giugar mintga tip da runda ina suletta giada: las quatter colurs, Obenabe, Undenufe e mintgatant Slalom u in joker. Mintga tip ha ses multiplicatur (per exempel da 1 a 8). Il meglier total gudogna.';
+  String get variantecoiffeurtexte => 'Mintga equipa sto giugar mintga tip da runda ina suletta giada: las quatter colurs, Obenabe, Undenufe e mintgatant Slalom u in joker. Mintga tip ha ses multiplicatur (per exempel da 1 a 8). Il meglier total gudogna. Per il solit giog\'ins senza annunzias.';
 
   @override
   String get variantedifferentiel => 'Differenzler';
@@ -1334,7 +1334,7 @@ class AppLocalizationsRm extends AppLocalizations {
   String get variantesidi => 'Sidi Barrani';
 
   @override
-  String get variantesiditexte => 'Las equipas offran in suenter l\'auter in dumber da puncts ed in trumf. L\'offerta pli auta fixescha il trumf, e quell\'equipa sto cuntanscher ils puncts annunziads. Uschiglio survegn l\'autra equipa els.';
+  String get variantesiditexte => 'Las equipas offran in suenter l\'auter in dumber da puncts ed in trumf. L\'offerta pli auta fixescha il trumf. Sche quell\'equipa cuntanscha ils puncts annunziads, als scriva ella supplementarmain a ses puncts. Uschiglio als scriva l\'autra equipa supplementarmain als ses.';
 
   @override
   String get variantemolotow => 'Molotow';
@@ -1355,12 +1355,6 @@ class AppLocalizationsRm extends AppLocalizations {
   String get reglemisederoulement => 'Il retg gioga l\'emprima carta da l\'emprima runda. Las cartas, las annunzias e la moda da giugar èn quellas dal Jass. A partir da la segunda runda è il trumf la colur da l\'ultima carta repartida, mussada a tuts.';
 
   @override
-  String get variantemisetrois => 'En trais';
-
-  @override
-  String get variantemisetroistexte => 'La furma classica: il retg sulet cunter dus giugaders.';
-
-  @override
   String get variantemisecinq => 'En tschintg, cun in partenari';
 
   @override
@@ -1376,7 +1370,7 @@ class AppLocalizationsRm extends AppLocalizations {
   String get variantemiserenoncer => 'Renunziar ad ina runda';
 
   @override
-  String get variantemiserenoncertexte => 'Sch\'il retg pensa da far nagin stitg, po el renunziar a la runda: ils auters scrivan 157 puncts empè d\'in pussaivel match cun 257.';
+  String get variantemiserenoncertexte => 'Sch\'il retg pensa da far nagin stitg, po el renunziar a la runda: ils auters scrivan 157 puncts empè d\'in pussaivel match cun 257. A tschertas maisas custa la renunzia 257 puncts.';
 
   @override
   String get reglepommebut => 'Mintgin per sasez, cun 2 fin 4 giugaders. Tgi che cuntanscha l\'emprim la finamira, savens 7 puncts, gudogna la partida.';
@@ -1415,7 +1409,7 @@ class AppLocalizationsRm extends AppLocalizations {
   String get bonusatoutdouble => 'Trumf dubel';
 
   @override
-  String get tourdouble => 'Runda dumbra dubel';
+  String get tourdouble => 'Puncts ×2';
 
   @override
   String get variante => 'Varianta';
@@ -1427,11 +1421,20 @@ class AppLocalizationsRm extends AppLocalizations {
   String get varianteclassiquetexte => 'Il gieu usità, senza varianta.';
 
   @override
-  String get variantecomptee => 'L\'app quinta questa varianta: tschernì la colur d\'atout en mintga runda.';
+  String get variantecomptee => 'Quintada da l\'app';
 
   @override
-  String get variantenoncomptee => 'L\'app na mida betg il quint dals puncts: applitgai sezs questa varianta.';
+  String get variantenoncomptee => 'D\'applitgar sezs';
 
   @override
   String get variantetroispommestexte => 'Tgi che survegn il terz pom perda immediat. Terminai lura la partida en il menu.';
+
+  @override
+  String get tournontermine => 'Runda betg terminada';
+
+  @override
+  String get tournonterminemessage => 'En questa runda èn gia notadas annunzias. Sche vus midais il trumf, vegnan lur puncts quintads da nov.';
+
+  @override
+  String get regledelavariante => 'Regla da la varianta';
 }

@@ -18,6 +18,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_typography.dart';
 import '../couleurs_cartes.dart';
+import '../etiquette.dart';
 
 class PanneauHistorique extends StatelessWidget {
   final String nom1;
@@ -190,6 +191,10 @@ class CarteTour extends StatelessWidget {
               const SizedBox(width: AppSpacing.sm),
               PastilleCouleur(couleur),
             ],
+            if (tour.compteDouble) ...[
+              const SizedBox(width: AppSpacing.sm),
+              Etiquette(l.tourdouble),
+            ],
           ],
         ),
         subtitle: Column(
@@ -213,6 +218,7 @@ class CarteTour extends StatelessWidget {
     );
   }
 
+  /// Points notés : c'est le total du tour qui est doublé.
   Widget _buildAction(BuildContext context, EntreePoint action) {
     final l = context.l10n;
     final (icone, couleur, base) = switch (action.type) {
@@ -243,8 +249,8 @@ class CarteTour extends StatelessWidget {
           style: pli ? AppTypography.bodyStrong : AppTypography.body,
         ),
         subtitle: Text(
-          '$nom1: ${action.ptsEquipe1.toInt()} ${l.pts}   |   '
-          '$nom2: ${action.ptsEquipe2.toInt()} ${l.pts}',
+          '$nom1: ${action.brut(1).toInt()} ${l.pts}   |   '
+          '$nom2: ${action.brut(2).toInt()} ${l.pts}',
           style: AppTypography.caption,
         ),
       ),

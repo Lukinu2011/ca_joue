@@ -8,7 +8,7 @@
 ///  - Thèmes : un nouveau thème part de celui qui est utilisé.
 ///  - Couleur d'atout : boutons, historique, sauvegarde, statistiques.
 ///  - Variantes : sélecteur, partie enregistrée et rechargée.
-///  - Points doublés : bonus, annulation ; règles ouvertes depuis la partie.
+///  - Points doublés : atout exigé, changé, annulé, statistiques ; règles ouvertes depuis la partie.
 ///  - Comptage avancé (cartes, match, reste) et historique de la Pomme.
 ///  - CAPTURES=/dossier dans l'environnement : enregistre aussi des images.
 /// ============================================================================
@@ -23,6 +23,7 @@ import 'package:ca_joue/main.dart';
 import 'package:ca_joue/models/affichage_jeu.dart';
 import 'package:ca_joue/models/comptage_cartes.dart';
 import 'package:ca_joue/models/couleur_carte.dart';
+import 'package:ca_joue/models/entree_point.dart';
 import 'package:ca_joue/models/ordre_atout.dart';
 import 'package:ca_joue/models/variante.dart';
 import 'package:ca_joue/pages/Page_Parametre.dart';
@@ -745,7 +746,7 @@ void main() {
 
   for (final (mode, page, titre) in [
     ('jass', const Page_Jass_setup(), 'Molotow'),
-    ('mise', const Page_Mise_setup(), 'Partenaire secret'),
+    ('mise', const Page_Mise_setup(), 'À cinq, avec un partenaire'),
     ('pomme', const Page_Pomme_setup(), 'Trois pommes, perdu'),
   ]) {
     testWidgets('Variante choisie sous les boutons : $mode', (tester) async {
@@ -761,7 +762,11 @@ void main() {
       await toucher(tester, liste);
       await toucher(tester, find.text(titre).last);
       expect(AffichageJeu.variante(mode).titre(tester.element(liste).l10n), titre);
-      expect(find.textContaining('appliquez cette variante'), findsOneWidget);
+      expect(find.text('À appliquer vous-mêmes'), findsOneWidget);
+      await tester.ensureVisible(find.byIcon(Icons.info_outline));
+      await toucher(tester, find.byIcon(Icons.info_outline));
+      expect(find.byType(AlertDialog), findsOneWidget);
+      await toucher(tester, find.text('Fermer'));
       await capture(tester, 'v2_$mode');
       expect(tester.takeException(), isNull);
 
@@ -798,69 +803,198 @@ void main() {
     expect(Variante.depuis('jass', 'troisPommes'), Variante.classique);
   });
 
-  testWidgets('Points doublés et règles du jeu', (tester) async {
-    AffichageJeu.definirVariante('jass', Variante.piqueDouble);
-    addTearDown(
-      () => AffichageJeu.definirVariante('jass', Variante.classique),
+  group('Points doublés', () {
+    const page = Page_Jass_game(
+      nompartie: 'Test',
+      objectif: '1000',
+      nomequipe1: '',
+      nomequipe2: '',
+      joueurequipe1: [],
+      joueurequipe2: [],
     );
-    await ouvrir(
-      tester,
-      const Page_Jass_game(
-        nompartie: 'Test',
-        objectif: '1000',
-        nomequipe1: '',
-        nomequipe2: '',
-        joueurequipe1: [],
-        joueurequipe2: [],
-      ),
-    );
+    setUp(() => AffichageJeu.definirVariante('jass', Variante.piqueDouble));
+    tearDown(() {
+      AffichageJeu.definirVariante('jass', Variante.classique);
+      AffichageJeu.definirDisposition('jass', Disposition.normal);
+      AffichageJeu.definirBarres('jass', false);
+    });
     Future<Map<String, dynamic>> partie() async => jsonDecode(
       (await SharedPreferences.getInstance()).getString('jass_auto_save')!,
     );
-    Future<void> jouer(String couleur) async {
-      await toucher(tester, find.byTooltip(couleur));
-      expect(
-        find.text('Tour compté double'),
-        couleur == 'Pique' ? findsOneWidget : findsNothing,
+    Future<List<dynamic>> scores() async {
+      final p = await partie();
+      return [p['scoreEquipe1'], p['scoreEquipe2']];
+    }
+
+    Future<void> annoncer(WidgetTester tester) async {
+      await toucher(
+        tester,
+        find.widgetWithText(ElevatedButton, 'Annonces').first,
       );
+      await toucher(tester, find.text('Suite'));
+      await toucher(tester, find.textContaining('Trois cartes'));
+    }
+
+    Future<void> annuler(WidgetTester tester) async {
+      await toucher(tester, find.byIcon(Icons.menu));
+      await toucher(tester, find.text('Annuler la dernière action'));
+    }
+
+    Future<void> valider(WidgetTester tester) async {
       await tester.enterText(find.byType(TextField).first, '100');
       await tester.pumpAndSettle();
       await toucher(tester, find.text('Valider les points'));
     }
 
-    // Annonce de 20 points pour l'équipe 1 : elle compte double aussi
-    await toucher(
-      tester,
-      find.widgetWithText(ElevatedButton, 'Annonces').first,
-    );
-    await toucher(tester, find.text('Suite'));
-    await toucher(tester, find.textContaining('Trois cartes'));
-    await jouer('Pique');
-    expect((await partie())['scoreEquipe1'], 240);
-    expect((await partie())['scoreEquipe2'], 114);
-    await jouer('Cœur');
-    expect((await partie())['scoreEquipe1'], 340);
-    await toucher(tester, find.text('Historique'));
-    await toucher(tester, find.text('Tour n°1'));
-    expect(find.text('Spécial (Atout double)'), findsOneWidget);
-    await capture(tester, 'v1_historique');
-    await tester.tapAt(const Offset(355, 300));
-    await tester.pumpAndSettle();
+    testWidgets('pli, annonce, historique, règles', (tester) async {
+      await ouvrir(tester, page);
+      // Sans atout : ni annonce ni pli, même si le réglage est désactivé
+      await toucher(
+        tester,
+        find.widgetWithText(ElevatedButton, 'Annonces').first,
+      );
+      expect(find.text('Suite'), findsNothing);
+      await tester.pump(const Duration(seconds: 6)); // message affiché
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).first, '100');
+      await tester.pumpAndSettle();
+      expect(find.text('Valider les points'), findsNothing);
 
-    for (var i = 0; i < 2; i++) {
+      await toucher(tester, find.byTooltip('Pique'));
+      expect(find.text('Points ×2'), findsOneWidget);
+      await annoncer(tester);
+      expect(await scores(), [40, 0]);
+      await valider(tester);
+      expect(await scores(), [240, 114]);
+      expect((await partie())['historique'], hasLength(2));
+      expect((await partie())['couleurAtout'], isNull);
+      await toucher(tester, find.byTooltip('Cœur'));
+      expect(find.text('Points ×2'), findsNothing);
+      await valider(tester);
+      expect(await scores(), [340, 171]);
+
+      await toucher(tester, find.text('Historique'));
+      await toucher(tester, find.text('Tour n°1'));
+      expect(find.text('Points ×2'), findsOneWidget);
+      expect(find.textContaining(': 100 pts   |'), findsOneWidget);
+      expect(find.textContaining(': 240 pts'), findsOneWidget);
+      await capture(tester, 'v1_historique');
+      await tester.tapAt(const Offset(355, 300));
+      await tester.pumpAndSettle();
+
+      await annuler(tester);
+      await annuler(tester);
+      expect(await scores(), [40, 0], reason: 'atout du tour repris');
+      await annuler(tester);
+      expect(await scores(), [0, 0]);
+
       await toucher(tester, find.byIcon(Icons.menu));
-      await toucher(tester, find.text('Annuler la dernière action'));
-    }
-    // Reste l'annonce : le bonus est parti avec le pli
-    expect((await partie())['scoreEquipe1'], 20);
-    expect((await partie())['historique'], hasLength(1));
+      await toucher(tester, find.text('Règles et variantes'));
+      expect(find.text('Vos règles avant tout !'), findsOneWidget);
+      expect(find.text("Calculée par l'app"), findsNWidgets(2));
+      await toucher(tester, find.text('Coiffeur'));
+      expect(find.textContaining('multiplicateur'), findsOneWidget);
+      await capture(tester, 'v1_regles');
+      expect(tester.takeException(), isNull);
+    });
 
-    await toucher(tester, find.byIcon(Icons.menu));
-    await toucher(tester, find.text('Règles et variantes'));
-    expect(find.text('Vos règles avant tout !'), findsOneWidget);
-    await toucher(tester, find.text('Coiffeur'));
-    expect(find.textContaining('multiplicateur'), findsOneWidget);
-    expect(tester.takeException(), isNull);
+    testWidgets("changement d'atout", (tester) async {
+      await ouvrir(tester, page);
+      await toucher(tester, find.byTooltip('Pique'));
+      await toucher(tester, find.byTooltip('Cœur')); // rien de noté
+      await toucher(tester, find.byTooltip('Pique'));
+      expect(find.byType(AlertDialog), findsNothing);
+      await annoncer(tester);
+
+      await toucher(tester, find.byTooltip('Cœur'));
+      expect(find.text('Tour non terminé'), findsOneWidget);
+      await toucher(tester, find.text('Annuler'));
+      expect(await scores(), [40, 0]);
+
+      await toucher(tester, find.byTooltip('Cœur'));
+      await toucher(tester, find.text('Continuer quand même'));
+      expect(await scores(), [20, 0]);
+      await toucher(tester, find.byTooltip('Cœur')); // retiré
+      await toucher(tester, find.text('Continuer quand même'));
+      expect(await scores(), [20, 0]);
+      expect((await partie())['couleurAtout'], isNull);
+      await toucher(tester, find.byTooltip('Pique'));
+      expect(find.byType(AlertDialog), findsNothing);
+      expect(await scores(), [40, 0]);
+
+      for (final (couleur, points) in [
+        (null, 20),
+        ('coeur', 20),
+        ('pique', 40),
+      ]) {
+        await annuler(tester);
+        expect((await partie())['couleurAtout'], couleur);
+        expect(await scores(), [points, 0]);
+      }
+      await annuler(tester);
+      expect((await partie())['historique'], isEmpty);
+    });
+
+    for (final d in Disposition.values) {
+      testWidgets('affichage : ${d.name}', (tester) async {
+        AffichageJeu.definirDisposition('jass', d);
+        AffichageJeu.definirBarres('jass', true);
+        await ouvrir(tester, page);
+        await toucher(tester, find.byTooltip('Pique'));
+        await tester.enterText(find.byType(TextField).last, '50');
+        await tester.pumpAndSettle();
+        await capture(tester, 'v3_${d.name}');
+        expect(find.text('Points ×2'), findsOneWidget);
+        await toucher(tester, find.text('Valider les points'));
+        await capture(tester, 'v3_${d.name}_barres');
+        await toucher(tester, find.byIcon(Icons.info_outline));
+        expect(find.byType(AlertDialog), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+    }
+
+    test('anciennes données et statistiques', () {
+      final special = EntreePoint(
+        ptsEquipe1: 10,
+        ptsEquipe2: 0,
+        type: TypeGain.special,
+      );
+      expect(special.avecDouble(true).ptsEquipe1, 10);
+      final lue = PartieEnregistree.fromMap(
+        PartieEnregistree(
+          mode: 'jass',
+          id: '1',
+          dateInt: 1,
+          objectif: 1000,
+          variante: 'miseTrois', // retirée
+          historique: const [
+            EntreeHistorique(
+              ptsEquipe1: 40,
+              ptsEquipe2: 0,
+              estAnnonce: true,
+              description: 'Trois cartes',
+              compteDouble: true,
+            ),
+            EntreeHistorique(
+              ptsEquipe1: 514,
+              ptsEquipe2: 0,
+              estAnnonce: false,
+              description: 'Match',
+              compteDouble: true,
+            ),
+          ],
+        ).toMap(),
+      );
+      final stat = lue.statPourEquipe(1);
+      expect(
+        [stat.pointsPlies, stat.pointsAnnonces, stat.troisCartes],
+        [514, 40, 1],
+      );
+      expect(stat.pointsDe('Match', stat.match, 257), 514);
+      expect(stat.pointsDe('Trois cartes', stat.troisCartes, 20), 40);
+      expect(lue.plis.single.brut(1), 257);
+      expect(Variante.parNom(lue.variante), Variante.classique);
+    });
   });
 
   testWidgets('Comptage : une image par figure', (tester) async {
@@ -887,7 +1021,7 @@ void main() {
             ), 'b'),
           participants: const [(cle: 'a', nom: 'Un'), (cle: 'b', nom: 'Deux')],
           atout: CouleurCarte.coeur,
-          onAtout: (_) {},
+          onAtout: (_) async => true,
         ),
       );
       // Décodage réel des images avant la capture
@@ -917,7 +1051,7 @@ void main() {
               for (var i = 0; i < nb; i++) (cle: '$i', nom: 'Joueur $i'),
             ],
             atout: CouleurCarte.coeur,
-            onAtout: (_) {},
+            onAtout: (_) async => true,
           ),
         );
         await tester.runAsync(() async {

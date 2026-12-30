@@ -82,6 +82,8 @@ Page_Regles : ouverte depuis les 3 pages de préparation et les 3 parties
 | Jass / Mise | Historique | `drawer` (`PanneauHistorique`) | sa fermeture revérifie la victoire |
 | Pomme | Historique | `drawer` (`PanneauHistoriquePomme`) | lecture seule |
 | Pomme | Fin de partie | `_afficherDialogueVictoire()` | continuer, accueil, annuler/reprendre, revanche |
+| Jass / Mise (variante calculée par l'app) | « Tour non terminé » : changer l'atout après une annonce | `confirmer()` | `bool` ; le tour est recalculé |
+| Setup, parties, chargement, statistiques | Règle de la variante (icône « i ») | `dialogueVariante()` | lecture seule |
 | Toutes les parties | Terminer / quitter | `confirmer()` | `bool` |
 | Statistiques | Filtres parties / joueurs, suppression | `_Dialogue….ouvrir()` | filtres choisis ou `bool?` |
 | Joueurs | Formulaire, suppression | `_ouvrirPopupCompte()`, `confirmer()` | enregistrement Hive |
@@ -100,6 +102,6 @@ Page_Regles : ouverte depuis les 3 pages de préparation et les 3 parties
 | Champs JSON de l'atout | partie : `atout` (`depart`, `antiHoraire`) ; pli : `atoutPar` (id du joueur), `atoutEquipe` (1 ou 2) ; configuration : `atoutAntiHoraire` |
 | Champs JSON de la couleur d'atout | `couleurAtout` (`pique`, `coeur`, `trefle`, `carreau`, quel que soit le jeu de cartes affiché) : partie en cours (tour actuel), pli (Jass, Mise, aussi dans `parties_box`), ligne `tour` (Pomme) |
 | Variante | partie, configuration et `parties_box` : `variante` (absent = `classique` ; absent d'une configuration = choix actuel gardé) |
-| Atout double (Jass, Mise, selon la variante) | entrée d'historique de type `special`, description `Atout double`, placée juste avant le pli (annulée avec lui) |
+| Points doublés (Jass, Mise, selon la variante) | entrée d'historique (partie et `parties_box`) : `compteDouble` (absent = false), les points enregistrés sont déjà × 2 ; partie seulement : `atoutsRemplaces` (atouts changés pendant le tour, pour annuler) ; anciennes parties : entrée `special` séparée, description `Atout double` |
 | Champs JSON de la blind (Pomme) | partie : `suiviBlind`, `blind`, `blindAntiHoraire`, ligne d'historique `{'type': 'tour', 'avant', 'cartes'}` (`cartes` : points du comptage avancé par joueur, facultatif), action `comptage: true` (ajoutée par le comptage, annulée avec le tour) ; configuration : `suiviBlind` (absent = selon le nombre de joueurs), `blindAntiHoraire` |
 | Configurations | `<mode>_config_saves_index`, `<mode>_config_auto_save`, `<mode>_config_save_<nom>` |

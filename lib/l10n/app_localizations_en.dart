@@ -1296,13 +1296,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get variantepiquedouble => 'Double spades';
 
   @override
-  String get variantepiquedoubletexte => 'When spades (shields) are trump, all points of the round count double, melds included.';
+  String get variantepiquedoubletexte => 'When spades (shields) are trump, the tricks and melds of the round count double. Special points are not doubled.';
 
   @override
   String get variantenoirsdouble => 'Double spades and clubs';
 
   @override
-  String get variantenoirsdoubletexte => 'Both black suits count double, hearts and diamonds count once. Common in long games to 2500 points.';
+  String get variantenoirsdoubletexte => 'When spades or clubs are trump, the tricks and melds of the round count double. Hearts and diamonds count once, and so do special points. Common in long games to 2500 points.';
 
   @override
   String get varianteobenabe => 'Obenabe and Undenufe';
@@ -1320,7 +1320,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get variantecoiffeur => 'Coiffeur';
 
   @override
-  String get variantecoiffeurtexte => 'Each team must play every type of round exactly once: the four suits, Obenabe, Undenufe and sometimes Slalom or a joker. Each type has its own multiplier (for example 1 to 8). The best total wins.';
+  String get variantecoiffeurtexte => 'Each team must play every type of round exactly once: the four suits, Obenabe, Undenufe and sometimes Slalom or a joker. Each type has its own multiplier (for example 1 to 8). The best total wins. It is usually played without melds.';
 
   @override
   String get variantedifferentiel => 'Differenzler';
@@ -1332,7 +1332,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get variantesidi => 'Sidi Barrani';
 
   @override
-  String get variantesiditexte => 'Teams take turns bidding a number of points and a trump. The highest bid sets trump, and that team must reach the points it announced. If not, the other team gets them.';
+  String get variantesiditexte => 'Teams take turns bidding a number of points and a trump. The highest bid sets trump. If that team reaches the points it announced, it scores them on top of its own points. If not, the other team scores them on top of theirs.';
 
   @override
   String get variantemolotow => 'Molotow';
@@ -1353,12 +1353,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reglemisederoulement => 'The king leads to the first round. Cards, melds and play are the same as in Jass. From the second round on, trump is the suit of the last card dealt, shown to everyone.';
 
   @override
-  String get variantemisetrois => 'With three players';
-
-  @override
-  String get variantemisetroistexte => 'The classic form: the king alone against two players.';
-
-  @override
   String get variantemisecinq => 'With five players and a partner';
 
   @override
@@ -1374,7 +1368,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get variantemiserenoncer => 'Giving up a round';
 
   @override
-  String get variantemiserenoncertexte => 'If the king expects to win no trick, they may give up the round: the others score 157 points instead of a possible 257 match.';
+  String get variantemiserenoncertexte => 'If the king expects to win no trick, they may give up the round: the others score 157 points instead of a possible 257 match. At some tables, giving up costs 257 points.';
 
   @override
   String get reglepommebut => 'Everyone plays alone, with 2 to 4 players. The first to reach the target, often 7 points, wins the game.';
@@ -1413,7 +1407,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bonusatoutdouble => 'Double trump';
 
   @override
-  String get tourdouble => 'Round counts double';
+  String get tourdouble => 'Points ×2';
 
   @override
   String get variante => 'Variant';
@@ -1425,11 +1419,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get varianteclassiquetexte => 'The usual game, no variant.';
 
   @override
-  String get variantecomptee => 'The app scores this variant: select the trump suit in every round.';
+  String get variantecomptee => 'Scored by the app';
 
   @override
-  String get variantenoncomptee => 'The app does not change the scoring: apply this variant yourselves.';
+  String get variantenoncomptee => 'Apply it yourselves';
 
   @override
   String get variantetroispommestexte => 'Whoever gets a third apple loses at once. End the game from the menu when it happens.';
+
+  @override
+  String get tournontermine => 'Round not finished';
+
+  @override
+  String get tournonterminemessage => 'Melds have already been scored in this round. If you change trump, their points will be recalculated.';
+
+  @override
+  String get regledelavariante => 'Rule of the variant';
 }

@@ -19,6 +19,7 @@ import '../models/variante.dart';
 import '../theme/app_dimensions.dart';
 import '../theme/app_typography.dart';
 import '../widgets/barre_app.dart';
+import '../widgets/choix_variante.dart';
 
 class Page_Regles extends StatelessWidget {
   final String mode; // 'jass' | 'mise' | 'pomme'
@@ -92,6 +93,10 @@ class Page_Regles extends StatelessWidget {
     child: ExpansionTile(
       shape: const Border(),
       title: Text(variante.titre(l), style: AppTypography.subtitle),
+      subtitle: Align(
+        alignment: Alignment.centerLeft,
+        child: EtiquetteVariante(variante),
+      ),
       expandedCrossAxisAlignment: CrossAxisAlignment.start,
       childrenPadding: const EdgeInsets.fromLTRB(
         AppSpacing.lg,

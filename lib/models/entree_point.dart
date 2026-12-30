@@ -3,6 +3,7 @@
 ///
 /// Contenu principal :
 ///  - EntreePoint.toJson() / fromJson() : sauvegarde d'un gain de points.
+///  - EntreePoint.brut() / avecDouble() : points notés, puis doublés ou non.
 ///  - Tour.depuis() : regroupe l'historique en tours.
 ///  - Tour.totalPtsEq1 / totalPtsEq2 : totaux d'un tour.
 /// ============================================================================
@@ -13,6 +14,7 @@ import 'couleur_carte.dart';
 enum TypeGain { plie, annonce, special }
 
 class EntreePoint {
+  /// Points comptés dans le score : déjà doublés si [compteDouble].
   final double ptsEquipe1;
   final double ptsEquipe2;
   final TypeGain type;
@@ -20,6 +22,10 @@ class EntreePoint {
   final String? atoutPar; // pli : id du joueur qui a fait atout
   final int? atoutEquipe; // son équipe à ce moment (1 ou 2)
   final CouleurCarte? couleurAtout; // pli : couleur choisie
+  final bool compteDouble; // variante : points notés × 2
+
+  /// Atouts remplacés pendant le tour, après cette entrée (pour annuler).
+  final List<CouleurCarte?> atoutsRemplaces;
 
   EntreePoint({
     required this.ptsEquipe1,
@@ -29,7 +35,31 @@ class EntreePoint {
     this.atoutPar,
     this.atoutEquipe,
     this.couleurAtout,
-  });
+    this.compteDouble = false,
+    List<CouleurCarte?>? atoutsRemplaces,
+  }) : atoutsRemplaces = atoutsRemplaces ?? [];
+
+  /// Points notés par les joueurs, avant doublement.
+  double brut(int equipe) =>
+      (equipe == 1 ? ptsEquipe1 : ptsEquipe2) / (compteDouble ? 2 : 1);
+
+  /// La même entrée, doublée ou non. Les points spéciaux ne doublent jamais.
+  EntreePoint avecDouble(bool doubler) {
+    final actif = doubler && type != TypeGain.special;
+    if (actif == compteDouble) return this;
+    final facteur = actif ? 2 : 1;
+    return EntreePoint(
+      ptsEquipe1: brut(1) * facteur,
+      ptsEquipe2: brut(2) * facteur,
+      type: type,
+      description: description,
+      atoutPar: atoutPar,
+      atoutEquipe: atoutEquipe,
+      couleurAtout: couleurAtout,
+      compteDouble: actif,
+      atoutsRemplaces: atoutsRemplaces,
+    );
+  }
 
   Map<String, dynamic> toJson() => {
     'ptsEquipe1': ptsEquipe1,
@@ -39,6 +69,9 @@ class EntreePoint {
     if (atoutPar != null) 'atoutPar': atoutPar,
     if (atoutEquipe != null) 'atoutEquipe': atoutEquipe,
     if (couleurAtout != null) 'couleurAtout': couleurAtout!.name,
+    if (compteDouble) 'compteDouble': true,
+    if (atoutsRemplaces.isNotEmpty)
+      'atoutsRemplaces': [for (final c in atoutsRemplaces) c?.name],
   };
 
   factory EntreePoint.fromJson(Map<String, dynamic> json) {
@@ -53,6 +86,11 @@ class EntreePoint {
       atoutPar: json['atoutPar'] as String?,
       atoutEquipe: (json['atoutEquipe'] as num?)?.toInt(),
       couleurAtout: CouleurCarte.depuis(json['couleurAtout']),
+      compteDouble: json['compteDouble'] == true,
+      atoutsRemplaces: [
+        for (final c in (json['atoutsRemplaces'] as List?) ?? const [])
+          CouleurCarte.depuis(c),
+      ],
     );
   }
 }
@@ -79,6 +117,8 @@ class Tour {
     }
     return tours;
   }
+
+  bool get compteDouble => actions.any((a) => a.compteDouble);
 
   double get totalPtsEq1 => actions.fold(0.0, (s, a) => s + a.ptsEquipe1);
   double get totalPtsEq2 => actions.fold(0.0, (s, a) => s + a.ptsEquipe2);

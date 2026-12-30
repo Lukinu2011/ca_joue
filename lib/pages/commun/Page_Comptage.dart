@@ -32,7 +32,9 @@ class Page_Comptage extends StatefulWidget {
   final Comptage comptage; // modifié sur place
   final List<Participant> participants;
   final CouleurCarte? atout;
-  final ValueChanged<CouleurCarte?> onAtout;
+
+  /// Retourne false si le changement est refusé.
+  final Future<bool> Function(CouleurCarte?) onAtout;
 
   /// Joueurs qui jouent le tour, donc cartes par pli ; null : inconnu.
   final int? nbJoueurs;
@@ -121,9 +123,10 @@ class _Page_ComptageState extends State<Page_Comptage> {
   }
 
   // ================= ACTIONS =================
-  void _choisirAtout(CouleurCarte? couleur) {
-    setState(() => _atout = couleur);
-    widget.onAtout(couleur);
+  Future<void> _choisirAtout(CouleurCarte? couleur) async {
+    if (await widget.onAtout(couleur) && mounted) {
+      setState(() => _atout = couleur);
+    }
   }
 
   // ================= ÉLÉMENTS VISUELS =================

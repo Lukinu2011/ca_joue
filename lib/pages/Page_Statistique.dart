@@ -25,10 +25,13 @@ import '../partie_enregistree.dart';
 import '../gestionnaire_comptes.dart';
 import '../l10n/l10n_ext.dart';
 import '../models/annonces.dart';
+import '../models/variante.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_typography.dart';
 import '../theme/retour_haptique.dart';
+import '../widgets/choix_variante.dart';
 import '../widgets/couleurs_cartes.dart';
+import '../widgets/etiquette.dart';
 
 // ============================================================================
 //  CONVENTION DE CE FICHIER
@@ -103,11 +106,13 @@ typedef _NomJoueurPartie = String Function(JoueurPartie joueur);
 class _FiltresPartiesChoisis {
   final Set<String> joueurs;
   final Set<String> parties;
+  final Set<Variante> variantes;
   final ModeSelectionJoueurs mode;
 
   const _FiltresPartiesChoisis({
     required this.joueurs,
     required this.parties,
+    required this.variantes,
     required this.mode,
   });
 }
@@ -228,6 +233,7 @@ class _Page_StatistiquesState extends State<Page_Statistiques> {
   CritereTriPartie _critereParties = CritereTriPartie.date;
   bool _ordreCroissant = false; // date : la plus récente d'abord
   final Set<String> _filtreJoueurs = {};
+  final Set<Variante> _filtreVariantes = {}; // vide : toutes
 
   // Filtres de la vue « Joueurs »
   FiltreInvites _filtreInvites = _filtreInvitesParDefaut;
@@ -374,6 +380,7 @@ class _Page_StatistiquesState extends State<Page_Statistiques> {
       _critereParties = CritereTriPartie.date;
       _ordreCroissant = false;
       _filtreJoueurs.clear();
+      _filtreVariantes.clear();
       _selectionParties.clear();
       _modeSelectionParties = ModeSelectionJoueurs.voir;
       _chargement = true;
@@ -430,6 +437,10 @@ class _Page_StatistiquesState extends State<Page_Statistiques> {
           return false;
         }
       }
+      if (_filtreVariantes.isNotEmpty &&
+          !_filtreVariantes.contains(Variante.parNom(p.variante))) {
+        return false;
+      }
       if (_filtreJoueurs.isNotEmpty) {
         final presents = p.tousLesJoueurs.map(_cleJoueur).toSet();
         // Tous les joueurs choisis doivent être présents dans la partie
@@ -477,6 +488,7 @@ class _Page_StatistiquesState extends State<Page_Statistiques> {
       parties: partiesMode,
       joueursChoisis: _filtreJoueurs,
       partiesChoisies: _selectionParties,
+      variantesChoisies: _filtreVariantes,
       mode: _modeSelectionParties,
     );
 
@@ -485,6 +497,9 @@ class _Page_StatistiquesState extends State<Page_Statistiques> {
       _filtreJoueurs
         ..clear()
         ..addAll(resultat.joueurs);
+      _filtreVariantes
+        ..clear()
+        ..addAll(resultat.variantes);
       _selectionParties
         ..clear()
         ..addAll(resultat.parties);
@@ -618,8 +633,14 @@ class _Page_StatistiquesState extends State<Page_Statistiques> {
                       onChange: _changerCritereParties,
                     ),
                     filtres: _FiltresParties(
-                      nbFiltres: _filtreJoueurs.length + _selectionParties.length,
+                      nbFiltres:
+                          _filtreJoueurs.length +
+                          _filtreVariantes.length +
+                          _selectionParties.length,
                       filtreJoueurs: _filtreJoueurs,
+                      filtreVariantes: _filtreVariantes,
+                      onSupprimerVariante: (v) =>
+                          setState(() => _filtreVariantes.remove(v)),
                       selectionParties: _selectionParties,
                       modeSelection: _modeSelectionParties,
                       nomPourCle: _nomPourCle,
@@ -1322,6 +1343,8 @@ class _FiltresJoueurs extends StatelessWidget {
 class _FiltresParties extends StatelessWidget {
   final int nbFiltres;
   final Set<String> filtreJoueurs;
+  final Set<Variante> filtreVariantes;
+  final ValueChanged<Variante> onSupprimerVariante;
   final Set<String> selectionParties;
   final ModeSelectionJoueurs modeSelection;
   final String Function(String cle) nomPourCle;
@@ -1333,6 +1356,8 @@ class _FiltresParties extends StatelessWidget {
   const _FiltresParties({
     required this.nbFiltres,
     required this.filtreJoueurs,
+    required this.filtreVariantes,
+    required this.onSupprimerVariante,
     required this.selectionParties,
     required this.modeSelection,
     required this.nomPourCle,
@@ -1356,6 +1381,11 @@ class _FiltresParties extends StatelessWidget {
           _PuceFiltre(
             label: nomPourCle(cle),
             onSupprimer: () => onSupprimerJoueur(cle),
+          ),
+        for (final v in filtreVariantes)
+          _PuceFiltre(
+            label: v.titre(context.l10n),
+            onSupprimer: () => onSupprimerVariante(v),
           ),
         if (selectionParties.isNotEmpty)
           _PuceFiltre(
@@ -1794,8 +1824,9 @@ class _StatsGlobalesDuJoueur extends StatelessWidget {
     for (final p in parties) {
       totalPlies += p.pointsPlies;
       totalAnnonces += p.pointsAnnonces;
-      pliesAvecMatch += p.match * 257;
-      pliesSansMatch += p.pointsPlies - (p.match * 257);
+      final ptsMatch = p.pointsDe(Annonces.match, p.match, 257);
+      pliesAvecMatch += ptsMatch;
+      pliesSansMatch += p.pointsPlies - ptsMatch;
     }
 
     final int totalPoints = totalPlies + totalAnnonces;
@@ -1972,8 +2003,8 @@ class _CartePartieStat extends StatelessWidget {
         ? (partie.pointsAnnonces / totalPts) * 100
         : 0.0;
 
-    // Points des plis : total partie, dont les matchs (1 match = 257 pts)
-    final int ptsMatch = partie.match * 257;
+    // Points des plis : total partie, dont les matchs (257 pts, ou le double)
+    final int ptsMatch = partie.pointsDe(Annonces.match, partie.match, 257);
     final List<_LigneDetail> lignesPlies = [
       _LigneDetail(
         nom: context.l10n.plissansmatchs,
@@ -1988,21 +2019,21 @@ class _CartePartieStat extends StatelessWidget {
     ];
 
     // Types d'annonces avec leur valeur en points
-    final List<({String nom, int nb, int val})> annoncesDefs = [
-      (nom: context.l10n.courttroiscartes, nb: partie.troisCartes, val: 20),
-      (nom: '50 ${context.l10n.pts}', nb: partie.cinquante, val: 50),
-      (nom: '100 ${context.l10n.pts}', nb: partie.cent, val: 100),
-      (nom: context.l10n.courtcentas, nb: partie.centLesAs, val: 100),
-      (nom: context.l10n.courtcentrois, nb: partie.centLesRois, val: 100),
-      (nom: context.l10n.courtcentdames, nb: partie.centLesDames, val: 100),
-      (nom: context.l10n.courtcentdix, nb: partie.centLesDix, val: 100),
-      (nom: context.l10n.courtnells, nb: partie.centCinquanteLesNells, val: 150),
-      (nom: context.l10n.courtbuurs, nb: partie.deuxCentsLesBuugs, val: 200),
-      (nom: context.l10n.annoncestock, nb: partie.stock, val: 20),
+    final List<({String cle, String nom, int nb, int val})> annoncesDefs = [
+      (cle: Annonces.troisCartes, nom: context.l10n.courttroiscartes, nb: partie.troisCartes, val: 20),
+      (cle: Annonces.cinquante, nom: '50 ${context.l10n.pts}', nb: partie.cinquante, val: 50),
+      (cle: Annonces.cent, nom: '100 ${context.l10n.pts}', nb: partie.cent, val: 100),
+      (cle: Annonces.centAs, nom: context.l10n.courtcentas, nb: partie.centLesAs, val: 100),
+      (cle: Annonces.centRois, nom: context.l10n.courtcentrois, nb: partie.centLesRois, val: 100),
+      (cle: Annonces.centDames, nom: context.l10n.courtcentdames, nb: partie.centLesDames, val: 100),
+      (cle: Annonces.centDix, nom: context.l10n.courtcentdix, nb: partie.centLesDix, val: 100),
+      (cle: Annonces.centCinquanteNells, nom: context.l10n.courtnells, nb: partie.centCinquanteLesNells, val: 150),
+      (cle: Annonces.deuxCentsBuurs, nom: context.l10n.courtbuurs, nb: partie.deuxCentsLesBuugs, val: 200),
+      (cle: Annonces.stock, nom: context.l10n.annoncestock, nb: partie.stock, val: 20),
     ];
     final List<_LigneDetail> lignesAnnonces = [
       for (final a in annoncesDefs)
-        _LigneDetail(nom: a.nom, quantite: a.nb, points: a.nb * a.val),
+        _LigneDetail(nom: a.nom, quantite: a.nb, points: partie.pointsDe(a.cle, a.nb, a.val)),
     ];
     final int totalNombreAnnonces = annoncesDefs.fold(
       0,
@@ -2323,9 +2354,13 @@ class _ToursAtout extends StatelessWidget {
                       ),
                     ),
                   Text(
-                    '  ${pli.ptsEquipe1.toInt()} - ${pli.ptsEquipe2.toInt()}',
+                    '  ${pli.brut(1).toInt()} - ${pli.brut(2).toInt()}',
                     style: AppTypography.captionStrong,
                   ),
+                  if (pli.compteDouble) ...[
+                    const SizedBox(width: 6),
+                    Etiquette(l.tourdouble),
+                  ],
                 ],
               ),
             ),
@@ -2392,9 +2427,15 @@ class _CartePartieEnregistree extends StatelessWidget {
           ),
           subtitle: Padding(
             padding: const EdgeInsets.only(top: 6),
-            child: pomme
-                ? _ClassementPomme(partie: partie, nomJoueur: nomJoueur)
-                : _ResumeEquipes(partie: partie, nomJoueur: nomJoueur),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                RappelVariante(Variante.parNom(partie.variante)),
+                pomme
+                    ? _ClassementPomme(partie: partie, nomJoueur: nomJoueur)
+                    : _ResumeEquipes(partie: partie, nomJoueur: nomJoueur),
+              ],
+            ),
           ),
           children: pomme
               ? [
@@ -2566,6 +2607,7 @@ class _DialogueFiltresParties extends StatefulWidget {
   final List<PartieEnregistree> parties;
   final Set<String> joueursChoisis;
   final Set<String> partiesChoisies;
+  final Set<Variante> variantesChoisies;
   final ModeSelectionJoueurs mode;
 
   const _DialogueFiltresParties({
@@ -2573,6 +2615,7 @@ class _DialogueFiltresParties extends StatefulWidget {
     required this.parties,
     required this.joueursChoisis,
     required this.partiesChoisies,
+    required this.variantesChoisies,
     required this.mode,
   });
 
@@ -2582,6 +2625,7 @@ class _DialogueFiltresParties extends StatefulWidget {
     required List<PartieEnregistree> parties,
     required Set<String> joueursChoisis,
     required Set<String> partiesChoisies,
+    required Set<Variante> variantesChoisies,
     required ModeSelectionJoueurs mode,
   }) {
     return showDialog<_FiltresPartiesChoisis>(
@@ -2591,6 +2635,7 @@ class _DialogueFiltresParties extends StatefulWidget {
         parties: parties,
         joueursChoisis: joueursChoisis,
         partiesChoisies: partiesChoisies,
+        variantesChoisies: variantesChoisies,
         mode: mode,
       ),
     );
@@ -2605,9 +2650,16 @@ class _DialogueFiltresPartiesState extends State<_DialogueFiltresParties> {
   // Copies de travail : on ne modifie la page qu'au clic sur « Appliquer »
   late final Set<String> _joueursChoisis = {...widget.joueursChoisis};
   late final Set<String> _partiesChoisies = {...widget.partiesChoisies};
+  late final Set<Variante> _variantesChoisies = {...widget.variantesChoisies};
   late ModeSelectionJoueurs _mode = widget.mode;
 
-  void _cocher(Set<String> ensemble, String cle, bool coche) {
+  /// Seulement les variantes déjà jouées.
+  List<Variante> get _variantes {
+    final jouees = {for (final p in widget.parties) Variante.parNom(p.variante)};
+    return Variante.values.where(jouees.contains).toList();
+  }
+
+  void _cocher<T>(Set<T> ensemble, T cle, bool coche) {
     setState(() {
       if (coche) {
         ensemble.add(cle);
@@ -2645,6 +2697,22 @@ class _DialogueFiltresPartiesState extends State<_DialogueFiltresParties> {
                     ),
                 ],
               ),
+              if (_variantes.length > 1)
+                _SectionDepliable(
+                  titre: context.l10n.variantes,
+                  sousTitre: _variantes
+                      .map((v) => v.titre(context.l10n))
+                      .join(', '),
+                  ouverteInitialement: _variantesChoisies.isNotEmpty,
+                  children: [
+                    for (final v in _variantes)
+                      _CaseSelection(
+                        titre: v.titre(context.l10n),
+                        coche: _variantesChoisies.contains(v),
+                        onChange: (c) => _cocher(_variantesChoisies, v, c),
+                      ),
+                  ],
+                ),
               _SectionDepliable(
                 titre: context.l10n.partieschoisiestitre(_partiesChoisies.length),
                 sousTitre: context.l10n.partieschoisiesaide,
@@ -2677,6 +2745,7 @@ class _DialogueFiltresPartiesState extends State<_DialogueFiltresParties> {
           onPressed: () => setState(() {
             _joueursChoisis.clear();
             _partiesChoisies.clear();
+            _variantesChoisies.clear();
             _mode = ModeSelectionJoueurs.voir;
           }),
           child: Text(context.l10n.effacer),
@@ -2690,6 +2759,7 @@ class _DialogueFiltresPartiesState extends State<_DialogueFiltresParties> {
             _FiltresPartiesChoisis(
               joueurs: _joueursChoisis,
               parties: _partiesChoisies,
+              variantes: _variantesChoisies,
               mode: _mode,
             ),
           ),
