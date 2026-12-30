@@ -383,6 +383,7 @@ void main() {
         find.byType(PointsEnBarres).first,
       );
       expect([apres.points, apres.pommes], [8, 3]);
+      await capture(tester, 's3_tarte_${p.name}');
       // Patates : choisies pendant la partie
       expect(find.bySemanticsLabel('Paquet de chips nature'), findsNothing);
       await toucher(tester, find.byIcon(Icons.menu));
@@ -437,7 +438,7 @@ void main() {
     expect(find.text('Suivi de la blind'), findsNothing);
     await capture(tester, 'c1_param');
     await toucher(tester, find.text('Pomme').last);
-    await toucher(tester, find.text('Commun').first);
+    await toucher(tester, find.text("Pomme · Ram's"));
     await toucher(
       tester,
       find.widgetWithText(SwitchListTile, 'Tartes et chips'),
@@ -445,7 +446,7 @@ void main() {
     expect(AffichageJeu.tartesEtChips, isFalse);
     await capture(tester, 'c3_tartes');
     await AffichageJeu.definirTartesEtChips(true);
-    await toucher(tester, find.text('Commun').first);
+    await toucher(tester, find.text("Pomme · Ram's"));
     await toucher(tester, find.text('Commun').last);
     await toucher(
       tester,

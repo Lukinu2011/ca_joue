@@ -35,6 +35,7 @@ abstract final class AppColors {
   static const Color chipsChamp = Color(0xFF5FA33A);
   static const Color chips = Color(0xFFF6D12F);
   static const Color tartePate = Color(0xFFD08A3E);
+  static const Color tarteMoule = Color(0xFF6F8FA6);
   static const Color tarteGarniture = Color(0xFFFFD27A);
 
   /// Or lisible sur le fond du thème.

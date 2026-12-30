@@ -36,7 +36,7 @@ Page_Regles : ouverte depuis les 4 pages de préparation et les 4 parties
 | `Page_Statistiques` | Statistiques et parties enregistrées | Hive `comptes_box`, `parties_box` | vue parties / joueurs, mode, tri, recherche, filtres |
 | `Page_Regles` | Règles et variantes d'un jeu, avec l'avertissement « Vos règles avant tout ! » | textes de `models/regles_jeu.dart` et `models/variante.dart` | lecture seule, variantes dépliables |
 | `Page_Compte` | Créer, modifier, supprimer des joueurs | Hive `comptes_box` | chargement, recherche, liste vide |
-| `Page_Parametre` | Partie « Affichage » : thème (« Système » : couleurs d'Android 12+), langue, retour haptique, menus Commun, Jass, Mise, Pomme, Ram's ; partie « Règles » : menus Commun, Jass, Mise, Pomme ; puis Ramasse 36 | Hive `settings_box` | thème choisi, interrupteurs |
+| `Page_Parametre` | Partie « Affichage » : thème (« Système » : couleurs d'Android 12+), langue, retour haptique, menus Commun, Jass, Mise, Pomme, Ram's ; partie « Règles » : menus Commun, Jass, Mise, Pomme ; partie « Autre » : Pomme · Ram's (apparence, tartes et chips), Ramasse 36 | Hive `settings_box` | thème choisi, interrupteurs |
 | `Page_Theme_Personnalise` | Créer ou modifier un thème | palette de travail | aperçu en direct |
 
 ## Navigations

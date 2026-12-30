@@ -89,3 +89,5 @@
 30.12.2026 19:12 - Préparation Pomme : la table commence avec 2 places
 30.12.2026 19:13 - Ram's : en affichage barres, une tarte (ou un paquet de chips) dès 5 pommes
 30.12.2026 19:15 - Paramètres : « Tartes et chips » pour garder une icône par pomme en affichage barres
+30.12.2026 19:32 - Tarte aux pommes redessinée (moule, croûte et pomme rouge dessus)
+30.12.2026 19:32 - Paramètres en trois parties : Affichage, Règles et Autre (apparence des pommes, tartes et chips, Ramasse 36)

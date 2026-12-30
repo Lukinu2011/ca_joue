@@ -1573,4 +1573,7 @@ class AppLocalizationsRm extends AppLocalizations {
 
   @override
   String get tartesetchipsaide => 'Cun travs vegnan ils poms gruppads en ina turta, u ils tartuffels en in satg da chips: 10 tar Pomme, 5 tar Ram\'s. Deactivà: in simbol per pom.';
+
+  @override
+  String get autresparametres => 'Auter';
 }

@@ -1574,6 +1574,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tartesetchipsaide => 'En affichage barres, regroupe les pommes en une tarte, ou les patates en un paquet de chips : 10 à la Pomme, 5 au Ram\'s. Désactivé : une icône par pomme.';
+
+  @override
+  String get autresparametres => 'Autre';
 }
 
 /// The translations for French, as used in Switzerland (`fr_CH`).
@@ -3146,4 +3149,7 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
 
   @override
   String get tartesetchipsaide => 'En affichage barres, regroupe les pommes en une tarte, ou les patates en un paquet de chips : 10 à la Pomme, 5 au Ram\'s. Désactivé : une icône par pomme.';
+
+  @override
+  String get autresparametres => 'Autre';
 }

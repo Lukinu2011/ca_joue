@@ -63,7 +63,7 @@ library;
 | Ram's (jeu) | `_Page_Rams_gameState._buildDisposition()` | objectif et valeur d'une pomme, joueurs (blind et plis), validation, historique |
 | Comptage avancé | `Page_Comptage.build()` | atout, cartes, équipes ou joueurs, état, bouton |
 | Accueil | `Page_Acceuil._buildMenu()` | titre, boutons |
-| Paramètres | `build()` | « Affichage » (thème, langue, retour haptique, menus), « Règles » (menus), Ramasse 36 |
+| Paramètres | `build()` | « Affichage » (thème, langue, retour haptique, menus), « Règles » (menus), « Autre » (réglages pour s'amuser : pommes, Ramasse 36) |
 | Joueurs | `build()` | recherche, liste, bouton « + » |
 | Thème | `build()` | aperçu, nom, mode sombre, couleurs, cercles, atout, boutons |
 | Statistiques | `Page_Statistiques.build()` | sélecteurs, tri, filtres, liste |

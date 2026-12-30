@@ -19,7 +19,8 @@
 ///  - _buildCurseurChute() / _buildReglagesChute() : « Ramasse 36 ».
 ///  - _buildEgalite() / _buildAtoutObligatoire() / _buildClassementPomme() :
 ///    interrupteurs de règles.
-///  - build() : ORDRE des réglages, en deux parties : affichage et règles.
+///  - build() : ORDRE des réglages, en trois parties : affichage, règles et
+///    autre (réglages pour s'amuser).
 /// ============================================================================
 library;
 
@@ -611,8 +612,6 @@ class _Page_ParametreState extends State<Page_Parametre> {
   List<Widget> _buildAffichageCommun() => [
     _buildCartes(),
     _buildTailleCartes(),
-    _buildSkinPomme(),
-    _buildTartesEtChips(),
     _buildJoueursVisibles(),
     _buildChoixAffichage(
       icone: Icons.person,
@@ -832,7 +831,11 @@ class _Page_ParametreState extends State<Page_Parametre> {
           _buildSectionMode(l.jass, _buildReglesEquipes('jass')),
           _buildSectionMode(l.mise, _buildReglesEquipes('mise')),
           _buildSectionMode(l.pomme, [_buildClassementPomme()]),
-          const SizedBox(height: AppSpacing.xl),
+          _buildTitre(l.autresparametres),
+          _buildSectionMode('${l.pomme} · ${l.rams}', [
+            _buildSkinPomme(),
+            _buildTartesEtChips(),
+          ]),
           _buildSectionMode(l.ramasse36, _buildReglagesChute()),
         ],
       ),

@@ -12,8 +12,6 @@
 /// ============================================================================
 library;
 
-import 'dart:math';
-
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
@@ -221,31 +219,52 @@ class _PeintrePatate extends _Peintre {
   }
 }
 
-/// Vue de dessus : bord festonné, garniture et croisillons.
+/// Vue de côté : moule, croûte bombée fendue, et une pomme posée dessus.
 class _PeintreTarte extends _Peintre {
   const _PeintreTarte();
 
   @override
   void dessiner(Canvas canvas) {
-    const centre = Offset(50, 50);
-    final pate = Paint()..color = AppColors.tartePate;
-    for (var i = 0; i < 12; i++) {
-      final a = i * pi / 6;
-      canvas.drawCircle(centre + Offset(cos(a), sin(a)) * 38, 11, pate);
-    }
-    canvas.drawCircle(centre, 40, pate);
-    final garniture = Rect.fromCircle(center: centre, radius: 32);
-    canvas.drawOval(garniture, Paint()..color = AppColors.tarteGarniture);
-    canvas.save();
-    canvas.clipPath(Path()..addOval(garniture));
-    final bande = Paint()
+    // Moule
+    canvas.drawPath(
+      Path()
+        ..moveTo(10, 68)
+        ..lineTo(90, 68)
+        ..lineTo(77, 96)
+        ..lineTo(23, 96)
+        ..close(),
+      Paint()..color = AppColors.tarteMoule,
+    );
+    // Croûte
+    final croute = Path()
+      ..moveTo(6, 68)
+      ..cubicTo(12, 26, 88, 26, 94, 68)
+      ..close();
+    canvas.drawPath(croute, Paint()..color = AppColors.tarteGarniture);
+    final trait = Paint()
       ..color = AppColors.tartePate
-      ..strokeWidth = 8;
-    for (final d in const [-20.0, 0.0, 20.0]) {
-      canvas.drawLine(Offset(50 + d - 40, 10), Offset(50 + d + 40, 90), bande);
-      canvas.drawLine(Offset(50 + d + 40, 10), Offset(50 + d - 40, 90), bande);
+      ..strokeWidth = 6
+      ..strokeCap = StrokeCap.round;
+    canvas.drawLine(const Offset(30, 48), const Offset(24, 60), trait);
+    canvas.drawLine(const Offset(50, 48), const Offset(50, 60), trait);
+    canvas.drawLine(const Offset(70, 48), const Offset(76, 60), trait);
+    // Bord festonné
+    for (var x = 10.0; x <= 90; x += 16) {
+      canvas.drawCircle(
+        Offset(x, 69),
+        9,
+        Paint()..color = AppColors.tartePate,
+      );
     }
-    canvas.restore();
+    // Pomme
+    final pomme = Paint()..color = AppColors.danger;
+    canvas.drawCircle(const Offset(42, 25), 14, pomme);
+    canvas.drawCircle(const Offset(58, 25), 14, pomme);
+    canvas.drawOval(const Rect.fromLTRB(34, 18, 66, 42), pomme);
+    canvas.drawOval(
+      const Rect.fromLTRB(50, 1, 68, 11),
+      Paint()..color = AppColors.carteVerte,
+    );
   }
 }
 

@@ -1571,4 +1571,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tartesetchipsaide => 'With tally marks, groups apples into a pie, or potatoes into a bag of crisps: 10 in Pomme, 5 in Ram\'s. Off: one icon per apple.';
+
+  @override
+  String get autresparametres => 'Other';
 }

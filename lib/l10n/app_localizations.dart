@@ -2991,6 +2991,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'With tally marks, groups apples into a pie, or potatoes into a bag of crisps: 10 in Pomme, 5 in Ram\'s. Off: one icon per apple.'**
   String get tartesetchipsaide;
+
+  /// No description provided for @autresparametres.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get autresparametres;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

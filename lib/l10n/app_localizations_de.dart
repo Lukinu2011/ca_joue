@@ -1571,4 +1571,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tartesetchipsaide => 'Fasst bei Strichen Äpfel zu einem Kuchen oder Kartoffeln zu einer Packung Chips zusammen: 10 bei Pomme, 5 bei Ram\'s. Aus: ein Symbol pro Apfel.';
+
+  @override
+  String get autresparametres => 'Anderes';
 }
