@@ -759,6 +759,12 @@ void main() {
         tester.getTopLeft(liste).dy,
         greaterThan(tester.getBottomLeft(find.text('Sauvegarder')).dy),
       );
+      if (mode == 'pomme') {
+        expect(
+          tester.getTopLeft(find.text('Suivi de la blind')).dy,
+          greaterThan(tester.getBottomLeft(liste).dy),
+        );
+      }
       await toucher(tester, liste);
       await toucher(tester, find.text(titre).last);
       expect(AffichageJeu.variante(mode).titre(tester.element(liste).l10n), titre);

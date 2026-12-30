@@ -4,7 +4,8 @@
 /// Contenu principal :
 ///  - Page_Pomme_setup.sauvegarderlaconfigauto() : mémorise la dernière config.
 ///  - construireBoiteJoueurs() : liste des joueurs.
-///  - construireInterrupteurBlind() : suivi de la blind pour cette partie.
+///  - construireInterrupteurBlind() : suivi de la blind pour cette partie,
+///    avec la variante.
 ///  - avantDeCommencer() : ordre des joueurs et première blind.
 ///  - construireElements() : ORDRE des blocs à l'écran.
 ///  - construirePartie() : ouvre Page_Pomme_game.
@@ -174,11 +175,12 @@ class _Page_Pomme_setupState extends EtatConfigPartie<Page_Pomme_setup> {
     construireChampNombre(_objectif, '7'),
     espace,
     construireBoiteJoueurs(),
-    construireInterrupteurBlind(),
+    espace,
     construireActionsPartie(),
     espace,
     construireActionsConfig(),
     espace,
     construireChoixVariante(),
+    construireInterrupteurBlind(),
   ];
 }
