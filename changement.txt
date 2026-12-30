@@ -71,3 +71,5 @@
 30.12.2026 17:09 - Préparation Pomme : l'interrupteur « Suivi de la blind » est avec la variante, sous les boutons
 30.12.2026 17:16 - Pomme : l'interrupteur et le paramètre « Suivi de la blind » sont remplacés par la variante « Avec la blind »
 30.12.2026 17:32 - Nouveau jeu : Ram's (Autres jeux), avec préparation, partie, règles, sauvegardes et statistiques
+30.12.2026 17:42 - Ram's : un tour sans pli s'appelle une pomme (1 pomme = -5 pts)
+30.12.2026 17:42 - Ram's : suivi de qui peut prendre la carte du plot et la blind en premier, bouton « Blind prise », et un tour où tout le monde passe peut se valider

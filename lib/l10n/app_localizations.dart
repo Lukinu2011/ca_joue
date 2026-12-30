@@ -2767,7 +2767,7 @@ abstract class AppLocalizations {
   /// No description provided for @penalitesanspli.
   ///
   /// In en, this message translates to:
-  /// **'Penalty for no trick'**
+  /// **'Points lost per apple'**
   String get penalitesanspli;
 
   /// No description provided for @passe.
@@ -2794,18 +2794,6 @@ abstract class AppLocalizations {
   /// **'Fill in every player'**
   String get joueursacompleter;
 
-  /// No description provided for @nombrerams.
-  ///
-  /// In en, this message translates to:
-  /// **'{n} rams'**
-  String nombrerams(int n);
-
-  /// No description provided for @pointsetrams.
-  ///
-  /// In en, this message translates to:
-  /// **'{points} pts · {rams} rams'**
-  String pointsetrams(int points, int rams);
-
   /// No description provided for @terminerramsmessage.
   ///
   /// In en, this message translates to:
@@ -2821,14 +2809,8 @@ abstract class AppLocalizations {
   /// No description provided for @regleramsdistribution.
   ///
   /// In en, this message translates to:
-  /// **'32 cards: the 6s are removed. Everyone gets 5 cards, first 3 then 2. The next card is turned up: its suit is trump.'**
+  /// **'32 cards: the 6s are removed. Everyone gets 5 cards, first 3 then 2. The next card is turned up on the pile: its suit is trump. The dealer, if playing, may swap it for one of their cards.'**
   String get regleramsdistribution;
-
-  /// No description provided for @regleramsblinder.
-  ///
-  /// In en, this message translates to:
-  /// **'The Blinder'**
-  String get regleramsblinder;
 
   /// No description provided for @regleramsblindertexte.
   ///
@@ -2851,7 +2833,7 @@ abstract class AppLocalizations {
   /// No description provided for @regleramspoints.
   ///
   /// In en, this message translates to:
-  /// **'Each trick is worth 1 point. Whoever plays without taking a trick is “rams” and loses the penalty (5 points, set before the game). Whoever passes neither wins nor loses points.'**
+  /// **'Each trick is worth 1 point. Whoever plays without taking a trick gets an apple and loses 5 points (set before the game). Whoever passes neither wins nor loses points.'**
   String get regleramspoints;
 
   /// No description provided for @reglescartesordre.
@@ -2859,6 +2841,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Card order'**
   String get reglescartesordre;
+
+  /// No description provided for @pommevaut.
+  ///
+  /// In en, this message translates to:
+  /// **'1 apple = {n} pts'**
+  String pommevaut(int n);
+
+  /// No description provided for @nombrepommes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 apple} other{{n} apples}}'**
+  String nombrepommes(int n);
+
+  /// No description provided for @carteduplot.
+  ///
+  /// In en, this message translates to:
+  /// **'Pile card'**
+  String get carteduplot;
+
+  /// No description provided for @carteduplotaide.
+  ///
+  /// In en, this message translates to:
+  /// **'{nom} may take the card on the pile'**
+  String carteduplotaide(String nom);
+
+  /// No description provided for @blindenpremier.
+  ///
+  /// In en, this message translates to:
+  /// **'Blind first'**
+  String get blindenpremier;
+
+  /// No description provided for @blindenpremieraide.
+  ///
+  /// In en, this message translates to:
+  /// **'{nom} may take the blind first'**
+  String blindenpremieraide(String nom);
+
+  /// No description provided for @blindprise.
+  ///
+  /// In en, this message translates to:
+  /// **'Took blind'**
+  String get blindprise;
+
+  /// No description provided for @blindsprises.
+  ///
+  /// In en, this message translates to:
+  /// **'Blinds taken'**
+  String get blindsprises;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

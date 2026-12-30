@@ -2,8 +2,8 @@
 /// rams_test.dart — Partie de Ram's.
 ///
 /// Contenu principal :
-///  - Calcul : plis, pénalité, passe, places à égalité.
-///  - Partie : saisie d'un tour, annulation, sauvegarde, fin, statistiques.
+///  - Calcul : plis, pommes, passe, places à égalité.
+///  - Partie : blind, carte du plot, saisie d'un tour, annulation, sauvegarde, fin, statistiques.
 ///  - CAPTURES=/dossier dans l'environnement : enregistre aussi des images.
 /// ============================================================================
 library;
@@ -20,6 +20,7 @@ import 'package:ca_joue/pages/rams/Page_Rams_game.dart';
 import 'package:ca_joue/pages/rams/Page_Rams_setup.dart';
 import 'package:ca_joue/partie_enregistree.dart';
 import 'package:ca_joue/widgets/jeu_equipes/saisie.dart';
+import 'package:ca_joue/widgets/jeu_equipes/table_joueurs.dart';
 import 'package:ca_joue/widgets/rams/carte_joueur_rams.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -105,16 +106,32 @@ void main() {
   test('Calcul des points', () {
     const scores = ScoresRams(
       tours: [
-        [3, 2, 0, null],
-        [2, 3, null, 0],
+        TourRams([3, 2, 0, null], premier: 0, blind: 2),
+        TourRams([2, 3, null, 0]),
       ],
       nbJoueurs: 4,
       penalite: 5,
     );
     expect([for (var j = 0; j < 4; j++) scores.score(j)], [5, 5, -5, -5]);
     expect([for (var j = 0; j < 4; j++) scores.place(j)], [1, 1, 3, 3]);
-    expect([scores.rams(2), scores.passes(2)], [1, 1]);
+    expect([scores.pommes(2), scores.passes(2), scores.blinds(2)], [1, 1, 1]);
     expect([scores.resultat(0), scores.resultat(2)], ['nul', 'defaite']);
+    final tour = scores.tours.first.reordonner([2, 0, 3, 1]);
+    expect([tour.plis, tour.premier, tour.blind], [
+      [0, 3, null, 2],
+      1,
+      0,
+    ]);
+    // L'ancien format, une simple liste, reste lisible
+    final lus = ScoresRams.lireTours(
+      jsonDecode(jsonEncode([for (final t in scores.tours) t.toJson()])),
+    );
+    expect([lus[0].plis, lus[0].premier, lus[0].blind], [
+      [3, 2, 0, null],
+      0,
+      2,
+    ]);
+    expect(lus[1].plis, [2, 3, null, 0]);
     expect(scores.atteint(5), isTrue);
     expect(scores.atteint(6), isFalse);
   });
@@ -134,6 +151,31 @@ void main() {
     await tester.pumpAndSettle();
     await capture(tester, 'r1_setup');
     await toucher(tester, find.text('Commencer'));
+    await toucher(tester, find.widgetWithText(SiegeJoueur, 'Bob'));
+    await toucher(tester, find.text('Valider'));
+    CarteJoueurRams carte(String nom) => tester.widget<CarteJoueurRams>(
+      find.widgetWithText(CarteJoueurRams, nom),
+    );
+    List<String> qui(bool Function(CarteJoueurRams c) test) => [
+      for (final n in ['Anna', 'Bob', 'Carl'])
+        if (test(carte(n))) n,
+    ];
+    Future<void> prendre(String nom) => toucher(
+      tester,
+      find.descendant(
+        of: find.widgetWithText(CarteJoueurRams, nom),
+        matching: find.byType(FilterChip),
+      ),
+    );
+    // Sens antihoraire : Carl donne, Bob est à sa droite
+    expect(qui((c) => c.blindPremier), ['Bob']);
+    expect(qui((c) => c.cartePlot), ['Carl']);
+    await toucher(tester, choix('Carl', 'Passe'));
+    await prendre('Anna');
+    await prendre('Carl'); // un seul la prend, et il ne passe plus
+    expect(qui((c) => c.blindPrise), ['Carl']);
+    await toucher(tester, choix('Carl', 'Passe'));
+    expect((carte('Carl').saisie as ChoixPlis).choisi, isFalse);
     expect(find.byType(Page_Rams_game), findsOneWidget);
 
     expect(validable(tester), isFalse);
@@ -142,7 +184,7 @@ void main() {
     await toucher(tester, choix('Bob', '2')); // plus que 1 pli : refusé
     expect(find.text('Plis à répartir : 1'), findsOneWidget);
     await toucher(tester, choix('Bob', '1'));
-    expect(validable(tester), isFalse, reason: 'Carl : passe ou rams ?');
+    expect(validable(tester), isFalse, reason: 'Carl : pas encore indiqué');
     expect(find.text('Indiquez chaque joueur'), findsOneWidget);
     await toucher(tester, choix('Carl', '0'));
     await capture(tester, 'r2_saisie');
@@ -152,16 +194,21 @@ void main() {
       [4, 1, -3],
     );
     await capture(tester, 'r3_partie');
+    expect(qui((c) => c.blindPremier), ['Anna']);
+    expect(qui((c) => c.cartePlot), ['Bob']);
+    expect(qui((c) => c.blindPrise), isEmpty);
 
     // Annuler remet le tour dans la saisie
     await toucher(tester, find.byIcon(Icons.menu));
     await toucher(tester, find.text('Annuler la dernière action'));
     expect(score(tester, 'Anna'), 0);
     expect(validable(tester), isTrue);
+    expect(qui((c) => c.blindPremier), ['Bob']);
+    expect(qui((c) => c.blindPrise), ['Carl']);
     await toucher(tester, find.text('Valider les points'));
 
     await toucher(tester, find.text('Historique'));
-    expect(find.text("Ram's : -3 pts"), findsOneWidget);
+    expect(find.text('Pomme : -3 pts'), findsOneWidget);
     await capture(tester, 'r4_historique');
     await tester.tapAt(const Offset(355, 300));
     await tester.pumpAndSettle();
@@ -169,8 +216,13 @@ void main() {
     final prefs = await SharedPreferences.getInstance();
     final sauvegarde = jsonDecode(prefs.getString('rams_auto_save')!) as Map;
     expect(sauvegarde['tours'], [
-      [4, 1, 0],
+      {
+        'plis': [4, 1, 0],
+        'premier': 1,
+        'blind': 2,
+      },
     ]);
+    expect(sauvegarde['premier'], 'invite_Anna');
 
     await tour(tester, {'Anna': '3', 'Bob': '2', 'Carl': 'Passe'});
     expect(find.text('Anna a remporté la partie !'), findsOneWidget);
@@ -181,7 +233,7 @@ void main() {
 
     final partie = GestionComptes.recupererToutesLesParties().single;
     expect(partie.mode, 'rams');
-    expect(partie.toursRams, [
+    expect([for (final t in partie.toursRams) t.plis], [
       [4, 1, 0],
       [3, 2, null],
     ]);
@@ -190,8 +242,14 @@ void main() {
     expect([anna.resultat, anna.pointsPlies, anna.nbPlis], ['victoire', 7, 7]);
     final carl = partie.statPour('invite_Carl')!;
     expect(
-      [carl.resultat, carl.pointsPlies, carl.rams, carl.passes],
-      ['defaite', -3, 1, 1],
+      [
+        carl.resultat,
+        carl.pointsPlies,
+        carl.pommes,
+        carl.passes,
+        carl.blinds,
+      ],
+      ['defaite', -3, 1, 1, 1],
     );
     final invites = GestionComptes.recupererTousLesJoueursAvecStats();
     expect(invites.every((j) => j.partiesJass.isEmpty), isTrue);
@@ -212,8 +270,8 @@ void main() {
           JoueurPartie(id: 'invite_b', nom: 'Bob'),
         ],
         toursRams: [
-          [5, 0],
-          [2, 3],
+          TourRams([5, 0]),
+          TourRams([2, 3]),
         ],
       ),
     );
@@ -226,8 +284,8 @@ void main() {
     final titre = find.text('Vendredi');
     if (titre.evaluate().isNotEmpty) await toucher(tester, titre);
     await capture(tester, 'r7_stats_parties');
-    expect(find.text('7 pts · 0 rams'), findsOneWidget);
-    expect(find.text('-2 pts · 1 rams'), findsOneWidget);
+    expect(find.text('7 pts · 0 pommes'), findsOneWidget);
+    expect(find.text('-2 pts · 1 pommes'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -264,5 +322,9 @@ void main() {
     expect(find.text('Égalité ! Anna, Bob'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await capture(tester, 'r8_egalite');
+    await toucher(tester, find.text('Annuler la dernière action'));
+    await toucher(tester, choix('Anna', 'Passe'));
+    await toucher(tester, choix('Bob', 'Passe'));
+    expect(validable(tester), isTrue, reason: 'tout le monde passe');
   });
 }

@@ -30,8 +30,8 @@ Page_Regles : ouverte depuis les 4 pages de préparation et les 4 parties
 | `Page_Pomme_setup` | Préparer une Pomme | comptes, objectif, joueurs | idem ; « Commencer » actif dès 2 joueurs |
 | `Page_Jass_game` / `Page_Mise_game` | Compter les points | historique des plis, annonces, points spéciaux | saisie valide / invalide, vue cercles / barres, normal / face à face / même sens, bloqué sans atout (réglage), fin manuelle |
 | `Page_Pomme_game` | Compter points et pommes | joueurs, historique, classement | en cours, terminée, fin manuelle |
-| `Page_Rams_setup` | Préparer un Ram's | comptes, objectif (21), pénalité sans pli (5), joueurs | idem ; « Commencer » actif dès 2 joueurs ; pas de variante |
-| `Page_Rams_game` | Plis de chaque joueur (passe, 0 à 5) à chaque tour | joueurs, tours ; calcul dans `models/rams.dart` | tour incomplet (5 plis à répartir, chaque joueur indiqué), terminée, égalité, fin manuelle |
+| `Page_Rams_setup` | Préparer un Ram's | comptes, objectif (21), points perdus par pomme (5), joueurs | idem ; « Commencer » actif dès 2 joueurs ; pas de variante |
+| `Page_Rams_game` | Plis de chaque joueur (passe, 0 à 5) à chaque tour | joueurs, tours, blind prise ; carte du plot (donneur) et blind en premier (joueur suivant) ; calcul dans `models/rams.dart` | tour incomplet (chaque joueur indiqué, 5 plis répartis ou tous passent), terminée, égalité, fin manuelle |
 | `Page_Comptage` (`commun/`) | Comptage avancé : répartir les cartes, toutes ou en partie | `Comptage` de la partie (en mémoire, vidé à la fin du tour) | atout, cartes restantes, plis incomplets (cartes pas multiples du nombre de joueurs : validation bloquée), dernier pli, match |
 | `Page_Statistiques` | Statistiques et parties enregistrées | Hive `comptes_box`, `parties_box` | vue parties / joueurs, mode, tri, recherche, filtres |
 | `Page_Regles` | Règles et variantes d'un jeu, avec l'avertissement « Vos règles avant tout ! » | textes de `models/regles_jeu.dart` et `models/variante.dart` | lecture seule, variantes dépliables |
@@ -62,7 +62,7 @@ Page_Regles : ouverte depuis les 4 pages de préparation et les 4 parties
 - **Mise** : comme le Jass, avec `objectif1` et `objectif2`.
 - **Jass et Mise** : `atout` (`OrdreAtout?`), null si la partie ne suit pas l'atout.
 - **Pomme** : `nompartie`, `objectif`, `joueurs`, `suiviBlind`, `blind` (id du joueur), `blindAntiHoraire`.
-- **Ram's** : `nompartie`, `objectif`, `penalite`, `joueurs`.
+- **Ram's** : `nompartie`, `objectif`, `penalite`, `joueurs`, `antiHoraire`, `premier` (id).
 - Un joueur est une `Map` `{'id', 'nom'}` ; les invités ont un id `invite_…`.
 - Objectif vide : `objectifBase_<mode>` (Jass, Mise ; 1000 à l'origine) ou 7 (Pomme). En Mise, celui de l'équipe avec le moins de joueurs est obligatoire.
 
@@ -74,7 +74,7 @@ Page_Regles : ouverte depuis les 4 pages de préparation et les 4 parties
 | Setup et parties | Charger | `dialogueChargement()` | callback `onCharger(data)` |
 | Setup | Choix d'un joueur / invité | `choisirJoueur()`, `saisirInvite()` | callbacks |
 | Setup Jass / Mise (suivi de l'atout activé) | Nombre de joueurs invalide : moins de 4 (Jass) ou 3 (Mise), ou équipes mal réparties | `dialogueNombreJoueurs()` | continuer, compléter, changer les équipes (si déplacer des joueurs suffit) ou `null` |
-| Lancement, revanche, menu Pomme | Table : ordre, sens, qui peut prendre la blind | `dialogueBlind()` | `ChoixBlind?` |
+| Lancement, revanche, menu Pomme et Ram's | Table : ordre, sens, qui peut prendre la blind | `dialogueBlind()` | `ChoixBlind?` |
 | Setup, lancement, revanche, menu Jass / Mise | Table : joueurs (ajout et retrait en setup seulement), équipes, sens, qui fait atout ; au lancement, objectif(s) | `dialogueTable()` | `ChoixTable?` |
 | Jass / Mise | Aperçu d'une partie à charger (toucher la carte) | `dialogueApercuPartie()` | lecture seule |
 | Pomme | Aperçu d'une partie à charger (toucher la carte) | `dialogueApercuPomme()` | lecture seule |
@@ -104,7 +104,7 @@ Page_Regles : ouverte depuis les 4 pages de préparation et les 4 parties
 | Ramasse 36 (dans `settings_box`) | `chute_<réglage>` (entiers) : `cartes` (0 à 36) ; en % : `poidsBoutons`, `poidsCartes`, `gravite`, `rebond`, `secousses`, `impulsion` |
 | Retour haptique (dans `settings_box`) | `retourHaptique` (bool, désactivé par défaut) |
 | Parties Jass / Mise | `<mode>_saved_games_index`, `<mode>_auto_save`, `<mode>_save_<nom>` |
-| Parties Ram's | `rams_saved_games_index`, `rams_auto_save`, `rams_save_<nom>` ; `joueurs`, `penalite`, `tours` (plis de chaque joueur, dans l'ordre ; `null` : passe). `parties_box` : `joueursRams`, `toursRams`, `penaliteRams` |
+| Parties Ram's | `rams_saved_games_index`, `rams_auto_save`, `rams_save_<nom>` ; `joueurs`, `penalite`, `antiHoraire`, `premier` (id, tour en cours), `tours` : `{plis, premier, blind}` (`plis` dans l'ordre des joueurs, `null` : passe ; `premier`, `blind` : positions, absents si inconnus) ou, au début, la seule liste des plis. `parties_box` : `joueursRams`, `toursRams`, `penaliteRams` |
 | Parties Pomme | `sauvegarde_partie_pomme`, `sauvegarde_auto_pomme`, `pomme_save_<nom>` |
 | Champs JSON de l'atout | partie : `atout` (`depart`, `antiHoraire`) ; pli : `atoutPar` (id du joueur), `atoutEquipe` (1 ou 2) ; configuration : `atoutAntiHoraire` |
 | Champs JSON de la couleur d'atout | `couleurAtout` (`pique`, `coeur`, `trefle`, `carreau`, quel que soit le jeu de cartes affiché) : partie en cours (tour actuel), pli (Jass, Mise, aussi dans `parties_box`), ligne `tour` (Pomme) |

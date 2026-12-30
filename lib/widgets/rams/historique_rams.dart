@@ -14,6 +14,7 @@ import '../../models/rams.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_typography.dart';
+import '../etiquette.dart';
 
 class PanneauHistoriqueRams extends StatelessWidget {
   final List<String> noms;
@@ -39,12 +40,12 @@ class PanneauHistoriqueRams extends StatelessWidget {
     ),
   );
 
-  Widget _buildLigne(BuildContext context, String nom, int? plis) {
+  Widget _buildLigne(BuildContext context, int joueur, TourRams tour) {
     final l = context.l10n;
-    final (texte, couleur) = switch (plis) {
+    final (texte, couleur) = switch (tour.plis[joueur]) {
       null => (l.passe, AppColors.discret),
-      0 => ('${l.rams} : ${-penalite} ${l.pts}', AppColors.danger),
-      _ => ('+$plis ${l.pts}', null),
+      0 => ('${l.pomme} : ${-penalite} ${l.pts}', AppColors.danger),
+      final plis => ('+$plis ${l.pts}', null),
     };
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxs),
@@ -52,12 +53,16 @@ class PanneauHistoriqueRams extends StatelessWidget {
         children: [
           Expanded(
             child: Text(
-              nom,
+              noms[joueur],
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: AppTypography.body,
             ),
           ),
+          if (tour.blind == joueur) ...[
+            Etiquette(l.blindprise),
+            const SizedBox(width: AppSpacing.sm),
+          ],
           Text(texte, style: AppTypography.bodyStrong.copyWith(color: couleur)),
         ],
       ),
@@ -76,8 +81,13 @@ class PanneauHistoriqueRams extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('${context.l10n.tourn}${i + 1}', style: AppTypography.subtitle),
-          for (final (j, nom) in noms.indexed)
-            _buildLigne(context, nom, tours[i][j]),
+          if (tours[i].premier case final premier?)
+            Text(
+              '${context.l10n.blindenpremier} : ${noms[premier]}',
+              style: AppTypography.caption,
+            ),
+          for (var j = 0; j < noms.length; j++)
+            _buildLigne(context, j, tours[i]),
         ],
       ),
     ),
@@ -142,13 +152,24 @@ class StatsRams extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.sm),
         Table(
-          columnWidths: const {0: FlexColumnWidth(2)},
+          columnWidths: const {0: FlexColumnWidth(1.6)},
+          defaultVerticalAlignment: TableCellVerticalAlignment.middle,
           children: [
             TableRow(
               children: [
                 _buildCellule(l.joueur, gras: true, debut: true),
-                for (final titre in [l.plis, l.rams, l.passes, l.points])
-                  _buildCellule(titre, gras: true),
+                for (final titre in [
+                  l.plis,
+                  l.pommes,
+                  l.passes,
+                  l.blind,
+                  l.points,
+                ])
+                  // Rétrécit au lieu d'être coupé
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: _buildCellule(titre, gras: true),
+                  ),
               ],
             ),
             for (final j in scores.classement)
@@ -156,8 +177,9 @@ class StatsRams extends StatelessWidget {
                 children: [
                   _buildCellule(noms[j], debut: true),
                   _buildCellule('${scores.plis(j)}'),
-                  _buildCellule('${scores.rams(j)}'),
+                  _buildCellule('${scores.pommes(j)}'),
                   _buildCellule('${scores.passes(j)}'),
+                  _buildCellule('${scores.blinds(j)}'),
                   _buildCellule('${scores.score(j)}', gras: true),
                 ],
               ),

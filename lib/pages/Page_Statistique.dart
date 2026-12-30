@@ -96,7 +96,7 @@ enum CritereTri {
 
   // Ram's uniquement
   totalPointsRams,
-  totalRams,
+  totalPommesRams,
 }
 
 // ============================================================================
@@ -362,8 +362,8 @@ class _Page_StatistiquesState extends State<Page_Statistiques> {
       case CritereTri.totalPointsRams:
         liste.sort((a, b) => b.totalPointsRams.compareTo(a.totalPointsRams));
         break;
-      case CritereTri.totalRams:
-        liste.sort((a, b) => b.totalRams.compareTo(a.totalRams));
+      case CritereTri.totalPommesRams:
+        liste.sort((a, b) => b.totalPommesRams.compareTo(a.totalPommesRams));
         break;
     }
   }
@@ -1064,7 +1064,7 @@ class _BarreTriJoueurs extends StatelessWidget {
               bouton(langue.parties, CritereTri.parties, Icons.sports_esports),
               bouton(langue.defaites, CritereTri.defaites, Icons.close),
               bouton(langue.nuls, CritereTri.nuls, Icons.remove),
-              bouton(langue.rams, CritereTri.totalRams, Icons.remove_circle_outline),
+              bouton(langue.pommes, CritereTri.totalPommesRams, Icons.apple),
               bouton(
                 langue.ratiodevictoire,
                 CritereTri.ratioVictoires,
@@ -1494,16 +1494,16 @@ class _PanneauStats extends StatelessWidget {
   }
 }
 
-/// Ram's : points et nombre de rams.
-List<Widget> _elementsRams(BuildContext context, int points, int rams) => [
+/// Ram's : points et nombre de pommes.
+List<Widget> _elementsRams(BuildContext context, int points, int pommes) => [
   _ElementStat(
     titre: context.l10n.points,
     valeur: '$points',
     couleur: AppColors.statPoints,
   ),
   _ElementStat(
-    titre: context.l10n.rams,
-    valeur: '$rams',
+    titre: context.l10n.pommes,
+    valeur: '$pommes',
     couleur: AppColors.statPommes,
   ),
 ];
@@ -1532,13 +1532,12 @@ class _StatsGlobalesJoueurs extends StatelessWidget {
     int totalSpeciaux = 0;
     int totalPointsPomme = 0;
     int totalPommes = 0;
-    int totalRams = 0;
 
     for (final p in parties) {
       if (rams) {
         if (partiesComptees.add('${p.dateInt}')) totalParties++;
         totalPlies += p.pointsPlies;
-        totalRams += p.rams;
+        totalPommes += p.pommes;
       } else if (pomme) {
         if (partiesComptees.add('${p.dateInt}')) totalParties++;
         // Points et pommes de tous les joueurs affichés
@@ -1564,7 +1563,7 @@ class _StatsGlobalesJoueurs extends StatelessWidget {
           couleur: AppColors.statParties,
         ),
         if (rams)
-          ..._elementsRams(context, totalPlies, totalRams)
+          ..._elementsRams(context, totalPlies, totalPommes)
         else if (pomme) ...[
           _ElementStat(
             titre: context.l10n.points,
@@ -1623,12 +1622,11 @@ class _StatsGlobalesParties extends StatelessWidget {
     double annonces = 0;
     double speciaux = 0;
     int pommes = 0;
-    int rams = 0;
     for (final p in parties) {
       points += p.pointsTotaux;
       if (p.mode == 'rams') {
         for (final (i, _) in p.joueursRams.indexed) {
-          rams += p.scoresRams.rams(i);
+          pommes += p.scoresRams.pommes(i);
         }
       } else if (p.mode == 'pomme') {
         pommes += p.joueursPomme.fold(0, (s, j) => s + j.pommes);
@@ -1651,7 +1649,7 @@ class _StatsGlobalesParties extends StatelessWidget {
           couleur: AppColors.statParties,
         ),
         if (mode == ModeJeu.rams)
-          ..._elementsRams(context, points, rams)
+          ..._elementsRams(context, points, pommes)
         else if (pomme) ...[
           _ElementStat(
             titre: context.l10n.points,
@@ -1917,8 +1915,12 @@ class _StatsGlobalesDuJoueur extends StatelessWidget {
             for (final (nom, valeur) in [
               (context.l10n.points, totalPlies),
               (context.l10n.plis, parties.fold(0, (s, p) => s + p.nbPlis)),
-              (context.l10n.rams, parties.fold(0, (s, p) => s + p.rams)),
+              (context.l10n.pommes, parties.fold(0, (s, p) => s + p.pommes)),
               (context.l10n.passes, parties.fold(0, (s, p) => s + p.passes)),
+              (
+                context.l10n.blindsprises,
+                parties.fold(0, (s, p) => s + p.blinds),
+              ),
             ])
               Text('• $nom : $valeur')
           else ...[
@@ -2136,8 +2138,9 @@ class _CartePartieStat extends StatelessWidget {
                   for (final (nom, valeur) in [
                     (context.l10n.points, partie.pointsPlies),
                     (context.l10n.plis, partie.nbPlis),
-                    (context.l10n.rams, partie.rams),
+                    (context.l10n.pommes, partie.pommes),
                     (context.l10n.passes, partie.passes),
+                    (context.l10n.blindsprises, partie.blinds),
                     (context.l10n.objectif, partie.objectif),
                   ])
                     Text('$nom : $valeur'),
@@ -2378,7 +2381,7 @@ class _ClassementPomme extends StatelessWidget {
 }
 
 /// _ClassementRams
-/// Rôle   : résumé d'une partie de Ram's : classement, objectif et pénalité.
+/// Rôle   : résumé d'une partie de Ram's : classement, objectif et valeur d'une pomme.
 /// Entrées: [partie] partie enregistrée ; [nomJoueur] nom d'un joueur.
 class _ClassementRams extends StatelessWidget {
   final PartieEnregistree partie;
@@ -2397,11 +2400,11 @@ class _ClassementRams extends StatelessWidget {
           _LigneClassementPomme(
             place: scores.place(i),
             nom: nomJoueur(partie.joueursRams[i]),
-            detail: l.pointsetrams(scores.score(i), scores.rams(i)),
+            detail: l.pointsetpommes(scores.score(i), scores.pommes(i)),
           ),
         const SizedBox(height: 4),
         Text(
-          '${l.objectif} ${partie.objectif} · ${l.penalitesanspli} ${partie.penaliteRams} · ${l.nombretours(partie.toursRams.length)}',
+          '${l.objectif} ${partie.objectif} · ${l.pommevaut(-partie.penaliteRams)} · ${l.nombretours(partie.toursRams.length)}',
           style: AppTypography.caption,
         ),
       ],

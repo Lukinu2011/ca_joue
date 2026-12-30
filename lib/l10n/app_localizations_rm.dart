@@ -1451,7 +1451,7 @@ class AppLocalizationsRm extends AppLocalizations {
   String get partiederams => 'Partida da Ram\'s';
 
   @override
-  String get penalitesanspli => 'Chasti senza stitg';
+  String get penalitesanspli => 'Puncts pers per pom';
 
   @override
   String get passe => 'Passa';
@@ -1468,26 +1468,13 @@ class AppLocalizationsRm extends AppLocalizations {
   String get joueursacompleter => 'Inditgai mintga giugader';
 
   @override
-  String nombrerams(int n) {
-    return '$n rams';
-  }
-
-  @override
-  String pointsetrams(int points, int rams) {
-    return '$points pcts · $rams rams';
-  }
-
-  @override
   String get terminerramsmessage => 'Terminar la partida ussa?\n\nIl giugader cun ils pli blers puncts gudogna. Cun il medem dumber da puncts èsi in\'egualitad.';
 
   @override
   String get regleramsbut => 'Far stitgs per cuntanscher la finamira, savens 21 puncts. Mintgin gioga per sasez, da 2 fin 6 giugaders. Sche plirs giugaders la cuntanschan en la medema runda, gudogna il pli aut dumber da puncts.';
 
   @override
-  String get regleramsdistribution => '32 cartas: ins prenda davent ils 6. Mintgin survegn 5 cartas, l\'emprim 3 e lura 2. La proxima carta vegn vieuta: sia colur è il trumf.';
-
-  @override
-  String get regleramsblinder => 'Il Blinder';
+  String get regleramsdistribution => '32 cartas: ins prenda davent ils 6. Mintgin survegn 5 cartas, l\'emprim 3 e lura 2. La proxima carta vegn vieuta sin il mantun: sia colur è il trumf. Il repartider po, sch\'el gioga, barattar ella cunter ina da sias cartas.';
 
   @override
   String get regleramsblindertexte => 'In maun supplementar da 5 cartas, nun cun 6 giugaders. In suenter l\'auter, cumenzond a dretga dal repartider, po mintgin barattar ses entir maun cunter quel. Tgi che al prenda sto giugar.';
@@ -1499,8 +1486,46 @@ class AppLocalizationsRm extends AppLocalizations {
   String get regleramsordre => 'Da la pli ferma a la pli flaivla: ass, retg, dama, bur, 10, 9, 8, 7. Tar il trumf èsi il medem. Savens è er il 7 da carro (stgellins) in trumf, gist suenter l\'ass; a tschertas maisas è el schizunt la pli ferma carta.';
 
   @override
-  String get regleramspoints => 'Mintga stitg vala 1 punct. Tgi che gioga senza far in stitg è «rams» e perda il chasti (5 puncts, reglabel avant la partida). Tgi che passa na gudogna e na perda nagut.';
+  String get regleramspoints => 'Mintga stitg vala 1 punct. Tgi che gioga senza far in stitg survegn in pom e perda 5 puncts (reglabel avant la partida). Tgi che passa na gudogna e na perda nagut.';
 
   @override
   String get reglescartesordre => 'Successiun da las cartas';
+
+  @override
+  String pommevaut(int n) {
+    return '1 pom = $n pcts';
+  }
+
+  @override
+  String nombrepommes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n poms',
+      one: '1 pom',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get carteduplot => 'Carta dal mantun';
+
+  @override
+  String carteduplotaide(String nom) {
+    return '$nom po prender la carta dal mantun';
+  }
+
+  @override
+  String get blindenpremier => 'Blind l\'emprim';
+
+  @override
+  String blindenpremieraide(String nom) {
+    return '$nom po prender il blind sco emprim';
+  }
+
+  @override
+  String get blindprise => 'Blind prendì';
+
+  @override
+  String get blindsprises => 'Blinds prendids';
 }

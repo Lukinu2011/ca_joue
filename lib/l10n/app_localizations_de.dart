@@ -1449,7 +1449,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get partiederams => 'Ram\'s-Partie';
 
   @override
-  String get penalitesanspli => 'Strafe ohne Stich';
+  String get penalitesanspli => 'Punktverlust pro Apfel';
 
   @override
   String get passe => 'Passe';
@@ -1466,26 +1466,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get joueursacompleter => 'Bei jedem Spieler etwas wählen';
 
   @override
-  String nombrerams(int n) {
-    return '$n Rams';
-  }
-
-  @override
-  String pointsetrams(int points, int rams) {
-    return '$points Pkt. · $rams Rams';
-  }
-
-  @override
   String get terminerramsmessage => 'Die Partie jetzt beenden?\n\nWer am meisten Punkte hat, gewinnt. Bei gleich vielen Punkten ist es ein Unentschieden.';
 
   @override
   String get regleramsbut => 'Stiche machen, um das Ziel zu erreichen, oft 21 Punkte. Jeder spielt für sich, zu zweit bis zu sechst. Erreichen es mehrere in derselben Runde, gewinnt die höchste Punktzahl.';
 
   @override
-  String get regleramsdistribution => '32 Karten: Die Sechser werden entfernt. Jeder erhält 5 Karten, zuerst 3, dann 2. Die nächste Karte wird aufgedeckt: Ihre Farbe ist Trumpf.';
-
-  @override
-  String get regleramsblinder => 'Der Blinder';
+  String get regleramsdistribution => '32 Karten: Die Sechser werden entfernt. Jeder erhält 5 Karten, zuerst 3, dann 2. Die nächste Karte wird auf dem Stapel aufgedeckt: Ihre Farbe ist Trumpf. Der Geber darf sie, wenn er spielt, gegen eine seiner Karten tauschen.';
 
   @override
   String get regleramsblindertexte => 'Ein zusätzliches Blatt aus 5 Karten, ausser zu sechst. Der Reihe nach, rechts vom Geber beginnend, darf jeder sein ganzes Blatt dagegen tauschen. Wer ihn nimmt, muss spielen.';
@@ -1497,8 +1484,46 @@ class AppLocalizationsDe extends AppLocalizations {
   String get regleramsordre => 'Von der höchsten zur tiefsten: Ass, König, Dame, Bube, 10, 9, 8, 7. Beim Trumpf gilt dieselbe Reihenfolge. Oft ist auch die Ecken-7 (Schellen) ein Trumpf, gleich nach dem Ass; an manchen Tischen ist sie sogar die höchste Karte.';
 
   @override
-  String get regleramspoints => 'Jeder Stich zählt 1 Punkt. Wer spielt und keinen Stich macht, ist «rams» und verliert die Strafe (5 Punkte, vor der Partie einstellbar). Wer passt, gewinnt und verliert nichts.';
+  String get regleramspoints => 'Jeder Stich zählt 1 Punkt. Wer spielt und keinen Stich macht, erhält einen Apfel und verliert 5 Punkte (vor der Partie einstellbar). Wer passt, gewinnt und verliert nichts.';
 
   @override
   String get reglescartesordre => 'Reihenfolge der Karten';
+
+  @override
+  String pommevaut(int n) {
+    return '1 Apfel = $n Pkt.';
+  }
+
+  @override
+  String nombrepommes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Äpfel',
+      one: '1 Apfel',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get carteduplot => 'Stapelkarte';
+
+  @override
+  String carteduplotaide(String nom) {
+    return '$nom darf die Karte vom Stapel nehmen';
+  }
+
+  @override
+  String get blindenpremier => 'Blind zuerst';
+
+  @override
+  String blindenpremieraide(String nom) {
+    return '$nom darf den Blind zuerst nehmen';
+  }
+
+  @override
+  String get blindprise => 'Blind genommen';
+
+  @override
+  String get blindsprises => 'Genommene Blinds';
 }

@@ -3,6 +3,7 @@
 ///
 /// Contenu principal :
 ///  Tour       : _choisir(), _validerTour(), _annulerDernierTour().
+///  Blind      : _premierIndex, _donneur, _basculerBlind(), _ouvrirOrdre().
 ///  Fin        : _verifierVictoire(), _confirmerTerminer(), _dialogueFin(),
 ///               _buildContenuFin(), _buildActionsFin(), _revanche().
 ///  Sauvegarde : _donneesPartie(), _autoSauvegarder(), _dialogueSauvegarde(),
@@ -25,6 +26,7 @@ import '../../theme/app_dimensions.dart';
 import '../../theme/app_typography.dart';
 import '../../widgets/barre_app.dart';
 import '../../widgets/confirmation.dart';
+import '../../widgets/jeu_equipes/ordre_atout.dart';
 import '../../widgets/jeu_equipes/saisie.dart';
 import '../../widgets/menu_partie.dart';
 import '../../widgets/messages.dart';
@@ -41,6 +43,8 @@ class Page_Rams_game extends StatefulWidget {
   final String objectif; // vide : ScoresRams.objectifInitial
   final String penalite; // vide : ScoresRams.penaliteInitiale
   final List<Map<String, String>> joueurs;
+  final bool antiHoraire;
+  final String? premier; // id : peut prendre la blind en premier
 
   const Page_Rams_game({
     super.key,
@@ -48,6 +52,8 @@ class Page_Rams_game extends StatefulWidget {
     required this.objectif,
     required this.penalite,
     required this.joueurs,
+    this.antiHoraire = true,
+    this.premier,
     this.ouvrirchargementauto = false,
   });
 
@@ -71,6 +77,9 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
 
   /// Tour en cours : joueur → plis (null : passe). Absent : pas indiqué.
   final Map<int, int?> _saisie = {};
+  int? _blindPar; // tour en cours : qui a pris la blind
+  late String? _premier = widget.premier; // id, tour en cours
+  late bool _antiHoraire = widget.antiHoraire;
 
   static int _lireObjectif(dynamic v) {
     final lu = int.tryParse('$v') ?? 0;
@@ -109,13 +118,75 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
   int get _plisRestants =>
       ScoresRams.plisParTour - _saisie.values.fold(0, (s, p) => s + (p ?? 0));
 
+  /// Si tout le monde passe, le tour compte pour rien mais la donne tourne.
   bool get _tourComplet =>
-      _plisRestants == 0 && _saisie.length == _joueurs.length;
+      _saisie.length == _joueurs.length &&
+      (_plisRestants == 0 || _saisie.values.every((p) => p == null));
 
   /// Pourquoi le tour ne peut pas encore être validé.
   String get _raisonBlocage => _plisRestants > 0
       ? context.l10n.plisarepartir(_plisRestants)
       : context.l10n.joueursacompleter;
+
+  // ================= BLIND =================
+  bool get _avecBlind => _joueurs.length < ScoresRams.joueursSansBlind;
+
+  /// Peut prendre la blind en premier ; null : pas désigné.
+  int? get _premierIndex {
+    final i = _joueurs.indexWhere((j) => j['id'] == _premier);
+    return _premier == null || i == -1 ? null : i;
+  }
+
+  /// Le joueur d'avant : il peut prendre la carte retournée sur le plot.
+  int? get _donneur => switch (_premierIndex) {
+    null => null,
+    final i => joueurSuivant(
+      i,
+      _joueurs.length,
+      antiHoraire: _antiHoraire,
+      pas: -1,
+    ),
+  };
+
+  /// Un seul joueur la prend ; il ne peut plus passer.
+  void _basculerBlind(int joueur) => setState(() {
+    if (_blindPar == joueur) {
+      _blindPar = null;
+      return;
+    }
+    _blindPar = joueur;
+    if (_saisie[joueur] == null) _saisie.remove(joueur);
+  });
+
+  Future<void> _ouvrirOrdre() async {
+    final choix = await dialogueBlind(
+      context,
+      joueurs: _joueurs,
+      antiHoraire: _antiHoraire,
+      idBlind: _premier,
+    );
+    if (choix == null || !mounted) return;
+    final ordre = [
+      for (final c in choix.joueurs)
+        _joueurs.indexWhere((j) => j['id'] == c['id']),
+    ];
+    setState(() {
+      final tours = [for (final t in _tours) t.reordonner(ordre)];
+      final saisie = {
+        for (final (nouveau, ancien) in ordre.indexed)
+          if (_saisie.containsKey(ancien)) nouveau: _saisie[ancien],
+      };
+      _joueurs = [for (final i in ordre) _joueurs[i]];
+      _tours.setAll(0, tours);
+      _saisie
+        ..clear()
+        ..addAll(saisie);
+      if (_blindPar case final i?) _blindPar = ordre.indexOf(i);
+      _antiHoraire = choix.antiHoraire;
+      _premier = choix.idBlind;
+    });
+    _autoSauvegarder();
+  }
 
   // ================= TOUR =================
   /// Toucher le choix actuel l'enlève.
@@ -129,8 +200,24 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
 
   void _validerTour() {
     setState(() {
-      _tours.add([for (var j = 0; j < _joueurs.length; j++) _saisie[j]]);
+      final premier = _premierIndex;
+      _tours.add(
+        TourRams(
+          [for (var j = 0; j < _joueurs.length; j++) _saisie[j]],
+          premier: premier,
+          blind: _blindPar,
+        ),
+      );
       _saisie.clear();
+      _blindPar = null;
+      if (premier != null) {
+        final suivant = joueurSuivant(
+          premier,
+          _joueurs.length,
+          antiHoraire: _antiHoraire,
+        );
+        _premier = _joueurs[suivant]['id'];
+      }
     });
     _autoSauvegarder();
     _verifierVictoire();
@@ -140,9 +227,12 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
   void _annulerDernierTour() {
     if (_tours.isEmpty) return;
     setState(() {
+      final tour = _tours.removeLast();
       _saisie
         ..clear()
-        ..addAll(_tours.removeLast().asMap());
+        ..addAll(tour.plis.asMap());
+      _blindPar = tour.blind;
+      if (tour.premier case final i?) _premier = _joueurs[i]['id'];
     });
     _autoSauvegarder();
   }
@@ -154,7 +244,9 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
     'objectif': _objectif,
     'penalite': _penalite,
     'joueurs': _joueurs,
-    'tours': _tours,
+    'tours': [for (final t in _tours) t.toJson()],
+    'antiHoraire': _antiHoraire,
+    'premier': ?_premier,
     'dateModification': horodatage(),
   };
 
@@ -221,6 +313,9 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
           ..clear()
           ..addAll(tours);
         _saisie.clear();
+        _blindPar = null;
+        _antiHoraire = data['antiHoraire'] != false;
+        _premier = data['premier']?.toString();
         _nompartie = data['nompartie']?.toString() ?? _nompartie;
         _objectif = _lireObjectif(data['objectif']);
         _penalite = _lirePenalite(data['penalite']);
@@ -237,6 +332,7 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
       objectif: '$_objectif',
       penalite: '$_penalite',
       joueur: _joueurs,
+      antiHoraire: _antiHoraire,
     );
     if (mounted) _verifierVictoire(); // sauvegardée juste après la fin
   }
@@ -361,9 +457,11 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
     setState(() {
       _tours.clear();
       _saisie.clear();
+      _blindPar = null;
     });
     await _autoSauvegarder();
     if (ctx.mounted) Navigator.of(ctx).pop();
+    if (mounted) await _ouvrirOrdre();
   }
 
   // ================= QUITTER =================
@@ -401,6 +499,8 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
         onTerminer: _confirmerTerminer,
         onQuitterEtSauver: _quitterEtSauver,
         onQuitter: _quitterSansSauver,
+        blind: true,
+        onTable: _ouvrirOrdre,
       ),
     ],
   );
@@ -414,7 +514,7 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
           style: AppTypography.title,
         ),
         Text(
-          '${l.penalitesanspli} : $_penalite ${l.pts}',
+          l.pommevaut(-_penalite),
           style: AppTypography.caption,
         ),
       ],
@@ -426,10 +526,15 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
     return CarteJoueurRams(
       nom: _noms[j],
       score: scores.score(j),
-      rams: scores.rams(j),
+      pommes: scores.pommes(j),
       progression: (scores.score(j) / _objectif).clamp(0.0, 1.0),
       place: _tours.isEmpty ? null : scores.place(j),
+      cartePlot: _donneur == j,
+      blindPremier: _avecBlind && _premierIndex == j,
+      blindPrise: _blindPar == j,
+      onBlind: _avecBlind ? () => _basculerBlind(j) : null,
       saisie: ChoixPlis(
+        peutPasser: _blindPar != j,
         choisi: _saisie.containsKey(j),
         plis: _saisie[j],
         maximum: _plisRestants + (_saisie[j] ?? 0),

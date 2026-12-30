@@ -2,7 +2,8 @@
 /// carte_joueur_rams.dart — Un joueur de Ram's et ses plis du tour.
 ///
 /// Contenu principal :
-///  - CarteJoueurRams : place, nom, score, progression, saisie.
+///  - CarteJoueurRams : place, nom, score, progression, saisie,
+///    ce qu'il peut prendre et la blind prise.
 ///  - ChoixPlis : « Passe », ou de 0 à 5 plis.
 /// ============================================================================
 library;
@@ -13,23 +14,32 @@ import '../../l10n/l10n_ext.dart';
 import '../../models/rams.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_typography.dart';
+import '../jeu_equipes/ordre_atout.dart';
 import '../pomme/classement.dart';
 
 class CarteJoueurRams extends StatelessWidget {
   final String nom;
   final int score;
-  final int rams;
+  final int pommes;
   final double progression; // 0 à 1
   final int? place; // null : pas encore de tour
+  final bool cartePlot; // le donneur : peut prendre la carte retournée
+  final bool blindPremier; // peut prendre la blind en premier
+  final bool blindPrise;
+  final VoidCallback? onBlind; // null : pas de blind à ce nombre de joueurs
   final Widget saisie;
 
   const CarteJoueurRams({
     super.key,
     required this.nom,
     required this.score,
-    required this.rams,
+    required this.pommes,
     required this.progression,
     required this.place,
+    this.cartePlot = false,
+    this.blindPremier = false,
+    this.blindPrise = false,
+    this.onBlind,
     required this.saisie,
   });
 
@@ -47,13 +57,45 @@ class CarteJoueurRams extends StatelessWidget {
           style: AppTypography.title,
         ),
       ),
-      if (rams > 0) ...[
-        Text(context.l10n.nombrerams(rams), style: AppTypography.caption),
+      if (pommes > 0) ...[
+        Text(context.l10n.nombrepommes(pommes), style: AppTypography.caption),
         const SizedBox(width: AppSpacing.md),
       ],
       Text('$score ${context.l10n.pts}', style: AppTypography.headline),
     ],
   );
+
+  /// Ce que le joueur peut prendre, et le bouton de la blind.
+  Widget _buildBlind(BuildContext context) {
+    final l = context.l10n;
+    return Row(
+      children: [
+        Expanded(
+          child: Wrap(
+            spacing: AppSpacing.xs,
+            runSpacing: AppSpacing.xs,
+            children: [
+              if (cartePlot)
+                PuceAtout(nom: l.carteduplot, message: l.carteduplotaide(nom)),
+              if (blindPremier)
+                PuceAtout(
+                  nom: l.blindenpremier,
+                  message: l.blindenpremieraide(nom),
+                ),
+            ],
+          ),
+        ),
+        if (onBlind != null)
+          FilterChip(
+            label: Text(l.blindprise, style: AppTypography.captionStrong),
+            selected: blindPrise,
+            visualDensity: VisualDensity.compact,
+            materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            onSelected: (_) => onBlind!(),
+          ),
+      ],
+    );
+  }
 
   @override
   Widget build(BuildContext context) => Card(
@@ -67,7 +109,11 @@ class CarteJoueurRams extends StatelessWidget {
           child: Column(
             children: [
               _buildEntete(context),
-              const SizedBox(height: AppSpacing.sm),
+              const SizedBox(height: AppSpacing.xs),
+              if (cartePlot || blindPremier || onBlind != null) ...[
+                _buildBlind(context),
+                const SizedBox(height: AppSpacing.xs),
+              ],
               saisie,
             ],
           ),
@@ -84,6 +130,7 @@ class CarteJoueurRams extends StatelessWidget {
 class ChoixPlis extends StatelessWidget {
   final bool choisi; // false : rien d'indiqué pour ce tour
   final int? plis; // null : passe
+  final bool peutPasser; // false : il a pris la blind
   final int maximum; // plis encore libres, les siens compris
   final ValueChanged<int?> onChoix;
 
@@ -91,6 +138,7 @@ class ChoixPlis extends StatelessWidget {
     super.key,
     required this.choisi,
     required this.plis,
+    this.peutPasser = true,
     required this.maximum,
     required this.onChoix,
   });
@@ -98,7 +146,7 @@ class ChoixPlis extends StatelessWidget {
   Widget _buildCase(BuildContext context, int? valeur) {
     final couleurs = Theme.of(context).colorScheme;
     final actif = choisi && plis == valeur;
-    final possible = valeur == null || valeur <= maximum;
+    final possible = valeur == null ? peutPasser : valeur <= maximum;
     final fond = actif ? couleurs.primary : couleurs.surfaceContainerHighest;
     final texte = actif ? couleurs.onPrimary : couleurs.onSurfaceVariant;
     return Semantics(

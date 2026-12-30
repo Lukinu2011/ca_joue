@@ -64,7 +64,7 @@ class ReglesJeu {
     regles: [
       (titre: l.reglebut, texte: l.regleramsbut),
       (titre: l.regledistribution, texte: l.regleramsdistribution),
-      (titre: l.regleramsblinder, texte: l.regleramsblindertexte),
+      (titre: l.regleblind, texte: l.regleramsblindertexte),
       (titre: l.reglederoulement, texte: l.regleramsderoulement),
       (titre: l.reglescartesordre, texte: l.regleramsordre),
       (titre: l.points, texte: l.regleramspoints),

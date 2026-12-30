@@ -101,7 +101,7 @@ class CompteJoueur {
   int get nbDefaitesRams => _resultatsRams('defaite');
   int get nbNulsRams => _resultatsRams('nul');
   int get totalPointsRams => partiesRams.fold(0, (s, p) => s + p.pointsPlies);
-  int get totalRams => partiesRams.fold(0, (s, p) => s + p.rams);
+  int get totalPommesRams => partiesRams.fold(0, (s, p) => s + p.pommes);
   double get ratioVictoiresRams =>
       nbPartiesRams > 0 ? (nbVictoiresRams / nbPartiesRams) * 100 : 0.0;
 

@@ -770,7 +770,7 @@
   "variantesuivie": "Von der App verfolgt",
   "rams": "Ram's",
   "partiederams": "Ram's-Partie",
-  "penalitesanspli": "Strafe ohne Stich",
+  "penalitesanspli": "Punktverlust pro Apfel",
   "passe": "Passe",
   "passes": "Passen",
   "plisarepartir": "Stiche zu verteilen: {n}",
@@ -782,32 +782,48 @@
     }
   },
   "joueursacompleter": "Bei jedem Spieler etwas wählen",
-  "nombrerams": "{n} Rams",
-  "@nombrerams": {
+  "terminerramsmessage": "Die Partie jetzt beenden?\n\nWer am meisten Punkte hat, gewinnt. Bei gleich vielen Punkten ist es ein Unentschieden.",
+  "regleramsbut": "Stiche machen, um das Ziel zu erreichen, oft 21 Punkte. Jeder spielt für sich, zu zweit bis zu sechst. Erreichen es mehrere in derselben Runde, gewinnt die höchste Punktzahl.",
+  "regleramsdistribution": "32 Karten: Die Sechser werden entfernt. Jeder erhält 5 Karten, zuerst 3, dann 2. Die nächste Karte wird auf dem Stapel aufgedeckt: Ihre Farbe ist Trumpf. Der Geber darf sie, wenn er spielt, gegen eine seiner Karten tauschen.",
+  "regleramsblindertexte": "Ein zusätzliches Blatt aus 5 Karten, ausser zu sechst. Der Reihe nach, rechts vom Geber beginnend, darf jeder sein ganzes Blatt dagegen tauschen. Wer ihn nimmt, muss spielen.",
+  "regleramsderoulement": "Jeder sagt, ob er spielt oder passt. Die Farbe muss bedient werden. Wer sie nicht hat, muss mit Trumpf stechen.",
+  "regleramsordre": "Von der höchsten zur tiefsten: Ass, König, Dame, Bube, 10, 9, 8, 7. Beim Trumpf gilt dieselbe Reihenfolge. Oft ist auch die Ecken-7 (Schellen) ein Trumpf, gleich nach dem Ass; an manchen Tischen ist sie sogar die höchste Karte.",
+  "regleramspoints": "Jeder Stich zählt 1 Punkt. Wer spielt und keinen Stich macht, erhält einen Apfel und verliert 5 Punkte (vor der Partie einstellbar). Wer passt, gewinnt und verliert nichts.",
+  "reglescartesordre": "Reihenfolge der Karten",
+  "pommevaut": "1 Apfel = {n} Pkt.",
+  "@pommevaut": {
     "placeholders": {
       "n": {
         "type": "int"
       }
     }
   },
-  "pointsetrams": "{points} Pkt. · {rams} Rams",
-  "@pointsetrams": {
+  "nombrepommes": "{n, plural, =1{1 Apfel} other{{n} Äpfel}}",
+  "@nombrepommes": {
     "placeholders": {
-      "points": {
-        "type": "int"
-      },
-      "rams": {
+      "n": {
         "type": "int"
       }
     }
   },
-  "terminerramsmessage": "Die Partie jetzt beenden?\n\nWer am meisten Punkte hat, gewinnt. Bei gleich vielen Punkten ist es ein Unentschieden.",
-  "regleramsbut": "Stiche machen, um das Ziel zu erreichen, oft 21 Punkte. Jeder spielt für sich, zu zweit bis zu sechst. Erreichen es mehrere in derselben Runde, gewinnt die höchste Punktzahl.",
-  "regleramsdistribution": "32 Karten: Die Sechser werden entfernt. Jeder erhält 5 Karten, zuerst 3, dann 2. Die nächste Karte wird aufgedeckt: Ihre Farbe ist Trumpf.",
-  "regleramsblinder": "Der Blinder",
-  "regleramsblindertexte": "Ein zusätzliches Blatt aus 5 Karten, ausser zu sechst. Der Reihe nach, rechts vom Geber beginnend, darf jeder sein ganzes Blatt dagegen tauschen. Wer ihn nimmt, muss spielen.",
-  "regleramsderoulement": "Jeder sagt, ob er spielt oder passt. Die Farbe muss bedient werden. Wer sie nicht hat, muss mit Trumpf stechen.",
-  "regleramsordre": "Von der höchsten zur tiefsten: Ass, König, Dame, Bube, 10, 9, 8, 7. Beim Trumpf gilt dieselbe Reihenfolge. Oft ist auch die Ecken-7 (Schellen) ein Trumpf, gleich nach dem Ass; an manchen Tischen ist sie sogar die höchste Karte.",
-  "regleramspoints": "Jeder Stich zählt 1 Punkt. Wer spielt und keinen Stich macht, ist «rams» und verliert die Strafe (5 Punkte, vor der Partie einstellbar). Wer passt, gewinnt und verliert nichts.",
-  "reglescartesordre": "Reihenfolge der Karten"
+  "carteduplot": "Stapelkarte",
+  "carteduplotaide": "{nom} darf die Karte vom Stapel nehmen",
+  "@carteduplotaide": {
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "blindenpremier": "Blind zuerst",
+  "blindenpremieraide": "{nom} darf den Blind zuerst nehmen",
+  "@blindenpremieraide": {
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "blindprise": "Blind genommen",
+  "blindsprises": "Genommene Blinds"
 }

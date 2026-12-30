@@ -197,7 +197,7 @@ class PartieEnregistree {
     'joueursPomme': joueursPomme.map((j) => j.toMap()).toList(),
     if (mode == 'rams') ...{
       'joueursRams': joueursRams.map((j) => j.toMap()).toList(),
-      'toursRams': toursRams,
+      'toursRams': toursRams.map((t) => t.toJson()).toList(),
       'penaliteRams': penaliteRams,
     },
   };
@@ -407,8 +407,9 @@ class PartieEnregistree {
     resultat: scoresRams.resultat(joueur),
     pointsPlies: scoresRams.score(joueur),
     nbPlis: scoresRams.plis(joueur),
-    rams: scoresRams.rams(joueur),
+    pommes: scoresRams.pommes(joueur),
     passes: scoresRams.passes(joueur),
+    blinds: scoresRams.blinds(joueur),
     objectif: objectif,
     nbTours: toursRams.length,
   );

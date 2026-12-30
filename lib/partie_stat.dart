@@ -20,13 +20,13 @@ class PartieStat {
   final String equipe; // '1' ou '2'
   final int nbTours;
 
-  // Statistiques Pomme
+  // Statistiques Pomme et Ram's
   final int pommes;
 
   // Ram's (pointsPlies : score final). Toujours calculés, jamais enregistrés
   final int nbPlis;
-  final int rams;
   final int passes;
+  final int blinds; // blinds prises
 
   // Détail de toutes les annonces
   final int troisCartes;
@@ -54,8 +54,8 @@ class PartieStat {
     this.equipe = '1',
     this.pommes = 0,
     this.nbPlis = 0,
-    this.rams = 0,
     this.passes = 0,
+    this.blinds = 0,
     this.nbTours = 0,
     this.troisCartes = 0,
     this.cinquante = 0,

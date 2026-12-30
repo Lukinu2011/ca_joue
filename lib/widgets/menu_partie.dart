@@ -1,5 +1,5 @@
 /// ============================================================================
-/// menu_partie.dart — Menu « ☰ » des écrans de jeu (Jass, Mise, Pomme).
+/// menu_partie.dart — Menu « ☰ » des écrans de jeu (Jass, Mise, Pomme, Ram's).
 ///
 /// Contenu principal :
 ///  - MenuPartie.build() : liste des actions.
@@ -35,7 +35,7 @@ class MenuPartie extends StatelessWidget {
   final bool atout; // suivi du joueur qui fait atout
   final VoidCallback? onAtout;
   final VoidCallback? onTable; // null : aucun joueur
-  final bool blind; // Pomme : la blind au lieu de l'atout
+  final bool blind; // Pomme, Ram's : la blind au lieu de l'atout
 
   const MenuPartie({
     super.key,
@@ -172,7 +172,7 @@ class MenuPartie extends StatelessWidget {
           l.terminerlapartie,
           onTerminer,
         ),
-        if (onAtout != null)
+        if (onAtout != null || onTable != null)
           _entree(
             Icons.table_restaurant,
             AppColors.atout,

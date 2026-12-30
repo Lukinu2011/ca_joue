@@ -2,23 +2,62 @@
 /// rams.dart — Calcul des points du Ram's.
 ///
 /// Contenu principal :
-///  - TourRams : plis de chaque joueur (null : il a passé).
+///  - TourRams : plis de chaque joueur (null : il a passé), et la blind.
+///  - joueurSuivant() : tour de table.
 ///  - ScoresRams.score() / place() / resultat() : utilisés pendant la partie
 ///    et par les statistiques.
 /// ============================================================================
 library;
 
-/// Dans l'ordre des joueurs de la partie.
-typedef TourRams = List<int?>;
+/// Les joueurs sont désignés par leur position dans la partie.
+class TourRams {
+  final List<int?> plis;
+  final int? premier; // peut prendre la blind en premier ; null : non suivi
+  final int? blind; // celui qui l'a prise
+
+  const TourRams(this.plis, {this.premier, this.blind});
+
+  /// Seulement les plis s'il n'y a rien d'autre (format des débuts).
+  Object toJson() => premier == null && blind == null
+      ? plis
+      : {'plis': plis, 'premier': ?premier, 'blind': ?blind};
+
+  factory TourRams.fromJson(dynamic brut) {
+    final map = brut is Map ? brut : {'plis': brut};
+    return TourRams(
+      [for (final p in map['plis'] as List) (p as num?)?.toInt()],
+      premier: (map['premier'] as num?)?.toInt(),
+      blind: (map['blind'] as num?)?.toInt(),
+    );
+  }
+
+  /// [ordre] : ancienne position de chaque joueur, dans le nouvel ordre.
+  TourRams reordonner(List<int> ordre) => TourRams(
+    [for (final ancien in ordre) plis[ancien]],
+    premier: premier == null ? null : ordre.indexOf(premier!),
+    blind: blind == null ? null : ordre.indexOf(blind!),
+  );
+}
+
+/// Voisin de [joueur] dans le sens du jeu ; [pas] = -1 : celui d'avant.
+int joueurSuivant(
+  int joueur,
+  int nbJoueurs, {
+  required bool antiHoraire,
+  int pas = 1,
+}) => (joueur + (antiHoraire ? -pas : pas)) % nbJoueurs;
 
 class ScoresRams {
   static const int plisParTour = 5;
   static const int objectifInitial = 21;
   static const int penaliteInitiale = 5;
 
+  /// À partir de ce nombre de joueurs, il ne reste pas assez de cartes.
+  static const int joueursSansBlind = 6;
+
   final List<TourRams> tours;
   final int nbJoueurs;
-  final int penalite; // points perdus quand on joue sans faire de pli
+  final int penalite; // points perdus par pomme
 
   const ScoresRams({
     required this.tours,
@@ -26,13 +65,14 @@ class ScoresRams {
     required this.penalite,
   });
 
-  int plis(int joueur) => tours.fold(0, (s, t) => s + (t[joueur] ?? 0));
+  int plis(int joueur) => tours.fold(0, (s, t) => s + (t.plis[joueur] ?? 0));
 
-  /// Tours joués sans faire de pli.
-  int rams(int joueur) => tours.where((t) => t[joueur] == 0).length;
-  int passes(int joueur) => tours.where((t) => t[joueur] == null).length;
+  /// Une pomme : un tour joué sans faire de pli.
+  int pommes(int joueur) => tours.where((t) => t.plis[joueur] == 0).length;
+  int passes(int joueur) => tours.where((t) => t.plis[joueur] == null).length;
+  int blinds(int joueur) => tours.where((t) => t.blind == joueur).length;
 
-  int score(int joueur) => plis(joueur) - rams(joueur) * penalite;
+  int score(int joueur) => plis(joueur) - pommes(joueur) * penalite;
 
   /// 1 = premier ; à points égaux, la même place.
   int place(int joueur) {
@@ -65,7 +105,6 @@ class ScoresRams {
       : (premiers.length > 1 ? 'nul' : 'victoire');
 
   static List<TourRams> lireTours(dynamic brut) => [
-    for (final t in (brut as List?) ?? const [])
-      [for (final p in t as List) (p as num?)?.toInt()],
+    for (final t in (brut as List?) ?? const []) TourRams.fromJson(t),
   ];
 }

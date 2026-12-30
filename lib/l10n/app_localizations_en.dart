@@ -1449,7 +1449,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get partiederams => 'Ram\'s game';
 
   @override
-  String get penalitesanspli => 'Penalty for no trick';
+  String get penalitesanspli => 'Points lost per apple';
 
   @override
   String get passe => 'Pass';
@@ -1466,26 +1466,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get joueursacompleter => 'Fill in every player';
 
   @override
-  String nombrerams(int n) {
-    return '$n rams';
-  }
-
-  @override
-  String pointsetrams(int points, int rams) {
-    return '$points pts · $rams rams';
-  }
-
-  @override
   String get terminerramsmessage => 'End the game now?\n\nThe player with the most points wins. Equal points is a draw.';
 
   @override
   String get regleramsbut => 'Take tricks to reach the target, often 21 points. Everyone plays for themselves, with 2 to 6 players. If several players reach it in the same round, the highest score wins.';
 
   @override
-  String get regleramsdistribution => '32 cards: the 6s are removed. Everyone gets 5 cards, first 3 then 2. The next card is turned up: its suit is trump.';
-
-  @override
-  String get regleramsblinder => 'The Blinder';
+  String get regleramsdistribution => '32 cards: the 6s are removed. Everyone gets 5 cards, first 3 then 2. The next card is turned up on the pile: its suit is trump. The dealer, if playing, may swap it for one of their cards.';
 
   @override
   String get regleramsblindertexte => 'An extra hand of 5 cards, except with 6 players. In turn, starting to the dealer\'s right, each player may swap their whole hand for it. Whoever takes it must play.';
@@ -1497,8 +1484,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String get regleramsordre => 'From highest to lowest: ace, king, queen, jack, 10, 9, 8, 7. Trump follows the same order. Often the 7 of diamonds (bells) is also a trump, just below the ace; at some tables it is even the highest.';
 
   @override
-  String get regleramspoints => 'Each trick is worth 1 point. Whoever plays without taking a trick is “rams” and loses the penalty (5 points, set before the game). Whoever passes neither wins nor loses points.';
+  String get regleramspoints => 'Each trick is worth 1 point. Whoever plays without taking a trick gets an apple and loses 5 points (set before the game). Whoever passes neither wins nor loses points.';
 
   @override
   String get reglescartesordre => 'Card order';
+
+  @override
+  String pommevaut(int n) {
+    return '1 apple = $n pts';
+  }
+
+  @override
+  String nombrepommes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n apples',
+      one: '1 apple',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get carteduplot => 'Pile card';
+
+  @override
+  String carteduplotaide(String nom) {
+    return '$nom may take the card on the pile';
+  }
+
+  @override
+  String get blindenpremier => 'Blind first';
+
+  @override
+  String blindenpremieraide(String nom) {
+    return '$nom may take the blind first';
+  }
+
+  @override
+  String get blindprise => 'Took blind';
+
+  @override
+  String get blindsprises => 'Blinds taken';
 }

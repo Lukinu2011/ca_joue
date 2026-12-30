@@ -5,7 +5,7 @@
 ///  - PuceAtout / EmplacementAtout : nom du joueur qui doit faire atout.
 ///  - dialogueTable() : places, équipes, sens, joueur qui fait atout et
 ///    objectif au lancement.
-///  - dialogueBlind() : même table pour la Pomme, sans équipes.
+///  - dialogueBlind() : même table pour la Pomme et le Ram's, sans équipes.
 ///  - _animer() / _buildMouvement() : montre qui a changé de place.
 ///  - _DialogueTable._buildContenu() : ORDRE des blocs de la fenêtre.
 ///  - dialogueNombreJoueurs() : nombre de joueurs qui ne convient pas.
@@ -156,7 +156,7 @@ Future<ChoixTable?> dialogueTable(
 
 typedef ChoixBlind = ({Joueurs joueurs, bool antiHoraire, String? idBlind});
 
-/// Pomme : ordre des joueurs, sens et joueur qui peut prendre la blind.
+/// Pomme et Ram's : ordre des joueurs, sens et joueur qui peut prendre la blind.
 /// Retourne `null` si la fenêtre est annulée.
 Future<ChoixBlind?> dialogueBlind(
   BuildContext context, {

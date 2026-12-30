@@ -56,8 +56,8 @@ final Map<String, Widget Function()> pages = {
       {'id': 'invite_3', 'nom': 'Jo'},
       {'id': 'invite_4', 'nom': 'Bob'},
       {'id': 'invite_5', 'nom': 'Carl'},
-      {'id': 'invite_6', 'nom': 'Dora'},
     ],
+    premier: 'invite_2',
   ),
   'jass_jeu': () => const Page_Jass_game(
     nompartie: 'Test',
