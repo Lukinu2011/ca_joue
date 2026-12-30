@@ -81,6 +81,7 @@ class SiegeJoueur extends StatelessWidget {
   final int equipe;
   final String? nomEquipe;
   final bool atout; // joueur qui doit faire atout
+  final bool plot; // Ram's : [atout] désigne la carte du plot
   final bool choisi; // premier joueur touché pour un échange
   final double reste; // 1 au début d'un déplacement, 0 quand il est terminé
   final VoidCallback? onTap;
@@ -91,6 +92,7 @@ class SiegeJoueur extends StatelessWidget {
     required this.equipe,
     required this.nomEquipe,
     this.atout = false,
+    this.plot = false,
     this.choisi = false,
     this.reste = 0,
     this.onTap,
@@ -100,13 +102,17 @@ class SiegeJoueur extends StatelessWidget {
   Widget build(BuildContext context) {
     final couleurs = Theme.of(context).colorScheme;
     final contour = equipe == 1 ? couleurs.primary : couleurs.outline;
-    final texte = atout ? context.texteAtout : null;
+    final (fond, texte) = !atout
+        ? (null, null)
+        : plot
+        ? (context.couleurPlot, AppColors.surAccent)
+        : (context.couleurAtout, context.texteAtout);
     return CadreSiege(
       bordure: choisi
           ? AppColors.edition
           : Color.lerp(contour, AppColors.succes, reste)!,
       epaisseur: choisi ? 3 : 1.5 + 2 * reste,
-      fond: atout ? context.couleurAtout : null,
+      fond: fond,
       texte: texte,
       nomEquipe: nomEquipe,
       onTap: onTap,

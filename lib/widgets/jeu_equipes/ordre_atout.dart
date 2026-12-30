@@ -577,6 +577,7 @@ class _DialogueTableState extends State<_DialogueTable> {
       equipe: widget.blind ? 1 : s.equipe, // Pomme : même contour pour tous
       nomEquipe: widget.blind ? null : _nomEquipe(s.equipe),
       atout: widget.avecAtout && _siegeAtout == s,
+      plot: widget.plot,
       choisi: _choisi == s,
       reste: reste,
       onTap: () => _toucher(s),

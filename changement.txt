@@ -92,3 +92,4 @@
 30.12.2026 19:32 - Tarte aux pommes redessinée (moule, croûte et pomme rouge dessus)
 30.12.2026 19:32 - Paramètres en trois parties : Affichage, Règles et Autre (apparence des pommes, tartes et chips, Ramasse 36)
 30.12.2026 19:42 - Ram's : au lancement on choisit qui a le plot (la blind en premier va au suivant), le plot est noté dans l'historique, étiquettes du plot et de la blind de couleurs différentes
+30.12.2026 19:49 - Ram's : le joueur désigné pour le plot est en bleu dans la fenêtre, comme en partie

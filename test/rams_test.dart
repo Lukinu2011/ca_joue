@@ -169,6 +169,14 @@ void main() {
     await toucher(tester, find.text('Commencer'));
     expect(find.text('Qui a le plot en premier ?'), findsOneWidget);
     await toucher(tester, find.widgetWithText(SiegeJoueur, 'Carl'));
+    // Même couleur que l'étiquette « Carte du plot »
+    expect(
+      tester
+          .widget<CadreSiege>(find.widgetWithText(CadreSiege, 'Carl'))
+          .fond,
+      AppColors.plot,
+    );
+    await capture(tester, 'p1_plot');
     await toucher(tester, find.text('Valider'));
     CarteJoueurRams carte(String nom) => tester.widget<CarteJoueurRams>(
       find.widgetWithText(CarteJoueurRams, nom),
