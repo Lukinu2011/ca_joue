@@ -18,7 +18,6 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../compte_joueur.dart';
 import '../gestionnaire_comptes.dart';
 import '../l10n/l10n_ext.dart';
-import '../models/affichage_jeu.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_dimensions.dart';
 import '../theme/app_theme.dart';
@@ -240,7 +239,7 @@ class _Page_CompteState extends State<Page_Compte> {
       subtitle: PinsJoueur.presents([compte.id])
           ? PinsJoueur(id: compte.id)
           : null,
-      onTap: AffichageJeu.pins ? () => _ouvrirPins(compte) : null,
+      onTap: () => _ouvrirPins(compte), // même si les pins sont cachés
       trailing: _buildActions(compte),
     ),
   );
@@ -313,7 +312,7 @@ class _Page_CompteState extends State<Page_Compte> {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: BarreApp(context.l10n.joueurs),
-    body: _chargementEnCours
+    body: SafeArea(top: false, child: _chargementEnCours
         ? const Center(child: CircularProgressIndicator())
         : Stack(
             children: [
@@ -325,6 +324,6 @@ class _Page_CompteState extends State<Page_Compte> {
               ),
               _buildBoutonAjout(),
             ],
-          ),
+          )),
   );
 }

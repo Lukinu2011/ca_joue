@@ -176,6 +176,7 @@ class _ApercuPomme extends StatelessWidget {
             nom: _nom,
             blind: _blind,
             couleur: CouleurCarte.depuis(data['couleurAtout']),
+            blindPrise: data['blindPrise'] as List?,
           ),
         ),
       ],

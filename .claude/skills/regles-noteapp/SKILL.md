@@ -16,7 +16,8 @@ lib/
   main.dart                  démarrage et réglages globaux
   theme/                     app_theme, app_typography, app_dimensions, app_colors
   l10n/                      app_{fr,fr_CH,en,de,rm}.arb, l10n_ext.dart
-  models/                    entree_point, annonces, rams (calcul des points)
+  models/                    entree_point, annonces, rams (calcul des points),
+                             chronometre (heures), action_pomme
   widgets/                   composants communs (barre, boutons, joueurs, sauvegardes…)
     jeu_equipes/             composants Jass + Mise
     pomme/                   composants Pomme
@@ -58,7 +59,7 @@ library;
 | Jass + Mise (jeu) | `EtatJeuEquipes._buildDisposition()` | équipes, variante, objectif, scores, couleur d'atout, saisie, validation, annonces ; historique fixe en bas |
 | Jass + Mise (setup) | `EtatConfigEquipes.construireElements()` | nom, objectif(s), noms d'équipes, joueurs (ou bouton de la table si le suivi de l'atout est activé), actions partie, actions configuration, variante |
 | Pomme (setup) | `_Page_Pomme_setupState.construireElements()` | nom, objectif, bouton de la table (joueurs), actions, variante |
-| Pomme (jeu) | `_Page_Pomme_gameState._buildDisposition()` | objectif, variante, couleur d'atout, liste des joueurs, « Tour suivant » (si la blind est suivie), historique |
+| Pomme (jeu) | `_Page_Pomme_gameState._buildDisposition()` | objectif, variante, couleur d'atout, liste des joueurs, blind prise et « Tour suivant » (si la blind est suivie), historique |
 | Ram's (setup) | `_Page_Rams_setupState.construireElements()` | nom, objectif, points par pomme, bouton de la table (joueurs), actions |
 | Ram's (jeu) | `_Page_Rams_gameState._buildDisposition()` | objectif et valeur d'une pomme, joueurs (blind et plis), validation, historique |
 | Comptage avancé | `Page_Comptage.build()` | atout, cartes, équipes ou joueurs, état, bouton |
@@ -76,6 +77,7 @@ library;
 Mode face à face :
 - Les deux moitiés sont le même widget ; celle du haut est dans `RotatedBox(quarterTurns: 2)`. Aucune barre d'application.
 - Marge haute et basse identiques (`margeSymetrique`) pour garder la bande au milieu du téléphone.
+- Page : `SafeArea` autour du corps (`top: false` avec une barre) ; les barres du téléphone sont cachées.
 - Toute fenêtre d'annonce passe par `PanneauDemiEcran` (paramètre `demiEcran`).
 
 Réglages d'affichage : `models/affichage_jeu.dart` (un par mode). Un nouveau réglage s'ajoute là, dans `MenuPartie` (option cochable du sous-menu « Affichage ») **et** dans la section du mode de `Page_Parametre`, partie « Affichage » (ou « Règles » s'il change le déroulement de la partie).
@@ -151,7 +153,7 @@ Garder le plus d'information possible en prenant le moins de place :
 
 ### Pins
 
-Un pin est calculé depuis les parties, jamais enregistré, et ne doit pas pouvoir être perdu en jouant : un total, un record ou un exploit, pas un pourcentage qui redescend. Pour en ajouter un : `models/pins.dart` (dessin, paliers), `calcul_pins.dart` (valeur), `models/textes_pins.dart` et les cinq `.arb` (`pin<cle>nom`, `pin<cle>aide`), puis un test dans `test/pins_test.dart`. Idées : `Idees_pins.md`.
+Un pin est calculé depuis les parties, jamais enregistré, et ne doit pas pouvoir être perdu en jouant : un total, un record ou un exploit, pas un pourcentage qui redescend. Pour en ajouter un : `models/pins.dart` (dessin, paliers), `calcul_pins.dart` (valeur), `models/textes_pins.dart` et les cinq `.arb` (`pin<cle>nom`, `pin<cle>aide`), puis un test dans `test/pins_test.dart`. Icône pleine seulement (`solid…` si elle existe). Aucun pin dans l'ajout de joueur ni la préparation (trop lent). Idées : `Idees_pins.md`.
 
 ## 10. Vérifier avant de rendre
 

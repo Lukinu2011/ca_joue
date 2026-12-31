@@ -4,6 +4,7 @@
 /// Contenu principal :
 ///  - toMap() / fromMap() : enregistrement (anciens formats acceptés).
 ///  - objectifBase : réglage de la Mise au moment de la partie.
+///  - duree, revancheDe, actionsPomme : heures, partie d'avant, déroulement.
 ///  - scoreEquipe(), points*Equipe(), nbTours.
 ///  - scoresRams, statPourJoueurRams() : Ram's.
 ///  - equipeGagnante, ratio*, joueursPommeClasses.
@@ -11,8 +12,10 @@
 /// ============================================================================
 library;
 
+import 'models/action_pomme.dart';
 import 'models/affichage_jeu.dart';
 import 'models/annonces.dart';
+import 'models/chronometre.dart';
 import 'models/couleur_carte.dart';
 import 'models/rams.dart';
 import 'partie_stat.dart';
@@ -27,6 +30,8 @@ class EntreeHistorique {
   final String? description;
   final String? atoutPar; // pli : id du joueur qui a fait atout
   final int? atoutEquipe; // son équipe à ce moment (1 ou 2)
+  final List<String> chibres; // pli : ids de ceux qui ont passé l'atout
+  final int? heure; // secondes depuis le début de la partie
   final CouleurCarte? couleurAtout; // pli : couleur choisie
   final bool compteDouble; // variante : les points ci-dessus sont déjà × 2
 
@@ -38,6 +43,8 @@ class EntreeHistorique {
     this.description,
     this.atoutPar,
     this.atoutEquipe,
+    this.chibres = const [],
+    this.heure,
     this.couleurAtout,
     this.compteDouble = false,
   });
@@ -47,13 +54,15 @@ class EntreeHistorique {
       (equipe == 1 ? ptsEquipe1 : ptsEquipe2) / (compteDouble ? 2 : 1);
 
   Map<String, dynamic> toMap() => {
-    'ptsEquipe1': ptsEquipe1,
-    'ptsEquipe2': ptsEquipe2,
-    'estAnnonce': estAnnonce,
-    'estSpecial': estSpecial,
-    'description': description,
+    if (ptsEquipe1 != 0) 'ptsEquipe1': ptsEquipe1,
+    if (ptsEquipe2 != 0) 'ptsEquipe2': ptsEquipe2,
+    if (estAnnonce) 'estAnnonce': true,
+    if (estSpecial) 'estSpecial': true,
+    'description': ?description,
     if (atoutPar != null) 'atoutPar': atoutPar,
     if (atoutEquipe != null) 'atoutEquipe': atoutEquipe,
+    if (chibres.isNotEmpty) 'chibres': chibres,
+    'heure': ?heure,
     if (couleurAtout != null) 'couleurAtout': couleurAtout!.name,
     if (compteDouble) 'compteDouble': true,
   };
@@ -75,6 +84,8 @@ class EntreeHistorique {
       description: map['description'],
       atoutPar: map['atoutPar'],
       atoutEquipe: (map['atoutEquipe'] as num?)?.toInt(),
+      chibres: List<String>.from(map['chibres'] ?? const []),
+      heure: (map['heure'] as num?)?.toInt(),
       couleurAtout: CouleurCarte.depuis(map['couleurAtout']),
       compteDouble: map['compteDouble'] == true,
     );
@@ -148,6 +159,14 @@ class PartieEnregistree {
   final int objectifBase; // Mise : réglage au moment de la partie
   final String variante; // voir models/variante.dart
   final bool finManuelle; // partie terminée depuis le menu (gagnant aux points)
+  final Chronometre? chrono; // null : partie d'avant les heures
+  final String? revancheDe; // id de la partie juste avant
+
+  // Réglages de la partie, null : non suivi ou inconnu
+  final bool? antiHoraire;
+  final int? atoutDepart; // place du premier à faire atout (OrdreAtout)
+  final bool egaliteObjectif; // Jass, Mise : les deux à l'objectif = égalité
+  final bool classementComplet; // Pomme : jouée jusqu'au dernier joueur
 
   // Jass / Mise
   final List<JoueurPartie> equipe1; // joueurs (comptes et invités)
@@ -156,6 +175,7 @@ class PartieEnregistree {
 
   // Pomme
   final List<JoueurPommePartie> joueursPomme;
+  final List<ActionPomme> actionsPomme; // vide : anciennes parties
 
   // Ram's
   final List<JoueurPartie> joueursRams;
@@ -173,12 +193,19 @@ class PartieEnregistree {
     this.objectif2 = 0,
     this.objectifBase = _objectifBaseInitial,
     this.finManuelle = false,
+    this.chrono,
+    this.revancheDe,
+    this.antiHoraire,
+    this.atoutDepart,
+    this.egaliteObjectif = false,
+    this.classementComplet = false,
     this.variante = 'classique',
     this.nom = '',
     this.equipe1 = const [],
     this.equipe2 = const [],
     this.historique = const [],
     this.joueursPomme = const [],
+    this.actionsPomme = const [],
     this.joueursRams = const [],
     this.toursRams = const [],
     this.penaliteRams = ScoresRams.penaliteInitiale,
@@ -195,14 +222,26 @@ class PartieEnregistree {
     'dateInt': dateInt,
     'nom': nom,
     'objectif': objectif,
-    'objectif2': objectif2,
+    if (objectif2 != 0) 'objectif2': objectif2,
     if (objectifBase != _objectifBaseInitial) 'objectifBase': objectifBase,
-    'finManuelle': finManuelle,
+    if (finManuelle) 'finManuelle': true,
+    'chrono': ?chrono?.toJson(),
+    'revancheDe': ?revancheDe,
+    'antiHoraire': ?antiHoraire,
+    'atoutDepart': ?atoutDepart,
+    if (egaliteObjectif) 'egaliteObjectif': true,
+    if (classementComplet) 'classementComplet': true,
     if (variante != 'classique') 'variante': variante,
-    'equipe1': equipe1.map((j) => j.toMap()).toList(),
-    'equipe2': equipe2.map((j) => j.toMap()).toList(),
-    'historique': historique.map((e) => e.toMap()).toList(),
-    'joueursPomme': joueursPomme.map((j) => j.toMap()).toList(),
+    if (mode == 'jass' || mode == 'mise') ...{
+      'equipe1': equipe1.map((j) => j.toMap()).toList(),
+      'equipe2': equipe2.map((j) => j.toMap()).toList(),
+      'historique': historique.map((e) => e.toMap()).toList(),
+    },
+    if (mode == 'pomme') ...{
+      'joueursPomme': joueursPomme.map((j) => j.toMap()).toList(),
+      if (actionsPomme.isNotEmpty)
+        'actionsPomme': actionsPomme.map((a) => a.toMap()).toList(),
+    },
     if (mode == 'rams') ...{
       'joueursRams': joueursRams.map((j) => j.toMap()).toList(),
       'toursRams': toursRams.map((t) => t.toJson()).toList(),
@@ -233,6 +272,12 @@ class PartieEnregistree {
       objectif2: map['objectif2'] ?? 0,
       objectifBase: map['objectifBase'] ?? _objectifBaseInitial,
       finManuelle: map['finManuelle'] ?? false,
+      chrono: Chronometre.fromJson(map['chrono']),
+      revancheDe: map['revancheDe']?.toString(),
+      antiHoraire: map['antiHoraire'],
+      atoutDepart: (map['atoutDepart'] as num?)?.toInt(),
+      egaliteObjectif: map['egaliteObjectif'] == true,
+      classementComplet: map['classementComplet'] == true,
       variante: map['variante'] ?? 'classique',
       equipe1: lireEquipe('equipe1', 'joueursEquipe1'),
       equipe2: lireEquipe('equipe2', 'joueursEquipe2'),
@@ -251,6 +296,10 @@ class PartieEnregistree {
               )
               .toList() ??
           [],
+      actionsPomme: [
+        for (final a in (map['actionsPomme'] as List?) ?? const [])
+          ActionPomme.fromMap(Map<dynamic, dynamic>.from(a)),
+      ],
       joueursRams: [
         for (final j in (map['joueursRams'] as List?) ?? const [])
           JoueurPartie.fromMap(Map<dynamic, dynamic>.from(j)),
@@ -317,6 +366,9 @@ class PartieEnregistree {
   }
 
   // ================= AFFICHAGE / TRI / FILTRES =================
+
+  /// Temps de jeu ; null : partie d'avant les heures.
+  Duration? get duree => chrono?.duree;
 
   DateTime get date => DateTime.fromMillisecondsSinceEpoch(dateInt);
 

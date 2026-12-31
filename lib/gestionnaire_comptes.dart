@@ -4,7 +4,7 @@
 /// Contenu principal :
 ///  - sauvegarderCompte() / trouverJoueurParId() / recupererTousLesComptes() / supprimerCompte().
 ///  - enregistrerPartie() / recupererToutesLesParties() / supprimerPartie().
-///  - revisionParties : change avec les parties enregistrées.
+///  - revisionParties / revisionComptes : changent avec les données.
 ///  - recupererTousLesComptesAvecStats() / trouverJoueurParIdAvecStats().
 ///  - recupererTousLesJoueursAvecStats() : comptes + invités (affichage seulement).
 /// ============================================================================
@@ -24,8 +24,12 @@ class GestionComptes {
 
   // ================= COMPTES =================
 
+  /// Change à chaque compte modifié (pins choisis).
+  static int revisionComptes = 0;
+
   static Future<void> sauvegarderCompte(CompteJoueur compte) async {
     await _box.put(compte.id, compte.toMap());
+    revisionComptes++;
   }
 
   /// Compte "brut" : ne contient que les anciennes statistiques déjà

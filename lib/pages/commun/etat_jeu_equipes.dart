@@ -6,6 +6,8 @@
 ///               _verifierVictoire(), _confirmerTerminer(), _completer().
 ///  Atout      : _siegeAtout, _nomAtout(), _nomAtoutDuPli(),
 ///               _ouvrirTable(), _basculerAtout().
+///  Chibre     : _chibrer(), _peutChibrer (l'atout passe au coéquipier).
+///  Heures     : _chrono (début, actions, absences).
 ///  Couleur    : _choisirCouleur(), _changerCouleur() (atout du tour),
 ///               _atoutPret(), _buildCouleurs().
 ///  Variante   : _tourDouble, _recalculerTour() (tour compté double).
@@ -39,6 +41,7 @@ import '../../gestionnaire_comptes.dart';
 import '../../l10n/l10n_ext.dart';
 import '../../main.dart';
 import '../../models/annonces.dart';
+import '../../models/chronometre.dart';
 import '../../models/comptage_cartes.dart';
 import '../../models/couleur_carte.dart';
 import '../../models/entree_point.dart';
@@ -133,6 +136,12 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
   CouleurCarte? _couleurAtout; // tour en cours, null : pas indiquée
   final Comptage _comptage = Comptage(); // cartes du tour en cours
 
+  /// Chibres du tour en cours : longueur de l'historique à chaque fois, pour
+  /// les annuler dans l'ordre.
+  List<int> _chibres = [];
+  Chronometre? _chrono = Chronometre.demarrer(); // null : ancienne partie
+  String? _revancheDe; // id de la partie juste avant
+
   @override
   void initState() {
     super.initState();
@@ -224,16 +233,40 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
   /// Seul un pli fait passer l'atout au joueur suivant.
   int get _nbPlis => _historique.where((e) => e.type == TypeGain.plie).length;
 
-  /// Joueur qui doit faire atout, ou null si le suivi est inactif.
-  Siege? get _siegeAtout => AffichageJeu.atout(mode) && _atoutPossible
+  /// Joueur à qui c'est le tour, avant de chibrer ; null : suivi inactif.
+  Siege? get _siegeInitial => AffichageJeu.atout(mode) && _atoutPossible
       ? _atout?.courant(_joueurs1.length, _joueurs2.length, _nbPlis)
       : null;
 
-  Map<String, String>? get _joueurAtout {
-    final s = _siegeAtout;
-    if (s == null) return null;
-    return (s.equipe == 1 ? _joueurs1 : _joueurs2)[s.index];
+  int _taille(int equipe) => equipe == 1 ? _joueurs1.length : _joueurs2.length;
+
+  Siege? _siegeApres(int chibres) {
+    final s = _siegeInitial;
+    return s == null
+        ? null
+        : _atout!.apresChibre(s, _taille(s.equipe), chibres);
   }
+
+  /// Joueur qui doit faire atout, ou null si le suivi est inactif.
+  Siege? get _siegeAtout => _siegeApres(_chibres.length);
+
+  Map<String, String>? _joueurDe(Siege? s) =>
+      s == null ? null : (s.equipe == 1 ? _joueurs1 : _joueurs2)[s.index];
+
+  Map<String, String>? get _joueurAtout => _joueurDe(_siegeAtout);
+
+  /// L'atout ne revient pas au premier joueur.
+  bool get _peutChibrer {
+    final s = _siegeInitial;
+    return s != null && _chibres.length < _taille(s.equipe) - 1;
+  }
+
+  void _chibrer() => _modifier(() => _chibres.add(_historique.length));
+
+  /// Ids de ceux qui ont chibré pendant le tour, dans l'ordre.
+  List<String> get _idsChibres => [
+    for (var i = 0; i < _chibres.length; i++) ?_joueurDe(_siegeApres(i))?['id'],
+  ];
 
   /// Nom à mettre en évidence dans une équipe, si c'est son tour.
   String? _nomAtout(int equipe) =>
@@ -242,6 +275,9 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
   /// Nom du joueur qui a fait atout à un pli (null : non suivi).
   String? _nomAtoutDuPli(EntreePoint pli) =>
       nomParId(pli.atoutPar, [..._joueurs1, ..._joueurs2]);
+
+  String? _nomsChibresDuPli(EntreePoint pli) =>
+      nomsParIds(pli.chibres, [..._joueurs1, ..._joueurs2]);
 
   /// Table des joueurs ; [seulementAtout] : choisir seulement qui commence.
   Future<void> _ouvrirTable({bool seulementAtout = false}) async {
@@ -256,11 +292,13 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
       antiHoraire: atoutAntiHoraire,
       avecAtout: suivi,
       seulementAtout: seulementAtout,
-      idAtout: _joueurAtout?['id'],
+      idAtout: _joueurDe(_siegeInitial)?['id'],
+      avecPins: true,
     );
     if (choix == null || !mounted) return;
     final joueur = choix.joueur;
     _modifier(() {
+      _chibres = [];
       _joueurs1 = choix.equipe1;
       _joueurs2 = choix.equipe2;
       // Suivi coupé, ou personne de désigné : on demandera le joueur quand il
@@ -408,6 +446,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
   // ================= RÈGLES =================
   /// Modifie l'historique puis sauvegarde.
   void _modifier(VoidCallback changement) {
+    _chrono?.noter();
     setState(changement);
     _autoSauvegarder();
   }
@@ -435,10 +474,13 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
           description: (p1 == 257 || p2 == 257) ? Annonces.match : null,
           atoutPar: _joueurAtout?['id'],
           atoutEquipe: _siegeAtout?.equipe,
+          chibres: _idsChibres,
+          heure: _chrono?.noter(),
           couleurAtout: _couleurAtout,
         ).avecDouble(_tourDouble),
       );
       _couleurAtout = null; // à choisir pour le tour suivant
+      _chibres = [];
       _comptage.effacer();
       _viderSaisie();
     });
@@ -501,6 +543,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
           ptsEquipe2: equipe == 2 ? points : 0,
           type: TypeGain.annonce,
           description: cle,
+          heure: _chrono?.noter(),
         ).avecDouble(_tourDouble),
       ),
     );
@@ -523,6 +566,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
           ptsEquipe2: equipe == 2 ? points : 0,
           type: TypeGain.special,
           description: Annonces.special,
+          heure: _chrono?.noter(),
         ),
       ),
     );
@@ -554,15 +598,22 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
       action: l.terminer,
     );
     if (!ok || !mounted) return;
+    _chrono?.noter();
     final t1 = _total1, t2 = _total2;
     _finManuelle = true;
     _dialogueFin(t1 == t2 ? null : (t1 > t2 ? 1 : 2));
   }
 
   // ================= HISTORIQUE =================
+  bool get _annulable => _historique.isNotEmpty || _chibres.isNotEmpty;
+
   void _annulerDerniere() {
-    if (_historique.isEmpty) return;
+    if (!_annulable) return;
     _modifier(() {
+      if (_chibres.isNotEmpty && _chibres.last >= _historique.length) {
+        _chibres.removeLast();
+        return;
+      }
       final remplaces = _historique.last.atoutsRemplaces;
       if (remplaces.isNotEmpty) {
         // La dernière action est un changement d'atout
@@ -578,6 +629,11 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
         if (_historique.lastOrNull?.description == Annonces.atoutDouble) {
           _historique.removeLast();
         }
+        _chibres = List.filled(
+          annulee.chibres.length,
+          _historique.length,
+          growable: true,
+        );
         _recalculerTour();
         _comptage.effacer();
       }
@@ -601,6 +657,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
     if (dernier + 1 == _historique.length) return;
     _modifier(() {
       _historique.removeRange(dernier + 1, _historique.length);
+      _chibres = [];
       _couleurAtout = null;
       _comptage.effacer();
     });
@@ -619,6 +676,9 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
     'joueurequipe2': _joueurs2,
     if (_atout != null) 'atout': _atout!.toJson(),
     'couleurAtout': ?_couleurAtout?.name,
+    if (_chibres.isNotEmpty) 'chibres': _chibres,
+    'chrono': ?_chrono?.toJson(),
+    'revancheDe': ?_revancheDe,
     if (_variante != Variante.classique) 'variante': _variante.name,
     'scoreEquipe1': _total1,
     'scoreEquipe2': _total2,
@@ -683,6 +743,9 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
         _panneaux.clear();
         _atout = OrdreAtout.fromJson(data['atout']);
         _couleurAtout = CouleurCarte.depuis(data['couleurAtout']);
+        _chibres = List<int>.from(data['chibres'] ?? const []);
+        _chrono = Chronometre.fromJson(data['chrono'])?..reprendre();
+        _revancheDe = data['revancheDe']?.toString();
         _variante = Variante.depuis(mode, data['variante']);
         _recalculerTour(); // anciennes sauvegardes : annonces non doublées
         _comptage.effacer();
@@ -713,8 +776,8 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
     );
   }
 
-  /// Enregistre la partie complète pour les statistiques.
-  Future<void> _enregistrerStatistique() async {
+  /// Enregistre la partie complète pour les statistiques ; retourne son id.
+  Future<String> _enregistrerStatistique() async {
     final maintenant = DateTime.now().millisecondsSinceEpoch;
     List<JoueurPartie> joueurs(List<Map<String, String>> liste) => liste
         .where((j) => (j['id'] ?? '').isNotEmpty)
@@ -732,6 +795,11 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
             ? AffichageJeu.objectifBase(mode)
             : AffichageJeu.objectifBaseInitial,
         finManuelle: _finManuelle,
+        chrono: _chrono,
+        revancheDe: _revancheDe,
+        antiHoraire: _atout?.antiHoraire,
+        atoutDepart: _atout?.depart,
+        egaliteObjectif: egaliteraobjectif,
         variante: _variante.name,
         equipe1: joueurs(_joueurs1),
         equipe2: joueurs(_joueurs2),
@@ -745,12 +813,15 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
               description: e.description,
               atoutPar: e.atoutPar,
               atoutEquipe: e.atoutEquipe,
+              chibres: e.chibres,
+              heure: e.heure,
               couleurAtout: e.couleurAtout,
               compteDouble: e.compteDouble,
             ),
         ],
       ),
     );
+    return '$maintenant';
   }
 
   // ================= FENÊTRES =================
@@ -938,8 +1009,11 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
   Widget _buildBoutonRevanche(BuildContext ctx) => Center(
     child: ElevatedButton(
       onPressed: () async {
-        await _enregistrerStatistique();
+        final precedente = await _enregistrerStatistique();
         _modifier(() {
+          _revancheDe = precedente;
+          _chrono = Chronometre.demarrer();
+          _chibres = [];
           _historique.clear();
           _viderSaisie();
           _couleurAtout = null;
@@ -963,7 +1037,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
   );
 
   Widget _buildMenu() => MenuPartie(
-    peutAnnuler: _historique.isNotEmpty,
+    peutAnnuler: _annulable,
     onAnnuler: _annulerDerniere,
     onSauvegarder: _dialogueSauvegarde,
     onCharger: _dialogueChargement,
@@ -987,6 +1061,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
     historique: _historique,
     tours: _tours,
     nomAtout: _nomAtoutDuPli,
+    nomsChibres: _nomsChibresDuPli,
     onRevenir: _confirmerRetour,
   );
 
@@ -1067,7 +1142,11 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
     choisie: _couleurAtout,
     onChoix: _choisirCouleur,
     onComptage: _ouvrirComptage,
+    action: _siegeInitial == null ? null : _buildChibre(),
   );
+
+  Widget _buildChibre() =>
+      BoutonChibre(onPressed: _peutChibrer ? _chibrer : null);
 
   Widget _buildTourDouble() => Etiquette(context.l10n.tourdouble);
 

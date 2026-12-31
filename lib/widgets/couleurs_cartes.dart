@@ -80,12 +80,14 @@ class ChoixCouleur extends StatelessWidget {
   final CouleurCarte? choisie;
   final ValueChanged<CouleurCarte?> onChoix;
   final VoidCallback? onComptage; // null : pas de bouton
+  final Widget? action; // bouton en plus, après les couleurs
 
   const ChoixCouleur({
     super.key,
     required this.choisie,
     required this.onChoix,
     this.onComptage,
+    this.action,
   });
 
   Widget _buildBouton(BuildContext context, CouleurCarte couleur) {
@@ -134,6 +136,7 @@ class ChoixCouleur extends StatelessWidget {
         if (i > 0) const SizedBox(width: AppSpacing.sm),
         Expanded(child: _buildBouton(context, c)),
       ],
+      if (action != null) ...[const SizedBox(width: AppSpacing.sm), action!],
       if (onComptage != null) ...[
         const SizedBox(width: AppSpacing.sm),
         IconButton.filledTonal(

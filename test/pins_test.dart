@@ -18,8 +18,10 @@ import 'package:ca_joue/compte_joueur.dart';
 import 'package:ca_joue/gestionnaire_comptes.dart';
 import 'package:ca_joue/l10n/l10n_ext.dart';
 import 'package:ca_joue/main.dart';
+import 'package:ca_joue/models/action_pomme.dart';
 import 'package:ca_joue/models/affichage_jeu.dart';
 import 'package:ca_joue/models/annonces.dart';
+import 'package:ca_joue/models/chronometre.dart';
 import 'package:ca_joue/models/couleur_carte.dart';
 import 'package:ca_joue/models/pins.dart';
 import 'package:ca_joue/models/rams.dart';
@@ -163,14 +165,24 @@ void main() {
 
   group('Catalogue', () {
     test('Identifiants uniques et paliers croissants', () {
-      expect(pinsDisponibles.length, 71);
-      expect({for (final p in pinsDisponibles) p.id}.length, 71);
+      expect(pinsDisponibles.length, 140);
+      expect({for (final p in pinsDisponibles) p.id}.length, 140);
       for (final p in pinsDisponibles) {
         expect(p.paliers.length, anyOf(1, 8), reason: p.id);
+        // Sinon l'icône est un simple contour, ou absente des captures
+        expect(
+          p.icone?.data.fontFamily ?? 'FontAwesomeSolid',
+          'FontAwesomeSolid',
+          reason: p.id,
+        );
         for (var i = 1; i < p.paliers.length; i++) {
           expect(p.paliers[i], greaterThan(p.paliers[i - 1]), reason: p.id);
         }
-        expect((p.icone == null) != (p.texte == null), isTrue, reason: p.id);
+        expect(
+          [p.icone, p.texte, p.couleur].nonNulls.length,
+          1,
+          reason: p.id,
+        );
       }
     });
 
@@ -419,6 +431,220 @@ void main() {
       expect(v('b', 'bienvenue'), 10);
     });
 
+    test('Nouveaux pins : généraux, séries et dates', () async {
+      final gagne = [pli(157, 0)], perd = [pli(0, 157)];
+      PartieEnregistree p(List<EntreeHistorique> h, DateTime d) =>
+          partie('jass', 'a', 'b', h, date: d);
+      await jouer([
+        p(perd, DateTime(2026, 1, 3, 6)), // samedi
+        p(perd, DateTime(2026, 1, 5, 12)),
+        p(perd, DateTime(2026, 1, 6, 12)),
+        p(gagne, DateTime(2026, 1, 7, 12)),
+        p(gagne, DateTime(2026, 7, 7, 12)),
+        p(gagne, DateTime(2026, 7, 7, 13)),
+        p(gagne, DateTime(2026, 12, 24, 13)),
+        p(gagne, DateTime(2028, 2, 29, 13)),
+      ]);
+      expect(v('a', 'portemalheur'), 3);
+      expect(v('a', 'venttourne'), 1);
+      expect(v('a', 'levetot'), 1);
+      expect(v('a', 'weekend'), 1);
+      expect(v('a', 'leretour'), 2);
+      expect(v('a', 'tournoi'), 2);
+      expect(v('a', 'souslesapin'), 1);
+      expect(v('a', 'bissextile'), 1);
+      expect(v('a', 'touteannee'), 4);
+      expect(v('a', 'quatresaisons'), 2); // hiver et été
+      expect(v('a', 'ancien'), 25);
+      expect(v('a', 'betenoire'), 5);
+      expect(v('b', 'betenoire'), 3);
+    });
+
+    test('Revanches : comparées à la partie juste avant', () async {
+      PartieEnregistree p(String id, String? de, bool aGagne) =>
+          PartieEnregistree(
+            mode: 'jass',
+            id: id,
+            dateInt: DateTime(2026, 3, 1, 10 + id.length).millisecondsSinceEpoch,
+            objectif: 1000,
+            revancheDe: de,
+            equipe1: equipe('a'),
+            equipe2: equipe('b'),
+            historique: [aGagne ? pli(157, 0) : pli(0, 157)],
+          );
+      await jouer([
+        p('x', null, true),
+        p('xx', 'x', true),
+        p('xxx', 'xx', false),
+        p('xxxx', 'xxx', true),
+        p('xxxxx', 'supprimee', true),
+      ]);
+      void verifier() {
+        expect(v('a', 'championtitre'), 1);
+        expect(v('a', 'heurerevanche'), 1);
+        expect(v('b', 'heurerevanche'), 1);
+        expect(v('b', 'championtitre'), 0);
+      }
+
+      verifier(); // ajoutées une à une
+      GestionComptes.revisionParties++;
+      verifier(); // tout recalculé
+    });
+
+    test('Partie express et Nuit blanche', () async {
+      PartieEnregistree p(int minutes, {int objectif = 1000, bool m = false}) =>
+          PartieEnregistree(
+            mode: 'jass',
+            id: '${_numero++}',
+            dateInt: DateTime(2026, 3, 1, 12).millisecondsSinceEpoch,
+            objectif: objectif,
+            finManuelle: m,
+            chrono: Chronometre.fromJson([1000, minutes * 60]),
+            equipe1: equipe('a'),
+            equipe2: equipe('b'),
+            historique: [pli(157, 0)],
+          );
+      await jouer([p(5, objectif: 500), p(5, m: true), p(11)]);
+      expect(v('a', 'partieexpress'), 0);
+      await jouer([p(9), p(180), p(181)]);
+      expect(v('a', 'partieexpress'), 1);
+      expect(v('a', 'nuitblanche'), 1);
+    });
+
+    test('Nouveaux pins du Jass', () async {
+      const pique = CouleurCarte.pique;
+      await jouer([
+        partie('jass', 'abe', 'cdf', [
+          annonce(1, Annonces.centRois),
+          annonce(1, Annonces.centDames),
+          annonce(1, Annonces.centAs),
+          pli(257, 0, par: 'a', eq: 1, couleur: pique),
+          pli(257, 0, par: 'b', eq: 1, couleur: pique),
+          pli(100, 57, par: 'a', eq: 1, couleur: pique),
+          pli(57, 100, par: 'a', eq: 1, couleur: pique),
+          pli(257, 0, par: 'a', eq: 1, couleur: pique),
+          pli(100, 57, par: 'c', eq: 2, couleur: CouleurCarte.coeur),
+        ], variante: 'piqueDouble'),
+      ]);
+      expect(v('a', 'jass_marathonien'), 6);
+      expect(v('a', 'jass_toutpuissant'), 3);
+      expect(v('a', 'jass_coupdouble'), 1);
+      expect(v('a', 'jass_tourdefolie'), 557);
+      expect(v('a', 'jass_atoutpique'), 5);
+      expect(v('c', 'jass_atoutcoeur'), 1);
+      expect(v('a', 'jass_mainsure'), 3);
+      expect(v('b', 'jass_fidelecouleur'), 5);
+      expect(v('a', 'jass_quatreas'), 1);
+      expect(v('a', 'jass_courroyale'), 1);
+      expect(v('a', 'jass_pluieannonces'), 50);
+      expect(v('a', 'jass_doublepique'), 1);
+      expect(v('a', 'jass_trio'), 1);
+      expect(v('a', 'jass_maitrevariantes'), 1);
+      expect(v('a', 'grandetablee'), 1);
+      expect(v('c', 'bredouille'), 3);
+      expect(v('c', 'zeropointe'), 1);
+      final pluie = pinsDisponibles.firstWhere(
+        (p) => p.id == 'jass_pluieannonces',
+      );
+      expect(
+        [50, 75, 100, 125, 250].map(pluie.texteValeur),
+        ['0,5', '0,75', '1', '1,25', '2,5'],
+      );
+    });
+
+    test('Coude à coude', () async {
+      final tours = [pli(100, 57), pli(0, 157)];
+      await jouer([
+        partie('jass', 'a', 'b', [
+          pli(100, 57),
+          for (var i = 0; i < 2; i++) ...[pli(0, 157), pli(157, 0)],
+          pli(0, 157),
+          pli(157, 0),
+        ]),
+        partie('jass', 'a', 'b', tours),
+      ]);
+      expect(v('a', 'jass_coudeacoude'), 1);
+      expect(v('b', 'jass_coudeacoude'), 0);
+    });
+
+    test('Nouveaux pins de la Mise', () async {
+      await jouer([
+        partie('mise', 'abc', 'd', [
+          pli(900, 700),
+        ], objectif: 1300, objectif2: 650),
+      ]);
+      expect(v('d', 'mise_gratuit'), 1);
+      expect(v('d', 'mise_ambition'), 650);
+      expect(v('a', 'tropgourmand'), 1);
+      expect(v('d', 'tropgourmand'), 0);
+    });
+
+    test('Nouveaux pins de la Pomme', () async {
+      const point = TypeActionPomme.point;
+      const mauvais = TypeActionPomme.pomme;
+      await jouer([
+        PartieEnregistree(
+          mode: 'pomme',
+          id: 'deroule',
+          dateInt: DateTime(2026, 4, 2, 15).millisecondsSinceEpoch,
+          objectif: 3,
+          variante: 'pommeDeux',
+          joueursPomme: [
+            for (final (i, (pts, pommes)) in [
+              (6, 3),
+              (1, 0),
+              (2, 2),
+              (0, 0),
+            ].indexed)
+              JoueurPommePartie(
+                id: 'abcd'[i],
+                points: pts,
+                pommes: pommes,
+                place: i + 1,
+              ),
+          ],
+          actionsPomme: const [
+            ActionPomme(type: mauvais, joueur: 0),
+            ActionPomme(type: TypeActionPomme.tour, blinds: [0]),
+            ActionPomme(type: point, joueur: 0),
+            ActionPomme(type: TypeActionPomme.tour, blinds: [0, 1]),
+            ActionPomme(type: point, joueur: 0),
+            ActionPomme(type: point, joueur: 0),
+            ActionPomme(type: point, joueur: 1),
+          ],
+        ),
+      ]);
+      expect(v('a', 'malgretout'), 1);
+      expect(v('a', 'podium'), 1);
+      expect(v('d', 'podium'), 0);
+      expect(v('d', 'dernierclasse'), 1);
+      expect(v('c', 'casedepart'), 1);
+      expect(v('a', 'vergersauvage'), 1);
+      expect(v('a', 'croquelavie'), 3);
+      expect(v('a', 'remonteeverger'), 1);
+      expect(v('a', 'aveuglebon'), 1);
+      expect(v('b', 'aveuglebon'), 0);
+    });
+
+    test("Nouveaux pins du Ram's", () async {
+      await jouer([
+        rams('abc', const [
+          TourRams([5, 0, null], plot: 0, blind: 1),
+          TourRams([5, 0, null], plot: 1, blind: 1),
+          TourRams([5, 0, null], plot: 0, blind: 1),
+          TourRams([5, 0, null], blind: 1),
+          TourRams([1, 4, null]),
+        ]),
+      ]);
+      expect(v('a', 'sansfaute'), 1);
+      expect(v('a', 'tetebrulee'), 1);
+      expect(v('a', 'justecompte'), 1);
+      expect(v('a', 'donneurchanceux'), 10);
+      expect(v('b', 'panierperce'), 4);
+      expect(v('b', 'blindratee'), 1);
+      expect(v('c', 'poulemouillee'), 5);
+    });
+
     test('Anciennes statistiques gardées dans le compte', () async {
       await GestionComptes.sauvegarderCompte(
         CompteJoueur(
@@ -510,7 +736,8 @@ void main() {
       await compte('a');
       await AffichageJeu.definirPins(false);
       await jouer([partie('jass', 'a', 'b', [pli(157, 0)])]);
-      expect(CalculPins.valeurs('a'), isEmpty);
+      // La page des pins reste ouverte
+      expect(v('a', 'vainqueur'), 1);
       expect(CalculPins.affiches('a').pins, isEmpty);
       await AffichageJeu.definirPins(true);
       expect(CalculPins.prendreNouveaux(), isEmpty);
@@ -710,7 +937,6 @@ void main() {
                     child: BoiteJoueurs(
                       titre: 'Équipe 1',
                       joueurs: joueurs,
-                      mode: 'jass',
                       onRetirer: (_) {},
                       onAjouter: () => choisirJoueur(
                         tester.element(find.byType(BoiteJoueurs).first),
@@ -719,7 +945,6 @@ void main() {
                         onChoisi: (_) {},
                         onCreerCompte: () {},
                         onInvite: () {},
-                        mode: 'jass',
                       ),
                     ),
                   ),

@@ -3,6 +3,7 @@
 ///
 /// Contenu principal :
 ///  - PuceAtout / EmplacementAtout : nom du joueur qui doit faire atout.
+///  - BoutonChibre : passe l'atout au coéquipier.
 ///  - dialogueTable() : places, équipes, sens, joueur qui fait atout et
 ///    objectif au lancement.
 ///  - dialogueBlind() : même table pour la Pomme et le Ram's, sans équipes.
@@ -89,6 +90,42 @@ class EmplacementAtout extends StatelessWidget {
   );
 }
 
+/// Petit bouton à côté des couleurs, avec son nom sous l'icône.
+class BoutonChibre extends StatelessWidget {
+  final VoidCallback? onPressed; // null : plus personne à qui chibrer
+
+  const BoutonChibre({super.key, required this.onPressed});
+
+  @override
+  Widget build(BuildContext context) => Tooltip(
+    message: context.l10n.chibreraide,
+    child: SizedBox(
+      width: AppSizes.boutonChibre,
+      height: AppSizes.boutonCouleur,
+      child: FilledButton.tonal(
+        onPressed: onPressed,
+        style: FilledButton.styleFrom(
+          padding: const EdgeInsets.all(AppSpacing.xxs),
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadius.md),
+          ),
+        ),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.redo, size: AppIconSize.md),
+              Text(context.l10n.chibrer, style: AppTypography.micro),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
 /// Un objectif vide ou nul n'est pas un objectif.
 bool objectifRempli(String texte) => (int.tryParse(texte.trim()) ?? 0) > 0;
 
@@ -124,7 +161,8 @@ typedef AjoutJoueur =
 ///  - [avecTable] : false pour demander seulement les objectifs ;
 ///  - [changerEquipe] : cadenas ouvert dès le départ ;
 ///  - [blind] : Pomme, un seul groupe de joueurs (voir [dialogueBlind]) ;
-///  - [plot] : avec [blind], on désigne celui qui a la carte du plot.
+///  - [plot] : avec [blind], on désigne celui qui a la carte du plot ;
+///  - [avecPins] : en partie seulement (trop lent pendant la préparation).
 Future<ChoixTable?> dialogueTable(
   BuildContext context, {
   required String mode, // pins à afficher
@@ -144,6 +182,7 @@ Future<ChoixTable?> dialogueTable(
   bool changerEquipe = false,
   bool blind = false,
   bool plot = false,
+  bool avecPins = false,
 }) => showDialog<ChoixTable>(
   context: context,
   barrierDismissible: false,
@@ -165,6 +204,7 @@ Future<ChoixTable?> dialogueTable(
     changerEquipe: changerEquipe,
     blind: blind,
     plot: plot,
+    avecPins: avecPins,
   ),
 );
 
@@ -181,6 +221,7 @@ Future<ChoixBlind?> dialogueBlind(
   bool seulementBlind = false, // lancement, revanche
   bool plot = false, // Ram's : désigne celui qui a la carte du plot
   int placesMin = 3, // en préparation, places vides comprises
+  bool avecPins = false,
   AjoutJoueur? onAjouter, // préparation : joueurs, sans désigner la blind
 }) async {
   // Un joueur sur deux dans chaque liste : le tour de table suit leur ordre
@@ -200,6 +241,7 @@ Future<ChoixBlind?> dialogueBlind(
     seulementAtout: seulementBlind,
     onAjouter: onAjouter,
     placesMin: placesMin,
+    avecPins: avecPins,
   );
   if (choix == null) return null;
   Map<String, String> assis(Siege s) =>
@@ -231,6 +273,7 @@ class _DialogueTable extends StatefulWidget {
   final bool changerEquipe;
   final bool blind;
   final bool plot;
+  final bool avecPins;
 
   const _DialogueTable({
     required this.mode,
@@ -250,6 +293,7 @@ class _DialogueTable extends StatefulWidget {
     required this.changerEquipe,
     required this.blind,
     required this.plot,
+    required this.avecPins,
   });
 
   @override
@@ -579,7 +623,7 @@ class _DialogueTableState extends State<_DialogueTable> {
       );
     }
     return SiegeJoueur(
-      id: joueur['id'],
+      id: widget.avecPins ? joueur['id'] : null,
       mode: widget.mode,
       nom: joueur['nom'] ?? '',
       equipe: widget.blind ? 1 : s.equipe, // Pomme : même contour pour tous
@@ -684,7 +728,6 @@ class _DialogueTableState extends State<_DialogueTable> {
     child: BoiteJoueurs(
       titre: _nomEquipe(equipe),
       joueurs: _liste(equipe),
-      mode: widget.mode,
       // Pas de lignes vides : la fenêtre reste courte
       lignes: min(
         AffichageJeu.joueursVisibles,
@@ -698,7 +741,6 @@ class _DialogueTableState extends State<_DialogueTable> {
   Widget _buildListeJoueurs() => BoiteJoueurs(
     titre: context.l10n.joueurs,
     joueurs: [for (final s in _occupees) _joueur(s)!],
-    mode: widget.mode,
     lignes: min(AffichageJeu.joueursVisibles, max(1, _total)),
     onRetirer: _retirerPlace,
   );

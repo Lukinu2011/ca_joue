@@ -16,6 +16,7 @@ import 'dart:ui' as ui;
 import 'package:ca_joue/gestionnaire_comptes.dart';
 import 'package:ca_joue/main.dart';
 import 'package:ca_joue/models/affichage_jeu.dart';
+import 'package:ca_joue/models/chronometre.dart';
 import 'package:ca_joue/models/rams.dart';
 import 'package:ca_joue/pages/Page_Statistique.dart';
 import 'package:ca_joue/pages/rams/Page_Rams_game.dart';
@@ -153,6 +154,9 @@ void main() {
   });
 
   testWidgets('Partie complète', (tester) async {
+    // Heure fixe : l'heure de chaque tour est enregistrée
+    Chronometre.horloge = () => DateTime(2026);
+    addTearDown(() => Chronometre.horloge = DateTime.now);
     await ouvrir(tester, const Page_Rams_setup());
     final dynamic setup = tester.state(find.byType(Page_Rams_setup));
     setup.appliquerConfiguration({
@@ -256,6 +260,7 @@ void main() {
         'plot': 2,
         'premier': 1,
         'blind': 2,
+        'heure': 0,
       },
     ]);
     expect(sauvegarde['premier'], 'invite_Anna');

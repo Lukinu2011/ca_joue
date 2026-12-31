@@ -113,7 +113,14 @@ class _ApercuPartie extends StatelessWidget {
     }
     final ordre = OrdreAtout.fromJson(data['atout']);
     final plis = historique.where((e) => e.type == TypeGain.plie).length;
-    final atout = ordre?.courant(nb1, nb2, plis);
+    final initial = ordre?.courant(nb1, nb2, plis);
+    final atout = initial == null
+        ? null
+        : ordre!.apresChibre(
+            initial,
+            initial.equipe == 1 ? nb1 : nb2,
+            (data['chibres'] as List?)?.length ?? 0,
+          );
     return DispositionTable(
       places: OrdreAtout.sieges(nb1, nb2),
       construirePlace: (_, s) => SiegeJoueur(
@@ -155,6 +162,7 @@ class _ApercuPartie extends StatelessWidget {
             nom1: _nomEquipe(context, 1),
             nom2: _nomEquipe(context, 2),
             nomAtout: nomParId(tours[i].actions.last.atoutPar, joueurs),
+            nomsChibres: nomsParIds(tours[i].actions.last.chibres, joueurs),
           ),
         ),
       ],

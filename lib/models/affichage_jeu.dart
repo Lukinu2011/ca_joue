@@ -14,6 +14,7 @@
 ///  - AffichageJeu.objectifBase() : objectif quand il est laissé vide.
 ///  - AffichageJeu.atoutObligatoire : choisir l'atout avant de valider.
 ///  - AffichageJeu.designationObligatoire : désigner l'atout ou la blind.
+///  - AffichageJeu.blindObligatoire : Pomme, dire qui a pris la blind.
 ///  - AffichageJeu.forcerInfos : les deux réglages précédents ensemble.
 ///  - AffichageJeu.variante() / definirVariante() : variante du jeu.
 ///  - AffichageJeu.saisieObjectif : objectif demandé au lancement.
@@ -109,7 +110,13 @@ abstract final class AffichageJeu {
   static Future<void> definirDesignationObligatoire(bool valeur) =>
       _box.put('designationObligatoire', valeur);
 
-  /// Les deux réglages précédents ensemble.
+  /// Pomme : pas de tour suivant sans dire qui a pris la blind.
+  static bool get blindObligatoire =>
+      _box.get('blindObligatoire', defaultValue: false) == true;
+  static Future<void> definirBlindObligatoire(bool valeur) =>
+      _box.put('blindObligatoire', valeur);
+
+  /// Atout et désignation obligatoires ensemble.
   static bool get forcerInfos => atoutObligatoire && designationObligatoire;
   static Future<void> definirForcerInfos(bool valeur) => Future.wait([
     definirAtoutObligatoire(valeur),
@@ -163,7 +170,8 @@ abstract final class AffichageJeu {
   static Future<void> definirTailleCartes(TailleCartes valeur) =>
       _box.put('tailleCartes', valeur.name);
 
-  /// Pins des joueurs ; désactivés, ils ne sont même plus calculés.
+  /// Pins à côté des noms et annonces des nouveaux ; leur page s'ouvre
+  /// toujours.
   static bool get pins => _box.get('pinsJoueurs', defaultValue: true) == true;
   static Future<void> definirPins(bool valeur) =>
       _box.put('pinsJoueurs', valeur);

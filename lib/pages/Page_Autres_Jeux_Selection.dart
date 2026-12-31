@@ -69,7 +69,7 @@ class _Page_Autres_Jeux_SelectionState
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: BarreApp(context.l10n.autresjeux),
-    body: ZoneGravite(
+    body: SafeArea(top: false, child: ZoneGravite(
       active: _appuis > 0,
       impulsions: _appuis,
       espacement: AppSpacing.xl,
@@ -80,6 +80,6 @@ class _Page_Autres_Jeux_SelectionState
       ],
       pluie: [for (final c in _cartes) CarteAJouer(c)],
       taillePluie: AppSizes.carteEntiere,
-    ),
+    )),
   );
 }

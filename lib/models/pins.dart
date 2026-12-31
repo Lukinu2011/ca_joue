@@ -15,6 +15,8 @@ library;
 
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
+import 'couleur_carte.dart';
+
 /// Un par palier, du plus facile au plus difficile.
 enum NiveauPin { bois, alu, bronze, argent, or, silicium, rubis, diamant }
 
@@ -32,12 +34,16 @@ class Pin {
   /// Jeux où le pin s'affiche en partie ; vide : tous.
   final Set<String> modes;
 
-  /// Centre : une icône ou un texte court.
+  /// Centre : une icône, un texte court ou une couleur de cartes.
   final FaIconData? icone;
   final String? texte;
+  final CouleurCarte? couleur;
 
   /// Huit paliers, ou un seul pour un pin sans niveau.
   final List<int> paliers;
+
+  /// Valeur enregistrée × 100 : affichée avec des décimales.
+  final bool centiemes;
 
   /// Dessin et nom changent quand les pommes sont des patates.
   final bool pomme;
@@ -48,8 +54,10 @@ class Pin {
     this.icone,
     this.paliers, {
     this.texte,
+    this.couleur,
     this.modes = const {},
     this.pomme = false,
+    this.centiemes = false,
     String? id,
   }) : id = id ?? cle;
 
@@ -59,6 +67,14 @@ class Pin {
   /// null : tous les pins (hors partie).
   bool visibleEn(String? mode) =>
       mode == null || modes.isEmpty || modes.contains(mode);
+
+  /// Valeur à l'écran ; [virgule] : séparateur des décimales.
+  String texteValeur(int valeur, {String virgule = ','}) => centiemes
+      ? (valeur / 100)
+            .toStringAsFixed(2)
+            .replaceFirst(RegExp(r'\.?0+$'), '')
+            .replaceFirst('.', virgule)
+      : '$valeur';
 
   bool obtenu(int valeur) => valeur >= paliers.first;
 
@@ -78,6 +94,7 @@ typedef PinObtenu = ({Pin pin, NiveauPin? niveau});
 const _victoires = [1, 5, 12, 25, 50, 100, 200, 350];
 const _exploits = [1, 2, 4, 8, 15, 25, 45, 80];
 const _rares = [1, 2, 3, 5, 8, 12, 18, 25];
+const _atouts = [5, 25, 75, 180, 375, 750, 1500, 2500];
 
 List<Pin> _general() => const [
   Pin('habitue', GroupePin.general, FontAwesomeIcons.dice, [
@@ -103,6 +120,35 @@ List<Pin> _general() => const [
   Pin('marathon', GroupePin.general, FontAwesomeIcons.personRunning, [5]),
   Pin('bonneannee', GroupePin.general, FontAwesomeIcons.champagneGlasses, [1]),
   Pin('explorateur', GroupePin.general, FontAwesomeIcons.solidCompass, [5]),
+  Pin('portemalheur', GroupePin.general, FontAwesomeIcons.cloudRain, [
+    1, 5, 15, 30, 60, 150, 300, 600, //
+  ]),
+  Pin('venttourne', GroupePin.general, FontAwesomeIcons.wind, _rares),
+  Pin('betenoire', GroupePin.general, FontAwesomeIcons.skull, [
+    2, 5, 10, 20, 40, 75, 150, 300, //
+  ]),
+  Pin('grandetablee', GroupePin.general, FontAwesomeIcons.cheese, [
+    1, 3, 8, 15, 30, 60, 120, 200, //
+  ]),
+  Pin('tournoi', GroupePin.general, FontAwesomeIcons.solidChessKnight, [
+    2, 3, 4, 5, 6, 7, 8, 10, //
+  ]),
+  Pin('weekend', GroupePin.general, FontAwesomeIcons.umbrellaBeach, [
+    2, 7, 15, 30, 60, 120, 250, 500, //
+  ]),
+  Pin('ancien', GroupePin.general, FontAwesomeIcons.solidHourglass, [
+    1, 3, 6, 12, 24, 36, 60, 120, //
+  ]),
+  Pin('hoteparfait', GroupePin.general, FontAwesomeIcons.solidHouse, [
+    1, 5, 15, 30, 60, 120, 250, 500, //
+  ]),
+  Pin('quatresaisons', GroupePin.general, FontAwesomeIcons.leaf, [4]),
+  Pin('touteannee', GroupePin.general, FontAwesomeIcons.solidCalendar, [12]),
+  Pin('leretour', GroupePin.general, FontAwesomeIcons.personWalkingArrowLoopLeft, [1]),
+  Pin('menucomplet', GroupePin.general, FontAwesomeIcons.bellConcierge, [4]),
+  Pin('partieexpress', GroupePin.general, FontAwesomeIcons.stopwatch, [1]),
+  Pin('championtitre', GroupePin.general, FontAwesomeIcons.award, [1]),
+  Pin('heurerevanche', GroupePin.general, FontAwesomeIcons.arrowsRotate, [1]),
 ];
 
 /// Pins du Jass ou de la Mise : communs dans leur principe, comptés à part.
@@ -112,12 +158,16 @@ List<Pin> _equipes(String mode) {
     FaIconData? icone,
     List<int> paliers, {
     String? texte,
+    CouleurCarte? couleur,
+    bool centiemes = false,
   }) => Pin(
     cle,
     mode == 'jass' ? GroupePin.jass : GroupePin.mise,
     icone,
     paliers,
     texte: texte,
+    couleur: couleur,
+    centiemes: centiemes,
     modes: {mode},
     id: '${mode}_$cle',
   );
@@ -170,6 +220,38 @@ List<Pin> _equipes(String mode) {
       pin('arcenciel', FontAwesomeIcons.palette, const [4])
     else
       pin('goliath', FontAwesomeIcons.mountain, const [1]),
+    pin('marathonien', FontAwesomeIcons.shoePrints, const [
+      20, 100, 300, 750, 1500, 3000, 6000, 10000, //
+    ]),
+    pin('tourdefolie', FontAwesomeIcons.rocket, const [
+      150, 200, 257, 300, 350, 400, 500, 600, //
+    ]),
+    pin('coudeacoude', FontAwesomeIcons.scaleBalanced, _exploits),
+    pin('atoutpique', null, _atouts, couleur: CouleurCarte.pique),
+    pin('atoutcoeur', null, _atouts, couleur: CouleurCarte.coeur),
+    pin('atouttrefle', null, _atouts, couleur: CouleurCarte.trefle),
+    pin('atoutcarreau', null, _atouts, couleur: CouleurCarte.carreau),
+    pin('quatreas', null, _rares, texte: 'A'),
+    pin('pluieannonces', FontAwesomeIcons.cloudShowersHeavy, const [
+      50, 75, 100, 125, 150, 175, 200, 250, //
+    ], centiemes: true),
+    if (mode == 'jass') ...[
+      pin('mainsure', FontAwesomeIcons.solidThumbsUp, const [
+        3, 12, 35, 90, 180, 350, 700, 1200, //
+      ]),
+      pin('doublepique', null, _exploits, texte: '×2'),
+      pin('trio', FontAwesomeIcons.peopleGroup, _exploits),
+      pin('maitrevariantes', FontAwesomeIcons.wandMagicSparkles, const [8]),
+    ] else ...[
+      pin('gratuit', FontAwesomeIcons.gift, _rares),
+      pin('ambition', FontAwesomeIcons.stairs, const [
+        1000, 1250, 1500, 1750, 2000, 2500, 3000, 4000, //
+      ]),
+    ],
+    pin('toutpuissant', FontAwesomeIcons.dumbbell, const [3]),
+    pin('coupdouble', FontAwesomeIcons.checkDouble, const [1]),
+    pin('fidelecouleur', FontAwesomeIcons.fillDrip, const [5]),
+    pin('courroyale', FontAwesomeIcons.solidChessQueen, const [1]),
   ];
 }
 
@@ -214,6 +296,50 @@ List<Pin> _pomme() => const [
     modes: {'pomme'},
     pomme: true,
   ),
+  Pin(
+    'malgretout',
+    GroupePin.pomme,
+    FontAwesomeIcons.bandage,
+    _rares,
+    modes: {'pomme'},
+  ),
+  Pin(
+    'podium',
+    GroupePin.pomme,
+    FontAwesomeIcons.rankingStar,
+    [1],
+    modes: {'pomme'},
+  ),
+  Pin(
+    'vergersauvage',
+    GroupePin.pomme,
+    FontAwesomeIcons.solidLemon,
+    [4],
+    modes: {'pomme'},
+    pomme: true,
+  ),
+  Pin(
+    'croquelavie',
+    GroupePin.pomme,
+    FontAwesomeIcons.solidFaceGrinStars,
+    [3],
+    modes: {'pomme'},
+  ),
+  Pin(
+    'remonteeverger',
+    GroupePin.pomme,
+    FontAwesomeIcons.arrowUpFromGroundWater,
+    [1],
+    modes: {'pomme'},
+    pomme: true,
+  ),
+  Pin(
+    'aveuglebon',
+    GroupePin.pomme,
+    FontAwesomeIcons.personWalkingWithCane,
+    [1],
+    modes: {'pomme'},
+  ),
 ];
 
 List<Pin> _rams() {
@@ -235,6 +361,15 @@ List<Pin> _rams() {
       5, 20, 60, 150, 300, 600, 1200, 2000, //
     ]),
     pin('voliere', FontAwesomeIcons.feather, const [3]),
+    pin('donneurchanceux', FontAwesomeIcons.clover, const [
+      5, 20, 60, 150, 300, 600, 1200, 2000, //
+    ]),
+    pin('panierperce', FontAwesomeIcons.basketShopping, const [
+      3, 10, 25, 60, 120, 250, 500, 1000, //
+    ]),
+    pin('sansfaute', FontAwesomeIcons.solidCircleCheck, const [1]),
+    pin('tetebrulee', FontAwesomeIcons.fireFlameCurved, const [1]),
+    pin('justecompte', FontAwesomeIcons.bullseye, const [1]),
   ];
 }
 
@@ -279,6 +414,51 @@ List<Pin> _secrets() => const [
     [1],
     modes: {'pomme'},
     pomme: true,
+  ),
+  Pin('levetot', GroupePin.secret, FontAwesomeIcons.mugSaucer, _exploits),
+  Pin('souslesapin', GroupePin.secret, FontAwesomeIcons.sleigh, [1]),
+  Pin('bissextile', GroupePin.secret, FontAwesomeIcons.solidCalendarPlus, [1]),
+  Pin('nuitblanche', GroupePin.secret, FontAwesomeIcons.solidEye, [1]),
+  Pin('bredouille', GroupePin.secret, FontAwesomeIcons.fish, [
+    1, 3, 6, 12, 20, 35, 60, 100, //
+  ], modes: {'jass', 'mise'}),
+  Pin(
+    'zeropointe',
+    GroupePin.secret,
+    FontAwesomeIcons.solidCircleXmark,
+    _exploits,
+    modes: {'jass', 'mise'},
+  ),
+  Pin(
+    'tropgourmand',
+    GroupePin.secret,
+    FontAwesomeIcons.burger,
+    [1],
+    modes: {'mise'},
+  ),
+  Pin(
+    'dernierclasse',
+    GroupePin.secret,
+    FontAwesomeIcons.graduationCap,
+    [1],
+    modes: {'pomme'},
+  ),
+  Pin(
+    'casedepart',
+    GroupePin.secret,
+    FontAwesomeIcons.arrowRotateLeft,
+    _rares,
+    modes: {'pomme'},
+  ),
+  Pin('blindratee', GroupePin.secret, FontAwesomeIcons.solidFaceSadTear, [
+    1, 2, 3, 4, 5, 6, 8, 10, //
+  ], modes: {'rams'}),
+  Pin(
+    'poulemouillee',
+    GroupePin.secret,
+    FontAwesomeIcons.egg,
+    [5],
+    modes: {'rams'},
   ),
 ];
 

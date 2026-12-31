@@ -78,17 +78,14 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
     delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
+    ...GlobalMaterialLocalizations.delegates,
   ];
 
   /// A list of this localizations delegate's supported locales.
@@ -3859,7 +3856,7 @@ abstract class AppLocalizations {
   /// No description provided for @pinsjoueursaide.
   ///
   /// In en, this message translates to:
-  /// **'Rewards earned by playing, shown next to the names. Off: pins are no longer calculated or shown; they are recalculated when turned back on.'**
+  /// **'Pins shown next to the names, with new ones announced on the home page. Off: they can still be seen on the Players page by tapping a player.'**
   String get pinsjoueursaide;
 
   /// No description provided for @nombrepins.
@@ -3873,6 +3870,762 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The others are summed up as “+N”'**
   String get nombrepinsaide;
+
+  /// No description provided for @pinportemalheurnom.
+  ///
+  /// In en, this message translates to:
+  /// **'Jinx'**
+  String get pinportemalheurnom;
+
+  /// No description provided for @pinportemalheuraide.
+  ///
+  /// In en, this message translates to:
+  /// **'Games lost'**
+  String get pinportemalheuraide;
+
+  /// No description provided for @pinventtournenom.
+  ///
+  /// In en, this message translates to:
+  /// **'The tide turns'**
+  String get pinventtournenom;
+
+  /// No description provided for @pinventtourneaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Win right after three losses in a row'**
+  String get pinventtourneaide;
+
+  /// No description provided for @pinbetenoirenom.
+  ///
+  /// In en, this message translates to:
+  /// **'Nemesis'**
+  String get pinbetenoirenom;
+
+  /// No description provided for @pinbetenoireaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Wins against the same opponent'**
+  String get pinbetenoireaide;
+
+  /// No description provided for @pingrandetableenom.
+  ///
+  /// In en, this message translates to:
+  /// **'Full table'**
+  String get pingrandetableenom;
+
+  /// No description provided for @pingrandetableeaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Games with six or more players'**
+  String get pingrandetableeaide;
+
+  /// No description provided for @pintournoinom.
+  ///
+  /// In en, this message translates to:
+  /// **'Tournament'**
+  String get pintournoinom;
+
+  /// No description provided for @pintournoiaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Record: wins on the same day'**
+  String get pintournoiaide;
+
+  /// No description provided for @pinweekendnom.
+  ///
+  /// In en, this message translates to:
+  /// **'Game weekend'**
+  String get pinweekendnom;
+
+  /// No description provided for @pinweekendaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Games played on a Saturday or Sunday'**
+  String get pinweekendaide;
+
+  /// No description provided for @pinanciennom.
+  ///
+  /// In en, this message translates to:
+  /// **'Veteran'**
+  String get pinanciennom;
+
+  /// No description provided for @pinancienaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Months between the first and the latest game'**
+  String get pinancienaide;
+
+  /// No description provided for @pinhoteparfaitnom.
+  ///
+  /// In en, this message translates to:
+  /// **'Perfect host'**
+  String get pinhoteparfaitnom;
+
+  /// No description provided for @pinhoteparfaitaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Games played with guests'**
+  String get pinhoteparfaitaide;
+
+  /// No description provided for @pinquatresaisonsnom.
+  ///
+  /// In en, this message translates to:
+  /// **'Four seasons'**
+  String get pinquatresaisonsnom;
+
+  /// No description provided for @pinquatresaisonsaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Play in spring, summer, autumn and winter'**
+  String get pinquatresaisonsaide;
+
+  /// No description provided for @pintouteanneenom.
+  ///
+  /// In en, this message translates to:
+  /// **'All year round'**
+  String get pintouteanneenom;
+
+  /// No description provided for @pintouteanneeaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Play in each of the twelve months'**
+  String get pintouteanneeaide;
+
+  /// No description provided for @pinleretournom.
+  ///
+  /// In en, this message translates to:
+  /// **'The comeback'**
+  String get pinleretournom;
+
+  /// No description provided for @pinleretouraide.
+  ///
+  /// In en, this message translates to:
+  /// **'Play again after six months without a game'**
+  String get pinleretouraide;
+
+  /// No description provided for @pinmenucompletnom.
+  ///
+  /// In en, this message translates to:
+  /// **'Full menu'**
+  String get pinmenucompletnom;
+
+  /// No description provided for @pinmenucompletaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Play all four games on the same day'**
+  String get pinmenucompletaide;
+
+  /// No description provided for @pinpartieexpressnom.
+  ///
+  /// In en, this message translates to:
+  /// **'Express game'**
+  String get pinpartieexpressnom;
+
+  /// No description provided for @pinpartieexpressaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish a game in under ten minutes, with the usual target or higher'**
+  String get pinpartieexpressaide;
+
+  /// No description provided for @pinchampiontitrenom.
+  ///
+  /// In en, this message translates to:
+  /// **'Defending champion'**
+  String get pinchampiontitrenom;
+
+  /// No description provided for @pinchampiontitreaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Win a game, then its rematch'**
+  String get pinchampiontitreaide;
+
+  /// No description provided for @pinheurerevanchenom.
+  ///
+  /// In en, this message translates to:
+  /// **'Payback time'**
+  String get pinheurerevanchenom;
+
+  /// No description provided for @pinheurerevancheaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Lose a game, then win the rematch'**
+  String get pinheurerevancheaide;
+
+  /// No description provided for @pinmarathoniennom.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-distance runner'**
+  String get pinmarathoniennom;
+
+  /// No description provided for @pinmarathonienaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds played'**
+  String get pinmarathonienaide;
+
+  /// No description provided for @pintourdefolienom.
+  ///
+  /// In en, this message translates to:
+  /// **'Crazy round'**
+  String get pintourdefolienom;
+
+  /// No description provided for @pintourdefolieaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Record: team points in one round, melds included'**
+  String get pintourdefolieaide;
+
+  /// No description provided for @pincoudeacoudenom.
+  ///
+  /// In en, this message translates to:
+  /// **'Neck and neck'**
+  String get pincoudeacoudenom;
+
+  /// No description provided for @pincoudeacoudeaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Wins after five or more lead changes'**
+  String get pincoudeacoudeaide;
+
+  /// No description provided for @pinatoutpiquenom.
+  ///
+  /// In en, this message translates to:
+  /// **'Spade work'**
+  String get pinatoutpiquenom;
+
+  /// No description provided for @pinatoutpiqueaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds played with spades as trump'**
+  String get pinatoutpiqueaide;
+
+  /// No description provided for @pinatoutcoeurnom.
+  ///
+  /// In en, this message translates to:
+  /// **'Heartthrob'**
+  String get pinatoutcoeurnom;
+
+  /// No description provided for @pinatoutcoeuraide.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds played with hearts as trump'**
+  String get pinatoutcoeuraide;
+
+  /// No description provided for @pinatouttreflenom.
+  ///
+  /// In en, this message translates to:
+  /// **'In clover'**
+  String get pinatouttreflenom;
+
+  /// No description provided for @pinatouttrefleaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds played with clubs as trump'**
+  String get pinatouttrefleaide;
+
+  /// No description provided for @pinatoutcarreaunom.
+  ///
+  /// In en, this message translates to:
+  /// **'Rough diamond'**
+  String get pinatoutcarreaunom;
+
+  /// No description provided for @pinatoutcarreauaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds played with diamonds as trump'**
+  String get pinatoutcarreauaide;
+
+  /// No description provided for @pinquatreasnom.
+  ///
+  /// In en, this message translates to:
+  /// **'Four Aces'**
+  String get pinquatreasnom;
+
+  /// No description provided for @pinquatreasaide.
+  ///
+  /// In en, this message translates to:
+  /// **'“Four Aces (100)” melds'**
+  String get pinquatreasaide;
+
+  /// No description provided for @pinpluieannoncesnom.
+  ///
+  /// In en, this message translates to:
+  /// **'Shower of melds'**
+  String get pinpluieannoncesnom;
+
+  /// No description provided for @pinpluieannoncesaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Record: melds per round, in a game of six rounds or more'**
+  String get pinpluieannoncesaide;
+
+  /// No description provided for @pinmainsurenom.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe hands'**
+  String get pinmainsurenom;
+
+  /// No description provided for @pinmainsureaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds with more trick points than the other team when the player chose trump'**
+  String get pinmainsureaide;
+
+  /// No description provided for @pindoublepiquenom.
+  ///
+  /// In en, this message translates to:
+  /// **'Double spades'**
+  String get pindoublepiquenom;
+
+  /// No description provided for @pindoublepiqueaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Wins with the double spades variant'**
+  String get pindoublepiqueaide;
+
+  /// No description provided for @pintrionom.
+  ///
+  /// In en, this message translates to:
+  /// **'Trio'**
+  String get pintrionom;
+
+  /// No description provided for @pintrioaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Wins in a team of three players'**
+  String get pintrioaide;
+
+  /// No description provided for @pinmaitrevariantesnom.
+  ///
+  /// In en, this message translates to:
+  /// **'Master of variants'**
+  String get pinmaitrevariantesnom;
+
+  /// No description provided for @pinmaitrevariantesaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Win with every Jass variant'**
+  String get pinmaitrevariantesaide;
+
+  /// No description provided for @pingratuitnom.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s free'**
+  String get pingratuitnom;
+
+  /// No description provided for @pingratuitaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Wins with the smaller team and half the other target or less'**
+  String get pingratuitaide;
+
+  /// No description provided for @pinambitionnom.
+  ///
+  /// In en, this message translates to:
+  /// **'Ambition'**
+  String get pinambitionnom;
+
+  /// No description provided for @pinambitionaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Record: highest target achieved in a win'**
+  String get pinambitionaide;
+
+  /// No description provided for @pintoutpuissantnom.
+  ///
+  /// In en, this message translates to:
+  /// **'Almighty'**
+  String get pintoutpuissantnom;
+
+  /// No description provided for @pintoutpuissantaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Three matches in the same game'**
+  String get pintoutpuissantaide;
+
+  /// No description provided for @pincoupdoublenom.
+  ///
+  /// In en, this message translates to:
+  /// **'Double strike'**
+  String get pincoupdoublenom;
+
+  /// No description provided for @pincoupdoubleaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Two matches in a row'**
+  String get pincoupdoubleaide;
+
+  /// No description provided for @pinfidelecouleurnom.
+  ///
+  /// In en, this message translates to:
+  /// **'True to its suit'**
+  String get pinfidelecouleurnom;
+
+  /// No description provided for @pinfidelecouleuraide.
+  ///
+  /// In en, this message translates to:
+  /// **'The team chooses the same trump suit five times in one game'**
+  String get pinfidelecouleuraide;
+
+  /// No description provided for @pincourroyalenom.
+  ///
+  /// In en, this message translates to:
+  /// **'Royal court'**
+  String get pincourroyalenom;
+
+  /// No description provided for @pincourroyaleaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Four Kings and four Queens in the same game'**
+  String get pincourroyaleaide;
+
+  /// No description provided for @pinmalgretoutnom.
+  ///
+  /// In en, this message translates to:
+  /// **'Against all odds'**
+  String get pinmalgretoutnom;
+
+  /// No description provided for @pinmalgretoutaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Wins with three 🍎 or more'**
+  String get pinmalgretoutaide;
+
+  /// No description provided for @pinpodiumnom.
+  ///
+  /// In en, this message translates to:
+  /// **'Podium'**
+  String get pinpodiumnom;
+
+  /// No description provided for @pinpodiumaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish in the top three with four or more players'**
+  String get pinpodiumaide;
+
+  /// No description provided for @pinvergersauvagenom.
+  ///
+  /// In en, this message translates to:
+  /// **'Wild orchard'**
+  String get pinvergersauvagenom;
+
+  /// No description provided for @pinvergersauvageaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Win with every Pomme variant'**
+  String get pinvergersauvageaide;
+
+  /// No description provided for @pincroquelavienom.
+  ///
+  /// In en, this message translates to:
+  /// **'Zest for life'**
+  String get pincroquelavienom;
+
+  /// No description provided for @pincroquelavieaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Three points in a row without another player scoring'**
+  String get pincroquelavieaide;
+
+  /// No description provided for @pinremonteevergernom.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up the tree'**
+  String get pinremonteevergernom;
+
+  /// No description provided for @pinremonteevergeraide.
+  ///
+  /// In en, this message translates to:
+  /// **'Win after dropping below zero'**
+  String get pinremonteevergeraide;
+
+  /// No description provided for @pinaveuglebonnom.
+  ///
+  /// In en, this message translates to:
+  /// **'Blind but good'**
+  String get pinaveuglebonnom;
+
+  /// No description provided for @pinaveuglebonaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the blind and score a point in the same round'**
+  String get pinaveuglebonaide;
+
+  /// No description provided for @pindonneurchanceuxnom.
+  ///
+  /// In en, this message translates to:
+  /// **'Lucky dealer'**
+  String get pindonneurchanceuxnom;
+
+  /// No description provided for @pindonneurchanceuxaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tricks taken while holding the pile card'**
+  String get pindonneurchanceuxaide;
+
+  /// No description provided for @pinpanierpercenom.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaky basket'**
+  String get pinpanierpercenom;
+
+  /// No description provided for @pinpanierperceaide.
+  ///
+  /// In en, this message translates to:
+  /// **'🍎 received at Ram\'s'**
+  String get pinpanierperceaide;
+
+  /// No description provided for @pinsansfautenom.
+  ///
+  /// In en, this message translates to:
+  /// **'Flawless'**
+  String get pinsansfautenom;
+
+  /// No description provided for @pinsansfauteaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Win without any 🍎'**
+  String get pinsansfauteaide;
+
+  /// No description provided for @pintetebruleenom.
+  ///
+  /// In en, this message translates to:
+  /// **'Daredevil'**
+  String get pintetebruleenom;
+
+  /// No description provided for @pintetebruleeaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Win without ever passing'**
+  String get pintetebruleeaide;
+
+  /// No description provided for @pinjustecomptenom.
+  ///
+  /// In en, this message translates to:
+  /// **'Spot on'**
+  String get pinjustecomptenom;
+
+  /// No description provided for @pinjustecompteaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Win with exactly the target'**
+  String get pinjustecompteaide;
+
+  /// No description provided for @pinlevetotnom.
+  ///
+  /// In en, this message translates to:
+  /// **'Early bird'**
+  String get pinlevetotnom;
+
+  /// No description provided for @pinlevetotaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Games finished between 5 and 8 am'**
+  String get pinlevetotaide;
+
+  /// No description provided for @pinsouslesapinnom.
+  ///
+  /// In en, this message translates to:
+  /// **'Under the tree'**
+  String get pinsouslesapinnom;
+
+  /// No description provided for @pinsouslesapinaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Play on 24 or 25 December'**
+  String get pinsouslesapinaide;
+
+  /// No description provided for @pinbissextilenom.
+  ///
+  /// In en, this message translates to:
+  /// **'Leap day'**
+  String get pinbissextilenom;
+
+  /// No description provided for @pinbissextileaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Play on 29 February'**
+  String get pinbissextileaide;
+
+  /// No description provided for @pinnuitblanchenom.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleepless night'**
+  String get pinnuitblanchenom;
+
+  /// No description provided for @pinnuitblancheaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Play a game lasting over three hours'**
+  String get pinnuitblancheaide;
+
+  /// No description provided for @pinbredouillenom.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty-handed'**
+  String get pinbredouillenom;
+
+  /// No description provided for @pinbredouilleaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches conceded'**
+  String get pinbredouilleaide;
+
+  /// No description provided for @pinzeropointenom.
+  ///
+  /// In en, this message translates to:
+  /// **'Big fat zero'**
+  String get pinzeropointenom;
+
+  /// No description provided for @pinzeropointeaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Losses without any team meld'**
+  String get pinzeropointeaide;
+
+  /// No description provided for @pintropgourmandnom.
+  ///
+  /// In en, this message translates to:
+  /// **'Too greedy'**
+  String get pintropgourmandnom;
+
+  /// No description provided for @pintropgourmandaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Miss your own target'**
+  String get pintropgourmandaide;
+
+  /// No description provided for @pindernierclassenom.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom of the class'**
+  String get pindernierclassenom;
+
+  /// No description provided for @pindernierclasseaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish last'**
+  String get pindernierclasseaide;
+
+  /// No description provided for @pincasedepartnom.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to square one'**
+  String get pincasedepartnom;
+
+  /// No description provided for @pincasedepartaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish with exactly zero points'**
+  String get pincasedepartaide;
+
+  /// No description provided for @pinblindrateenom.
+  ///
+  /// In en, this message translates to:
+  /// **'Blind fail'**
+  String get pinblindrateenom;
+
+  /// No description provided for @pinblindrateeaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Games with four or more blinds taken, all without a single trick'**
+  String get pinblindrateeaide;
+
+  /// No description provided for @pinpoulemouilleenom.
+  ///
+  /// In en, this message translates to:
+  /// **'Chicken'**
+  String get pinpoulemouilleenom;
+
+  /// No description provided for @pinpoulemouilleeaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass five rounds in a row'**
+  String get pinpoulemouilleeaide;
+
+  /// No description provided for @pinvergersauvagepatate.
+  ///
+  /// In en, this message translates to:
+  /// **'Wild veg patch'**
+  String get pinvergersauvagepatate;
+
+  /// No description provided for @pinremonteevergerpatate.
+  ///
+  /// In en, this message translates to:
+  /// **'Back out of the ground'**
+  String get pinremonteevergerpatate;
+
+  /// No description provided for @chibrer.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass on'**
+  String get chibrer;
+
+  /// No description provided for @chibreraide.
+  ///
+  /// In en, this message translates to:
+  /// **'Let the teammate choose trump'**
+  String get chibreraide;
+
+  /// No description provided for @chibrepar.
+  ///
+  /// In en, this message translates to:
+  /// **'passed on by {noms}'**
+  String chibrepar(String noms);
+
+  /// No description provided for @quiaprisblind.
+  ///
+  /// In en, this message translates to:
+  /// **'Who took the blind?'**
+  String get quiaprisblind;
+
+  /// No description provided for @personne.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody'**
+  String get personne;
+
+  /// No description provided for @blindprisepersonne.
+  ///
+  /// In en, this message translates to:
+  /// **'Blind: nobody'**
+  String get blindprisepersonne;
+
+  /// No description provided for @blindprisepar.
+  ///
+  /// In en, this message translates to:
+  /// **'Blind taken: {noms}'**
+  String blindprisepar(String noms);
+
+  /// No description provided for @blindobligatoire.
+  ///
+  /// In en, this message translates to:
+  /// **'Blind required'**
+  String get blindobligatoire;
+
+  /// No description provided for @blindobligatoireaide.
+  ///
+  /// In en, this message translates to:
+  /// **'You must say who took the blind, or nobody, before going to the next round. Only when the blind is tracked.'**
+  String get blindobligatoireaide;
+
+  /// No description provided for @revanchede.
+  ///
+  /// In en, this message translates to:
+  /// **'Rematch of “{partie}” ({date})'**
+  String revanchede(String partie, String date);
+
+  /// No description provided for @revanchesupprimee.
+  ///
+  /// In en, this message translates to:
+  /// **'Rematch of a deleted game'**
+  String get revanchesupprimee;
+
+  /// No description provided for @dureepartie.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration: {duree}'**
+  String dureepartie(String duree);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

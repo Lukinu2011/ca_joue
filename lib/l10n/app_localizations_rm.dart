@@ -2015,11 +2015,397 @@ class AppLocalizationsRm extends AppLocalizations {
   String get pinsjoueurs => 'Pins dals giugaders';
 
   @override
-  String get pinsjoueursaide => 'Premis gudagnads cun giugar, mussads sper ils nums. Deactivà: ils pins na vegnan betg pli calculads ni mussads; els vegnan recalculads cun reactivar.';
+  String get pinsjoueursaide => 'Pins mussads sper ils nums, ils novs vegnan annunziads sin la pagina iniziala. Deactivà: els restan visibels sin la pagina dals giugaders, cun tutgar in giugader.';
 
   @override
   String get nombrepins => 'Pins sper il num';
 
   @override
   String get nombrepinsaide => 'Ils auters vegnan resumads cun «+N»';
+
+  @override
+  String get pinportemalheurnom => 'Purtadisgrazia';
+
+  @override
+  String get pinportemalheuraide => 'Partidas persas';
+
+  @override
+  String get pinventtournenom => 'Il vent sa vieuta';
+
+  @override
+  String get pinventtourneaide => 'Gudagnar directamain suenter trais terradas consecutivas';
+
+  @override
+  String get pinbetenoirenom => 'Malsogn';
+
+  @override
+  String get pinbetenoireaide => 'Victorias cunter il medem adversari';
+
+  @override
+  String get pingrandetableenom => 'Gronda maisa';
+
+  @override
+  String get pingrandetableeaide => 'Partidas cun sis u dapli giugaders';
+
+  @override
+  String get pintournoinom => 'Turnier';
+
+  @override
+  String get pintournoiaide => 'Record: victorias il medem di';
+
+  @override
+  String get pinweekendnom => 'Fin d\'emna da gieu';
+
+  @override
+  String get pinweekendaide => 'Partidas giugadas ina sonda u dumengia';
+
+  @override
+  String get pinanciennom => 'Veteran';
+
+  @override
+  String get pinancienaide => 'Mais tranter l\'emprima e l\'ultima partida';
+
+  @override
+  String get pinhoteparfaitnom => 'Ospitant perfetg';
+
+  @override
+  String get pinhoteparfaitaide => 'Partidas giugadas cun giasts';
+
+  @override
+  String get pinquatresaisonsnom => 'Quatter stagiuns';
+
+  @override
+  String get pinquatresaisonsaide => 'Giugar la primavaira, la stad, l\'atun e l\'enviern';
+
+  @override
+  String get pintouteanneenom => 'L\'entir onn';
+
+  @override
+  String get pintouteanneeaide => 'Giugar en mintgin dals dudesch mais';
+
+  @override
+  String get pinleretournom => 'Il return';
+
+  @override
+  String get pinleretouraide => 'Giugar puspè suenter sis mais senza partida';
+
+  @override
+  String get pinmenucompletnom => 'Menu cumplet';
+
+  @override
+  String get pinmenucompletaide => 'Giugar ils quatter gieus il medem di';
+
+  @override
+  String get pinpartieexpressnom => 'Partida express';
+
+  @override
+  String get pinpartieexpressaide => 'Finir ina partida en main che diesch minutas, cun la finamira usitada u dapli';
+
+  @override
+  String get pinchampiontitrenom => 'Campiun en carica';
+
+  @override
+  String get pinchampiontitreaide => 'Gudagnar ina partida e lura la revanscha';
+
+  @override
+  String get pinheurerevanchenom => 'L\'ura da la revanscha';
+
+  @override
+  String get pinheurerevancheaide => 'Perder ina partida e lura gudagnar la revanscha';
+
+  @override
+  String get pinmarathoniennom => 'Currider da maraton';
+
+  @override
+  String get pinmarathonienaide => 'Rundas giugadas';
+
+  @override
+  String get pintourdefolienom => 'Runda da narradads';
+
+  @override
+  String get pintourdefolieaide => 'Record: puncts da l\'equipa en ina runda, cun annunzias';
+
+  @override
+  String get pincoudeacoudenom => 'Chau a chau';
+
+  @override
+  String get pincoudeacoudeaide => 'Victorias suenter tschintg u dapli midadas al tgau';
+
+  @override
+  String get pinatoutpiquenom => 'Cun la pala';
+
+  @override
+  String get pinatoutpiqueaide => 'Rundas giugadas cun trumf pala';
+
+  @override
+  String get pinatoutcoeurnom => 'Bel cor';
+
+  @override
+  String get pinatoutcoeuraide => 'Rundas giugadas cun trumf cor';
+
+  @override
+  String get pinatouttreflenom => 'Plain traifegl';
+
+  @override
+  String get pinatouttrefleaide => 'Rundas giugadas cun trumf crusch';
+
+  @override
+  String get pinatoutcarreaunom => 'Diamant criv';
+
+  @override
+  String get pinatoutcarreauaide => 'Rundas giugadas cun trumf quader';
+
+  @override
+  String get pinquatreasnom => 'Quatter ass';
+
+  @override
+  String get pinquatreasaide => 'Annunzias «tschient ils ass»';
+
+  @override
+  String get pinpluieannoncesnom => 'Plievgia d\'annunzias';
+
+  @override
+  String get pinpluieannoncesaide => 'Record: annunzias per runda, en ina partida d\'almain sis rundas';
+
+  @override
+  String get pinmainsurenom => 'Maun segir';
+
+  @override
+  String get pinmainsureaide => 'Rundas cun dapli puncts da stitgs che l\'autra equipa, cur ch\'il giugader ha fatg trumf';
+
+  @override
+  String get pindoublepiquenom => 'Pic dubel';
+
+  @override
+  String get pindoublepiqueaide => 'Victorias cun la varianta «Pic dubel»';
+
+  @override
+  String get pintrionom => 'Trio';
+
+  @override
+  String get pintrioaide => 'Victorias en in\'equipa da trais giugaders';
+
+  @override
+  String get pinmaitrevariantesnom => 'Maister da las variantas';
+
+  @override
+  String get pinmaitrevariantesaide => 'Gudagnar cun mintga varianta dal Jass';
+
+  @override
+  String get pingratuitnom => 'Gratuit';
+
+  @override
+  String get pingratuitaide => 'Victorias cun l\'equipa pli pitschna e maximal la mesadad da l\'autra finamira';
+
+  @override
+  String get pinambitionnom => 'Ambiziun';
+
+  @override
+  String get pinambitionaide => 'Record: finamira la pli auta cuntanschida cun ina victoria';
+
+  @override
+  String get pintoutpuissantnom => 'Omnipotent';
+
+  @override
+  String get pintoutpuissantaide => 'Trais matchs en la medema partida';
+
+  @override
+  String get pincoupdoublenom => 'Culp dubel';
+
+  @override
+  String get pincoupdoubleaide => 'Dus matchs consecutivs';
+
+  @override
+  String get pinfidelecouleurnom => 'Fidaivel a sia colur';
+
+  @override
+  String get pinfidelecouleuraide => 'L\'equipa fa tschintg giadas trumf en la medema colur en ina partida';
+
+  @override
+  String get pincourroyalenom => 'Curt roiala';
+
+  @override
+  String get pincourroyaleaide => 'Tschient ils retgs e tschient las damas en la medema partida';
+
+  @override
+  String get pinmalgretoutnom => 'Malgrà tut';
+
+  @override
+  String get pinmalgretoutaide => 'Victorias cun trais 🍎 u dapli';
+
+  @override
+  String get pinpodiumnom => 'Podium';
+
+  @override
+  String get pinpodiumaide => 'Finir tranter ils emprims trais, cun quatter u dapli giugaders';
+
+  @override
+  String get pinvergersauvagenom => 'Curtin da fritga selvadi';
+
+  @override
+  String get pinvergersauvageaide => 'Gudagnar cun mintga varianta da la Pomme';
+
+  @override
+  String get pincroquelavienom => 'Gust da viver';
+
+  @override
+  String get pincroquelavieaide => 'Trais puncts consecutivs, senza punct d\'in auter giugader';
+
+  @override
+  String get pinremonteevergernom => 'Puspè si da la planta';
+
+  @override
+  String get pinremonteevergeraide => 'Gudagnar suenter esser stà sut nulla';
+
+  @override
+  String get pinaveuglebonnom => 'Tschorv ma bun';
+
+  @override
+  String get pinaveuglebonaide => 'Prender il blind e far in punct en la medema runda';
+
+  @override
+  String get pindonneurchanceuxnom => 'Reparter fortunà';
+
+  @override
+  String get pindonneurchanceuxaide => 'Stitgs fatgs cun la carta dal mantun';
+
+  @override
+  String get pinpanierpercenom => 'Chanaster furà';
+
+  @override
+  String get pinpanierperceaide => '🍎 retschavids al Ram\'s';
+
+  @override
+  String get pinsansfautenom => 'Senza sbagl';
+
+  @override
+  String get pinsansfauteaide => 'Gudagnar senza nagin 🍎';
+
+  @override
+  String get pintetebruleenom => 'Chau chaud';
+
+  @override
+  String get pintetebruleeaide => 'Gudagnar senza mai passar';
+
+  @override
+  String get pinjustecomptenom => 'Precis il dumber';
+
+  @override
+  String get pinjustecompteaide => 'Gudagnar cun exact la finamira';
+
+  @override
+  String get pinlevetotnom => 'Levà baud';
+
+  @override
+  String get pinlevetotaide => 'Partidas finidas tranter las 5 e las 8';
+
+  @override
+  String get pinsouslesapinnom => 'Sut il pignol';
+
+  @override
+  String get pinsouslesapinaide => 'Giugar ils 24 u 25 da december';
+
+  @override
+  String get pinbissextilenom => 'Di bissextil';
+
+  @override
+  String get pinbissextileaide => 'Giugar ils 29 da favrer';
+
+  @override
+  String get pinnuitblanchenom => 'Notg senza sien';
+
+  @override
+  String get pinnuitblancheaide => 'Giugar ina partida da passa trais uras';
+
+  @override
+  String get pinbredouillenom => 'A mauns vids';
+
+  @override
+  String get pinbredouilleaide => 'Matchs subids';
+
+  @override
+  String get pinzeropointenom => 'Nulla cumpletta';
+
+  @override
+  String get pinzeropointeaide => 'Terradas senza annunzia da l\'equipa';
+
+  @override
+  String get pintropgourmandnom => 'Memia engurd';
+
+  @override
+  String get pintropgourmandaide => 'Betg cuntanscher l\'atgna finamira';
+
+  @override
+  String get pindernierclassenom => 'Ultim da la classa';
+
+  @override
+  String get pindernierclasseaide => 'Finir sco ultim';
+
+  @override
+  String get pincasedepartnom => 'Enavos al cumenzament';
+
+  @override
+  String get pincasedepartaide => 'Finir cun exact nulla puncts';
+
+  @override
+  String get pinblindrateenom => 'Blind manchentà';
+
+  @override
+  String get pinblindrateeaide => 'Partidas cun quatter u dapli blinds prendids, tuts senza stitg';
+
+  @override
+  String get pinpoulemouilleenom => 'Lieur temeletga';
+
+  @override
+  String get pinpoulemouilleeaide => 'Passar tschintg rundas consecutivas';
+
+  @override
+  String get pinvergersauvagepatate => 'Iert selvadi';
+
+  @override
+  String get pinremonteevergerpatate => 'Puspè or da la terra';
+
+  @override
+  String get chibrer => 'Chibrar';
+
+  @override
+  String get chibreraide => 'Laschar tscherner il partenari il trumf';
+
+  @override
+  String chibrepar(String noms) {
+    return 'chibrà da $noms';
+  }
+
+  @override
+  String get quiaprisblind => 'Tgi ha prendì il blind?';
+
+  @override
+  String get personne => 'Nagin';
+
+  @override
+  String get blindprisepersonne => 'Blind: nagin';
+
+  @override
+  String blindprisepar(String noms) {
+    return 'Blind prendì: $noms';
+  }
+
+  @override
+  String get blindobligatoire => 'Blind obligatoric';
+
+  @override
+  String get blindobligatoireaide => 'I sto vegnir ditg tgi che ha prendì il blind, u nagin, avant la proxima runda. Mo sch\'il blind vegn persequità.';
+
+  @override
+  String revanchede(String partie, String date) {
+    return 'Revanscha da «$partie» ($date)';
+  }
+
+  @override
+  String get revanchesupprimee => 'Revanscha d\'ina partida stizzada';
+
+  @override
+  String dureepartie(String duree) {
+    return 'Durada: $duree';
+  }
 }

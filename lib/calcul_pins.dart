@@ -8,18 +8,21 @@
 ///  - CalculPins.prendreNouveaux() : à annoncer à l'accueil.
 ///  - _Suivi : compteurs d'un joueur, partie après partie.
 ///
-/// Rien n'est enregistré : le résultat reste en mémoire jusqu'à ce qu'une
-/// partie soit ajoutée ou supprimée. Réglage désactivé : aucun calcul.
+/// Rien n'est enregistré : le résultat reste en mémoire. Une partie de plus est
+/// ajoutée aux compteurs ; tout est relu seulement après une suppression.
+/// Réglage désactivé : rien à côté des noms, mais la page des pins marche.
 /// ============================================================================
 library;
 
 import 'dart:math';
 
 import 'gestionnaire_comptes.dart';
+import 'models/action_pomme.dart';
 import 'models/affichage_jeu.dart';
 import 'models/annonces.dart';
 import 'models/couleur_carte.dart';
 import 'models/pins.dart';
+import 'models/rams.dart';
 import 'partie_enregistree.dart';
 import 'partie_stat.dart';
 
@@ -27,8 +30,22 @@ import 'partie_stat.dart';
 typedef NouveauPin = ({String idJoueur, String nom, PinObtenu obtenu});
 
 abstract final class CalculPins {
+  static Map<String, _Suivi> _suivis = {};
   static Map<String, Map<String, int>>? _valeurs;
   static int _revision = -1;
+  static int _derniereDate = 0;
+
+  /// Partie → joueur → résultat : la revanche dépend de la partie d'avant.
+  static final Map<String, Map<String, String>> _resultats = {};
+
+  /// Pins déjà choisis pour un nom : évite de les trier à chaque affichage.
+  static final Map<
+    (String, String?, int),
+    ({List<PinObtenu> pins, int reste})
+  >
+  _affiches = {};
+  static int _revisionComptes = -1;
+
   static final Map<(String, String), NouveauPin> _nouveaux = {};
 
   static bool _estInvite(String id) => id.isEmpty || id.startsWith('invite');
@@ -37,15 +54,15 @@ abstract final class CalculPins {
     if (_valeurs == null || _revision != GestionComptes.revisionParties) {
       _valeurs = _calculer();
       _revision = GestionComptes.revisionParties;
+      _affiches.clear();
     }
     return _valeurs!;
   }
 
   static Map<String, Map<String, int>> _calculer() {
-    final suivis = <String, _Suivi>{};
+    _suivis = {};
+    _resultats.clear();
     final evenements = <({int date, void Function() ajouter})>[];
-    _Suivi suivi(String id) => suivis.putIfAbsent(id, () => _Suivi(id));
-
     // Statistiques d'avant les parties complètes, gardées dans les comptes
     for (final c in GestionComptes.recupererTousLesComptes()) {
       for (final (mode, stats) in [
@@ -56,33 +73,58 @@ abstract final class CalculPins {
         for (final s in stats) {
           evenements.add((
             date: s.dateInt,
-            ajouter: () => suivi(c.id).ajouterStat(mode, s),
+            ajouter: () => _suivi(c.id).ajouterStat(mode, s),
           ));
         }
       }
     }
     for (final p in GestionComptes.recupererToutesLesParties()) {
-      evenements.add((
-        date: p.dateInt,
-        ajouter: () {
-          final commun = _DetailPartie(p);
-          for (final id in {for (final j in p.tousLesJoueurs) j.id}) {
-            if (!_estInvite(id)) suivi(id).ajouterPartie(commun);
-          }
-        },
-      ));
+      evenements.add((date: p.dateInt, ajouter: () => _ajouterPartie(p)));
     }
     // Dans l'ordre des dates, pour les séries
     evenements.sort((a, b) => a.date.compareTo(b.date));
     for (final e in evenements) {
       e.ajouter();
     }
-    return {for (final s in suivis.values) s.id: s.valeurs()};
+    _derniereDate = evenements.isEmpty ? 0 : evenements.last.date;
+    return {for (final s in _suivis.values) s.id: s.valeurs()};
+  }
+
+  static _Suivi _suivi(String id) => _suivis.putIfAbsent(id, () => _Suivi(id));
+
+  /// Compte la partie pour tous ses joueurs ; retourne leurs ids.
+  static Set<String> _ajouterPartie(PartieEnregistree p) {
+    final commun = _DetailPartie(p, _resultats[p.revancheDe]);
+    final ids = {
+      for (final j in p.tousLesJoueurs)
+        if (!_estInvite(j.id)) j.id,
+    };
+    _resultats[p.id] = {
+      for (final id in ids) id: _suivi(id).ajouterPartie(commun),
+    };
+    return ids;
+  }
+
+  /// Partie qui vient d'être enregistrée : sans relire les autres.
+  static void _completer(PartieEnregistree p) {
+    final valeurs = _valeurs;
+    if (valeurs == null ||
+        _revision != GestionComptes.revisionParties - 1 ||
+        p.dateInt < _derniereDate ||
+        _resultats.containsKey(p.id)) {
+      return; // tout sera recalculé
+    }
+    for (final id in _ajouterPartie(p)) {
+      valeurs[id] = _suivis[id]!.valeurs();
+    }
+    _derniereDate = p.dateInt;
+    _revision = GestionComptes.revisionParties;
+    _affiches.clear();
   }
 
   /// Avancée du joueur : id du pin → valeur (absente : 0).
   static Map<String, int> valeurs(String idJoueur) =>
-      AffichageJeu.pins ? _toutes[idJoueur] ?? const {} : const {};
+      _toutes[idJoueur] ?? const {};
 
   static List<PinObtenu> _gagnes(Map<String, int> valeurs) => [
     for (final pin in pinsDisponibles)
@@ -105,9 +147,27 @@ abstract final class CalculPins {
     String? mode,
     int? maximum,
   }) {
-    final gagnes = _estInvite(idJoueur)
-        ? const <PinObtenu>[]
-        : obtenus(idJoueur, mode: mode);
+    if (_estInvite(idJoueur) || !AffichageJeu.pins) {
+      return (pins: const [], reste: 0);
+    }
+    _toutes; // à jour avant de lire les choix gardés
+    if (_revisionComptes != GestionComptes.revisionComptes) {
+      _affiches.clear();
+      _revisionComptes = GestionComptes.revisionComptes;
+    }
+    final nombre = maximum ?? AffichageJeu.nombrePins;
+    return _affiches.putIfAbsent(
+      (idJoueur, mode, nombre),
+      () => _choisir(idJoueur, mode, nombre),
+    );
+  }
+
+  static ({List<PinObtenu> pins, int reste}) _choisir(
+    String idJoueur,
+    String? mode,
+    int maximum,
+  ) {
+    final gagnes = obtenus(idJoueur, mode: mode);
     if (gagnes.isEmpty) return (pins: const [], reste: 0);
     final choix = GestionComptes.trouverJoueurParId(idJoueur)?.pinsChoisis;
     int place(PinObtenu o) {
@@ -125,7 +185,7 @@ abstract final class CalculPins {
         }
         return a.$1 - b.$1; // ordre du catalogue
       });
-    final nombre = min(maximum ?? AffichageJeu.nombrePins, ordre.length);
+    final nombre = min(maximum, ordre.length);
     return (
       pins: [for (final (_, o) in ordre.take(nombre)) o],
       reste: ordre.length - nombre,
@@ -148,6 +208,7 @@ abstract final class CalculPins {
     };
     final avant = {for (final id in joueurs.keys) id: niveaux(id)};
     await enregistrer();
+    _completer(partie);
     for (final MapEntry(key: id, value: nom) in joueurs.entries) {
       for (final o in obtenus(id)) {
         if ((avant[id]![o.pin.id] ?? -1) >= (o.niveau?.index ?? 0)) continue;
@@ -169,7 +230,45 @@ abstract final class CalculPins {
 /// Ce qui est commun à tous les joueurs d'une partie, calculé une seule fois.
 class _DetailPartie {
   final PartieEnregistree partie;
-  _DetailPartie(this.partie);
+
+  /// Revanche : résultat de chaque joueur à la partie d'avant ; null si ce
+  /// n'en est pas une, ou si cette partie a été supprimée.
+  final Map<String, String>? avant;
+  _DetailPartie(this.partie, this.avant);
+
+  /// Objectif à partir duquel une partie compte comme express.
+  static const _objectifsExpress = {
+    'jass': 1000,
+    'mise': 1000,
+    'pomme': 7,
+    'rams': 21,
+  };
+
+  late final bool express =
+      !partie.finManuelle &&
+      partie.objectifMax >= _objectifsExpress[partie.mode]! &&
+      (partie.duree ?? const Duration(days: 1)) < const Duration(minutes: 10);
+
+  late final bool longue =
+      (partie.duree ?? Duration.zero) > const Duration(hours: 3);
+
+  late final Map<int, _DetailEquipe> equipes = {
+    for (final e in [1, 2]) e: _DetailEquipe(partie, e),
+  };
+
+  /// Fois où l'équipe en tête a changé, à la fin d'un tour.
+  late final int changementsDeTete = () {
+    var ecart = 0.0, nombre = 0;
+    int? tete;
+    for (final e in partie.historique) {
+      ecart += e.ptsEquipe1 - e.ptsEquipe2;
+      if (e.estAnnonce || e.estSpecial || ecart == 0) continue;
+      final devant = ecart > 0 ? 1 : 2;
+      if (tete != null && tete != devant) nombre++;
+      tete = devant;
+    }
+    return nombre;
+  }();
 
   late final Map<int, PartieStat> stats = {
     for (final e in [1, 2]) e: partie.statPourEquipe(e),
@@ -217,6 +316,44 @@ class _DetailPartie {
   late final scores = partie.scoresRams;
 }
 
+/// Exploits d'une équipe pendant une partie de Jass ou de Mise.
+class _DetailEquipe {
+  int tourMax = 0; // points d'un tour, annonces comprises
+  int annonces = 0;
+  int matchsSubis = 0;
+  int memeCouleur = 0; // atouts de l'équipe dans sa couleur préférée
+  bool deuxMatchsDeSuite = false;
+
+  _DetailEquipe(PartieEnregistree partie, int equipe) {
+    double points(EntreeHistorique e, int eq) =>
+        eq == 1 ? e.ptsEquipe1 : e.ptsEquipe2;
+    final autre = equipe == 1 ? 2 : 1;
+    final couleurs = <CouleurCarte, int>{};
+    var tour = 0.0;
+    var matchAvant = false;
+    for (final e in partie.historique) {
+      if (e.estSpecial) continue;
+      tour += points(e, equipe);
+      tourMax = max(tourMax, tour.toInt());
+      if (e.estAnnonce) {
+        if (points(e, equipe) > 0) annonces++;
+        continue;
+      }
+      tour = 0; // un pli ferme le tour
+      final match = e.description == Annonces.match;
+      if (match && points(e, autre) > 0) matchsSubis++;
+      final reussi = match && points(e, equipe) > 0;
+      if (reussi && matchAvant) deuxMatchsDeSuite = true;
+      matchAvant = reussi;
+      if (e.atoutEquipe == equipe) {
+        if (e.couleurAtout case final c?) {
+          memeCouleur = max(memeCouleur, couleurs[c] = (couleurs[c] ?? 0) + 1);
+        }
+      }
+    }
+  }
+}
+
 class _Suivi {
   final String id;
   _Suivi(this.id);
@@ -232,6 +369,13 @@ class _Suivi {
   final Map<int, int> _parJour = {};
   final Map<(String, String), int> _duos = {}; // (mode, coéquipier) → série
   int _serie = 0;
+  int _defaites = 0; // de suite
+  final Map<String, int> _battus = {}; // adversaire → victoires
+  final Map<int, int> _victoiresParJour = {};
+  final Map<int, Set<String>> _modesParJour = {};
+  final Set<int> _mois = {};
+  final Set<String> _variantesGagnees = {}; // `<mode>_<variante>`
+  DateTime? _premiere, _derniere;
 
   void _plus(String pin, [int n = 1]) => _v[pin] = (_v[pin] ?? 0) + max(0, n);
   void _record(String pin, int n) => _v[pin] = max(_v[pin] ?? 0, n);
@@ -248,9 +392,12 @@ class _Suivi {
     _parties[mode] = (_parties[mode] ?? 0) + 1;
     _si(victoire, 'vainqueur');
     if (victoire) _gagnes.add(mode);
+    _si(s.resultat == 'defaite', 'portemalheur');
+    _si(victoire && _defaites >= 3, 'venttourne');
+    _defaites = s.resultat == 'defaite' ? _defaites + 1 : 0;
     _serie = victoire ? _serie + 1 : 0;
     _record('enfeu', _serie);
-    if (s.dateInt > 0) _ajouterDate(s.dateInt);
+    if (s.dateInt > 0) _ajouterDate(s.dateInt, mode, victoire);
     switch (mode) {
       case 'pomme':
         _ajouterPomme(s, victoire);
@@ -261,7 +408,7 @@ class _Suivi {
     }
   }
 
-  void _ajouterDate(int dateInt) {
+  void _ajouterDate(int dateInt, String mode, bool victoire) {
     final d = DateTime.fromMillisecondsSinceEpoch(dateInt);
     final jour = d.year * 10000 + d.month * 100 + d.day;
     _jours.add(jour);
@@ -269,7 +416,33 @@ class _Suivi {
     _si(d.month == 1 && d.day == 1, 'bonneannee');
     _si(d.month == 8 && d.day == 1, 'premieraout');
     _si(d.hour < 5, 'noctambule');
+    _si(d.hour >= 5 && d.hour < 8, 'levetot');
+    _si(d.weekday >= DateTime.saturday, 'weekend');
+    _si(d.month == 12 && (d.day == 24 || d.day == 25), 'souslesapin');
+    _si(d.month == 2 && d.day == 29, 'bissextile');
+    _mois.add(d.month);
+    final modes = _modesParJour.putIfAbsent(jour, () => {})..add(mode);
+    _record('menucomplet', modes.length);
+    if (victoire) {
+      _record(
+        'tournoi',
+        _victoiresParJour[jour] = (_victoiresParJour[jour] ?? 0) + 1,
+      );
+    }
+    if (_derniere case final avant?) {
+      _si(_moisEntre(avant, d) >= 6, 'leretour');
+    }
+    _premiere ??= d;
+    _derniere = d;
+    _record('ancien', _moisEntre(_premiere!, d));
   }
+
+  /// Mois entiers écoulés.
+  static int _moisEntre(DateTime debut, DateTime fin) =>
+      (fin.year - debut.year) * 12 +
+      fin.month -
+      debut.month -
+      (fin.day < debut.day ? 1 : 0);
 
   void _ajouterEquipe(String mode, PartieStat s, bool victoire) {
     _si(victoire, mode == 'jass' ? 'jass_roijass' : 'mise_paroletenue');
@@ -285,6 +458,10 @@ class _Suivi {
     _plus('${mode}_bellesuite', s.troisCartes + s.cinquante + s.cent);
     _plus('${mode}_stock', s.stock);
     _plus('${mode}_match', s.match);
+    _record('${mode}_toutpuissant', s.match);
+    _plus('${mode}_marathonien', s.nbTours);
+    _plus('${mode}_quatreas', s.centLesAs);
+    _si(s.centLesRois > 0 && s.centLesDames > 0, '${mode}_courroyale');
     _si(
       s.deuxCentsLesBuugs > 0 && s.centCinquanteLesNells > 0,
       '${mode}_jackpot',
@@ -305,6 +482,8 @@ class _Suivi {
     _plus('cueilleur', s.pommes);
     _si(victoire && s.pommes == 0, 'sanspepin');
     _si(s.pommes >= 5, 'compote');
+    _si(victoire && s.pommes >= 3, 'malgretout');
+    _si(s.pointsPlies == s.pommes, 'casedepart');
     _si(
       s.objectif > 0 && s.pointsPlies - s.pommes <= -s.objectif,
       'danslespommes',
@@ -319,10 +498,15 @@ class _Suivi {
     _plus('prudent', s.passes);
     _record('voliere', s.oiseaux);
     _si(s.pointsPlies < 0, 'souszero');
+    _plus('panierperce', s.pommes);
+    _si(victoire && s.pommes == 0, 'sansfaute');
+    _si(victoire && s.passes == 0, 'tetebrulee');
+    _si(victoire && s.pointsPlies == s.objectif, 'justecompte');
   }
 
   // ================= PARTIES COMPLÈTES =================
-  void ajouterPartie(_DetailPartie d) {
+  /// Retourne le résultat du joueur.
+  String ajouterPartie(_DetailPartie d) {
     final p = d.partie;
     final int equipe;
     final PartieStat stat;
@@ -341,6 +525,26 @@ class _Suivi {
     if (p.variante != 'classique') _variantes.add(p.variante);
 
     final victoire = stat.resultat == 'victoire';
+    if (victoire && p.variante != 'classique') {
+      _variantesGagnees.add('${p.mode}_${p.variante}');
+    }
+    _si(p.tousLesJoueurs.length >= 6, 'grandetablee');
+    _si(p.tousLesJoueurs.any((j) => j.estInvite), 'hoteparfait');
+    _si(d.express, 'partieexpress');
+    _si(d.longue, 'nuitblanche');
+    if (victoire) {
+      _si(d.avant?[id] == 'victoire', 'championtitre');
+      _si(d.avant?[id] == 'defaite', 'heurerevanche');
+      final battus = switch (equipe) {
+        1 => p.equipe2,
+        2 => p.equipe1,
+        _ => p.tousLesJoueurs,
+      };
+      for (final autre in {for (final j in battus) j.id}) {
+        if (autre == id || CalculPins._estInvite(autre)) continue;
+        _record('betenoire', _battus[autre] = (_battus[autre] ?? 0) + 1);
+      }
+    }
     switch (p.mode) {
       case 'pomme':
         final autres = p.joueursPomme.where((j) => j.id != id);
@@ -350,12 +554,54 @@ class _Suivi {
               autres.every((j) => j.points - j.pommes <= 0),
           'seulverger',
         );
+        _ajouterDetailPomme(p, victoire);
       case 'rams':
         final moi = p.joueursRams.indexWhere((j) => j.id == id);
         _plus('oiseauaveugle', d.scores.oiseauxAveugles(moi));
+        _ajouterDetailRams(d.scores, moi);
       default:
         _ajouterDetailEquipe(d, equipe, stat, victoire);
     }
+    return stat.resultat;
+  }
+
+  void _ajouterDetailPomme(PartieEnregistree p, bool victoire) {
+    final moi = p.joueursPomme.indexWhere((j) => j.id == id);
+    final place = p.joueursPomme[moi].place;
+    final nombre = p.joueursPomme.length;
+    _si(nombre >= 4 && place >= 1 && place <= 3, 'podium');
+    _si(nombre >= 2 && place == nombre, 'dernierclasse');
+
+    var net = 0, serie = 0;
+    var negatif = false, pointDuTour = false;
+    for (final a in p.actionsPomme) {
+      switch (a.type) {
+        case TypeActionPomme.point:
+          serie = a.joueur == moi ? serie + 1 : 0;
+          _record('croquelavie', serie);
+          if (a.joueur != moi) continue;
+          net += a.valeur;
+          pointDuTour = true;
+        case TypeActionPomme.pomme:
+          if (a.joueur != moi) continue;
+          net -= a.valeur;
+          if (net < 0) negatif = true;
+        case TypeActionPomme.tour:
+          _si(pointDuTour && (a.blinds?.contains(moi) ?? false), 'aveuglebon');
+          pointDuTour = false;
+      }
+    }
+    _si(victoire && negatif, 'remonteeverger');
+  }
+
+  void _ajouterDetailRams(ScoresRams scores, int moi) {
+    _plus('donneurchanceux', scores.plisPlot(moi));
+    _record('poulemouillee', scores.passesDeSuite(moi));
+    final blinds = scores.tours.where((t) => t.blind == moi);
+    _si(
+      blinds.length >= 4 && blinds.every((t) => (t.plis[moi] ?? 0) == 0),
+      'blindratee',
+    );
   }
 
   void _ajouterDetailEquipe(
@@ -373,10 +619,35 @@ class _Suivi {
 
     for (final e in p.historique) {
       _si(e.matchARebours && points(e, equipe) > 0, '${mode}_arebours');
+      if (e.couleurAtout case final couleur?) {
+        _plus('${mode}_atout${couleur.name}');
+      }
       if (e.atoutPar != id || mode != 'jass') continue;
       _plus('jass_maitreatout');
+      _si(e.brut(equipe) > e.brut(autre), 'jass_mainsure');
       if (e.couleurAtout case final couleur?) _atouts.add(couleur);
     }
+
+    final exploits = d.equipes[equipe]!;
+    _record('${mode}_tourdefolie', exploits.tourMax);
+    _record('${mode}_fidelecouleur', exploits.memeCouleur);
+    _si(exploits.deuxMatchsDeSuite, '${mode}_coupdouble');
+    _plus('bredouille', exploits.matchsSubis);
+    if (stat.nbTours >= 6) {
+      _record(
+        '${mode}_pluieannonces',
+        exploits.annonces * 100 ~/ stat.nbTours,
+      );
+    }
+    _si(victoire && d.changementsDeTete >= 5, '${mode}_coudeacoude');
+    _si(
+      stat.resultat == 'defaite' && normale && stat.pointsAnnonces == 0,
+      'zeropointe',
+    );
+    _si(
+      mode == 'mise' && normale && p.scoreEquipe(equipe) < stat.objectif,
+      'tropgourmand',
+    );
 
     final total = stat.pointsPlies + stat.pointsAnnonces;
     if (normale && total > 0) {
@@ -409,11 +680,18 @@ class _Suivi {
     _si(ecart <= 10, 'photofinish');
     if (mode == 'jass') {
       _si(monScore >= 2 * sonScore, 'jass_ecrasant');
+      _si(p.variante == 'piqueDouble', 'jass_doublepique');
+      _si(equipiers.length == 3, 'jass_trio');
       return;
     }
     _si(equipiers.length < adversaires.length, 'mise_seulcontretous');
     if (!normale) return; // les objectifs n'ont pas compté
     _si(monObjectif > sonObjectif, 'mise_grossemise');
+    _si(
+      equipiers.length < adversaires.length && 2 * monObjectif <= sonObjectif,
+      'mise_gratuit',
+    );
+    if (monScore >= monObjectif) _record('mise_ambition', monObjectif);
     _si(monObjectif >= 2 * sonObjectif, 'mise_goliath');
     _si(
       equipiers.length > adversaires.length && monObjectif > p.objectifBase,
@@ -422,6 +700,9 @@ class _Suivi {
   }
 
   // ================= RÉSULTAT =================
+  int _variantesGagneesEn(String mode) =>
+      _variantesGagnees.where((v) => v.startsWith('${mode}_')).length;
+
   Map<String, int> valeurs() => {
     ..._v,
     'fidele': _jours.length,
@@ -431,6 +712,11 @@ class _Suivi {
     ].reduce(min),
     'grandchelem': _gagnes.length,
     'explorateur': _variantes.length,
+    'touteannee': _mois.length,
+    // Hiver : décembre, janvier et février
+    'quatresaisons': {for (final m in _mois) m % 12 ~/ 3}.length,
+    'jass_maitrevariantes': _variantesGagneesEn('jass'),
+    'vergersauvage': _variantesGagneesEn('pomme'),
     'jass_arcenciel': _atouts.length,
     for (final m in const ['jass', 'mise'])
       '${m}_collection': _carres[m]!.length,

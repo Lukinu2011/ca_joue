@@ -4,6 +4,7 @@
 /// Contenu principal :
 ///  - main() : ouvre les boîtes Hive, charge les réglages et les couleurs
 ///    d'Android, lance MyApp.
+///  - cacherBarresSysteme() : plein écran sur téléphone.
 ///  - chargerClassementPomme() / changerClassementPomme() : règle Pomme.
 ///  - _MyAppState._chargerParametres() : thème, langue, règle d'égalité.
 ///  - _MyAppState._changerTheme() / _changerLangue() / _changerderegledefin().
@@ -32,6 +33,11 @@ const orientationsApp = [
   DeviceOrientation.portraitDown,
 ];
 
+/// Barres du téléphone (heure, navigation) cachées ; un glissement depuis le
+/// bord les montre quelques secondes. Sans effet sur ordinateur.
+Future<void> cacherBarresSysteme() =>
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+
 /// Pomme : true = classement (la partie continue jusqu'à ce qu'il ne reste
 /// qu'un joueur en jeu), false = fenêtre de victoire avec bouton "continuer".
 final ValueNotifier<bool> classementPomme = ValueNotifier(false);
@@ -59,6 +65,7 @@ Future<void> main() async {
   await chargerCouleursSysteme();
 
   await SystemChrome.setPreferredOrientations(orientationsApp);
+  await cacherBarresSysteme();
 
   runApp(const MyApp());
 }
@@ -89,7 +96,7 @@ class MyApp extends StatefulWidget {
   State<MyApp> createState() => _MyAppState();
 }
 
-class _MyAppState extends State<MyApp> {
+class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
   late Box _settingsBox;
   ThemeApp _theme = ThemeApp.systeme;
   Locale? _locale;
@@ -97,8 +104,21 @@ class _MyAppState extends State<MyApp> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _settingsBox = Hive.box('settings_box');
     _chargerParametres();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  /// Android remet les barres quand on revient d'une autre application.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) cacherBarresSysteme();
   }
 
   void _chargerParametres() {

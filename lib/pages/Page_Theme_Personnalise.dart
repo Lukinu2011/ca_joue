@@ -356,7 +356,7 @@ class _Page_Theme_PersonnaliseState extends State<Page_Theme_Personnalise> {
           ? context.l10n.nouveautheme
           : context.l10n.modifiertheme,
     ),
-    body: ListView(
+    body: SafeArea(top: false, child: ListView(
       padding: const EdgeInsets.all(AppSpacing.md),
       children: [
         ..._buildApercu(),
@@ -373,7 +373,7 @@ class _Page_Theme_PersonnaliseState extends State<Page_Theme_Personnalise> {
         const SizedBox(height: AppSpacing.sm),
         _buildBoutonReinitialiser(),
       ],
-    ),
+    )),
   );
 }
 

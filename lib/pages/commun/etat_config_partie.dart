@@ -108,7 +108,6 @@ abstract class EtatConfigPartie<T extends StatefulWidget> extends State<T> {
     choisirJoueur(
       context,
       comptes: comptes,
-      mode: mode,
       dejaPris: (id) =>
           (listes ?? listesJoueurs).any((l) => l.any((j) => j['id'] == id)),
       onChoisi: (c) =>
@@ -347,12 +346,12 @@ abstract class EtatConfigPartie<T extends StatefulWidget> extends State<T> {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: BarreApp(titre, actions: [BoutonRegles(mode)]),
-    body: SingleChildScrollView(
+    body: SafeArea(top: false, child: SingleChildScrollView(
       padding: const EdgeInsets.all(AppSpacing.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: construireElements(context),
       ),
-    ),
+    )),
   );
 }

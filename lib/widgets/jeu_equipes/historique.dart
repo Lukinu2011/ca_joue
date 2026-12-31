@@ -4,7 +4,8 @@
 /// Contenu principal :
 ///  - PanneauHistorique._buildEntete() : bandeau titre.
 ///  - PanneauHistorique._buildRepartition() : plis / annonces par équipe.
-///  - CarteTour : un tour dépliable, avec qui a fait atout et la couleur.
+///  - CarteTour : un tour dépliable, avec qui a fait atout (et chibré) et la
+///    couleur.
 ///  - CarteTour._buildAction() : un pli, une annonce ou un spécial.
 /// ============================================================================
 library;
@@ -26,6 +27,7 @@ class PanneauHistorique extends StatelessWidget {
   final List<EntreePoint> historique;
   final List<Tour> tours;
   final String? Function(EntreePoint pli) nomAtout;
+  final String? Function(EntreePoint pli) nomsChibres;
   final ValueChanged<int> onRevenir;
 
   const PanneauHistorique({
@@ -35,6 +37,7 @@ class PanneauHistorique extends StatelessWidget {
     required this.historique,
     required this.tours,
     required this.nomAtout,
+    required this.nomsChibres,
     required this.onRevenir,
   });
 
@@ -146,6 +149,7 @@ class PanneauHistorique extends StatelessWidget {
         nom1: nom1,
         nom2: nom2,
         nomAtout: nomAtout(tours[i].actions.last),
+        nomsChibres: nomsChibres(tours[i].actions.last),
         onRevenir: () => onRevenir(i),
       ),
     );
@@ -158,6 +162,7 @@ class CarteTour extends StatelessWidget {
   final String nom1;
   final String nom2;
   final String? nomAtout; // null : atout non suivi
+  final String? nomsChibres; // null : personne n'a chibré
   final VoidCallback? onRevenir; // null : lecture seule
 
   const CarteTour({
@@ -166,6 +171,7 @@ class CarteTour extends StatelessWidget {
     required this.nom1,
     required this.nom2,
     this.nomAtout,
+    this.nomsChibres,
     this.onRevenir,
   });
 
@@ -203,7 +209,13 @@ class CarteTour extends StatelessWidget {
             total(nom1, tour.totalPtsEq1),
             total(nom2, tour.totalPtsEq2),
             if (nomAtout != null)
-              Text(l.faitatout(nomAtout!), style: AppTypography.caption),
+              Text(
+                [
+                  l.faitatout(nomAtout!),
+                  if (nomsChibres != null) l.chibrepar(nomsChibres!),
+                ].join(' · '),
+                style: AppTypography.caption,
+              ),
           ],
         ),
         trailing: onRevenir == null

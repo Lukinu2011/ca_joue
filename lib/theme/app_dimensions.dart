@@ -62,6 +62,13 @@ abstract final class AppSizes {
   /// Boutons des quatre couleurs de cartes, en partie.
   static const double boutonCouleur = 40;
 
+  /// Bouton « Chibrer », à côté des couleurs.
+  static const double boutonChibre = 50;
+
+  /// Bord libre en haut et en bas, même quand les barres du téléphone sont
+  /// cachées.
+  static const double bordSecurite = 8;
+
   /// Hauteur d'une carte du comptage avancé, selon la taille choisie. À la
   /// taille de l'écran, la moyenne est la hauteur minimale.
   static const double carteComptagePetite = 48;

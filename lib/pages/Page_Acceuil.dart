@@ -113,6 +113,6 @@ class Page_Acceuil extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: _buildBarre(context),
-    body: Center(child: SingleChildScrollView(child: _buildMenu(context))),
+    body: SafeArea(top: false, child: Center(child: SingleChildScrollView(child: _buildMenu(context)))),
   );
 }

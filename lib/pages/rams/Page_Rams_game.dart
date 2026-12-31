@@ -6,6 +6,7 @@
 ///  Blind      : _premierIndex, _donneur, _basculerBlind(), _ouvrirOrdre().
 ///  Fin        : _verifierVictoire(), _confirmerTerminer(), _dialogueFin(),
 ///               _buildContenuFin(), _buildActionsFin(), _revanche().
+///  Heures     : _chrono (début, actions, absences).
 ///  Sauvegarde : _donneesPartie(), _autoSauvegarder(), _dialogueSauvegarde(),
 ///               _dialogueChargement(), _appliquerDonnees(), _statistique().
 ///  Affichage  : _buildBarre(), _buildRegles(), _buildJoueurs(),
@@ -21,6 +22,7 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 import '../../gestionnaire_comptes.dart';
 import '../../l10n/l10n_ext.dart';
 import '../../models/affichage_jeu.dart';
+import '../../models/chronometre.dart';
 import '../../models/rams.dart';
 import '../../partie_enregistree.dart';
 import '../../theme/app_dimensions.dart';
@@ -84,6 +86,8 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
   /// Tour en cours : id de celui qui peut prendre la blind en premier.
   late String? _premier = _apresDonneur(widget.donneur);
   late bool _antiHoraire = widget.antiHoraire;
+  Chronometre? _chrono = Chronometre.demarrer(); // null : ancienne partie
+  String? _revancheDe; // id de la partie juste avant
 
   static int _lireObjectif(dynamic v) {
     final lu = int.tryParse('$v') ?? 0;
@@ -184,6 +188,7 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
       idBlind: donneur == null ? null : _joueurs[donneur]['id'],
       plot: true,
       seulementBlind: revanche,
+      avecPins: true,
     );
     if (choix == null || !mounted) return;
     final ordre = [
@@ -227,6 +232,7 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
           plot: _donneur,
           premier: premier,
           blind: _blindPar,
+          heure: _chrono?.noter(),
         ),
       );
       _saisie.clear();
@@ -247,6 +253,7 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
   /// Le tour annulé revient dans la saisie, pour le corriger.
   void _annulerDernierTour() {
     if (_tours.isEmpty) return;
+    _chrono?.noter();
     setState(() {
       final tour = _tours.removeLast();
       _saisie
@@ -268,6 +275,8 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
     'tours': [for (final t in _tours) t.toJson()],
     'antiHoraire': _antiHoraire,
     'premier': ?_premier,
+    'chrono': ?_chrono?.toJson(),
+    'revancheDe': ?_revancheDe,
     'dateModification': horodatage(),
   };
 
@@ -337,6 +346,8 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
         _blindPar = null;
         _antiHoraire = data['antiHoraire'] != false;
         _premier = data['premier']?.toString();
+        _chrono = Chronometre.fromJson(data['chrono'])?..reprendre();
+        _revancheDe = data['revancheDe']?.toString();
         _nompartie = data['nompartie']?.toString() ?? _nompartie;
         _objectif = _lireObjectif(data['objectif']);
         _penalite = _lirePenalite(data['penalite']);
@@ -358,10 +369,10 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
     if (mounted) _verifierVictoire(); // sauvegardée juste après la fin
   }
 
-  /// Enregistre la partie complète pour les statistiques.
-  Future<void> _statistique() {
+  /// Enregistre la partie complète pour les statistiques ; retourne son id.
+  Future<String> _statistique({required bool manuelle}) async {
     final maintenant = DateTime.now().millisecondsSinceEpoch;
-    return GestionComptes.enregistrerPartie(
+    await GestionComptes.enregistrerPartie(
       PartieEnregistree(
         mode: 'rams',
         id: '$maintenant',
@@ -374,8 +385,13 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
         ],
         toursRams: [..._tours],
         penaliteRams: _penalite,
+        finManuelle: manuelle,
+        chrono: _chrono,
+        revancheDe: _revancheDe,
+        antiHoraire: _antiHoraire,
       ),
     );
+    return '$maintenant';
   }
 
   // ================= FIN DE PARTIE =================
@@ -449,7 +465,7 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
     return [
       TextButton(
         onPressed: () async {
-          await _statistique();
+          await _statistique(manuelle: manuelle);
           await supprimerSauvegardeAuto(_cles);
           if (mounted) _retourAccueil();
         },
@@ -465,17 +481,19 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
       const Divider(),
       Center(
         child: ElevatedButton(
-          onPressed: () => _revanche(ctx),
+          onPressed: () => _revanche(ctx, manuelle),
           child: Text(l.revanche, style: AppTypography.button),
         ),
       ),
     ];
   }
 
-  Future<void> _revanche(BuildContext ctx) async {
-    await _statistique();
+  Future<void> _revanche(BuildContext ctx, bool manuelle) async {
+    final precedente = await _statistique(manuelle: manuelle);
     if (!mounted) return;
     setState(() {
+      _revancheDe = precedente;
+      _chrono = Chronometre.demarrer();
       _tours.clear();
       _saisie.clear();
       _blindPar = null;

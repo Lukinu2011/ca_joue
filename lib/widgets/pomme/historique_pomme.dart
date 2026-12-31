@@ -22,7 +22,8 @@ import '../icone_pomme.dart';
 
 typedef TourPomme = ({
   List<Map<String, dynamic>> actions,
-  String? blind, // nom du joueur
+  String? blind, // nom du joueur qui peut la prendre
+  List<String>? blindPrise, // noms ; vide : personne ; null : pas indiqué
   CouleurCarte? couleur,
   Map<String, int> cartes, // comptage avancé : nom -> points des cartes
 });
@@ -35,14 +36,17 @@ class ToursPomme {
 
   const ToursPomme._(this.tours, this.numerotes);
 
-  /// [nom] : nom d'un joueur d'après sa clé ; [blind] et [couleur] : tour en
-  /// cours.
+  /// [nom] : nom d'un joueur d'après sa clé ; [blind], [couleur] et
+  /// [blindPrise] (clés) : tour en cours.
   factory ToursPomme.depuis(
     List<Map<String, dynamic>> historique, {
     required String? Function(String? cle) nom,
     required String? blind,
     required CouleurCarte? couleur,
+    List<dynamic>? blindPrise,
   }) {
+    List<String>? noms(dynamic cles) =>
+        cles is List ? [for (final c in cles) nom('$c') ?? '$c'] : null;
     final tours = <TourPomme>[];
     var actions = <Map<String, dynamic>>[];
     for (final e in historique) {
@@ -53,6 +57,7 @@ class ToursPomme {
       tours.add((
         actions: actions,
         blind: nom(e['avant']?.toString()),
+        blindPrise: noms(e['blinds']),
         couleur: CouleurCarte.depuis(e['couleurAtout']),
         cartes: {
           for (final MapEntry(:key, :value)
@@ -67,6 +72,7 @@ class ToursPomme {
       tours.add((
         actions: actions,
         blind: nom(blind),
+        blindPrise: noms(blindPrise),
         couleur: couleur,
         cartes: const {},
       ));
@@ -113,6 +119,8 @@ class ListeToursPomme extends StatelessWidget {
     final l = context.l10n;
     final details = [
       if (tour.blind != null) '${l.blind}: ${tour.blind}',
+      if (tour.blindPrise case final noms?)
+        noms.isEmpty ? l.blindprisepersonne : l.blindprisepar(noms.join(', ')),
       if (tour.cartes.isNotEmpty)
         '${l.cartes}: ${tour.cartes.entries.map((e) => '${e.key} ${e.value}').join(', ')}',
     ];

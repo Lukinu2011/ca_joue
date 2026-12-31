@@ -41,6 +41,11 @@ class _Page_PinsState extends State<Page_Pins> {
   late List<String> _choisis = [...widget.compte.pinsChoisis];
 
   int _valeur(Pin pin) => _valeurs[pin.id] ?? 0;
+  String _texteValeur(Pin pin, int valeur) => pin.texteValeur(
+    valeur,
+    virgule: context.l10n.localeName == 'en' ? '.' : ',',
+  );
+
   bool _obtenu(Pin pin) => pin.obtenu(_valeur(pin));
 
   Future<void> _basculer(Pin pin) async {
@@ -139,7 +144,10 @@ class _Page_PinsState extends State<Page_Pins> {
         const SizedBox(height: AppSpacing.xxs),
         FittedBox(
           fit: BoxFit.scaleDown,
-          child: Text('$valeur / $prochain', style: AppTypography.caption),
+          child: Text(
+            '${_texteValeur(pin, valeur)} / ${_texteValeur(pin, prochain)}',
+            style: AppTypography.caption,
+          ),
         ),
       ],
     );
@@ -243,11 +251,11 @@ class _Page_PinsState extends State<Page_Pins> {
       appBar: BarreApp(
         context.l10n.pinsde('${compte.prenom} ${compte.nom}'.trim()),
       ),
-      body: ListView.builder(
+      body: SafeArea(top: false, child: ListView.builder(
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
         itemCount: blocs.length,
         itemBuilder: (_, i) => blocs[i],
-      ),
+      )),
     );
   }
 }

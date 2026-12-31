@@ -115,17 +115,20 @@ class Page_Regles extends StatelessWidget {
     final variantes = Variante.pour(mode).skip(1);
     return Scaffold(
       appBar: BarreApp('${jeu.nom} - ${l.reglesdujeu}'),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppSpacing.lg),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _buildAvertissement(context),
-            _buildTitre(l.regles),
-            for (final r in jeu.regles) _buildRegle(r),
-            if (variantes.isNotEmpty) _buildTitre(l.variantes),
-            for (final v in variantes) _buildVariante(l, v),
-          ],
+      body: SafeArea(
+        top: false,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(AppSpacing.lg),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _buildAvertissement(context),
+              _buildTitre(l.regles),
+              for (final r in jeu.regles) _buildRegle(r),
+              if (variantes.isNotEmpty) _buildTitre(l.variantes),
+              for (final v in variantes) _buildVariante(l, v),
+            ],
+          ),
         ),
       ),
     );

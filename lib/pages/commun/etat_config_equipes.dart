@@ -299,7 +299,6 @@ abstract class EtatConfigEquipes<T extends StatefulWidget>
         child: BoiteJoueurs(
           titre: context.l10n.joueursequipenumero(numero),
           joueurs: liste,
-          mode: mode,
           onRetirer: (i) => setState(() => liste.removeAt(i)),
           onAjouter: () => ajouterJoueur(liste),
         ),

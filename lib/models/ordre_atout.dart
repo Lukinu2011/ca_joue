@@ -7,6 +7,7 @@
 ///  - OrdreAtout.possible() / nombreInvalide() / equipesAChanger() : nombre de
 ///    joueurs accepté.
 ///  - OrdreAtout.pour() / courant() : joueur qui fait atout à un tour donné.
+///  - apresChibre() : coéquipier à qui l'atout est passé.
 ///  - toJson() / fromJson() : sauvegarde dans la partie en cours.
 ///
 /// L'ordre des joueurs vient de l'ordre des deux listes d'équipe ; seuls le
@@ -74,6 +75,13 @@ class OrdreAtout {
     return places[(antiHoraire ? depart - tours : depart + tours) %
         places.length];
   }
+
+  /// [fois] : nombre de chibres ; le choix passe au coéquipier suivant, dans
+  /// le sens du jeu. [nb] : joueurs de l'équipe.
+  Siege apresChibre(Siege joueur, int nb, int fois) => (
+    equipe: joueur.equipe,
+    index: (joueur.index + (antiHoraire ? -fois : fois)) % nb,
+  );
 
   Map<String, dynamic> toJson() => {
     'depart': depart,

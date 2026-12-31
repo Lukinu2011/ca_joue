@@ -54,11 +54,11 @@ When a game ends, the game page saves one full `PartieEnregistree` through `Gest
 
 ### Pins (player rewards)
 
-71 pins defined in `lib/models/pins.dart`, computed from saved games in `lib/calcul_pins.dart` and cached in memory until `GestionComptes.revisionParties` changes. Only the player's choice of displayed pins is stored (`CompteJoueur.pinsChoisis`); pin ids are stored data, don't rename them. `PinsJoueur` shows them next to a name, filtered by game mode; guests have none.
+140 pins defined in `lib/models/pins.dart`, computed from saved games in `lib/calcul_pins.dart` and kept in memory: a new game is added incrementally, and everything is recomputed only when `GestionComptes.revisionParties` changes otherwise (deletion). Only the player's choice of displayed pins is stored (`CompteJoueur.pinsChoisis`); pin ids are stored data, don't rename them. `PinsJoueur` shows them next to a name, filtered by game mode; guests have none. Player selection and setup screens deliberately show no pins (too slow on weak phones). Rematch pins compare with the previous game through `revancheDe`.
 
 ### Scoring rules live in two places
 
-The winner is decided live in `EtatJeuEquipes._verifierVictoire` (Jass, Mise) and `Page_Pomme_game` (`verifierVictoire`), and again in `PartieEnregistree.statPourEquipe` / `statPourJoueurPomme`. Change both together. In Mise, each team has its own target and the winner is whoever exceeds theirs by the most, unless the game was ended manually (`finManuelle`), in which case raw points decide. The `egaliteraobjectif` rule (both teams reaching the target is a draw) is applied only in `EtatJeuEquipes` and is not saved with the game, so statistics don't reflect it.
+The winner is decided live in `EtatJeuEquipes._verifierVictoire` (Jass, Mise) and `Page_Pomme_game` (`verifierVictoire`), and again in `PartieEnregistree.statPourEquipe` / `statPourJoueurPomme`. Change both together. In Mise, each team has its own target and the winner is whoever exceeds theirs by the most, unless the game was ended manually (`finManuelle`), in which case raw points decide. The `egaliteraobjectif` rule (both teams reaching the target is a draw) is applied only in `EtatJeuEquipes`. It is saved with the game (`egaliteObjectif`), but statistics don't use it yet.
 
 Ram's is the exception: the game and the statistics both use `ScoresRams` (`models/rams.dart`).
 
@@ -76,7 +76,7 @@ All in `lib/theme/`. To add a theme, add a value to `ThemeApp` and a `PaletteThe
 
 ### Screen sizes
 
-`MiseAEchelle` (`lib/widgets/mise_a_echelle.dart`, installed in `MaterialApp.builder`) lays the whole app out for a 360x760 reference and scales it to the screen. Design for that size; don't add per-page scaling. `localToGlobal` without `ancestor` returns unscaled screen coordinates, so pass the overlay as `ancestor`.
+`MiseAEchelle` (`lib/widgets/mise_a_echelle.dart`, installed in `MaterialApp.builder`) lays the whole app out for a 360x760 reference and scales it to the screen. Design for that size; don't add per-page scaling. It also guarantees a safety margin at the top and bottom (`AppSizes.bordSecurite`) on phones, where the system bars are hidden (`cacherBarresSysteme`); wrap every page body in `SafeArea`. `localToGlobal` without `ancestor` returns unscaled screen coordinates, so pass the overlay as `ancestor`.
 
 ### Localization
 

@@ -98,3 +98,12 @@
 31.12.2026 00:36 - Pins à côté des noms (page Joueurs, ajout, préparation, table et parties), nouveaux pins annoncés au retour à l'accueil
 31.12.2026 00:36 - Paramètres : activer ou non les pins, et leur nombre à côté du nom (1 à 5)
 31.12.2026 00:36 - Mise : l'objectif de base est enregistré avec la partie s'il n'est pas de 1000
+31.12.2026 14:07 - 69 nouveaux pins (140 en tout), dont 11 secrets ; Idees_pins.md réécrit avec 40 nouvelles idées et des cases « avec niveaux » et « secret »
+31.12.2026 14:07 - Pins retirés de l'ajout de joueur et de la préparation, et gardés en mémoire : moins de lenteur sur les petits téléphones
+31.12.2026 14:07 - Page des pins ouverte depuis la page Joueurs même quand les pins sont désactivés
+31.12.2026 14:07 - Barres du téléphone cachées dans toute l'application, avec un bord de sécurité en haut et en bas de chaque page
+31.12.2026 14:07 - Jass et Mise : bouton « Chibrer », l'atout passe au coéquipier ; indiqué dans l'historique
+31.12.2026 14:07 - Pomme : indiquer qui a pris la blind, avec un réglage pour le rendre obligatoire
+31.12.2026 14:07 - Parties enregistrées : heure de chaque action, durée, déroulement de la Pomme, réglages ; données vides plus enregistrées
+31.12.2026 14:07 - Revanches : étiquette, partie précédente et durée affichées dans les statistiques
+31.12.2026 14:07 - Android : Gradle 9.5.0, plugin Android 9.3.1 et Kotlin 2.4.20

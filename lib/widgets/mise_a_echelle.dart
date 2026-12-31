@@ -5,6 +5,7 @@
 ///  - MiseAEchelle.facteur() : agrandissement ou réduction pour un écran.
 ///  - MiseAEchelle.build() : dessine l'app à la taille de référence
 ///    (AppSizes.ecranReference), puis l'agrandit ou la réduit.
+///  - _bords() : bord de sécurité en haut et en bas, sur téléphone.
 ///
 /// Placé une seule fois, dans MaterialApp.builder : pages, fenêtres et menus
 /// n'ont pas à s'occuper de la taille de l'écran.
@@ -14,6 +15,7 @@ library;
 import 'dart:math';
 import 'dart:ui' show DisplayFeature;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../theme/app_dimensions.dart';
@@ -33,6 +35,16 @@ class MiseAEchelle extends StatelessWidget {
     ),
   );
 
+  /// Au moins [AppSizes.bordSecurite], même quand les barres sont cachées.
+  static EdgeInsets _bords(EdgeInsets marges) =>
+      switch (defaultTargetPlatform) {
+        TargetPlatform.android || TargetPlatform.iOS => marges.copyWith(
+          top: max(marges.top, AppSizes.bordSecurite),
+          bottom: max(marges.bottom, AppSizes.bordSecurite),
+        ),
+        _ => marges,
+      };
+
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
@@ -43,8 +55,12 @@ class MiseAEchelle extends StatelessWidget {
         size: taille,
         devicePixelRatio: media.devicePixelRatio * f,
         // Clavier, encoche et barres du téléphone gardent leur vraie taille
-        padding: media.padding / f,
-        viewPadding: media.viewPadding / f,
+        padding: media.viewInsets.bottom > 0
+            ? _bords(media.padding / f).copyWith(
+                bottom: media.padding.bottom / f, // déjà au-dessus du clavier
+              )
+            : _bords(media.padding / f),
+        viewPadding: _bords(media.viewPadding / f),
         viewInsets: media.viewInsets / f,
         systemGestureInsets: media.systemGestureInsets / f,
         displayFeatures: [

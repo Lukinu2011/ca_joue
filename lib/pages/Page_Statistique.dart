@@ -27,6 +27,7 @@ import '../l10n/l10n_ext.dart';
 import '../models/annonces.dart';
 import '../models/variante.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_dimensions.dart';
 import '../theme/app_typography.dart';
 import '../theme/retour_haptique.dart';
 import '../widgets/choix_variante.dart';
@@ -153,6 +154,48 @@ String _nomAffiche(CompteJoueur j) => "${j.prenom} ${j.nom}".trim();
 /// Titre d'une partie enregistrée : son nom, ou « Partie » s'il est vide.
 String _titrePartie(AppLocalizations l, PartieEnregistree p) =>
     p.nom.trim().isEmpty ? l.partie : p.nom.trim();
+
+/// _InfosPartie
+/// Rôle   : « Revanche de … » (la partie d'avant) et durée, si connues.
+/// Entrées: [partie] partie enregistrée ; [precedente] partie dont c'est la
+///          revanche, null si elle a été supprimée.
+class _InfosPartie extends StatelessWidget {
+  final PartieEnregistree partie;
+  final PartieEnregistree? precedente;
+
+  const _InfosPartie({required this.partie, required this.precedente});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final avant = precedente;
+    final duree = partie.duree;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (partie.revancheDe != null) ...[
+          Etiquette(l.revanche),
+          const SizedBox(height: AppSpacing.xxs),
+          Text(
+            avant == null
+                ? l.revanchesupprimee
+                : l.revanchede(_titrePartie(l, avant), _formatDate(avant.date)),
+            style: AppTypography.caption,
+          ),
+        ],
+        if (duree != null)
+          Text(
+            l.dureepartie(
+              duree.inHours > 0
+                  ? '${duree.inHours} h ${duree.inMinutes.remainder(60)} min'
+                  : '${duree.inMinutes} min',
+            ),
+            style: AppTypography.caption,
+          ),
+      ],
+    );
+  }
+}
 
 String _formatDate(DateTime d) {
   String deux(int n) => n.toString().padLeft(2, '0');
@@ -627,7 +670,7 @@ class _Page_StatistiquesState extends State<Page_Statistiques> {
 
     return Scaffold(
       appBar: _BarreTitre(titre: langue.statistiques),
-      body: _chargement
+      body: SafeArea(top: false, child: _chargement
           ? const _Chargement()
           : Column(
               children: [
@@ -640,6 +683,9 @@ class _Page_StatistiquesState extends State<Page_Statistiques> {
                   _VueParties(
                     parties: partiesAffichees,
                     nomJoueur: _nomJoueurPartie,
+                    partieParId: (id) => id == null
+                        ? null
+                        : _parties.where((p) => p.id == id).firstOrNull,
                     onSupprimer: _supprimerPartie,
                     barreTri: _BarreTriParties(
                       mode: _modeActuel,
@@ -708,7 +754,7 @@ class _Page_StatistiquesState extends State<Page_Statistiques> {
                     ),
                   ),
               ],
-            ),
+            )),
     );
   }
 }
@@ -915,11 +961,13 @@ class _VueJoueurs extends StatelessWidget {
 /// Rôle   : vue « Parties » : barre de tri, filtres, statistiques globales,
 ///          puis la liste des parties enregistrées.
 /// Entrées: [parties] parties à afficher ; [nomJoueur] nom d'un joueur ;
+///          [partieParId] retrouve la partie d'avant une revanche ;
 ///          [onSupprimer] appelé pour supprimer une partie ;
 ///          [barreTri], [filtres], [statsGlobales] widgets de l'en-tête.
 class _VueParties extends StatelessWidget {
   final List<PartieEnregistree> parties;
   final _NomJoueurPartie nomJoueur;
+  final PartieEnregistree? Function(String? id) partieParId;
   final ValueChanged<PartieEnregistree> onSupprimer;
   final Widget barreTri;
   final Widget filtres;
@@ -928,6 +976,7 @@ class _VueParties extends StatelessWidget {
   const _VueParties({
     required this.parties,
     required this.nomJoueur,
+    required this.partieParId,
     required this.onSupprimer,
     required this.barreTri,
     required this.filtres,
@@ -948,6 +997,7 @@ class _VueParties extends StatelessWidget {
       messageVide: context.l10n.aucunepartie,
       constructeurElement: (context, index) => _CartePartieEnregistree(
         partie: parties[index],
+        precedente: partieParId(parties[index].revancheDe),
         nomJoueur: nomJoueur,
         onSupprimer: () => onSupprimer(parties[index]),
       ),
@@ -2425,9 +2475,9 @@ class _ToursAtout extends StatelessWidget {
 
   const _ToursAtout({required this.partie, required this.nomJoueur});
 
-  String _nom(EntreeHistorique pli) {
+  String _nom(String? id) {
     for (final j in partie.tousLesJoueurs) {
-      if (j.id == pli.atoutPar) return nomJoueur(j);
+      if (j.id == id) return nomJoueur(j);
     }
     return '—';
   }
@@ -2458,7 +2508,11 @@ class _ToursAtout extends StatelessWidget {
                   ],
                   Expanded(
                     child: Text(
-                      joueursSuivis ? _nom(pli) : '',
+                      !joueursSuivis
+                          ? ''
+                          : pli.chibres.isEmpty
+                          ? _nom(pli.atoutPar)
+                          : '${_nom(pli.atoutPar)} · ${l.chibrepar(pli.chibres.map(_nom).join(', '))}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTypography.caption,
@@ -2497,10 +2551,12 @@ class _ToursAtout extends StatelessWidget {
 class _CartePartieEnregistree extends StatelessWidget {
   final PartieEnregistree partie;
   final _NomJoueurPartie nomJoueur;
+  final PartieEnregistree? precedente; // revanche : la partie d'avant
   final VoidCallback onSupprimer;
 
   const _CartePartieEnregistree({
     required this.partie,
+    required this.precedente,
     required this.nomJoueur,
     required this.onSupprimer,
   });
@@ -2550,6 +2606,7 @@ class _CartePartieEnregistree extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 RappelVariante(Variante.parNom(partie.variante)),
+                _InfosPartie(partie: partie, precedente: precedente),
                 rams
                     ? _ClassementRams(partie: partie, nomJoueur: nomJoueur)
                     : pomme

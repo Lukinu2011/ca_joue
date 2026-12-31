@@ -2013,11 +2013,397 @@ class AppLocalizationsDe extends AppLocalizations {
   String get pinsjoueurs => 'Pins der Spieler';
 
   @override
-  String get pinsjoueursaide => 'Belohnungen für gespielte Partien, neben den Namen gezeigt. Aus: Pins werden weder berechnet noch gezeigt; beim Einschalten werden sie neu berechnet.';
+  String get pinsjoueursaide => 'Pins neben den Namen, neue werden auf der Startseite angekündigt. Aus: Auf der Seite «Spieler» bleiben sie durch Antippen sichtbar.';
 
   @override
   String get nombrepins => 'Pins neben dem Namen';
 
   @override
   String get nombrepinsaide => 'Die übrigen erscheinen als «+N»';
+
+  @override
+  String get pinportemalheurnom => 'Pechvogel';
+
+  @override
+  String get pinportemalheuraide => 'Verlorene Partien';
+
+  @override
+  String get pinventtournenom => 'Der Wind dreht';
+
+  @override
+  String get pinventtourneaide => 'Direkt nach drei Niederlagen in Folge gewinnen';
+
+  @override
+  String get pinbetenoirenom => 'Angstgegner';
+
+  @override
+  String get pinbetenoireaide => 'Siege gegen denselben Gegner';
+
+  @override
+  String get pingrandetableenom => 'Grosse Runde';
+
+  @override
+  String get pingrandetableeaide => 'Partien mit sechs oder mehr Spielern';
+
+  @override
+  String get pintournoinom => 'Turnier';
+
+  @override
+  String get pintournoiaide => 'Rekord: Siege am selben Tag';
+
+  @override
+  String get pinweekendnom => 'Spielwochenende';
+
+  @override
+  String get pinweekendaide => 'Partien an einem Samstag oder Sonntag';
+
+  @override
+  String get pinanciennom => 'Veteran';
+
+  @override
+  String get pinancienaide => 'Monate zwischen der ersten und der letzten Partie';
+
+  @override
+  String get pinhoteparfaitnom => 'Perfekter Gastgeber';
+
+  @override
+  String get pinhoteparfaitaide => 'Partien mit Gästen';
+
+  @override
+  String get pinquatresaisonsnom => 'Vier Jahreszeiten';
+
+  @override
+  String get pinquatresaisonsaide => 'Im Frühling, Sommer, Herbst und Winter spielen';
+
+  @override
+  String get pintouteanneenom => 'Das ganze Jahr';
+
+  @override
+  String get pintouteanneeaide => 'In jedem der zwölf Monate spielen';
+
+  @override
+  String get pinleretournom => 'Die Rückkehr';
+
+  @override
+  String get pinleretouraide => 'Nach sechs Monaten ohne Partie wieder spielen';
+
+  @override
+  String get pinmenucompletnom => 'Volles Menü';
+
+  @override
+  String get pinmenucompletaide => 'Alle vier Spiele am selben Tag spielen';
+
+  @override
+  String get pinpartieexpressnom => 'Expresspartie';
+
+  @override
+  String get pinpartieexpressaide => 'Eine Partie in weniger als zehn Minuten beenden, mit dem üblichen Ziel oder mehr';
+
+  @override
+  String get pinchampiontitrenom => 'Titelverteidiger';
+
+  @override
+  String get pinchampiontitreaide => 'Eine Partie und dann die Revanche gewinnen';
+
+  @override
+  String get pinheurerevanchenom => 'Zeit für Revanche';
+
+  @override
+  String get pinheurerevancheaide => 'Eine Partie verlieren, dann die Revanche gewinnen';
+
+  @override
+  String get pinmarathoniennom => 'Langläufer';
+
+  @override
+  String get pinmarathonienaide => 'Gespielte Runden';
+
+  @override
+  String get pintourdefolienom => 'Wahnsinnsrunde';
+
+  @override
+  String get pintourdefolieaide => 'Rekord: Teampunkte in einer Runde, mit Weisen';
+
+  @override
+  String get pincoudeacoudenom => 'Kopf an Kopf';
+
+  @override
+  String get pincoudeacoudeaide => 'Siege nach fünf oder mehr Führungswechseln';
+
+  @override
+  String get pinatoutpiquenom => 'Schaufelbauer';
+
+  @override
+  String get pinatoutpiqueaide => 'Runden mit Trumpf Schaufel';
+
+  @override
+  String get pinatoutcoeurnom => 'Herzblatt';
+
+  @override
+  String get pinatoutcoeuraide => 'Runden mit Trumpf Herz';
+
+  @override
+  String get pinatouttreflenom => 'Glücksklee';
+
+  @override
+  String get pinatouttrefleaide => 'Runden mit Trumpf Kreuz';
+
+  @override
+  String get pinatoutcarreaunom => 'Rohdiamant';
+
+  @override
+  String get pinatoutcarreauaide => 'Runden mit Trumpf Ecken';
+
+  @override
+  String get pinquatreasnom => 'Vier Asse';
+
+  @override
+  String get pinquatreasaide => 'Weise «Hundert Ass»';
+
+  @override
+  String get pinpluieannoncesnom => 'Weisregen';
+
+  @override
+  String get pinpluieannoncesaide => 'Rekord: Weise pro Runde, in einer Partie mit mindestens sechs Runden';
+
+  @override
+  String get pinmainsurenom => 'Sichere Hand';
+
+  @override
+  String get pinmainsureaide => 'Runden mit mehr Stichpunkten als das andere Team, wenn der Spieler Trumpf gemacht hat';
+
+  @override
+  String get pindoublepiquenom => 'Doppelschaufel';
+
+  @override
+  String get pindoublepiqueaide => 'Siege mit der Variante «Schaufel doppelt»';
+
+  @override
+  String get pintrionom => 'Trio';
+
+  @override
+  String get pintrioaide => 'Siege in einem Dreierteam';
+
+  @override
+  String get pinmaitrevariantesnom => 'Variantenmeister';
+
+  @override
+  String get pinmaitrevariantesaide => 'Mit jeder Jass-Variante gewinnen';
+
+  @override
+  String get pingratuitnom => 'Gratis';
+
+  @override
+  String get pingratuitaide => 'Siege mit dem kleineren Team und höchstens dem halben Ziel des Gegners';
+
+  @override
+  String get pinambitionnom => 'Ehrgeiz';
+
+  @override
+  String get pinambitionaide => 'Rekord: höchstes erreichtes Ziel bei einem Sieg';
+
+  @override
+  String get pintoutpuissantnom => 'Allmächtig';
+
+  @override
+  String get pintoutpuissantaide => 'Drei Matche in derselben Partie';
+
+  @override
+  String get pincoupdoublenom => 'Doppelschlag';
+
+  @override
+  String get pincoupdoubleaide => 'Zwei Matche hintereinander';
+
+  @override
+  String get pinfidelecouleurnom => 'Der Farbe treu';
+
+  @override
+  String get pinfidelecouleuraide => 'Das Team macht in einer Partie fünfmal dieselbe Trumpffarbe';
+
+  @override
+  String get pincourroyalenom => 'Königshof';
+
+  @override
+  String get pincourroyaleaide => 'Hundert König und hundert Dame in derselben Partie';
+
+  @override
+  String get pinmalgretoutnom => 'Trotz allem';
+
+  @override
+  String get pinmalgretoutaide => 'Siege mit drei 🍎 oder mehr';
+
+  @override
+  String get pinpodiumnom => 'Podest';
+
+  @override
+  String get pinpodiumaide => 'Unter den ersten drei sein, mit vier oder mehr Spielern';
+
+  @override
+  String get pinvergersauvagenom => 'Wilder Obstgarten';
+
+  @override
+  String get pinvergersauvageaide => 'Mit jeder Pomme-Variante gewinnen';
+
+  @override
+  String get pincroquelavienom => 'Lebenslust';
+
+  @override
+  String get pincroquelavieaide => 'Drei Punkte in Folge, ohne Punkt eines anderen';
+
+  @override
+  String get pinremonteevergernom => 'Zurück auf den Baum';
+
+  @override
+  String get pinremonteevergeraide => 'Nach einem Stand unter null gewinnen';
+
+  @override
+  String get pinaveuglebonnom => 'Blind, aber gut';
+
+  @override
+  String get pinaveuglebonaide => 'Den Blind nehmen und in derselben Runde punkten';
+
+  @override
+  String get pindonneurchanceuxnom => 'Glücklicher Geber';
+
+  @override
+  String get pindonneurchanceuxaide => 'Stiche mit der Stapelkarte';
+
+  @override
+  String get pinpanierpercenom => 'Löchriger Korb';
+
+  @override
+  String get pinpanierperceaide => 'Erhaltene 🍎 beim Ram\'s';
+
+  @override
+  String get pinsansfautenom => 'Fehlerfrei';
+
+  @override
+  String get pinsansfauteaide => 'Ohne 🍎 gewinnen';
+
+  @override
+  String get pintetebruleenom => 'Draufgänger';
+
+  @override
+  String get pintetebruleeaide => 'Gewinnen, ohne je zu passen';
+
+  @override
+  String get pinjustecomptenom => 'Punktgenau';
+
+  @override
+  String get pinjustecompteaide => 'Mit genau dem Ziel gewinnen';
+
+  @override
+  String get pinlevetotnom => 'Frühaufsteher';
+
+  @override
+  String get pinlevetotaide => 'Partien, die zwischen 5 und 8 Uhr enden';
+
+  @override
+  String get pinsouslesapinnom => 'Unter dem Christbaum';
+
+  @override
+  String get pinsouslesapinaide => 'An einem 24. oder 25. Dezember spielen';
+
+  @override
+  String get pinbissextilenom => 'Schalttag';
+
+  @override
+  String get pinbissextileaide => 'An einem 29. Februar spielen';
+
+  @override
+  String get pinnuitblanchenom => 'Schlaflose Nacht';
+
+  @override
+  String get pinnuitblancheaide => 'Eine Partie von über drei Stunden spielen';
+
+  @override
+  String get pinbredouillenom => 'Leer ausgegangen';
+
+  @override
+  String get pinbredouilleaide => 'Kassierte Matche';
+
+  @override
+  String get pinzeropointenom => 'Glatte Null';
+
+  @override
+  String get pinzeropointeaide => 'Niederlagen ohne Weis des Teams';
+
+  @override
+  String get pintropgourmandnom => 'Zu gierig';
+
+  @override
+  String get pintropgourmandaide => 'Das eigene Ziel verfehlen';
+
+  @override
+  String get pindernierclassenom => 'Klassenletzter';
+
+  @override
+  String get pindernierclasseaide => 'Letzter werden';
+
+  @override
+  String get pincasedepartnom => 'Zurück auf Feld eins';
+
+  @override
+  String get pincasedepartaide => 'Mit genau null Punkten enden';
+
+  @override
+  String get pinblindrateenom => 'Blindflug';
+
+  @override
+  String get pinblindrateeaide => 'Partien mit vier oder mehr genommenen Blinds, alle ohne Stich';
+
+  @override
+  String get pinpoulemouilleenom => 'Angsthase';
+
+  @override
+  String get pinpoulemouilleeaide => 'Fünf Runden in Folge passen';
+
+  @override
+  String get pinvergersauvagepatate => 'Wilder Gemüsegarten';
+
+  @override
+  String get pinremonteevergerpatate => 'Zurück aus der Erde';
+
+  @override
+  String get chibrer => 'Schieben';
+
+  @override
+  String get chibreraide => 'Den Partner Trumpf wählen lassen';
+
+  @override
+  String chibrepar(String noms) {
+    return 'geschoben von $noms';
+  }
+
+  @override
+  String get quiaprisblind => 'Wer hat den Blind genommen?';
+
+  @override
+  String get personne => 'Niemand';
+
+  @override
+  String get blindprisepersonne => 'Blind: niemand';
+
+  @override
+  String blindprisepar(String noms) {
+    return 'Blind genommen: $noms';
+  }
+
+  @override
+  String get blindobligatoire => 'Blind obligatorisch';
+
+  @override
+  String get blindobligatoireaide => 'Vor der nächsten Runde muss angegeben werden, wer den Blind genommen hat, oder niemand. Nur wenn der Blind verfolgt wird.';
+
+  @override
+  String revanchede(String partie, String date) {
+    return 'Revanche von «$partie» ($date)';
+  }
+
+  @override
+  String get revanchesupprimee => 'Revanche einer gelöschten Partie';
+
+  @override
+  String dureepartie(String duree) {
+    return 'Dauer: $duree';
+  }
 }

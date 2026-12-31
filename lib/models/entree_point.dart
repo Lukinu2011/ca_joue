@@ -21,6 +21,8 @@ class EntreePoint {
   final String? description;
   final String? atoutPar; // pli : id du joueur qui a fait atout
   final int? atoutEquipe; // son équipe à ce moment (1 ou 2)
+  final List<String> chibres; // pli : ids de ceux qui ont passé l'atout
+  final int? heure; // secondes depuis le début de la partie
   final CouleurCarte? couleurAtout; // pli : couleur choisie
   final bool compteDouble; // variante : points notés × 2
 
@@ -34,6 +36,8 @@ class EntreePoint {
     this.description,
     this.atoutPar,
     this.atoutEquipe,
+    this.chibres = const [],
+    this.heure,
     this.couleurAtout,
     this.compteDouble = false,
     List<CouleurCarte?>? atoutsRemplaces,
@@ -55,6 +59,8 @@ class EntreePoint {
       description: description,
       atoutPar: atoutPar,
       atoutEquipe: atoutEquipe,
+      chibres: chibres,
+      heure: heure,
       couleurAtout: couleurAtout,
       compteDouble: actif,
       atoutsRemplaces: atoutsRemplaces,
@@ -68,6 +74,8 @@ class EntreePoint {
     'description': description,
     if (atoutPar != null) 'atoutPar': atoutPar,
     if (atoutEquipe != null) 'atoutEquipe': atoutEquipe,
+    if (chibres.isNotEmpty) 'chibres': chibres,
+    'heure': ?heure,
     if (couleurAtout != null) 'couleurAtout': couleurAtout!.name,
     if (compteDouble) 'compteDouble': true,
     if (atoutsRemplaces.isNotEmpty)
@@ -85,6 +93,8 @@ class EntreePoint {
       description: json['description'] as String?,
       atoutPar: json['atoutPar'] as String?,
       atoutEquipe: (json['atoutEquipe'] as num?)?.toInt(),
+      chibres: List<String>.from(json['chibres'] ?? const []),
+      heure: (json['heure'] as num?)?.toInt(),
       couleurAtout: CouleurCarte.depuis(json['couleurAtout']),
       compteDouble: json['compteDouble'] == true,
       atoutsRemplaces: [

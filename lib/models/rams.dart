@@ -15,13 +15,21 @@ class TourRams {
   final int? plot; // avait la carte du plot (le donneur)
   final int? premier; // peut prendre la blind en premier ; null : non suivi
   final int? blind; // celui qui l'a prise
+  final int? heure; // secondes depuis le début de la partie
 
-  const TourRams(this.plis, {this.plot, this.premier, this.blind});
+  const TourRams(this.plis, {this.plot, this.premier, this.blind, this.heure});
 
   /// Seulement les plis s'il n'y a rien d'autre (format des débuts).
-  Object toJson() => plot == null && premier == null && blind == null
+  Object toJson() =>
+      plot == null && premier == null && blind == null && heure == null
       ? plis
-      : {'plis': plis, 'plot': ?plot, 'premier': ?premier, 'blind': ?blind};
+      : {
+          'plis': plis,
+          'plot': ?plot,
+          'premier': ?premier,
+          'blind': ?blind,
+          'heure': ?heure,
+        };
 
   factory TourRams.fromJson(dynamic brut) {
     final map = brut is Map ? brut : {'plis': brut};
@@ -30,6 +38,7 @@ class TourRams {
       plot: (map['plot'] as num?)?.toInt(),
       premier: (map['premier'] as num?)?.toInt(),
       blind: (map['blind'] as num?)?.toInt(),
+      heure: (map['heure'] as num?)?.toInt(),
     );
   }
 
@@ -39,6 +48,7 @@ class TourRams {
     plot: plot == null ? null : ordre.indexOf(plot!),
     premier: premier == null ? null : ordre.indexOf(premier!),
     blind: blind == null ? null : ordre.indexOf(blind!),
+    heure: heure,
   );
 }
 
@@ -79,6 +89,22 @@ class ScoresRams {
   /// Un oiseau : tous les plis d'un tour.
   int oiseaux(int joueur) =>
       tours.where((t) => t.plis[joueur] == plisParTour).length;
+
+  /// Plis faits avec la carte du plot.
+  int plisPlot(int joueur) => tours
+      .where((t) => t.plot == joueur)
+      .fold(0, (s, t) => s + (t.plis[joueur] ?? 0));
+
+  /// Plus longue série de tours passés.
+  int passesDeSuite(int joueur) {
+    var serie = 0, record = 0;
+    for (final t in tours) {
+      serie = t.plis[joueur] == null ? serie + 1 : 0;
+      if (serie > record) record = serie;
+    }
+    return record;
+  }
+
   int passes(int joueur) => tours.where((t) => t.plis[joueur] == null).length;
   int blinds(int joueur) => tours.where((t) => t.blind == joueur).length;
 

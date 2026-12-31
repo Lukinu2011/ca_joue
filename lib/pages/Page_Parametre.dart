@@ -718,6 +718,16 @@ class _Page_ParametreState extends State<Page_Parametre> {
     },
   );
 
+  Widget _buildBlindObligatoire() => _buildInterrupteur(
+    titre: context.l10n.blindobligatoire,
+    aide: context.l10n.blindobligatoireaide,
+    icone: Icons.visibility_off,
+    valeur: AffichageJeu.blindObligatoire,
+    onChanged: (v) => setState(() {
+      AffichageJeu.definirBlindObligatoire(v);
+    }),
+  );
+
   Widget _buildCurseurChute(
     ReglageChute reglage,
     IconData icone,
@@ -850,7 +860,7 @@ class _Page_ParametreState extends State<Page_Parametre> {
     final l = context.l10n;
     return Scaffold(
       appBar: BarreApp(l.parametres),
-      body: ListView(
+      body: SafeArea(top: false, child: ListView(
         padding: const EdgeInsets.all(AppSpacing.lg),
         children: [
           _buildTitre(l.affichage),
@@ -867,7 +877,10 @@ class _Page_ParametreState extends State<Page_Parametre> {
           _buildSectionMode(l.commun, _buildReglesCommunes()),
           _buildSectionMode(l.jass, _buildReglesEquipes('jass')),
           _buildSectionMode(l.mise, _buildReglesEquipes('mise')),
-          _buildSectionMode(l.pomme, [_buildClassementPomme()]),
+          _buildSectionMode(l.pomme, [
+            _buildClassementPomme(),
+            _buildBlindObligatoire(),
+          ]),
           _buildTitre(l.autresparametres),
           _buildSectionMode('${l.pomme} · ${l.rams}', [
             _buildSkinPomme(),
@@ -875,7 +888,7 @@ class _Page_ParametreState extends State<Page_Parametre> {
           ]),
           _buildSectionMode(l.ramasse36, _buildReglagesChute()),
         ],
-      ),
+      )),
     );
   }
 }

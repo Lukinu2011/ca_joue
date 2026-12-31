@@ -2013,11 +2013,397 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pinsjoueurs => 'Player pins';
 
   @override
-  String get pinsjoueursaide => 'Rewards earned by playing, shown next to the names. Off: pins are no longer calculated or shown; they are recalculated when turned back on.';
+  String get pinsjoueursaide => 'Pins shown next to the names, with new ones announced on the home page. Off: they can still be seen on the Players page by tapping a player.';
 
   @override
   String get nombrepins => 'Pins next to the name';
 
   @override
   String get nombrepinsaide => 'The others are summed up as “+N”';
+
+  @override
+  String get pinportemalheurnom => 'Jinx';
+
+  @override
+  String get pinportemalheuraide => 'Games lost';
+
+  @override
+  String get pinventtournenom => 'The tide turns';
+
+  @override
+  String get pinventtourneaide => 'Win right after three losses in a row';
+
+  @override
+  String get pinbetenoirenom => 'Nemesis';
+
+  @override
+  String get pinbetenoireaide => 'Wins against the same opponent';
+
+  @override
+  String get pingrandetableenom => 'Full table';
+
+  @override
+  String get pingrandetableeaide => 'Games with six or more players';
+
+  @override
+  String get pintournoinom => 'Tournament';
+
+  @override
+  String get pintournoiaide => 'Record: wins on the same day';
+
+  @override
+  String get pinweekendnom => 'Game weekend';
+
+  @override
+  String get pinweekendaide => 'Games played on a Saturday or Sunday';
+
+  @override
+  String get pinanciennom => 'Veteran';
+
+  @override
+  String get pinancienaide => 'Months between the first and the latest game';
+
+  @override
+  String get pinhoteparfaitnom => 'Perfect host';
+
+  @override
+  String get pinhoteparfaitaide => 'Games played with guests';
+
+  @override
+  String get pinquatresaisonsnom => 'Four seasons';
+
+  @override
+  String get pinquatresaisonsaide => 'Play in spring, summer, autumn and winter';
+
+  @override
+  String get pintouteanneenom => 'All year round';
+
+  @override
+  String get pintouteanneeaide => 'Play in each of the twelve months';
+
+  @override
+  String get pinleretournom => 'The comeback';
+
+  @override
+  String get pinleretouraide => 'Play again after six months without a game';
+
+  @override
+  String get pinmenucompletnom => 'Full menu';
+
+  @override
+  String get pinmenucompletaide => 'Play all four games on the same day';
+
+  @override
+  String get pinpartieexpressnom => 'Express game';
+
+  @override
+  String get pinpartieexpressaide => 'Finish a game in under ten minutes, with the usual target or higher';
+
+  @override
+  String get pinchampiontitrenom => 'Defending champion';
+
+  @override
+  String get pinchampiontitreaide => 'Win a game, then its rematch';
+
+  @override
+  String get pinheurerevanchenom => 'Payback time';
+
+  @override
+  String get pinheurerevancheaide => 'Lose a game, then win the rematch';
+
+  @override
+  String get pinmarathoniennom => 'Long-distance runner';
+
+  @override
+  String get pinmarathonienaide => 'Rounds played';
+
+  @override
+  String get pintourdefolienom => 'Crazy round';
+
+  @override
+  String get pintourdefolieaide => 'Record: team points in one round, melds included';
+
+  @override
+  String get pincoudeacoudenom => 'Neck and neck';
+
+  @override
+  String get pincoudeacoudeaide => 'Wins after five or more lead changes';
+
+  @override
+  String get pinatoutpiquenom => 'Spade work';
+
+  @override
+  String get pinatoutpiqueaide => 'Rounds played with spades as trump';
+
+  @override
+  String get pinatoutcoeurnom => 'Heartthrob';
+
+  @override
+  String get pinatoutcoeuraide => 'Rounds played with hearts as trump';
+
+  @override
+  String get pinatouttreflenom => 'In clover';
+
+  @override
+  String get pinatouttrefleaide => 'Rounds played with clubs as trump';
+
+  @override
+  String get pinatoutcarreaunom => 'Rough diamond';
+
+  @override
+  String get pinatoutcarreauaide => 'Rounds played with diamonds as trump';
+
+  @override
+  String get pinquatreasnom => 'Four Aces';
+
+  @override
+  String get pinquatreasaide => '“Four Aces (100)” melds';
+
+  @override
+  String get pinpluieannoncesnom => 'Shower of melds';
+
+  @override
+  String get pinpluieannoncesaide => 'Record: melds per round, in a game of six rounds or more';
+
+  @override
+  String get pinmainsurenom => 'Safe hands';
+
+  @override
+  String get pinmainsureaide => 'Rounds with more trick points than the other team when the player chose trump';
+
+  @override
+  String get pindoublepiquenom => 'Double spades';
+
+  @override
+  String get pindoublepiqueaide => 'Wins with the double spades variant';
+
+  @override
+  String get pintrionom => 'Trio';
+
+  @override
+  String get pintrioaide => 'Wins in a team of three players';
+
+  @override
+  String get pinmaitrevariantesnom => 'Master of variants';
+
+  @override
+  String get pinmaitrevariantesaide => 'Win with every Jass variant';
+
+  @override
+  String get pingratuitnom => 'It\'s free';
+
+  @override
+  String get pingratuitaide => 'Wins with the smaller team and half the other target or less';
+
+  @override
+  String get pinambitionnom => 'Ambition';
+
+  @override
+  String get pinambitionaide => 'Record: highest target achieved in a win';
+
+  @override
+  String get pintoutpuissantnom => 'Almighty';
+
+  @override
+  String get pintoutpuissantaide => 'Three matches in the same game';
+
+  @override
+  String get pincoupdoublenom => 'Double strike';
+
+  @override
+  String get pincoupdoubleaide => 'Two matches in a row';
+
+  @override
+  String get pinfidelecouleurnom => 'True to its suit';
+
+  @override
+  String get pinfidelecouleuraide => 'The team chooses the same trump suit five times in one game';
+
+  @override
+  String get pincourroyalenom => 'Royal court';
+
+  @override
+  String get pincourroyaleaide => 'Four Kings and four Queens in the same game';
+
+  @override
+  String get pinmalgretoutnom => 'Against all odds';
+
+  @override
+  String get pinmalgretoutaide => 'Wins with three 🍎 or more';
+
+  @override
+  String get pinpodiumnom => 'Podium';
+
+  @override
+  String get pinpodiumaide => 'Finish in the top three with four or more players';
+
+  @override
+  String get pinvergersauvagenom => 'Wild orchard';
+
+  @override
+  String get pinvergersauvageaide => 'Win with every Pomme variant';
+
+  @override
+  String get pincroquelavienom => 'Zest for life';
+
+  @override
+  String get pincroquelavieaide => 'Three points in a row without another player scoring';
+
+  @override
+  String get pinremonteevergernom => 'Back up the tree';
+
+  @override
+  String get pinremonteevergeraide => 'Win after dropping below zero';
+
+  @override
+  String get pinaveuglebonnom => 'Blind but good';
+
+  @override
+  String get pinaveuglebonaide => 'Take the blind and score a point in the same round';
+
+  @override
+  String get pindonneurchanceuxnom => 'Lucky dealer';
+
+  @override
+  String get pindonneurchanceuxaide => 'Tricks taken while holding the pile card';
+
+  @override
+  String get pinpanierpercenom => 'Leaky basket';
+
+  @override
+  String get pinpanierperceaide => '🍎 received at Ram\'s';
+
+  @override
+  String get pinsansfautenom => 'Flawless';
+
+  @override
+  String get pinsansfauteaide => 'Win without any 🍎';
+
+  @override
+  String get pintetebruleenom => 'Daredevil';
+
+  @override
+  String get pintetebruleeaide => 'Win without ever passing';
+
+  @override
+  String get pinjustecomptenom => 'Spot on';
+
+  @override
+  String get pinjustecompteaide => 'Win with exactly the target';
+
+  @override
+  String get pinlevetotnom => 'Early bird';
+
+  @override
+  String get pinlevetotaide => 'Games finished between 5 and 8 am';
+
+  @override
+  String get pinsouslesapinnom => 'Under the tree';
+
+  @override
+  String get pinsouslesapinaide => 'Play on 24 or 25 December';
+
+  @override
+  String get pinbissextilenom => 'Leap day';
+
+  @override
+  String get pinbissextileaide => 'Play on 29 February';
+
+  @override
+  String get pinnuitblanchenom => 'Sleepless night';
+
+  @override
+  String get pinnuitblancheaide => 'Play a game lasting over three hours';
+
+  @override
+  String get pinbredouillenom => 'Empty-handed';
+
+  @override
+  String get pinbredouilleaide => 'Matches conceded';
+
+  @override
+  String get pinzeropointenom => 'Big fat zero';
+
+  @override
+  String get pinzeropointeaide => 'Losses without any team meld';
+
+  @override
+  String get pintropgourmandnom => 'Too greedy';
+
+  @override
+  String get pintropgourmandaide => 'Miss your own target';
+
+  @override
+  String get pindernierclassenom => 'Bottom of the class';
+
+  @override
+  String get pindernierclasseaide => 'Finish last';
+
+  @override
+  String get pincasedepartnom => 'Back to square one';
+
+  @override
+  String get pincasedepartaide => 'Finish with exactly zero points';
+
+  @override
+  String get pinblindrateenom => 'Blind fail';
+
+  @override
+  String get pinblindrateeaide => 'Games with four or more blinds taken, all without a single trick';
+
+  @override
+  String get pinpoulemouilleenom => 'Chicken';
+
+  @override
+  String get pinpoulemouilleeaide => 'Pass five rounds in a row';
+
+  @override
+  String get pinvergersauvagepatate => 'Wild veg patch';
+
+  @override
+  String get pinremonteevergerpatate => 'Back out of the ground';
+
+  @override
+  String get chibrer => 'Pass on';
+
+  @override
+  String get chibreraide => 'Let the teammate choose trump';
+
+  @override
+  String chibrepar(String noms) {
+    return 'passed on by $noms';
+  }
+
+  @override
+  String get quiaprisblind => 'Who took the blind?';
+
+  @override
+  String get personne => 'Nobody';
+
+  @override
+  String get blindprisepersonne => 'Blind: nobody';
+
+  @override
+  String blindprisepar(String noms) {
+    return 'Blind taken: $noms';
+  }
+
+  @override
+  String get blindobligatoire => 'Blind required';
+
+  @override
+  String get blindobligatoireaide => 'You must say who took the blind, or nobody, before going to the next round. Only when the blind is tracked.';
+
+  @override
+  String revanchede(String partie, String date) {
+    return 'Rematch of “$partie” ($date)';
+  }
+
+  @override
+  String get revanchesupprimee => 'Rematch of a deleted game';
+
+  @override
+  String dureepartie(String duree) {
+    return 'Duration: $duree';
+  }
 }

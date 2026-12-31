@@ -2,7 +2,7 @@
 /// medaille_pin.dart — Dessin d'un pin.
 ///
 /// Contenu principal :
-///  - MedaillePin : centre (icône ou texte) dans le bord de son niveau ;
+///  - MedaillePin : centre (icône, texte ou couleur de cartes) dans le bord de son niveau ;
 ///    gris et plat s'il n'est pas obtenu.
 ///  - couleurPin() : couleur du centre selon le groupe.
 ///  - _PeintreMedaille : bord des niveaux bois à rubis, et tissu (sans niveau).
@@ -24,6 +24,7 @@ import '../models/pins.dart';
 import '../models/textes_pins.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_typography.dart';
+import 'couleurs_cartes.dart';
 import 'icone_pomme.dart';
 
 bool _enPatate(Pin pin) =>
@@ -87,6 +88,20 @@ class MedaillePin extends StatelessWidget {
               shadows: ombres,
             ),
           ),
+        ),
+      );
+    }
+    if (pin.couleur case final symbole?) {
+      // Fond blanc comme une carte : les symboles noirs restent lisibles
+      return Opacity(
+        opacity: obtenu ? 1 : 0.45,
+        child: Container(
+          padding: EdgeInsets.all(cote * 0.2),
+          decoration: const BoxDecoration(
+            color: AppColors.blanc,
+            shape: BoxShape.circle,
+          ),
+          child: SymboleCouleur(symbole, taille: cote),
         ),
       );
     }

@@ -5,7 +5,8 @@
 ///  Règles     : _ajouter(), _annulerDerniereAction(), _majClassement(),
 ///               _classementFinal(), _placeDe(), verifierVictoire().
 ///  Blind      : _blindCourant, _tourSuivant(), _ouvrirOrdre(),
-///               _basculerBlind().
+///               _basculerBlind() ; prise : _choisirBlind(), _blindPrise.
+///  Heures     : _chrono (début, actions, absences).
 ///  Couleur    : _choisirCouleur() (atout du tour).
 ///  Comptage   : _ouvrirComptage() (point, pommes et fin du tour),
 ///               _departager().
@@ -25,6 +26,8 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 import '../../gestionnaire_comptes.dart';
 import '../../l10n/l10n_ext.dart';
 import '../../main.dart';
+import '../../models/action_pomme.dart';
+import '../../models/chronometre.dart';
 import '../../models/comptage_cartes.dart';
 import '../../models/couleur_carte.dart';
 import '../../models/affichage_jeu.dart';
@@ -45,6 +48,7 @@ import '../../widgets/messages.dart';
 import '../../widgets/pomme/apercu_pomme.dart';
 import '../../widgets/pins_joueur.dart';
 import '../../widgets/pomme/carte_joueur.dart';
+import '../../widgets/pomme/choix_blind.dart';
 import '../../widgets/pomme/classement.dart';
 import '../../widgets/pomme/historique_pomme.dart';
 import '../../widgets/sauvegardes.dart';
@@ -97,6 +101,12 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
   late Variante _variante = AffichageJeu.variante('pomme');
   CouleurCarte? _couleurAtout; // tour en cours, null : pas indiquée
   final Comptage _comptage = Comptage(); // cartes du tour en cours
+
+  /// Clés de ceux qui ont pris la blind dans le tour en cours ; vide :
+  /// personne ; null : pas indiqué.
+  Set<String>? _blindPrise;
+  Chronometre? _chrono = Chronometre.demarrer(); // null : ancienne partie
+  String? _revancheDe; // id de la partie juste avant
 
   static const ClesSauvegarde _cles = ClesSauvegarde.partiePomme;
 
@@ -154,11 +164,13 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
   void _annulerDerniereAction() {
     _terminerManuellement = false;
     if (_historique.isEmpty) return;
+    _chrono?.noter();
     if (_historique.last['type'] == typeTourPomme) {
       setState(() {
         final tour = _historique.removeLast();
         _blind = tour['avant'] as String?;
         _couleurAtout = CouleurCarte.depuis(tour['couleurAtout']);
+        _blindPrise = _lireBlinds(tour['blinds']);
         _comptage.effacer();
       });
       // Tour terminé par le comptage : ses points et ses pommes partent aussi
@@ -204,13 +216,58 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
   String? get _blindCourant =>
       _suiviBlind ? _enJeu(_blind, inclus: true) : null;
 
+  static Set<String>? _lireBlinds(dynamic brut) =>
+      brut is List ? {for (final c in brut) '$c'} : null;
+
+  /// Avec la variante sans blind, il n'y a rien à prendre.
+  bool get _blindPossible => _suiviBlind && _variante != Variante.pommeQuatre;
+
+  /// Une blind pour chaque joueur : plusieurs peuvent la prendre.
+  bool get _blindMultiple => _variante == Variante.pommeDeux;
+
+  /// Retourne false si la fenêtre est annulée.
+  Future<bool> _choisirBlind() async {
+    final choix = await dialogueBlindPrise(
+      context,
+      joueurs: [
+        for (final j in listejoueurs)
+          if (!_classement.contains(_cle(j)))
+            (cle: _cle(j), nom: j['nom']?.toString() ?? ''),
+      ],
+      choisis: _blindPrise,
+      multiple: _blindMultiple,
+    );
+    if (choix == null || !mounted) return false;
+    setState(() => _blindPrise = choix);
+    _autoSauvegarder();
+    return true;
+  }
+
+  /// Réglage « blind obligatoire » : demande qui l'a prise, si ce n'est pas
+  /// déjà indiqué. false : la fenêtre a été annulée.
+  Future<bool> _blindPrete() async =>
+      !_blindPossible ||
+      _blindPrise != null ||
+      !AffichageJeu.blindObligatoire ||
+      await _choisirBlind();
+
+  Future<void> _demanderTourSuivant() async {
+    if (await _blindPrete() && mounted) _tourSuivant();
+  }
+
+  Map<String, dynamic> _finDeTour() => {
+    'type': typeTourPomme,
+    'avant': _blind,
+    'heure': ?_chrono?.noter(),
+    if (_blindPossible) 'blinds': ?_blindPrise?.toList(),
+    'couleurAtout': ?_couleurAtout?.name,
+  };
+
   /// [compte] : tour validé par le comptage, même sans toutes les cartes.
   void _tourSuivant({bool compte = false}) {
     setState(() {
       _historique.add({
-        'type': typeTourPomme,
-        'avant': _blind,
-        'couleurAtout': ?_couleurAtout?.name,
+        ..._finDeTour(),
         if (compte || _comptage.complet(_couleurAtout))
           'cartes': {
             for (final j in listejoueurs)
@@ -219,6 +276,7 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
           },
       });
       _couleurAtout = null; // à choisir pour le tour suivant
+      _blindPrise = null;
       _comptage.effacer();
       _blind = _enJeu(_blindCourant, inclus: false);
     });
@@ -264,6 +322,7 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
               if (meilleurs.contains(p.cle)) p,
           ]);
     if (gagnant == null || !mounted) return;
+    if (!await _blindPrete() || !mounted) return;
     final pommes = [
       for (final c in cles)
         if (_comptage.aPomme(c, _couleurAtout)) c,
@@ -275,6 +334,7 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
         'joueur': joueur['nom'],
         'type': type,
         'valeur': 1.0,
+        'heure': ?_chrono?.noter(),
         'comptage': true, // annulé avec le tour
       });
     }
@@ -316,6 +376,7 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
       antiHoraire: _antiHoraire,
       idBlind: _blindCourant,
       seulementBlind: revanche,
+      avecPins: true,
     );
     if (choix == null || !mounted) return;
     setState(() {
@@ -353,6 +414,9 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
     'classement': _classement,
     if (_suiviBlind) 'suiviBlind': true,
     'blind': ?_blind,
+    'blindPrise': ?_blindPrise?.toList(),
+    'chrono': ?_chrono?.toJson(),
+    'revancheDe': ?_revancheDe,
     'couleurAtout': ?_couleurAtout?.name,
     if (_variante != Variante.classique) 'variante': _variante.name,
     if (_antiHoraire) 'blindAntiHoraire': true,
@@ -435,6 +499,9 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
             .toList();
         _suiviBlind = gameData['suiviBlind'] == true;
         _blind = gameData['blind']?.toString();
+        _blindPrise = _lireBlinds(gameData['blindPrise']);
+        _chrono = Chronometre.fromJson(gameData['chrono'])?..reprendre();
+        _revancheDe = gameData['revancheDe']?.toString();
         _couleurAtout = CouleurCarte.depuis(gameData['couleurAtout']);
         _variante = Variante.depuis('pomme', gameData['variante']);
         _comptage.effacer();
@@ -465,7 +532,27 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
     );
   }
 
-  Future<void> _statistique() async {
+  /// Déroulement complet, avec le tour en cours s'il n'est pas terminé.
+  List<ActionPomme> _actions(List<JoueurPommePartie> joueurs) {
+    int? place(bool Function(Map<String, dynamic>) test) {
+      final id = listejoueurs.where(test).firstOrNull?['id'];
+      final i = joueurs.indexWhere((j) => j.id == id);
+      return i == -1 ? null : i;
+    }
+
+    final enCours =
+        _historique.isNotEmpty &&
+        _historique.last['type'] != typeTourPomme &&
+        (_couleurAtout != null || (_blindPossible && _blindPrise != null));
+    return ActionPomme.depuisHistorique(
+      [..._historique, if (enCours) _finDeTour()],
+      parCle: (cle) => place((j) => _cle(j) == cle),
+      parNom: (nom) => place((j) => j['nom']?.toString() == nom),
+    );
+  }
+
+  /// Enregistre la partie complète pour les statistiques ; retourne son id.
+  Future<String> _statistique() async {
     final int maintenant = DateTime.now().millisecondsSinceEpoch;
 
     final classementFinal = _classementFinal();
@@ -492,9 +579,16 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
         nom: _nompartie,
         objectif: int.tryParse(_objectif) ?? 7,
         joueursPomme: joueurs,
+        actionsPomme: _actions(joueurs),
         variante: _variante.name,
+        finManuelle: _terminerManuellement,
+        chrono: _chrono,
+        revancheDe: _revancheDe,
+        antiHoraire: _suiviBlind ? _antiHoraire : null,
+        classementComplet: classementPomme.value,
       ),
     );
+    return '$maintenant';
   }
 
   //======================
@@ -608,7 +702,12 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
   void _ajouter(Map<String, dynamic> joueur, String type) {
     setState(() {
       joueur[type] = _nombre(joueur[type]) + 1;
-      _historique.add({'joueur': joueur['nom'], 'type': type, 'valeur': 1.0});
+      _historique.add({
+        'joueur': joueur['nom'],
+        'type': type,
+        'valeur': 1.0,
+        'heure': ?_chrono?.noter(),
+      });
     });
     verifierVictoire();
     _autoSauvegarder();
@@ -753,9 +852,12 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
   Widget _buildBoutonRevanche(BuildContext ctx) => Center(
     child: ElevatedButton(
       onPressed: () async {
-        await _statistique();
+        final precedente = await _statistique();
         // Revanche : les scores et le classement repartent à zéro
         setState(() {
+          _revancheDe = precedente;
+          _chrono = Chronometre.demarrer();
+          _blindPrise = null;
           _historique.clear();
           _classement.clear();
           _couleurAtout = null;
@@ -845,12 +947,37 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
     itemBuilder: (context, i) => _buildCarte(listejoueurs[i]),
   );
 
-  Widget _buildBoutonTour() => Padding(
+  Widget _buildBoutonTour() => ElevatedButton.icon(
+    onPressed: _nbJoueursEnJeu >= 2 ? _demanderTourSuivant : null,
+    icon: const Icon(Icons.skip_next, size: AppIconSize.md),
+    label: FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Text(context.l10n.toursuivant, style: AppTypography.button),
+    ),
+  );
+
+  Widget _buildBlindPrise() => BoutonBlindPrise(
+    noms: _blindPrise == null
+        ? null
+        : [
+            for (final j in listejoueurs)
+              if (_blindPrise!.contains(_cle(j))) j['nom']?.toString() ?? '',
+          ],
+    onPressed: _nbJoueursEnJeu >= 2 ? _choisirBlind : null,
+  );
+
+  Widget _buildActionsTour() => Padding(
     padding: const EdgeInsets.only(top: AppSpacing.xs),
-    child: ElevatedButton.icon(
-      onPressed: _nbJoueursEnJeu >= 2 ? _tourSuivant : null,
-      icon: const Icon(Icons.skip_next, size: AppIconSize.md),
-      label: Text(context.l10n.toursuivant, style: AppTypography.button),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        if (_blindPossible) ...[
+          Expanded(child: _buildBlindPrise()),
+          const SizedBox(width: AppSpacing.sm),
+          Expanded(child: _buildBoutonTour()),
+        ] else
+          _buildBoutonTour(),
+      ],
     ),
   );
 
@@ -867,6 +994,7 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
           ?.toString(),
       blind: _blindCourant,
       couleur: _couleurAtout,
+      blindPrise: _blindPrise?.toList(),
     ),
   );
 
@@ -885,7 +1013,7 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
         ),
         const SizedBox(height: AppSpacing.xs),
         Expanded(child: _buildListeJoueurs()),
-        if (_suiviBlind) _buildBoutonTour(),
+        if (_suiviBlind) _buildActionsTour(),
         const SizedBox(height: AppSpacing.xs),
         _buildHistorique(),
       ],
