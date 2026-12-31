@@ -23,16 +23,18 @@ import 'table_joueurs.dart';
 /// [data] : partie telle qu'elle est sauvegardée.
 Future<void> dialogueApercuPartie(
   BuildContext context,
-  Map<String, dynamic> data,
-) => showDialog<void>(
+  Map<String, dynamic> data, {
+  required String mode, // 'jass' | 'mise'
+}) => showDialog<void>(
   context: context,
-  builder: (_) => _ApercuPartie(data: data),
+  builder: (_) => _ApercuPartie(data: data, mode: mode),
 );
 
 class _ApercuPartie extends StatelessWidget {
   final Map<String, dynamic> data;
+  final String mode;
 
-  const _ApercuPartie({required this.data});
+  const _ApercuPartie({required this.data, required this.mode});
 
   // ================= VALEURS LUES =================
   List<Map<String, String>> _joueurs(int equipe) => [
@@ -113,7 +115,7 @@ class _ApercuPartie extends StatelessWidget {
     }
     final ordre = OrdreAtout.fromJson(data['atout']);
     final plis = historique.where((e) => e.type == TypeGain.plie).length;
-    final initial = ordre?.courant(nb1, nb2, plis);
+    final initial = ordre?.courant(mode, nb1, nb2, plis);
     final atout = initial == null
         ? null
         : ordre!.apresChibre(

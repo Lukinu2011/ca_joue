@@ -104,7 +104,11 @@ class CarteJoueurPomme extends StatelessWidget {
               onPomme,
             ),
             const SizedBox(width: AppSpacing.md),
-            Expanded(child: PointsEnBarres(points: points, pommes: pommes)),
+            Expanded(child: PointsEnBarres(
+                points: points,
+                pommes: pommes,
+                annules: pommes,
+              )),
           ],
         ),
       ],

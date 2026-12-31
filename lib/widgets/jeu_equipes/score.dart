@@ -258,43 +258,56 @@ class Ardoise extends StatelessWidget {
   }
 }
 
-/// Bâtons groupés par cinq (le cinquième barre les quatre autres).
+/// Bâtons groupés par cinq (le cinquième barre les quatre autres). Les
+/// [annules] derniers ont la couleur [couleurAnnules].
 class PeintreBarres extends CustomPainter {
   final int total;
   final double taille;
   final Color couleur;
-  const PeintreBarres(this.total, this.taille, this.couleur);
+  final int annules;
+  final Color? couleurAnnules;
+  const PeintreBarres(
+    this.total,
+    this.taille,
+    this.couleur, {
+    this.annules = 0,
+    this.couleurAnnules,
+  });
 
   @override
   void paint(Canvas canvas, Size size) {
     if (total <= 0) return;
-    final trait = Paint()
-      ..color = couleur
+    Paint trait(int i) => Paint()
+      ..color = i >= total - annules ? couleurAnnules ?? couleur : couleur
       ..strokeWidth = taille * 0.13;
     var x = taille * 0.1;
     final espace = taille * 0.25;
     for (var g = 0; g < total ~/ 5; g++) {
       final debut = x;
       for (var i = 0; i < 4; i++) {
-        canvas.drawLine(Offset(x, 2), Offset(x, taille), trait);
+        canvas.drawLine(Offset(x, 2), Offset(x, taille), trait(g * 5 + i));
         x += espace;
       }
       canvas.drawLine(
         Offset(debut - 2, taille),
         Offset(x - espace + 2, 2),
-        trait,
+        trait(g * 5 + 4),
       );
       x += taille * 0.3;
     }
-    for (var i = 0; i < total % 5; i++) {
-      canvas.drawLine(Offset(x, 2), Offset(x, taille), trait);
+    for (var i = total ~/ 5 * 5; i < total; i++) {
+      canvas.drawLine(Offset(x, 2), Offset(x, taille), trait(i));
       x += espace;
     }
   }
 
   @override
   bool shouldRepaint(PeintreBarres old) =>
-      old.total != total || old.couleur != couleur || old.taille != taille;
+      old.total != total ||
+      old.couleur != couleur ||
+      old.taille != taille ||
+      old.annules != annules ||
+      old.couleurAnnules != couleurAnnules;
 }
 
 /// Cinquantaines : deux forment une croix.

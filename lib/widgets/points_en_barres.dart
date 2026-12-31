@@ -4,9 +4,12 @@
 /// Contenu principal :
 ///  - PointsEnBarres : une barre par point à gauche, une icône par pomme à
 ///    droite (une tarte, ou un paquet de chips, pour dix ;
-///    cinq au Ram's) ; le total n'est pas montré.
+///    cinq au Ram's) ; le total n'est pas montré. Les points annulés par les
+///    pommes peuvent être en rouge (réglage).
 /// ============================================================================
 library;
+
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 
@@ -19,12 +22,14 @@ import 'jeu_equipes/score.dart';
 class PointsEnBarres extends StatelessWidget {
   final int points; // gagnés, sans enlever les pommes
   final int pommes;
+  final int annules; // points perdus à cause des pommes
   final int pommesParLot; // remplacées par une tarte ou un paquet de chips
 
   const PointsEnBarres({
     super.key,
     required this.points,
     required this.pommes,
+    required this.annules,
     this.pommesParLot = 10,
   });
 
@@ -37,6 +42,7 @@ class PointsEnBarres extends StatelessWidget {
     spacing: AppSpacing.xs,
     runSpacing: AppSpacing.xs,
     children: [
+      // Les derniers points sont les premiers annulés
       for (var reste = points; reste > 0; reste -= 5)
         CustomPaint(
           size: Size(_hauteur, _hauteur),
@@ -44,6 +50,10 @@ class PointsEnBarres extends StatelessWidget {
             reste < 5 ? reste : 5,
             _hauteur,
             Theme.of(context).colorScheme.onSurface,
+            annules: AffichageJeu.barresAnnulees
+                ? max(0, annules - max(0, reste - 5))
+                : 0,
+            couleurAnnules: couleurPommes(context),
           ),
         ),
     ],

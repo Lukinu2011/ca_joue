@@ -571,7 +571,8 @@
   "obligatoire": "Obligatoric",
   "fermer": "Serrar",
   "suividelatoutaidejass": "Mussa tgi che sto far trumf; quai mida mintga runda. Omaduas equipas ston avair il medem dumber da giugaders.",
-  "suividelatoutaidemise": "Mussa tgi che sto far trumf; quai mida mintga runda. In'equipa sto avair exact in giugader dapli che l'autra.",
+  "suividelatoutaidemise": "Mussa tgi che sto far trumf: adina en l'equipa cun damain giugaders, mintgin a sia giada sch'els èn plirs. In'equipa sto avair exact in giugader dapli che l'autra.",
+  "atoutpetiteequipe": "Tar la Mise fa l'equipa cun damain giugaders trumf.",
   "changerlesequipes": "Midar las equipas",
   "joueursminimumjass": "Per in Jass dovri almain 4 giugaders. «Cumplettar» agiunta ils giasts che mancan.",
   "joueursminimummise": "Per ina Mise dovri almain 3 giugaders. «Cumplettar» agiunta ils giasts che mancan.",
@@ -1251,5 +1252,7 @@
   "rechercherpin": "Tschertgar in pin",
   "aucunpin": "Chattà nagin pin",
   "afficherpin": "Mussar sper il num",
-  "retirerpin": "Betg pli mussar sco emprim"
+  "retirerpin": "Betg pli mussar sco emprim",
+  "barresannulees": "Puncts annullads en cotschen",
+  "barresannuleesaide": "Cun la vista en stritgs: ils stritgs che na dumbran betg pervia dals mails èn cotschens, u brins cun tartuffels."
 }

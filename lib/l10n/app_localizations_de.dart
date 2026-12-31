@@ -1023,7 +1023,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get suividelatoutaidejass => 'Hebt hervor, wer Trumpf machen muss; das wechselt jede Runde. Beide Teams brauchen gleich viele Spieler.';
 
   @override
-  String get suividelatoutaidemise => 'Hebt hervor, wer Trumpf machen muss; das wechselt jede Runde. Ein Team braucht genau einen Spieler mehr als das andere.';
+  String get suividelatoutaidemise => 'Hebt hervor, wer Trumpf machen muss: immer im Team mit weniger Spielern, bei mehreren abwechselnd. Ein Team braucht genau einen Spieler mehr als das andere.';
+
+  @override
+  String get atoutpetiteequipe => 'Bei der Mise macht das Team mit weniger Spielern Trumpf.';
 
   @override
   String get changerlesequipes => 'Teams ändern';
@@ -2850,4 +2853,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get retirerpin => 'Nicht mehr zuerst zeigen';
+
+  @override
+  String get barresannulees => 'Verlorene Punkte in Rot';
+
+  @override
+  String get barresannuleesaide => 'In der Strichanzeige: Striche, die wegen der Äpfel nicht zählen, sind rot, bei Kartoffeln braun.';
 }

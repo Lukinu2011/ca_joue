@@ -9,6 +9,7 @@
 ///  - AffichageJeu.barres() / definirBarres() : points en barres, ou en
 ///    cercles (Jass, Mise) et en chiffres (Pomme, Ram's).
 ///  - AffichageJeu.skinPomme : pommes ou patates.
+///  - AffichageJeu.barresAnnulees : points perdus à cause des pommes en rouge.
 ///  - AffichageJeu.tartesEtChips : pommes regroupées en affichage barres.
 ///  - AffichageJeu.progression() : avancée des joueurs (Pomme, Ram's).
 ///  - AffichageJeu.atout() / definirAtout() : suivi du joueur qui fait atout.
@@ -123,6 +124,12 @@ abstract final class AffichageJeu {
       _box.get('tartesEtChips', defaultValue: true) == true;
   static Future<void> definirTartesEtChips(bool valeur) =>
       _box.put('tartesEtChips', valeur);
+
+  /// Affichage barres : points annulés par les pommes dans leur couleur.
+  static bool get barresAnnulees =>
+      _box.get('barresAnnulees', defaultValue: false) == true;
+  static Future<void> definirBarresAnnulees(bool valeur) =>
+      _box.put('barresAnnulees', valeur);
 
   static Progression progression(String mode) => Progression.values.firstWhere(
     (p) => p.name == _box.get('progression_$mode'),

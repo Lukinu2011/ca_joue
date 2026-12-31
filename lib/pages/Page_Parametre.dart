@@ -545,6 +545,13 @@ class _Page_ParametreState extends State<Page_Parametre> {
         onChoix: AffichageJeu.definirSkinPomme,
       ),
       _interrupteur(
+        icone: Icons.format_strikethrough,
+        titre: l.barresannulees,
+        aide: '${l.skinpommesaide}. ${l.barresannuleesaide}',
+        valeur: AffichageJeu.barresAnnulees,
+        onChanged: AffichageJeu.definirBarresAnnulees,
+      ),
+      _interrupteur(
         icone: Icons.military_tech,
         titre: l.pinsjoueurs,
         aide: l.pinsjoueursaide,

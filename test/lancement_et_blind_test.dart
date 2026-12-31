@@ -44,6 +44,7 @@ import 'package:ca_joue/widgets/jeu_equipes/face_a_face.dart';
 import 'package:ca_joue/widgets/jeu_equipes/ordre_atout.dart';
 import 'package:ca_joue/widgets/jeu_equipes/panneau_annonces.dart';
 import 'package:ca_joue/widgets/jeu_equipes/saisie.dart';
+import 'package:ca_joue/widgets/jeu_equipes/score.dart';
 import 'package:ca_joue/widgets/jeu_equipes/table_joueurs.dart';
 import 'package:ca_joue/widgets/joueurs.dart';
 import 'package:ca_joue/widgets/points_en_barres.dart';
@@ -157,6 +158,73 @@ void main() {
     expect(find.textContaining('au moins 3 joueurs'), findsOneWidget);
     await toucher(tester, find.text('Compléter'));
     expect(find.byType(SiegeJoueur), findsNWidgets(3));
+  });
+
+  test('Mise : la plus petite équipe fait atout à chaque tour', () {
+    List<Siege> tours(String mode, int nb1, int nb2, OrdreAtout ordre) => [
+      for (var t = 0; t < 4; t++) ordre.courant(mode, nb1, nb2, t),
+    ];
+    // Un contre deux, puis deux contre trois : chacun son tour
+    expect(tours('mise', 2, 1, const OrdreAtout(depart: 0)), [
+      for (var t = 0; t < 4; t++) (equipe: 2, index: 0),
+    ]);
+    const deux = [(equipe: 1, index: 1), (equipe: 1, index: 0)];
+    for (final antiHoraire in [false, true]) {
+      final ordre = OrdreAtout.pour(
+        (equipe: 1, index: 1),
+        mode: 'mise',
+        nb1: 2,
+        nb2: 3,
+        tours: 0,
+        antiHoraire: antiHoraire,
+      );
+      expect(tours('mise', 2, 3, ordre), [...deux, ...deux]);
+    }
+    // Ancienne partie, où l'atout tournait entre tous : toujours lisible
+    expect(
+      const OrdreAtout(depart: 4).courant('mise', 2, 3, 0).equipe,
+      1,
+    );
+    expect(tours('jass', 2, 2, const OrdreAtout(depart: 0)), [
+      for (var i = 0; i < 2; i++) ...[
+        (equipe: 1, index: i),
+        (equipe: 2, index: i),
+      ],
+    ]);
+  });
+
+  testWidgets('Mise 1 contre 2 : le joueur seul est déjà désigné', (
+    tester,
+  ) async {
+    await ouvrir(tester, const Page_Mise_setup());
+    await lancer(tester, Page_Mise_setup, {
+      'joueurequipe1': joueurs(['Anna']),
+      'joueurequipe2': joueurs(['Carl', 'Dora']),
+      'objectif1': '500',
+      'objectif2': '1000',
+    });
+    Finder siege(String nom) => find.widgetWithText(SiegeJoueur, nom);
+    bool atout(String nom) => tester.widget<SiegeJoueur>(siege(nom)).atout;
+    expect(find.textContaining('le moins de joueurs'), findsOneWidget);
+    expect(atout('Anna'), isTrue);
+    await toucher(tester, siege('Carl')); // grande équipe : sans effet
+    expect(atout('Carl'), isFalse);
+    expect(atout('Anna'), isTrue);
+    await capture(tester, 'a5_mise');
+    await toucher(tester, find.text('Valider'));
+    for (var tour = 0; tour < 2; tour++) {
+      await tester.enterText(find.byType(ChampPoints).first, '100');
+      await tester.pumpAndSettle();
+      await toucher(tester, find.byType(BoutonValider));
+      Finder puce(String nom) => find.descendant(
+        of: find.byType(PuceAtout),
+        matching: find.text(nom),
+      );
+      expect(puce('Anna'), findsWidgets);
+      expect(puce('Carl'), findsNothing);
+      expect(puce('Dora'), findsNothing);
+    }
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('Jass 3 contre 1 : changer les équipes', (tester) async {
@@ -401,6 +469,31 @@ void main() {
       await capture(tester, 's3_barres_${p.name}');
       expect(tester.takeException(), isNull);
     }
+  });
+
+  testWidgets('Barres annulées par les pommes, en rouge', (tester) async {
+    addTearDown(() => AffichageJeu.definirBarresAnnulees(false));
+    // Nombre de barres rouges de chaque groupe de cinq
+    Future<List<int>> rouges(int points, int annules) async {
+      await ouvrir(
+        tester,
+        Material(
+          child: PointsEnBarres(points: points, pommes: 1, annules: annules),
+        ),
+      );
+      await capture(tester, 'w_${points}_$annules');
+      return [
+        for (final p in tester.widgetList<CustomPaint>(find.byType(CustomPaint)))
+          if (p.painter case final PeintreBarres b)
+            b.annules.clamp(0, b.total),
+      ];
+    }
+
+    expect(await rouges(12, 3), [0, 0, 0], reason: 'désactivé');
+    AffichageJeu.definirBarresAnnulees(true);
+    expect(await rouges(12, 3), [0, 1, 2]);
+    expect(await rouges(12, 0), [0, 0, 0]);
+    expect(await rouges(3, 5), [3]); // Ram's : plus perdu que gagné
   });
 
   test('Forcer les informations : interrupteur général', () async {

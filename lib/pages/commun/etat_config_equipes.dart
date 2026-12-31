@@ -248,6 +248,7 @@ abstract class EtatConfigEquipes<T extends StatefulWidget>
     );
     atout = OrdreAtout.pour(
       joueur,
+      mode: mode,
       nb1: equipe1.length,
       nb2: equipe2.length,
       tours: 0,

@@ -272,7 +272,12 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
 
   /// Joueur à qui c'est le tour, avant de chibrer ; null : suivi inactif.
   Siege? get _siegeInitial => AffichageJeu.atout(mode) && _atoutPossible
-      ? _atout?.courant(_joueurs1.length, _joueurs2.length, _nbPlis)
+      ? _atout?.courant(
+          mode,
+          _joueurs1.length,
+          _joueurs2.length,
+          _nbPlis,
+        )
       : null;
 
   int _taille(int equipe) => equipe == 1 ? _joueurs1.length : _joueurs2.length;
@@ -347,6 +352,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
           ? null
           : OrdreAtout.pour(
               joueur,
+              mode: mode,
               nb1: _joueurs1.length,
               nb2: _joueurs2.length,
               tours: _nbPlis,
@@ -806,7 +812,8 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
         final s2 = (data['scoreEquipe2'] as num?)?.toInt() ?? 0;
         return ['${l.score} : $s1 - $s2', ...lignesObjectif(data)].join('\n');
       },
-      onApercu: dialogueApercuPartie,
+      onApercu: (context, data) =>
+          dialogueApercuPartie(context, data, mode: mode),
       onCharger: _appliquerDonnees,
       onAnnuler: () {
         if (!_chargementAuto || !mounted) return;

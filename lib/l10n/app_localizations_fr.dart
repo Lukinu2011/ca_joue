@@ -1025,7 +1025,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get suividelatoutaidejass => 'Met en évidence le joueur qui doit faire atout ; il change à chaque tour. Les deux équipes doivent avoir le même nombre de joueurs.';
 
   @override
-  String get suividelatoutaidemise => 'Met en évidence le joueur qui doit faire atout ; il change à chaque tour. Une équipe doit avoir exactement un joueur de plus que l\'autre.';
+  String get suividelatoutaidemise => 'Met en évidence le joueur qui doit faire atout : toujours dans l\'équipe avec le moins de joueurs, chacun son tour s\'ils sont plusieurs. Une équipe doit avoir exactement un joueur de plus que l\'autre.';
+
+  @override
+  String get atoutpetiteequipe => 'À la Mise, l\'équipe avec le moins de joueurs fait atout.';
 
   @override
   String get changerlesequipes => 'Changer les équipes';
@@ -2853,6 +2856,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get retirerpin => 'Ne plus afficher en premier';
+
+  @override
+  String get barresannulees => 'Points annulés en rouge';
+
+  @override
+  String get barresannuleesaide => 'Avec l\'affichage en barres : les barres qui ne comptent pas à cause des pommes sont en rouge, ou en brun avec les patates.';
 }
 
 /// The translations for French, as used in Switzerland (`fr_CH`).
@@ -3876,7 +3885,10 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
   String get suividelatoutaidejass => 'Met en évidence le joueur qui doit faire atout ; il change à chaque tour. Les deux équipes doivent avoir le même nombre de joueurs.';
 
   @override
-  String get suividelatoutaidemise => 'Met en évidence le joueur qui doit faire atout ; il change à chaque tour. Une équipe doit avoir exactement un joueur de plus que l\'autre.';
+  String get suividelatoutaidemise => 'Met en évidence le joueur qui doit faire atout : toujours dans l\'équipe avec le moins de joueurs, chacun son tour s\'ils sont plusieurs. Une équipe doit avoir exactement un joueur de plus que l\'autre.';
+
+  @override
+  String get atoutpetiteequipe => 'À la Mise, l\'équipe avec le moins de joueurs fait atout.';
 
   @override
   String get changerlesequipes => 'Changer les équipes';
@@ -5704,4 +5716,10 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
 
   @override
   String get retirerpin => 'Ne plus afficher en premier';
+
+  @override
+  String get barresannulees => 'Points annulés en rouge';
+
+  @override
+  String get barresannuleesaide => 'Avec l\'affichage en barres : les barres qui ne comptent pas à cause des pommes sont en rouge, ou en brun avec les patates.';
 }

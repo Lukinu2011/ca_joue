@@ -571,7 +571,8 @@
   "obligatoire": "Pflichtfeld",
   "fermer": "Schliessen",
   "suividelatoutaidejass": "Hebt hervor, wer Trumpf machen muss; das wechselt jede Runde. Beide Teams brauchen gleich viele Spieler.",
-  "suividelatoutaidemise": "Hebt hervor, wer Trumpf machen muss; das wechselt jede Runde. Ein Team braucht genau einen Spieler mehr als das andere.",
+  "suividelatoutaidemise": "Hebt hervor, wer Trumpf machen muss: immer im Team mit weniger Spielern, bei mehreren abwechselnd. Ein Team braucht genau einen Spieler mehr als das andere.",
+  "atoutpetiteequipe": "Bei der Mise macht das Team mit weniger Spielern Trumpf.",
   "changerlesequipes": "Teams ändern",
   "joueursminimumjass": "Für einen Jass braucht es mindestens 4 Spieler. «Ergänzen» fügt die fehlenden Gäste hinzu.",
   "joueursminimummise": "Für eine Mise braucht es mindestens 3 Spieler. «Ergänzen» fügt die fehlenden Gäste hinzu.",
@@ -1251,5 +1252,7 @@
   "rechercherpin": "Pin suchen",
   "aucunpin": "Kein Pin gefunden",
   "afficherpin": "Neben dem Namen zeigen",
-  "retirerpin": "Nicht mehr zuerst zeigen"
+  "retirerpin": "Nicht mehr zuerst zeigen",
+  "barresannulees": "Verlorene Punkte in Rot",
+  "barresannuleesaide": "In der Strichanzeige: Striche, die wegen der Äpfel nicht zählen, sind rot, bei Kartoffeln braun."
 }

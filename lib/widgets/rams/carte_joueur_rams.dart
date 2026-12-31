@@ -149,6 +149,7 @@ class CarteJoueurRams extends StatelessWidget {
             PointsEnBarres(
               points: plis,
               pommes: pommes,
+              annules: plis - score,
               pommesParLot: ScoresRams.pommesParTarte,
             ),
             const SizedBox(height: AppSpacing.xs),

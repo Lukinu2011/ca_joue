@@ -324,6 +324,15 @@ class _DialogueTableState extends State<_DialogueTable> {
   static const Duration _dureeMouvement = Duration(milliseconds: 700);
 
   @override
+  void initState() {
+    super.initState();
+    // Un seul choix possible : déjà fait
+    if (widget.avecAtout && _petiteEquipeSeule && _designables.length == 1) {
+      _idAtout ??= _joueur(_designables.single)!['id'];
+    }
+  }
+
+  @override
   void dispose() {
     for (final c in _objectifs.values) {
       c.dispose();
@@ -350,10 +359,19 @@ class _DialogueTableState extends State<_DialogueTable> {
   List<Siege> get _occupees =>
       OrdreAtout.sieges(_equipe1.length, _equipe2.length);
 
-  /// Joueur désigné, s'il y en a un.
+  /// Joueurs qu'on peut désigner.
+  List<Siege> get _designables =>
+      OrdreAtout.quiFaitAtout(widget.mode, _equipe1.length, _equipe2.length);
+
+  /// À la Mise, seule la plus petite équipe fait atout.
+  bool get _petiteEquipeSeule => _designables.length < _total;
+
+  /// Joueur désigné, s'il y en a un. À la Mise, s'il est passé dans la grande
+  /// équipe, le premier de la petite prend sa place.
   Siege? get _siegeAtout => _idAtout == null
       ? null
-      : _occupees.where((s) => _joueur(s)!['id'] == _idAtout).firstOrNull;
+      : _designables.where((s) => _joueur(s)!['id'] == _idAtout).firstOrNull ??
+            (_petiteEquipeSeule ? _designables.first : null);
 
   /// Il manque le joueur désigné, et le réglage l'exige.
   bool get _designationManquante =>
@@ -490,9 +508,10 @@ class _DialogueTableState extends State<_DialogueTable> {
   void _toucher(Siege siege) {
     final premier = _choisi;
     if (_modeAtout) {
+      if (!_designables.contains(siege)) return;
       // Toucher le joueur désigné l'enlève
-      final id = _joueur(siege)!['id'];
-      setState(() => _idAtout = _idAtout == id ? null : id);
+      final id = _siegeAtout == siege ? null : _joueur(siege)!['id'];
+      setState(() => _idAtout = id);
     } else if (premier != null &&
         premier != siege &&
         (_changerEquipe || premier.equipe == siege.equipe)) {
@@ -623,7 +642,7 @@ class _DialogueTableState extends State<_DialogueTable> {
         nomEquipe: widget.blind ? null : _nomEquipe(s.equipe),
       );
     }
-    return SiegeJoueur(
+    final siege = SiegeJoueur(
       id: widget.avecPins ? joueur['id'] : null,
       mode: widget.mode,
       nom: joueur['nom'] ?? '',
@@ -635,6 +654,9 @@ class _DialogueTableState extends State<_DialogueTable> {
       reste: reste,
       onTap: () => _toucher(s),
     );
+    return _modeAtout && !_designables.contains(s)
+        ? Opacity(opacity: 0.45, child: siege)
+        : siege;
   }
 
   Widget _buildBoutonSens() => OutlinedButton.icon(
@@ -709,6 +731,7 @@ class _DialogueTableState extends State<_DialogueTable> {
             : widget.blind
             ? l.toucherjoueurblind
             : l.toucherjoueuratout,
+        if (_petiteEquipeSeule) l.atoutpetiteequipe,
         if (!AffichageJeu.designationObligatoire) l.sansdesignation,
       ].join('\n');
     }

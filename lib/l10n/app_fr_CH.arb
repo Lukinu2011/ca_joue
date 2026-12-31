@@ -571,7 +571,8 @@
   "obligatoire": "Obligatoire",
   "fermer": "Fermer",
   "suividelatoutaidejass": "Met en évidence le joueur qui doit faire atout ; il change à chaque tour. Les deux équipes doivent avoir le même nombre de joueurs.",
-  "suividelatoutaidemise": "Met en évidence le joueur qui doit faire atout ; il change à chaque tour. Une équipe doit avoir exactement un joueur de plus que l'autre.",
+  "suividelatoutaidemise": "Met en évidence le joueur qui doit faire atout : toujours dans l'équipe avec le moins de joueurs, chacun son tour s'ils sont plusieurs. Une équipe doit avoir exactement un joueur de plus que l'autre.",
+  "atoutpetiteequipe": "À la Mise, l'équipe avec le moins de joueurs fait atout.",
   "changerlesequipes": "Changer les équipes",
   "joueursminimumjass": "Il faut au moins 4 joueurs pour un Jass. « Compléter » ajoute les invités manquants.",
   "joueursminimummise": "Il faut au moins 3 joueurs pour une Mise. « Compléter » ajoute les invités manquants.",
@@ -1251,5 +1252,7 @@
   "rechercherpin": "Rechercher un pin",
   "aucunpin": "Aucun pin trouvé",
   "afficherpin": "Afficher à côté du nom",
-  "retirerpin": "Ne plus afficher en premier"
+  "retirerpin": "Ne plus afficher en premier",
+  "barresannulees": "Points annulés en rouge",
+  "barresannuleesaide": "Avec l'affichage en barres : les barres qui ne comptent pas à cause des pommes sont en rouge, ou en brun avec les patates."
 }

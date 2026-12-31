@@ -1984,8 +1984,14 @@ abstract class AppLocalizations {
   /// No description provided for @suividelatoutaidemise.
   ///
   /// In en, this message translates to:
-  /// **'Highlights the player who must choose trump; it changes every round. One team needs exactly one player more than the other.'**
+  /// **'Highlights the player who must choose trump: always in the team with fewer players, taking turns if there are several. One team needs exactly one player more than the other.'**
   String get suividelatoutaidemise;
+
+  /// No description provided for @atoutpetiteequipe.
+  ///
+  /// In en, this message translates to:
+  /// **'In Mise, the team with fewer players chooses trump.'**
+  String get atoutpetiteequipe;
 
   /// No description provided for @changerlesequipes.
   ///
@@ -5502,6 +5508,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stop showing first'**
   String get retirerpin;
+
+  /// No description provided for @barresannulees.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled points in red'**
+  String get barresannulees;
+
+  /// No description provided for @barresannuleesaide.
+  ///
+  /// In en, this message translates to:
+  /// **'With the bars display: bars that don\'t count because of apples are red, or brown with potatoes.'**
+  String get barresannuleesaide;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

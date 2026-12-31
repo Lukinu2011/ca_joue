@@ -571,7 +571,8 @@
   "obligatoire": "Required",
   "fermer": "Close",
   "suividelatoutaidejass": "Highlights the player who must choose trump; it changes every round. Both teams need the same number of players.",
-  "suividelatoutaidemise": "Highlights the player who must choose trump; it changes every round. One team needs exactly one player more than the other.",
+  "suividelatoutaidemise": "Highlights the player who must choose trump: always in the team with fewer players, taking turns if there are several. One team needs exactly one player more than the other.",
+  "atoutpetiteequipe": "In Mise, the team with fewer players chooses trump.",
   "changerlesequipes": "Change the teams",
   "joueursminimumjass": "Jass needs at least 4 players. “Fill up” adds the missing guests.",
   "joueursminimummise": "Mise needs at least 3 players. “Fill up” adds the missing guests.",
@@ -1251,5 +1252,7 @@
   "rechercherpin": "Search pins",
   "aucunpin": "No pins found",
   "afficherpin": "Show next to the name",
-  "retirerpin": "Stop showing first"
+  "retirerpin": "Stop showing first",
+  "barresannulees": "Cancelled points in red",
+  "barresannuleesaide": "With the bars display: bars that don't count because of apples are red, or brown with potatoes."
 }

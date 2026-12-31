@@ -1023,7 +1023,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get suividelatoutaidejass => 'Highlights the player who must choose trump; it changes every round. Both teams need the same number of players.';
 
   @override
-  String get suividelatoutaidemise => 'Highlights the player who must choose trump; it changes every round. One team needs exactly one player more than the other.';
+  String get suividelatoutaidemise => 'Highlights the player who must choose trump: always in the team with fewer players, taking turns if there are several. One team needs exactly one player more than the other.';
+
+  @override
+  String get atoutpetiteequipe => 'In Mise, the team with fewer players chooses trump.';
 
   @override
   String get changerlesequipes => 'Change the teams';
@@ -2850,4 +2853,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get retirerpin => 'Stop showing first';
+
+  @override
+  String get barresannulees => 'Cancelled points in red';
+
+  @override
+  String get barresannuleesaide => 'With the bars display: bars that don\'t count because of apples are red, or brown with potatoes.';
 }

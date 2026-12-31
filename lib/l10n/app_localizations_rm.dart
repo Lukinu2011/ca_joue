@@ -1025,7 +1025,10 @@ class AppLocalizationsRm extends AppLocalizations {
   String get suividelatoutaidejass => 'Mussa tgi che sto far trumf; quai mida mintga runda. Omaduas equipas ston avair il medem dumber da giugaders.';
 
   @override
-  String get suividelatoutaidemise => 'Mussa tgi che sto far trumf; quai mida mintga runda. In\'equipa sto avair exact in giugader dapli che l\'autra.';
+  String get suividelatoutaidemise => 'Mussa tgi che sto far trumf: adina en l\'equipa cun damain giugaders, mintgin a sia giada sch\'els èn plirs. In\'equipa sto avair exact in giugader dapli che l\'autra.';
+
+  @override
+  String get atoutpetiteequipe => 'Tar la Mise fa l\'equipa cun damain giugaders trumf.';
 
   @override
   String get changerlesequipes => 'Midar las equipas';
@@ -2852,4 +2855,10 @@ class AppLocalizationsRm extends AppLocalizations {
 
   @override
   String get retirerpin => 'Betg pli mussar sco emprim';
+
+  @override
+  String get barresannulees => 'Puncts annullads en cotschen';
+
+  @override
+  String get barresannuleesaide => 'Cun la vista en stritgs: ils stritgs che na dumbran betg pervia dals mails èn cotschens, u brins cun tartuffels.';
 }
