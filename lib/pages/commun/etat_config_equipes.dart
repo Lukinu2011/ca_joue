@@ -17,6 +17,7 @@ library;
 import 'package:flutter/material.dart';
 import '../../l10n/l10n_ext.dart';
 import '../../models/affichage_jeu.dart';
+import '../../models/invites.dart';
 import '../../models/ordre_atout.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_theme.dart';
@@ -108,14 +109,10 @@ abstract class EtatConfigEquipes<T extends StatefulWidget>
   /// Ajoute des invités dans la plus petite équipe jusqu'au bon nombre.
   void _completerEquipes() {
     final l = context.l10n;
-    final instant = DateTime.now().millisecondsSinceEpoch;
     setState(() {
       while (OrdreAtout.nombreInvalide(mode, equipe1.length, equipe2.length)) {
-        final numero = equipe1.length + equipe2.length + 1;
-        (equipe2.length < equipe1.length ? equipe2 : equipe1).add({
-          'id': 'invite_${instant}_$numero',
-          'nom': '${l.joueur} $numero [${l.invite}]',
-        });
+        final invite = inviteGenerique(l, [...equipe1, ...equipe2]);
+        (equipe2.length < equipe1.length ? equipe2 : equipe1).add(invite);
       }
     });
   }

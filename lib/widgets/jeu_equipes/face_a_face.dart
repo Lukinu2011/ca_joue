@@ -43,6 +43,7 @@ class MoitieEquipe extends StatelessWidget {
   final TextEditingController saisie;
   final bool invalide;
   final ValueChanged<String> onSaisie;
+  final Widget? dernierPli; // bouton à côté de la saisie
   final VoidCallback onAnnonces;
 
   const MoitieEquipe({
@@ -61,6 +62,7 @@ class MoitieEquipe extends StatelessWidget {
     required this.saisie,
     required this.invalide,
     required this.onSaisie,
+    this.dernierPli,
     required this.onAnnonces,
   });
 
@@ -81,11 +83,21 @@ class MoitieEquipe extends StatelessWidget {
     ),
   );
 
-  Widget _buildEntree() => ChampPoints(
-    controleur: saisie,
-    libelle: nom,
-    invalide: invalide,
-    onChanged: onSaisie,
+  Widget _buildEntree() => Row(
+    children: [
+      Expanded(
+        child: ChampPoints(
+          controleur: saisie,
+          libelle: nom,
+          invalide: invalide,
+          onChanged: onSaisie,
+        ),
+      ),
+      if (dernierPli != null) ...[
+        const SizedBox(width: AppSpacing.sm),
+        dernierPli!,
+      ],
+    ],
   );
 
   Widget _buildNom() => Column(
@@ -171,6 +183,7 @@ class BandeCentrale extends StatelessWidget {
   final Widget couleurs;
   final Widget valider;
   final VoidCallback onHistorique;
+  final VoidCallback onGraphique;
 
   const BandeCentrale({
     super.key,
@@ -179,6 +192,7 @@ class BandeCentrale extends StatelessWidget {
     required this.couleurs,
     required this.valider,
     required this.onHistorique,
+    required this.onGraphique,
   });
 
   @override
@@ -206,7 +220,14 @@ class BandeCentrale extends StatelessWidget {
       Expanded(child: valider),
       const SizedBox(width: AppSpacing.sm),
       _buildHistorique(context),
+      _buildGraphique(context),
     ],
+  );
+
+  Widget _buildGraphique(BuildContext context) => IconButton(
+    onPressed: onGraphique,
+    tooltip: context.l10n.graphiquedespoints,
+    icon: const Icon(Icons.show_chart, size: AppIconSize.xl),
   );
 
   Widget _buildHistorique(BuildContext context) => IconButton(

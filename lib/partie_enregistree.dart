@@ -33,7 +33,7 @@ class EntreeHistorique {
   final int? atoutEquipe; // son équipe à ce moment (1 ou 2)
   final List<String> chibres; // pli : ids de ceux qui ont passé l'atout
   final String? annoncePar; // annonce : id du joueur, null : pas indiqué
-  final String? dernierPli; // pli : id de celui qui fait le dernier
+  final int? dernierPli; // pli : équipe qui fait le dernier (1 ou 2)
   final int? heure; // secondes depuis le début de la partie
   final CouleurCarte? couleurAtout; // pli : couleur choisie
   final bool compteDouble; // variante : les points ci-dessus sont déjà × 2
@@ -82,7 +82,12 @@ class EntreeHistorique {
     ptsEquipe2: ptsEquipe2,
   );
 
-  factory EntreeHistorique.fromMap(Map<dynamic, dynamic> map) {
+  /// [equipeDe] : équipe d'un joueur, pour les parties où le dernier pli était
+  /// noté par joueur.
+  factory EntreeHistorique.fromMap(
+    Map<dynamic, dynamic> map, {
+    int? Function(String id)? equipeDe,
+  }) {
     return EntreeHistorique(
       ptsEquipe1: (map['ptsEquipe1'] as num?)?.toDouble() ?? 0.0,
       ptsEquipe2: (map['ptsEquipe2'] as num?)?.toDouble() ?? 0.0,
@@ -93,7 +98,11 @@ class EntreeHistorique {
       atoutEquipe: (map['atoutEquipe'] as num?)?.toInt(),
       chibres: List<String>.from(map['chibres'] ?? const []),
       annoncePar: map['annoncePar'],
-      dernierPli: map['dernierPli'],
+      dernierPli: switch (map['dernierPli']) {
+        final int equipe => equipe,
+        final String id => equipeDe?.call(id),
+        _ => null,
+      },
       heure: (map['heure'] as num?)?.toInt(),
       couleurAtout: CouleurCarte.depuis(map['couleurAtout']),
       compteDouble: map['compteDouble'] == true,
@@ -275,6 +284,14 @@ class PartieEnregistree {
       ).map((id) => JoueurPartie(id: id)).toList();
     }
 
+    final equipe1 = lireEquipe('equipe1', 'joueursEquipe1');
+    final equipe2 = lireEquipe('equipe2', 'joueursEquipe2');
+    int? equipeDe(String id) => equipe1.any((j) => j.id == id)
+        ? 1
+        : equipe2.any((j) => j.id == id)
+        ? 2
+        : null;
+
     return PartieEnregistree(
       mode: map['mode'] ?? 'jass',
       id: map['id'] ?? '',
@@ -292,12 +309,15 @@ class PartieEnregistree {
       egaliteObjectif: map['egaliteObjectif'] == true,
       classementComplet: map['classementComplet'] == true,
       variante: map['variante'] ?? 'classique',
-      equipe1: lireEquipe('equipe1', 'joueursEquipe1'),
-      equipe2: lireEquipe('equipe2', 'joueursEquipe2'),
+      equipe1: equipe1,
+      equipe2: equipe2,
       historique:
           (map['historique'] as List?)
               ?.map(
-                (e) => EntreeHistorique.fromMap(Map<dynamic, dynamic>.from(e)),
+                (e) => EntreeHistorique.fromMap(
+                  Map<dynamic, dynamic>.from(e),
+                  equipeDe: equipeDe,
+                ),
               )
               .toList() ??
           [],

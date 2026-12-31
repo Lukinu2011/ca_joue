@@ -9,6 +9,7 @@
 ///  - dialogueBlind() : même table pour la Pomme et le Ram's, sans équipes.
 ///  - _animer() / _buildMouvement() : montre qui a changé de place.
 ///  - _DialogueTable._buildContenu() : ORDRE des blocs de la fenêtre.
+///  - dialogueCompleterTable() : joueurs manquants, sans équipes.
 ///  - dialogueNombreJoueurs() : nombre de joueurs qui ne convient pas.
 /// ============================================================================
 library;
@@ -866,3 +867,65 @@ Future<ChoixNombreJoueurs?> dialogueNombreJoueurs(
     ],
   ),
 );
+
+/// [nombre] : compléter jusqu'à ce nombre ; null : choisir les joueurs.
+typedef ChoixCompleter = ({int? nombre});
+
+/// Pomme et Ram's : pas assez de joueurs ; `null` = annuler.
+Future<ChoixCompleter?> dialogueCompleterTable(
+  BuildContext context, {
+  required int minimum,
+  required int maximum,
+}) {
+  var nombre = 4; // une table habituelle
+  return showDialog<ChoixCompleter>(
+    context: context,
+    builder: (ctx) => StatefulBuilder(
+      builder: (ctx, maj) => AlertDialog(
+        title: Text(ctx.l10n.nombredejoueurs),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(ctx.l10n.completertable(minimum)),
+            const SizedBox(height: AppSpacing.md),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                IconButton.filledTonal(
+                  tooltip: ctx.l10n.moins,
+                  onPressed: nombre > minimum ? () => maj(() => nombre--) : null,
+                  icon: const Icon(Icons.remove),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.xl,
+                  ),
+                  child: Text('$nombre', style: AppTypography.headline),
+                ),
+                IconButton.filledTonal(
+                  tooltip: ctx.l10n.plus,
+                  onPressed: nombre < maximum ? () => maj(() => nombre++) : null,
+                  icon: const Icon(Icons.add),
+                ),
+              ],
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: Text(ctx.l10n.annuler),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop((nombre: null)),
+            child: Text(ctx.l10n.choisirjoueurs),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop((nombre: nombre)),
+            child: Text(ctx.l10n.completer),
+          ),
+        ],
+      ),
+    ),
+  );
+}

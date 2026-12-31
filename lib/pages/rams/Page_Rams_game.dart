@@ -24,6 +24,7 @@ import '../../l10n/l10n_ext.dart';
 import '../../localisation.dart';
 import '../../models/affichage_jeu.dart';
 import '../../models/chronometre.dart';
+import '../../models/courbe_points.dart';
 import '../../models/rams.dart';
 import '../../partie_enregistree.dart';
 import '../../theme/app_dimensions.dart';
@@ -39,6 +40,7 @@ import '../../widgets/pomme/classement.dart';
 import '../../widgets/rams/carte_joueur_rams.dart';
 import '../../widgets/rams/historique_rams.dart';
 import '../../widgets/sauvegardes.dart';
+import '../Page_Graphique.dart';
 import '../Page_Regles.dart';
 import 'Page_Rams_setup.dart';
 
@@ -533,6 +535,19 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
     if (ok && mounted) _retourAccueil();
   }
 
+  void _ouvrirGraphique() => Page_Graphique.ouvrir(
+    context,
+    CourbePoints(
+      noms: _noms,
+      pauses: _chrono?.pauses ?? const [],
+      objectifs: [(nom: null, valeur: _objectif.toDouble())],
+      evenements: [
+        for (final t in _tours)
+          CourbePoints.evenementRams(t.plis, _penalite, t.heure),
+      ],
+    ),
+  );
+
   // ================= ÉLÉMENTS DE L'ÉCRAN =================
   PreferredSizeWidget _buildBarre() => BarreApp(
     '${context.l10n.partiederams} - ${_nompartie.isEmpty ? context.l10n.nouvellepartie : _nompartie}',
@@ -621,6 +636,7 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
 
   Widget _buildHistorique() => BoutonHistorique(
     onPressed: () => _cleScaffold.currentState?.openDrawer(),
+    onGraphique: _ouvrirGraphique,
   );
 
   /// ORDRE des blocs de l'écran : déplacer une ligne pour réorganiser.

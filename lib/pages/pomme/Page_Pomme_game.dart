@@ -31,6 +31,7 @@ import '../../models/action_pomme.dart';
 import '../../models/chronometre.dart';
 import '../../models/comptage_cartes.dart';
 import '../../models/couleur_carte.dart';
+import '../../models/courbe_points.dart';
 import '../../models/affichage_jeu.dart';
 import '../../models/ordre_blind.dart';
 import '../../models/variante.dart';
@@ -38,6 +39,7 @@ import '../../partie_enregistree.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_typography.dart';
 import '../../widgets/barre_app.dart';
+import '../Page_Graphique.dart';
 import '../Page_Regles.dart';
 import '../../widgets/choix_variante.dart';
 import '../../widgets/confirmation.dart';
@@ -885,6 +887,26 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
     ),
   );
 
+  /// Points moins pommes ; les tours ne changent pas les scores.
+  void _ouvrirGraphique() => Page_Graphique.ouvrir(
+    context,
+    CourbePoints(
+      noms: [for (final j in listejoueurs) j['nom']?.toString() ?? ''],
+      pauses: _chrono?.pauses ?? const [],
+      objectifs: [(nom: null, valeur: _objectifMax)],
+      evenements: CourbePoints.evenementsPomme(
+        ActionPomme.depuisHistorique(
+          _historique,
+          parCle: (_) => null,
+          parNom: (nom) {
+            final i = listejoueurs.indexWhere((j) => j['nom'] == nom);
+            return i == -1 ? null : i;
+          },
+        ),
+      ),
+    ),
+  );
+
   // ================= ÉLÉMENTS DE L'ÉCRAN =================
   PreferredSizeWidget _buildBarre() => BarreApp(
     '${context.l10n.partiedepomme} - ${_nompartie.isEmpty ? context.l10n.nouvellepartie : _nompartie}',
@@ -992,6 +1014,7 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
 
   Widget _buildHistorique() => BoutonHistorique(
     onPressed: () => _cleScaffold.currentState?.openDrawer(),
+    onGraphique: _ouvrirGraphique,
   );
 
   Widget _buildPanneau() => PanneauHistoriquePomme(

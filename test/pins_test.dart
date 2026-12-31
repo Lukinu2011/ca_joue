@@ -660,7 +660,7 @@ void main() {
         double p2, {
         String par = 'b',
         List<String> chibres = const ['a'],
-        String? dernier,
+        int? dernier,
       }) => EntreeHistorique(
         ptsEquipe1: p1,
         ptsEquipe2: p2,
@@ -680,7 +680,7 @@ void main() {
             description: Annonces.deuxCentsBuurs,
             annoncePar: 'a',
           ),
-          tour(100, 57, dernier: 'a'),
+          tour(100, 57, dernier: 1),
           tour(30, 127),
           tour(257, 0, chibres: ['e', 'a']),
         ], objectif: 500, objectif2: 500),
@@ -696,6 +696,8 @@ void main() {
       expect(v('b', 'mise_buursiecle'), 0);
       expect(v('a', 'mise_voixequipe'), 1);
       expect(v('a', 'mise_dernierpli'), 1);
+      expect(v('b', 'mise_dernierpli'), 1); // compte pour l'équipe
+      expect(v('c', 'mise_dernierpli'), 0);
       expect(v('a', 'mise_finale'), 1);
       expect(v('a', 'jass_patatechaude'), 0);
     });
@@ -1155,6 +1157,7 @@ void main() {
                         onChoisi: (_) {},
                         onCreerCompte: () {},
                         onInvite: () {},
+                        onInviteGenerique: () {},
                       ),
                     ),
                   ),

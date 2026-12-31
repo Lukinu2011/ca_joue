@@ -81,9 +81,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nomdelinvite => 'Guest name';
 
   @override
-  String get ajouteruninvite => 'Add a guest';
-
-  @override
   String get ajouterunnouveaujoueur => 'Add a new player';
 
   @override
@@ -2600,7 +2597,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pindernierplinom => 'Last trick';
 
   @override
-  String get pindernierpliaide => 'Last tricks won';
+  String get pindernierpliaide => 'Last tricks won by the team';
 
   @override
   String get pinglobetrotteurnom => 'Globetrotter';
@@ -2641,7 +2638,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get demandenoms => 'Melds and last trick';
 
   @override
-  String get demandenomsaide => 'Ask which player declared a meld, and who won the last trick of a round.';
+  String get demandenomsaide => 'Ask which player declared a meld, and show a “Last trick” button for each team.';
 
   @override
   String get jamais => 'Never';
@@ -2744,5 +2741,45 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String ratiode(String nom) {
     return '$nom ratio';
+  }
+
+  @override
+  String get graphique => 'Chart';
+
+  @override
+  String get graphiquedespoints => 'Points chart';
+
+  @override
+  String get scoreactuel => 'Score';
+
+  @override
+  String get dernierplibouton => 'Last trick';
+
+  @override
+  String get choisirdernierpli => 'Choose the last trick';
+
+  @override
+  String get invitesansnom => 'Unnamed guest';
+
+  @override
+  String get inviteavecnom => 'Guest with a name';
+
+  @override
+  String get choisirjoueurs => 'Choose players';
+
+  @override
+  String get moins => 'Less';
+
+  @override
+  String get plus => 'More';
+
+  @override
+  String completertable(int n) {
+    return 'At least $n players are needed. “Fill up” adds unnamed guests up to this number:';
+  }
+
+  @override
+  String actionnumero(int n) {
+    return 'Action $n';
   }
 }

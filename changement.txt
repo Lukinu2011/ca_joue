@@ -118,3 +118,7 @@
 31.12.2026 14:47 - Statistiques : afficher un jour, une semaine, un mois ou une année, et un seul lieu, pour les parties et les joueurs
 31.12.2026 14:47 - Statistiques : nouveau style (menus, recherche, totaux et cartes)
 31.12.2026 14:47 - Statistiques : « Pommes » ou « Patates » en mots, et un résumé à la place de l'identifiant brut des parties
+31.12.2026 14:59 - Graphique des points : courbes lisses selon l'heure des actions, depuis chaque partie et les statistiques
+31.12.2026 14:59 - Jass et Mise : dernier pli par équipe, avec un bouton sous chaque saisie à la place de la fenêtre
+31.12.2026 14:59 - Pomme et Ram's : lancer sans joueurs ouvre une fenêtre pour compléter avec des invités
+31.12.2026 14:59 - Invités sans nom (« Invité 1 », « Invité 2 »…), ajoutés d'un seul appui

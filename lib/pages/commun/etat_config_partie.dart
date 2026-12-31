@@ -23,6 +23,7 @@ import '../../compte_joueur.dart';
 import '../../gestionnaire_comptes.dart';
 import '../../l10n/l10n_ext.dart';
 import '../../models/affichage_jeu.dart';
+import '../../models/invites.dart';
 import '../../models/variante.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_typography.dart';
@@ -122,6 +123,12 @@ abstract class EtatConfigPartie<T extends StatefulWidget> extends State<T> {
         ).then((_) => chargerComptes());
       },
       onInvite: () => saisirInvite(context, ajouter),
+      onInviteGenerique: () => ajouter(
+        inviteGenerique(
+          context.l10n,
+          (listes ?? listesJoueurs).expand((l) => l),
+        ),
+      ),
     );
   }
 

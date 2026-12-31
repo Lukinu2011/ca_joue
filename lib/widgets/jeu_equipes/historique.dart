@@ -166,7 +166,7 @@ class CarteTour extends StatelessWidget {
   final String nom2;
   final String? nomAtout; // null : atout non suivi
   final String? nomsChibres; // null : personne n'a chibré
-  final String? Function(String? id) nomJoueur; // annonces, dernier pli
+  final String? Function(String? id) nomJoueur; // annonces
   final VoidCallback? onRevenir; // null : lecture seule
 
   const CarteTour({
@@ -255,7 +255,11 @@ class CarteTour extends StatelessWidget {
         : '$base (${aRebours ? l.matcharebours : libelleAnnonce(l, detail)})';
     final pli = action.type == TypeGain.plie;
     final auteur = nomJoueur(action.annoncePar);
-    final dernier = nomJoueur(action.dernierPli);
+    final dernier = switch (action.dernierPli) {
+      1 => nom1,
+      2 => nom2,
+      _ => null,
+    };
     return Container(
       color: pli
           ? AppColors.noir.withValues(alpha: 0.03)

@@ -56,7 +56,7 @@ library;
 
 | Écran | Fonction à modifier | Zones, de haut en bas |
 |---|---|---|
-| Jass + Mise (jeu) | `EtatJeuEquipes._buildDisposition()` | équipes, variante, objectif, scores, couleur d'atout, saisie, validation, annonces ; historique fixe en bas |
+| Jass + Mise (jeu) | `EtatJeuEquipes._buildDisposition()` | équipes, variante, objectif, scores, couleur d'atout, saisie (et dernier pli par équipe), validation, annonces ; historique et graphique fixes en bas |
 | Jass + Mise (setup) | `EtatConfigEquipes.construireElements()` | nom, objectif(s), noms d'équipes, joueurs (ou bouton de la table si le suivi de l'atout est activé), actions partie, actions configuration, variante |
 | Pomme (setup) | `_Page_Pomme_setupState.construireElements()` | nom, objectif, bouton de la table (joueurs), actions, variante |
 | Pomme (jeu) | `_Page_Pomme_gameState._buildDisposition()` | objectif, variante, couleur d'atout, liste des joueurs, blind prise et « Tour suivant » (si la blind est suivie), historique |
@@ -68,6 +68,7 @@ library;
 | Joueurs | `build()` | recherche, liste (toucher un joueur ouvre ses pins), bouton « + » |
 | Pins d'un joueur | `Page_Pins.build()` | nombre et aide, puis un groupe par jeu ; ordre dans `models/pins.dart` |
 | Thème | `build()` | aperçu, nom, mode sombre, couleurs, cercles, atout, boutons |
+| Graphique | `GraphiquePoints.build()` (`widgets/graphique_points.dart`) | courbes, légende avec les scores du moment |
 | Carte | `Page_Carte.build()` | carte, liste des lieux |
 | Statistiques | `Page_Statistiques.build()` | sélecteurs, recherche et filtres, menus (tri, période, lieu ; `_OutilsStats`), totaux, liste |
 | Jass + Mise (face à face) | `EtatJeuEquipes._buildFaceAFace()` | équipe 2 retournée, `BandeCentrale`, équipe 1 |

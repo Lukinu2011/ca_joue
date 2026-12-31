@@ -755,7 +755,7 @@ class _Suivi {
       if (e.couleurAtout case final couleur?) {
         _plus('${mode}_atout${couleur.name}');
       }
-      _si(e.dernierPli == id, '${mode}_dernierpli');
+      _si(e.dernierPli == equipe, '${mode}_dernierpli');
       if (e.annoncePar == id) {
         _plus('${mode}_voixequipe');
         _si(e.description == Annonces.deuxCentsBuurs, '${mode}_buursiecle');

@@ -81,9 +81,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get nomdelinvite => 'Nom de l\'invité';
 
   @override
-  String get ajouteruninvite => 'Ajouter un invité';
-
-  @override
   String get ajouterunnouveaujoueur => 'Ajouter un nouveau joueur';
 
   @override
@@ -2603,7 +2600,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pindernierplinom => 'Dernier pli';
 
   @override
-  String get pindernierpliaide => 'Derniers plis gagnés';
+  String get pindernierpliaide => 'Derniers plis gagnés par l\'équipe';
 
   @override
   String get pinglobetrotteurnom => 'Globe-trotteur';
@@ -2644,7 +2641,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get demandenoms => 'Annonces et dernier pli';
 
   @override
-  String get demandenomsaide => 'Demander quel joueur a annoncé, et qui a fait le dernier pli d\'un tour.';
+  String get demandenomsaide => 'Demander quel joueur a annoncé, et montrer un bouton « Dernier pli » pour chaque équipe.';
 
   @override
   String get jamais => 'Jamais';
@@ -2748,6 +2745,46 @@ class AppLocalizationsFr extends AppLocalizations {
   String ratiode(String nom) {
     return 'Ratio $nom';
   }
+
+  @override
+  String get graphique => 'Graphique';
+
+  @override
+  String get graphiquedespoints => 'Graphique des points';
+
+  @override
+  String get scoreactuel => 'Score';
+
+  @override
+  String get dernierplibouton => 'Dernier pli';
+
+  @override
+  String get choisirdernierpli => 'Choisissez le dernier pli';
+
+  @override
+  String get invitesansnom => 'Invité sans nom';
+
+  @override
+  String get inviteavecnom => 'Invité avec un nom';
+
+  @override
+  String get choisirjoueurs => 'Choisir les joueurs';
+
+  @override
+  String get moins => 'Moins';
+
+  @override
+  String get plus => 'Plus';
+
+  @override
+  String completertable(int n) {
+    return 'Il faut au moins $n joueurs. « Compléter » ajoute des invités sans nom jusqu\'à ce nombre :';
+  }
+
+  @override
+  String actionnumero(int n) {
+    return 'Action $n';
+  }
 }
 
 /// The translations for French, as used in Switzerland (`fr_CH`).
@@ -2825,9 +2862,6 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
 
   @override
   String get nomdelinvite => 'Nom de l\'invité';
-
-  @override
-  String get ajouteruninvite => 'Ajouter un invité';
 
   @override
   String get ajouterunnouveaujoueur => 'Ajouter un nouveau joueur';
@@ -5349,7 +5383,7 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
   String get pindernierplinom => 'Dernier pli';
 
   @override
-  String get pindernierpliaide => 'Derniers plis gagnés';
+  String get pindernierpliaide => 'Derniers plis gagnés par l\'équipe';
 
   @override
   String get pinglobetrotteurnom => 'Globe-trotteur';
@@ -5390,7 +5424,7 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
   String get demandenoms => 'Annonces et dernier pli';
 
   @override
-  String get demandenomsaide => 'Demander quel joueur a annoncé, et qui a fait le dernier pli d\'un tour.';
+  String get demandenomsaide => 'Demander quel joueur a annoncé, et montrer un bouton « Dernier pli » pour chaque équipe.';
 
   @override
   String get jamais => 'Jamais';
@@ -5493,5 +5527,45 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
   @override
   String ratiode(String nom) {
     return 'Ratio $nom';
+  }
+
+  @override
+  String get graphique => 'Graphique';
+
+  @override
+  String get graphiquedespoints => 'Graphique des points';
+
+  @override
+  String get scoreactuel => 'Score';
+
+  @override
+  String get dernierplibouton => 'Dernier pli';
+
+  @override
+  String get choisirdernierpli => 'Choisissez le dernier pli';
+
+  @override
+  String get invitesansnom => 'Invité sans nom';
+
+  @override
+  String get inviteavecnom => 'Invité avec un nom';
+
+  @override
+  String get choisirjoueurs => 'Choisir les joueurs';
+
+  @override
+  String get moins => 'Moins';
+
+  @override
+  String get plus => 'Plus';
+
+  @override
+  String completertable(int n) {
+    return 'Il faut au moins $n joueurs. « Compléter » ajoute des invités sans nom jusqu\'à ce nombre :';
+  }
+
+  @override
+  String actionnumero(int n) {
+    return 'Action $n';
   }
 }

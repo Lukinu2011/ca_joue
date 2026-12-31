@@ -81,9 +81,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get nomdelinvite => 'Name des Gasts';
 
   @override
-  String get ajouteruninvite => 'Gast hinzufügen';
-
-  @override
   String get ajouterunnouveaujoueur => 'Neuen Spieler hinzufügen';
 
   @override
@@ -2600,7 +2597,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get pindernierplinom => 'Letzter Stich';
 
   @override
-  String get pindernierpliaide => 'Gewonnene letzte Stiche';
+  String get pindernierpliaide => 'Vom Team gewonnene letzte Stiche';
 
   @override
   String get pinglobetrotteurnom => 'Weltenbummler';
@@ -2641,7 +2638,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get demandenoms => 'Weise und letzter Stich';
 
   @override
-  String get demandenomsaide => 'Fragen, wer gewiesen und wer den letzten Stich einer Runde gemacht hat.';
+  String get demandenomsaide => 'Fragen, wer gewiesen hat, und für jedes Team eine Taste «Letzter Stich» zeigen.';
 
   @override
   String get jamais => 'Nie';
@@ -2744,5 +2741,45 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String ratiode(String nom) {
     return 'Anteil $nom';
+  }
+
+  @override
+  String get graphique => 'Diagramm';
+
+  @override
+  String get graphiquedespoints => 'Punktediagramm';
+
+  @override
+  String get scoreactuel => 'Punktestand';
+
+  @override
+  String get dernierplibouton => 'Letzter Stich';
+
+  @override
+  String get choisirdernierpli => 'Letzten Stich wählen';
+
+  @override
+  String get invitesansnom => 'Gast ohne Namen';
+
+  @override
+  String get inviteavecnom => 'Gast mit Namen';
+
+  @override
+  String get choisirjoueurs => 'Spieler wählen';
+
+  @override
+  String get moins => 'Weniger';
+
+  @override
+  String get plus => 'Mehr';
+
+  @override
+  String completertable(int n) {
+    return 'Es braucht mindestens $n Spieler. «Ergänzen» fügt Gäste ohne Namen bis zu dieser Zahl hinzu:';
+  }
+
+  @override
+  String actionnumero(int n) {
+    return 'Aktion $n';
   }
 }

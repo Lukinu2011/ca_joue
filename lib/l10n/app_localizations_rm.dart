@@ -81,9 +81,6 @@ class AppLocalizationsRm extends AppLocalizations {
   String get nomdelinvite => 'Num dal giast';
 
   @override
-  String get ajouteruninvite => 'Agiuntar in giast';
-
-  @override
   String get ajouterunnouveaujoueur => 'Agiuntar in nov giugader';
 
   @override
@@ -2602,7 +2599,7 @@ class AppLocalizationsRm extends AppLocalizations {
   String get pindernierplinom => 'Ultim stitg';
 
   @override
-  String get pindernierpliaide => 'Ultims stitgs gudagnads';
+  String get pindernierpliaide => 'Ultims stitgs gudagnads da l\'equipa';
 
   @override
   String get pinglobetrotteurnom => 'Viagiatur dal mund';
@@ -2643,7 +2640,7 @@ class AppLocalizationsRm extends AppLocalizations {
   String get demandenoms => 'Annunzias ed ultim stitg';
 
   @override
-  String get demandenomsaide => 'Dumandar tge giugader che ha annunzià e tgi che ha fatg l\'ultim stitg d\'ina runda.';
+  String get demandenomsaide => 'Dumandar tge giugader che ha annunzià, e mussar in buttun «Ultim stitg» per mintga equipa.';
 
   @override
   String get jamais => 'Mai';
@@ -2746,5 +2743,45 @@ class AppLocalizationsRm extends AppLocalizations {
   @override
   String ratiode(String nom) {
     return 'Part $nom';
+  }
+
+  @override
+  String get graphique => 'Grafica';
+
+  @override
+  String get graphiquedespoints => 'Grafica dals puncts';
+
+  @override
+  String get scoreactuel => 'Resultat';
+
+  @override
+  String get dernierplibouton => 'Ultim stitg';
+
+  @override
+  String get choisirdernierpli => 'Tscherni l\'ultim stitg';
+
+  @override
+  String get invitesansnom => 'Giast senza num';
+
+  @override
+  String get inviteavecnom => 'Giast cun num';
+
+  @override
+  String get choisirjoueurs => 'Tscherner ils giugaders';
+
+  @override
+  String get moins => 'Main';
+
+  @override
+  String get plus => 'Dapli';
+
+  @override
+  String completertable(int n) {
+    return 'I dovra almain $n giugaders. «Cumplettar» agiunta giasts senza num fin a quest dumber:';
+  }
+
+  @override
+  String actionnumero(int n) {
+    return 'Acziun $n';
   }
 }

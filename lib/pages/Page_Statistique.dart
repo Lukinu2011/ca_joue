@@ -29,6 +29,7 @@ import '../partie_enregistree.dart';
 import '../gestionnaire_comptes.dart';
 import '../l10n/l10n_ext.dart';
 import '../models/annonces.dart';
+import '../models/courbe_points.dart';
 import '../models/lieu.dart';
 import '../models/periode.dart';
 import '../models/variante.dart';
@@ -38,6 +39,7 @@ import '../theme/app_typography.dart';
 import '../theme/retour_haptique.dart';
 import '../widgets/choix_variante.dart';
 import 'Page_Carte.dart';
+import 'Page_Graphique.dart';
 import '../widgets/couleurs_cartes.dart';
 import '../widgets/etiquette.dart';
 import '../widgets/icone_pomme.dart';
@@ -2895,6 +2897,11 @@ class _CartePartieEnregistree extends StatelessWidget {
     final bool pomme = partie.mode == 'pomme';
     final bool rams = partie.mode == 'rams';
     final String titre = _titrePartie(context.l10n, partie);
+    final courbe = CourbePoints.dePartie(
+      partie,
+      nomEquipe: context.l10n.equipenumero,
+      nomJoueur: nomJoueur,
+    );
     final classes = partie.joueursPommeClasses;
 
     return Card(
@@ -2919,6 +2926,15 @@ class _CartePartieEnregistree extends StatelessWidget {
                 ),
               ),
               Text(_formatDate(partie.date), style: AppTypography.caption),
+              if (!courbe.vide)
+                IconButton(
+                  tooltip: context.l10n.graphiquedespoints,
+                  visualDensity: VisualDensity.compact,
+                  padding: const EdgeInsets.only(left: AppSpacing.sm),
+                  constraints: const BoxConstraints(),
+                  icon: const Icon(Icons.show_chart, size: 22),
+                  onPressed: () => Page_Graphique.ouvrir(context, courbe),
+                ),
               IconButton(
                 tooltip: context.l10n.supprimerlapartie,
                 visualDensity: VisualDensity.compact,

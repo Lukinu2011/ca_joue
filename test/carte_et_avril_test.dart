@@ -5,7 +5,7 @@
 ///  - Carte : repères, liste, nom d'un lieu, page vide ; sans internet.
 ///  - Position : seulement si le réglage est activé.
 ///  - 1er avril : poissons sur l'accueil et à la place des pommes.
-///  - Jass : qui annonce, qui fait le dernier pli (trois réglages).
+///  - Jass : qui annonce, dernier pli par équipe (trois réglages).
 /// ============================================================================
 library;
 
@@ -314,42 +314,43 @@ void main() {
     await toucher(tester, find.widgetWithText(FilledButton, 'Bob'));
     expect(find.byType(AlertDialog), findsNothing);
 
-    await points(tester, '100');
-    expect(find.text('Qui a fait le dernier pli ?'), findsOneWidget);
+    // Un bouton par équipe, sans fenêtre
+    await toucher(tester, find.text('Dernier pli').last);
     await capture(tester, 'q2_pli');
-    await toucher(tester, find.widgetWithText(FilledButton, 'Carl'));
+    await points(tester, '100');
+    expect(find.byType(AlertDialog), findsNothing);
     var h = (await partieAuto())['historique'] as List;
     expect(h.first['annoncePar'], 'bob');
-    expect(h.last['dernierPli'], 'carl');
+    expect(h.last['dernierPli'], 2);
 
-    // Match : seulement l'équipe qui l'a fait ; on peut passer
+    // Match : à l'équipe qui a tout fait ; facultatif : on peut valider sans
     await points(tester, '257');
-    expect(find.widgetWithText(FilledButton, 'Carl'), findsNothing);
-    await toucher(tester, find.text('Passer'));
+    await points(tester, '80');
     h = (await partieAuto())['historique'] as List;
-    expect(h.length, 3);
-    expect(h.last.containsKey('dernierPli'), isFalse);
+    expect(h[2]['dernierPli'], 1);
+    expect(h[3].containsKey('dernierPli'), isFalse);
 
-    // Obligatoire : fermer la fenêtre n'ajoute rien
+    // Annuler remet l'équipe choisie
+    await toucher(tester, find.byIcon(Icons.menu));
+    await toucher(tester, find.text('Annuler la dernière action'));
+
+    // Obligatoire : il faut choisir avant de valider
     await tester.runAsync(
       () => AffichageJeu.definirDemandeNoms(DemandeNoms.obligatoire),
     );
-    await points(tester, '80');
-    expect(find.text('Passer'), findsNothing);
-    await tester.tapAt(const Offset(5, 5));
+    await tester.enterText(find.byType(ChampPoints).first, '80');
     await tester.pumpAndSettle();
-    expect(((await partieAuto())['historique'] as List).length, 3);
-
-    await tester.runAsync(
-      () => AffichageJeu.definirDemandeNoms(DemandeNoms.jamais),
-    );
+    expect(find.text('Choisissez le dernier pli'), findsOneWidget);
+    await toucher(tester, find.text('Dernier pli').first);
     await toucher(tester, find.byType(BoutonValider));
-    expect(((await partieAuto())['historique'] as List).length, 4);
+    h = (await partieAuto())['historique'] as List;
+    expect(h.length, 4);
+    expect(h.last['dernierPli'], 1);
 
     await toucher(tester, find.text('Historique'));
     await toucher(tester, find.textContaining('Tour n°1'));
     expect(find.textContaining('· Bob'), findsOneWidget);
-    expect(find.textContaining('Dernier pli : Carl'), findsOneWidget);
+    expect(find.textContaining('Dernier pli : Bleus'), findsOneWidget);
     await capture(tester, 'q3_historique');
   });
 

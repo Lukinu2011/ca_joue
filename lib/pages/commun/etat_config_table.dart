@@ -3,6 +3,7 @@
 ///
 /// Contenu principal :
 ///  - construireBoutonTable() / _ouvrirTable() : joueurs autour de la table.
+///  - _completer() : joueurs manquants au lancement.
 ///  - avantDeCommencer() : qui a la blind (ou le plot) en premier.
 /// ============================================================================
 library;
@@ -10,6 +11,7 @@ library;
 import 'package:flutter/material.dart';
 
 import '../../l10n/l10n_ext.dart';
+import '../../models/invites.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_typography.dart';
 import '../../widgets/jeu_equipes/ordre_atout.dart';
@@ -32,8 +34,11 @@ abstract class EtatConfigTable<T extends StatefulWidget>
 
   @override
   List<List<Map<String, String>>> get listesJoueurs => [joueurs];
+  /// Les joueurs manquants sont demandés au lancement.
   @override
-  bool get peutCommencer => joueurs.length >= 2;
+  bool get peutCommencer => true;
+
+  static const int _joueursMin = 2, _joueursMax = 7;
 
   /// `false` si la fenêtre est annulée.
   Future<bool> _ouvrirTable({bool lancement = false}) async {
@@ -60,8 +65,34 @@ abstract class EtatConfigTable<T extends StatefulWidget>
     return true;
   }
 
+  /// Trop peu de joueurs : invités sans nom, ou choix autour de la table.
+  /// `false` si la fenêtre est annulée.
+  Future<bool> _completer() async {
+    while (joueurs.length < _joueursMin) {
+      final choix = await dialogueCompleterTable(
+        context,
+        minimum: _joueursMin,
+        maximum: _joueursMax,
+      );
+      if (choix == null || !mounted) return false;
+      if (choix.nombre case final nombre?) {
+        setState(() {
+          while (joueurs.length < nombre) {
+            joueurs = [...joueurs, inviteGenerique(context.l10n, joueurs)];
+          }
+        });
+      } else {
+        // Le nombre est revérifié après la fenêtre
+        await _ouvrirTable();
+        if (!mounted) return false;
+      }
+    }
+    return true;
+  }
+
   @override
-  Future<bool> avantDeCommencer() => _ouvrirTable(lancement: true);
+  Future<bool> avantDeCommencer() async =>
+      await _completer() && mounted && await _ouvrirTable(lancement: true);
 
   Widget construireBoutonTable() => OutlinedButton.icon(
     onPressed: _ouvrirTable,

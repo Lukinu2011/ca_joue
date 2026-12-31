@@ -168,6 +168,7 @@ void choisirJoueur(
   required ValueChanged<CompteJoueur> onChoisi,
   required VoidCallback onCreerCompte,
   required VoidCallback onInvite,
+  required VoidCallback onInviteGenerique,
 }) {
   showModalBottomSheet<void>(
     context: context,
@@ -208,13 +209,17 @@ void choisirJoueur(
                         ctx.l10n.ajouterunjoueur,
                         onCreerCompte,
                       ),
-                      const Divider(),
-                      for (final c in filtres)
-                        _ligneCompte(ctx, c, dejaPris(c.id), onChoisi),
-                      _ligneAction(Icons.person, ctx.l10n.ajouteruninvite, () {
+                      _ligneAction(Icons.person, ctx.l10n.invitesansnom, () {
+                        Navigator.pop(ctx);
+                        onInviteGenerique();
+                      }),
+                      _ligneAction(Icons.edit, ctx.l10n.inviteavecnom, () {
                         Navigator.pop(ctx);
                         onInvite();
                       }),
+                      const Divider(),
+                      for (final c in filtres)
+                        _ligneCompte(ctx, c, dejaPris(c.id), onChoisi),
                     ],
                   ),
                 ),

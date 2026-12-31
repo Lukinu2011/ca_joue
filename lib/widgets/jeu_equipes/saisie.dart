@@ -6,7 +6,8 @@
 ///  - ChampPoints : saisie des points de plis.
 ///  - BoutonValider : valide les points saisis.
 ///  - ZoneAnnonces : un bouton d'annonce par équipe.
-///  - BoutonHistorique : ouvre le panneau latéral.
+///  - BoutonDernierPli : l'équipe a fait le dernier pli.
+///  - BoutonHistorique : ouvre le panneau latéral, ou le graphique.
 /// ============================================================================
 library;
 
@@ -284,21 +285,108 @@ class ZoneAnnonces extends StatelessWidget {
   );
 }
 
-class BoutonHistorique extends StatelessWidget {
+class BoutonDernierPli extends StatelessWidget {
+  final bool choisi;
   final VoidCallback onPressed;
 
-  const BoutonHistorique({super.key, required this.onPressed});
+  const BoutonDernierPli({
+    super.key,
+    required this.choisi,
+    required this.onPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final couleurs = Theme.of(context).colorScheme;
+    return Semantics(
+      selected: choisi,
+      child: OutlinedButton(
+        onPressed: onPressed,
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size(0, AppSizes.boutonCouleur),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+          backgroundColor: choisi ? couleurs.primaryContainer : null,
+          foregroundColor: choisi
+              ? couleurs.onPrimaryContainer
+              : couleurs.onSurface,
+          side: BorderSide(color: couleurs.outline),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadius.md),
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              choisi ? Icons.check_circle : Icons.circle_outlined,
+              size: AppIconSize.sm,
+            ),
+            const SizedBox(width: AppSpacing.xs),
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  context.l10n.dernierplibouton,
+                  style: AppTypography.body,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Historique, et graphique des points, en bas de l'écran.
+class BoutonHistorique extends StatelessWidget {
+  final VoidCallback onPressed;
+  final VoidCallback onGraphique;
+
+  const BoutonHistorique({
+    super.key,
+    required this.onPressed,
+    required this.onGraphique,
+  });
+
+  Widget _buildBouton(
+    BuildContext context,
+    IconData icone,
+    String texte,
+    VoidCallback action,
+  ) => Expanded(
+    child: ElevatedButton.icon(
+      onPressed: action,
+      style: context.boutons.transparent,
+      icon: Icon(icone, size: AppIconSize.lg),
+      label: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(texte, style: AppTypography.subtitle),
+      ),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) => Container(
     height: 44,
     width: double.infinity,
     color: AppColors.noir.withValues(alpha: 0.09),
-    child: ElevatedButton.icon(
-      onPressed: onPressed,
-      style: context.boutons.transparent,
-      icon: const Icon(Icons.history_edu, size: AppIconSize.lg),
-      label: Text(context.l10n.historique, style: AppTypography.subtitle),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _buildBouton(
+          context,
+          Icons.history_edu,
+          context.l10n.historique,
+          onPressed,
+        ),
+        _buildBouton(
+          context,
+          Icons.show_chart,
+          context.l10n.graphique,
+          onGraphique,
+        ),
+      ],
     ),
   );
 }

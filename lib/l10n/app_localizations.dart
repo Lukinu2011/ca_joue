@@ -241,12 +241,6 @@ abstract class AppLocalizations {
   /// **'Guest name'**
   String get nomdelinvite;
 
-  /// No description provided for @ajouteruninvite.
-  ///
-  /// In en, this message translates to:
-  /// **'Add a guest'**
-  String get ajouteruninvite;
-
   /// No description provided for @ajouterunnouveaujoueur.
   ///
   /// In en, this message translates to:
@@ -5026,7 +5020,7 @@ abstract class AppLocalizations {
   /// No description provided for @pindernierpliaide.
   ///
   /// In en, this message translates to:
-  /// **'Last tricks won'**
+  /// **'Last tricks won by the team'**
   String get pindernierpliaide;
 
   /// No description provided for @pinglobetrotteurnom.
@@ -5104,7 +5098,7 @@ abstract class AppLocalizations {
   /// No description provided for @demandenomsaide.
   ///
   /// In en, this message translates to:
-  /// **'Ask which player declared a meld, and who won the last trick of a round.'**
+  /// **'Ask which player declared a meld, and show a “Last trick” button for each team.'**
   String get demandenomsaide;
 
   /// No description provided for @jamais.
@@ -5304,6 +5298,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{nom} ratio'**
   String ratiode(String nom);
+
+  /// No description provided for @graphique.
+  ///
+  /// In en, this message translates to:
+  /// **'Chart'**
+  String get graphique;
+
+  /// No description provided for @graphiquedespoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Points chart'**
+  String get graphiquedespoints;
+
+  /// No description provided for @scoreactuel.
+  ///
+  /// In en, this message translates to:
+  /// **'Score'**
+  String get scoreactuel;
+
+  /// No description provided for @dernierplibouton.
+  ///
+  /// In en, this message translates to:
+  /// **'Last trick'**
+  String get dernierplibouton;
+
+  /// No description provided for @choisirdernierpli.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the last trick'**
+  String get choisirdernierpli;
+
+  /// No description provided for @invitesansnom.
+  ///
+  /// In en, this message translates to:
+  /// **'Unnamed guest'**
+  String get invitesansnom;
+
+  /// No description provided for @inviteavecnom.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest with a name'**
+  String get inviteavecnom;
+
+  /// No description provided for @choisirjoueurs.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose players'**
+  String get choisirjoueurs;
+
+  /// No description provided for @moins.
+  ///
+  /// In en, this message translates to:
+  /// **'Less'**
+  String get moins;
+
+  /// No description provided for @plus.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get plus;
+
+  /// No description provided for @completertable.
+  ///
+  /// In en, this message translates to:
+  /// **'At least {n} players are needed. “Fill up” adds unnamed guests up to this number:'**
+  String completertable(int n);
+
+  /// No description provided for @actionnumero.
+  ///
+  /// In en, this message translates to:
+  /// **'Action {n}'**
+  String actionnumero(int n);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

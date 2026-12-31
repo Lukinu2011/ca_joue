@@ -23,7 +23,7 @@ class EntreePoint {
   final int? atoutEquipe; // son équipe à ce moment (1 ou 2)
   final List<String> chibres; // pli : ids de ceux qui ont passé l'atout
   final String? annoncePar; // annonce : id du joueur, null : pas indiqué
-  final String? dernierPli; // pli : id de celui qui fait le dernier
+  final int? dernierPli; // pli : équipe qui fait le dernier (1 ou 2)
   final int? heure; // secondes depuis le début de la partie
   final CouleurCarte? couleurAtout; // pli : couleur choisie
   final bool compteDouble; // variante : points notés × 2
@@ -103,7 +103,8 @@ class EntreePoint {
       atoutEquipe: (json['atoutEquipe'] as num?)?.toInt(),
       chibres: List<String>.from(json['chibres'] ?? const []),
       annoncePar: json['annoncePar'] as String?,
-      dernierPli: json['dernierPli'] as String?,
+      // Un texte (id d'un joueur) dans une version de quelques heures
+      dernierPli: json['dernierPli'] is int ? json['dernierPli'] as int : null,
       heure: (json['heure'] as num?)?.toInt(),
       couleurAtout: CouleurCarte.depuis(json['couleurAtout']),
       compteDouble: json['compteDouble'] == true,

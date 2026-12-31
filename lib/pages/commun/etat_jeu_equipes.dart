@@ -6,8 +6,9 @@
 ///               _verifierVictoire(), _confirmerTerminer(), _completer().
 ///  Atout      : _siegeAtout, _nomAtout(), _nomAtoutDuPli(),
 ///               _ouvrirTable(), _basculerAtout().
-///  Qui ?       : _demanderJoueur() (annonce, dernier pli),
-///               _finirDansPanneau().
+///  Qui ?       : _demanderJoueur() (annonce), _finirDansPanneau(),
+///               _choisirDernierPli() (un bouton par équipe).
+///  Graphique  : _ouvrirGraphique().
 ///  Chibre     : _chibrer(), _peutChibrer (l'atout passe au coéquipier).
 ///  Heures     : _chrono (début, actions, absences).
 ///  Couleur    : _choisirCouleur(), _changerCouleur() (atout du tour),
@@ -47,6 +48,7 @@ import '../../models/annonces.dart';
 import '../../models/chronometre.dart';
 import '../../models/comptage_cartes.dart';
 import '../../models/couleur_carte.dart';
+import '../../models/courbe_points.dart';
 import '../../models/entree_point.dart';
 import '../../models/ordre_atout.dart';
 import '../../models/variante.dart';
@@ -73,6 +75,7 @@ import '../../widgets/messages.dart';
 import '../../widgets/sauvegardes.dart';
 import '../../models/affichage_jeu.dart';
 import '../../widgets/jeu_equipes/face_a_face.dart';
+import '../Page_Graphique.dart';
 import '../Page_Regles.dart';
 import 'Page_Comptage.dart';
 
@@ -132,7 +135,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
 
   /// Panneau ouvert : équipe -> annonce dont on demande l'auteur.
   final Map<int, String> _sansAuteur = {};
-  bool _validation = false; // « dernier pli » demandé : un seul à la fois
+  int? _dernierPli; // tour en cours : équipe, null : pas indiqué
 
   late String _nompartie;
   late String _nomequipe1;
@@ -219,11 +222,35 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
       (_variante.comptee || AffichageJeu.atoutObligatoire) &&
       _couleurAtout == null;
 
-  bool get _saisieValide => _pointsValides && !_atoutManquant;
+  bool get _demandeDernierPli => AffichageJeu.demandeNoms != DemandeNoms.jamais;
+
+  /// Match : l'équipe a fait tous les plis, donc le dernier.
+  int? get _dernierPliEffectif => _saisie1.text == '257'
+      ? 1
+      : _saisie2.text == '257'
+      ? 2
+      : _dernierPli;
+
+  bool get _dernierPliManquant =>
+      AffichageJeu.demandeNoms == DemandeNoms.obligatoire &&
+      _dernierPliEffectif == null;
+
+  /// Toucher l'équipe choisie l'enlève.
+  void _choisirDernierPli(int equipe) => _modifier(() {
+    _dernierPli = _dernierPli == equipe ? null : equipe;
+  });
+
+  bool get _saisieValide =>
+      _pointsValides && !_atoutManquant && !_dernierPliManquant;
 
   /// Pourquoi des points corrects ne peuvent pas être validés.
-  String? get _raisonBlocage =>
-      _pointsValides && _atoutManquant ? context.l10n.choisiratout : null;
+  String? get _raisonBlocage => !_pointsValides
+      ? null
+      : _atoutManquant
+      ? context.l10n.choisiratout
+      : _dernierPliManquant
+      ? context.l10n.choisirdernierpli
+      : null;
 
   Disposition get _disposition => AffichageJeu.disposition(mode);
 
@@ -410,6 +437,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
         _viderSaisie();
         _saisie1.text = '${_comptage.pointsEquipe('1', '2', _couleurAtout)}';
         _saisie2.text = '${_comptage.pointsEquipe('2', '1', _couleurAtout)}';
+        _dernierPli = int.tryParse(_comptage.dernierPli ?? '');
       });
     }
     if (_couleurAtout != avant && _tourAnnonce) _verifierVictoire();
@@ -507,18 +535,9 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
     return reponse ?? (obligatoire ? null : (id: null));
   }
 
-  Future<void> ajouterPli() async {
-    if (_validation) return;
+  void ajouterPli() {
     final p1 = double.tryParse(_saisie1.text) ?? 0.0;
     final p2 = double.tryParse(_saisie2.text) ?? 0.0;
-    _validation = true;
-    // Match : le dernier pli est à l'équipe qui les a tous faits
-    final dernier = await _demanderJoueur(context.l10n.quidernierpli, [
-      if (p2 != 257) ..._joueursAChoisir(1),
-      if (p1 != 257) ..._joueursAChoisir(2),
-    ]);
-    _validation = false;
-    if (dernier == null || !mounted) return;
     _modifier(() {
       _historique.add(
         EntreePoint(
@@ -529,7 +548,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
           atoutPar: _joueurAtout?['id'],
           atoutEquipe: _siegeAtout?.equipe,
           chibres: _idsChibres,
-          dernierPli: dernier.id,
+          dernierPli: _dernierPliEffectif,
           heure: _chrono?.noter(),
           couleurAtout: _couleurAtout,
         ).avecDouble(_tourDouble),
@@ -545,6 +564,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
   void _viderSaisie() {
     _saisie1.clear();
     _saisie2.clear();
+    _dernierPli = null;
     _invalide1 = false;
     _invalide2 = false;
   }
@@ -691,6 +711,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
       // Le tour annulé redevient le tour en cours
       if (annulee.type == TypeGain.plie) {
         _couleurAtout = annulee.couleurAtout;
+        _dernierPli = annulee.dernierPli;
         // Anciennes parties : le doublement était une entrée à part
         if (_historique.lastOrNull?.description == Annonces.atoutDouble) {
           _historique.removeLast();
@@ -725,6 +746,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
       _historique.removeRange(dernier + 1, _historique.length);
       _chibres = [];
       _couleurAtout = null;
+      _dernierPli = null;
       _comptage.effacer();
     });
   }
@@ -743,6 +765,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
     if (_atout != null) 'atout': _atout!.toJson(),
     'couleurAtout': ?_couleurAtout?.name,
     if (_chibres.isNotEmpty) 'chibres': _chibres,
+    'dernierPli': ?_dernierPli,
     'chrono': ?_chrono?.toJson(),
     'revancheDe': ?_revancheDe,
     if (_variante != Variante.classique) 'variante': _variante.name,
@@ -810,6 +833,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
         _atout = OrdreAtout.fromJson(data['atout']);
         _couleurAtout = CouleurCarte.depuis(data['couleurAtout']);
         _chibres = List<int>.from(data['chibres'] ?? const []);
+        _dernierPli = (data['dernierPli'] as num?)?.toInt();
         _chrono = Chronometre.fromJson(data['chrono'])?..reprendre();
         _revancheDe = data['revancheDe']?.toString();
         _variante = Variante.depuis(mode, data['variante']);
@@ -894,6 +918,22 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
   }
 
   // ================= FENÊTRES =================
+  void _ouvrirGraphique() => Page_Graphique.ouvrir(
+    context,
+    CourbePoints(
+      noms: [_nomEquipe(1), _nomEquipe(2)],
+      pauses: _chrono?.pauses ?? const [],
+      objectifs: [
+        (nom: objectifsSepares ? _nomEquipe(1) : null, valeur: _objectif1),
+        if (objectifsSepares) (nom: _nomEquipe(2), valeur: _objectif2),
+      ],
+      evenements: [
+        for (final e in _historique)
+          (gains: {0: e.ptsEquipe1, 1: e.ptsEquipe2}, heure: e.heure),
+      ],
+    ),
+  );
+
   Set<String> get _annoncesDuTour => {
     for (final e in _tourCourant)
       if (e.type == TypeGain.annonce && e.description != null) e.description!,
@@ -1213,26 +1253,40 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
   Batons _batons(int equipe) =>
       Batons.depuis(_historique.map((e) => _pointsDe(e, equipe)));
 
-  Widget _buildSaisie() => Row(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Expanded(
-        child: ChampPoints(
-          controleur: _saisie1,
-          invalide: _invalide1,
-          onChanged: (v) => _completer(1, v),
-        ),
+  /// Bouton de l'équipe, sous sa saisie ; null : réglage désactivé.
+  Widget? _buildDernierPli(int equipe) => _demandeDernierPli
+      ? BoutonDernierPli(
+          choisi: _dernierPliEffectif == equipe,
+          onPressed: () => _choisirDernierPli(equipe),
+        )
+      : null;
+
+  Widget _buildSaisie() {
+    Widget colonne(int equipe) => Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ChampPoints(
+            controleur: equipe == 1 ? _saisie1 : _saisie2,
+            invalide: equipe == 1 ? _invalide1 : _invalide2,
+            onChanged: (v) => _completer(equipe, v),
+          ),
+          if (_buildDernierPli(equipe) case final bouton?) ...[
+            const SizedBox(height: AppSpacing.xs),
+            bouton,
+          ],
+        ],
       ),
-      const SizedBox(width: AppSpacing.md),
-      Expanded(
-        child: ChampPoints(
-          controleur: _saisie2,
-          invalide: _invalide2,
-          onChanged: (v) => _completer(2, v),
-        ),
-      ),
-    ],
-  );
+    );
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        colonne(1),
+        const SizedBox(width: AppSpacing.md),
+        colonne(2),
+      ],
+    );
+  }
 
   Widget _buildBoutonValider() => BoutonValider(
     actif: _saisieValide,
@@ -1256,6 +1310,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
 
   Widget _buildHistorique() => BoutonHistorique(
     onPressed: () => _cleScaffold.currentState?.openDrawer(),
+    onGraphique: _ouvrirGraphique,
   );
 
   /// ORDRE des blocs de l'écran : déplacer une ligne pour réorganiser.
@@ -1328,6 +1383,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
       saisie: un ? _saisie1 : _saisie2,
       invalide: un ? _invalide1 : _invalide2,
       onSaisie: (v) => _completer(equipe, v),
+      dernierPli: _buildDernierPli(equipe),
       onAnnonces: () => _ouvrirAnnonces(equipe),
     );
   }
@@ -1392,6 +1448,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
     couleurs: _buildCouleurs(),
     valider: _buildBoutonValider(),
     onHistorique: () => _cleScaffold.currentState?.openDrawer(),
+    onGraphique: _ouvrirGraphique,
   );
 
   /// Équipe 2 en haut (retournée), bande au milieu, équipe 1 en bas.

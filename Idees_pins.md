@@ -101,7 +101,7 @@ Les cases dessous sont déjà réglées comme je le propose. Dans VS Code, l'ext
 | Patate chaude | Fois où le joueur a chibré | 1 · 5 · 15 · 40 · 80 · 160 · 320 · 600 |
 | Confiance aveugle | Tours gagnés après avoir chibré | 1 · 3 · 10 · 25 · 60 · 120 · 250 · 500 |
 | Sauveur | Matchs réussis avec un atout reçu par chibre | 1 · 2 · 3 · 5 · 8 · 12 · 18 · 25 |
-| Dernier pli | Derniers plis gagnés | 5 · 20 · 60 · 150 · 300 · 600 · 1200 · 2000 |
+| Dernier pli | Derniers plis gagnés par l'équipe | 5 · 20 · 60 · 150 · 300 · 600 · 1200 · 2000 |
 | Toujours moi | Gagner en faisant toujours l'atout de son équipe, au moins trois fois | sans niveau, épique |
 | Festival | Quatre annonces de l'équipe dans le même tour | sans niveau, légendaire |
 | Métronome | Gagner tous les tours d'une partie, au moins cinq | sans niveau, épique |
@@ -152,7 +152,7 @@ Les cases dessous sont déjà réglées comme je le propose. Dans VS Code, l'ext
 | Patate chaude | Fois où le joueur a chibré | 1 · 5 · 15 · 40 · 80 · 160 · 320 · 600 |
 | Confiance aveugle | Tours gagnés après avoir chibré | 1 · 3 · 10 · 25 · 60 · 120 · 250 · 500 |
 | Sauveur | Matchs réussis avec un atout reçu par chibre | 1 · 2 · 3 · 5 · 8 · 12 · 18 · 25 |
-| Dernier pli | Derniers plis gagnés | 5 · 20 · 60 · 150 · 300 · 600 · 1200 · 2000 |
+| Dernier pli | Derniers plis gagnés par l'équipe | 5 · 20 · 60 · 150 · 300 · 600 · 1200 · 2000 |
 | Toujours moi | Gagner en faisant toujours l'atout de son équipe, au moins trois fois | sans niveau, épique |
 | Festival | Quatre annonces de l'équipe dans le même tour | sans niveau, légendaire |
 | Métronome | Gagner tous les tours d'une partie, au moins cinq | sans niveau, épique |
