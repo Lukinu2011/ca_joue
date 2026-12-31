@@ -101,7 +101,7 @@ class _Couronne extends StatelessWidget {
   const _Couronne();
 
   @override
-  Widget build(BuildContext context) => const FaIcon(
+  Widget build(BuildContext context) => FaIcon(
     FontAwesomeIcons.crown,
     color: AppColors.couronne,
     size: AppIconSize.xl,

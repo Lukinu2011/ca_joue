@@ -22,6 +22,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_dimensions.dart';
 import '../theme/app_typography.dart';
 import '../widgets/barre_app.dart';
+import '../widgets/champ_recherche.dart';
 import '../widgets/boutons.dart';
 import '../widgets/confirmation.dart';
 import '../widgets/pins_joueur.dart';
@@ -193,12 +194,8 @@ class _Page_CompteState extends State<Page_Compte> {
       AppSpacing.md,
       0,
     ),
-    child: TextField(
-      decoration: InputDecoration(
-        isDense: true,
-        prefixIcon: const Icon(Icons.search, size: AppIconSize.md),
-        hintText: context.l10n.rechercherjoueur,
-      ),
+    child: ChampRecherche(
+      indice: context.l10n.rechercherjoueur,
       onChanged: (v) => setState(() => _recherche = v),
     ),
   );
@@ -242,7 +239,7 @@ class _Page_CompteState extends State<Page_Compte> {
       ),
       IconButton(
         padding: EdgeInsets.zero,
-        icon: const FaIcon(
+        icon: FaIcon(
           FontAwesomeIcons.solidTrashAlt,
           color: AppColors.danger,
           size: AppIconSize.md,
@@ -282,7 +279,7 @@ class _Page_CompteState extends State<Page_Compte> {
     alignment: const AlignmentDirectional(0.9, 0.9),
     child: Appui(child: IconButton.filled(
       onPressed: _ouvrirPopupCompte,
-      icon: const Icon(Icons.add, size: AppIconSize.xl),
+      icon: Icon(Icons.add, size: AppIconSize.xl),
       tooltip: context.l10n.ajouterunnouveaujoueur,
       style: IconButton.styleFrom(
         fixedSize: const Size.square(AppSizes.boutonAjout),

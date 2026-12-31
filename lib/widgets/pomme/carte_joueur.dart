@@ -111,7 +111,7 @@ class CarteJoueurPomme extends StatelessWidget {
     ),
   );
 
-  static const Widget _iconePoint = Icon(
+  static Widget get _iconePoint => Icon(
     Icons.add_circle_outline,
     size: AppIconSize.md,
     color: AppColors.succes,

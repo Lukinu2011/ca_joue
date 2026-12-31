@@ -39,6 +39,7 @@ import 'package:ca_joue/pages/pomme/Page_Pomme_setup.dart';
 import 'package:ca_joue/partie_enregistree.dart';
 import 'package:ca_joue/widgets/couleurs_cartes.dart';
 import 'package:ca_joue/widgets/icone_pomme.dart';
+import 'package:ca_joue/widgets/reglages.dart';
 import 'package:ca_joue/widgets/jeu_equipes/face_a_face.dart';
 import 'package:ca_joue/widgets/jeu_equipes/ordre_atout.dart';
 import 'package:ca_joue/widgets/jeu_equipes/panneau_annonces.dart';
@@ -418,45 +419,43 @@ void main() {
     tester.state<NavigatorState>(find.byType(Navigator)).pop();
     await tester.pumpAndSettle();
     await toucher(tester, find.byIcon(Icons.settings));
+    Future<void> menu(String nom) => toucher(tester, find.text(nom).last);
+    Finder ligne(String nom) =>
+        find.widgetWithText(SwitchListTile, nom, skipOffstage: false);
+
+    // Jeu par jeu : un menu par jeu, avec sa propre explication
+    await menu('Avancé');
     for (final (jeu, texte) in [
       ('Jass', 'le même nombre de joueurs'),
       ('Mise', 'exactement un joueur de plus'),
     ]) {
-      // Partie « Règles » : la deuxième section de ce nom
-      await toucher(tester, find.text(jeu).last);
+      await menu(jeu);
       await toucher(
         tester,
         find.descendant(
-          of: find.widgetWithText(SwitchListTile, "Suivi de l'atout"),
+          of: find.ancestor(
+            of: find.text("Suivi de l'atout"),
+            matching: find.byType(TitreReglage),
+          ),
           matching: find.byIcon(Icons.info_outline),
         ),
       );
       expect(find.textContaining(texte), findsOneWidget);
       await tester.tapAt(const Offset(5, 5));
       await tester.pumpAndSettle();
-      await toucher(tester, find.text(jeu).last);
+      await menu(jeu);
     }
-    await toucher(tester, find.text('Pomme').last);
-    expect(find.text('Suivi de la blind'), findsNothing);
+    await menu('Pomme');
+    expect(find.text("Suivi de l'atout"), findsNothing);
     await capture(tester, 'c1_param');
-    await toucher(tester, find.text('Pomme').last);
-    await toucher(tester, find.text("Pomme · Ram's"));
-    await toucher(
-      tester,
-      find.widgetWithText(SwitchListTile, 'Tartes et chips'),
-    );
+    await menu('Pomme');
+    await toucher(tester, ligne('Tartes et chips'));
     expect(AffichageJeu.tartesEtChips, isFalse);
     await capture(tester, 'c3_tartes');
     await AffichageJeu.definirTartesEtChips(true);
-    await toucher(tester, find.text("Pomme · Ram's"));
-    await toucher(tester, find.text('Commun').last);
-    await toucher(
-      tester,
-      find.widgetWithText(
-        SwitchListTile,
-        'Forcer les informations non essentielles',
-      ),
-    );
+    await menu('Avancé');
+    await menu('Règles');
+    await toucher(tester, ligne('Forcer les informations non essentielles'));
     expect(AffichageJeu.atoutObligatoire, isTrue);
     expect(AffichageJeu.designationObligatoire, isTrue);
     await capture(tester, 'c2_forcer');
@@ -567,7 +566,7 @@ void main() {
     await toucher(tester, find.byIcon(Icons.settings));
 
     Future<void> choisir(String nom) async {
-      await toucher(tester, find.byType(DropdownButton<String>).first);
+      await toucher(tester, find.text('Thème'));
       await toucher(tester, find.text(nom).last);
     }
 
@@ -729,8 +728,7 @@ void main() {
       tester.state<NavigatorState>(find.byType(Navigator)).pop();
       await tester.pumpAndSettle();
       await toucher(tester, find.byIcon(Icons.settings));
-      // Partie « Affichage »
-      await toucher(tester, find.text('Commun').first);
+      await toucher(tester, find.text('Affichage des parties'));
       await toucher(tester, find.text('Romandes'));
       await toucher(tester, find.text('Allemandes').last);
       expect(AffichageJeu.cartesAllemandes, isTrue);

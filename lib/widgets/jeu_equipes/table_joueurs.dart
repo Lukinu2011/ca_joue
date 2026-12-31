@@ -179,7 +179,7 @@ class PlateauLecture extends StatelessWidget {
     final anti = antiHoraire;
     return PlateauTable(
       child: anti == null
-          ? const Icon(Icons.table_restaurant, size: AppIconSize.lg)
+          ? Icon(Icons.table_restaurant, size: AppIconSize.lg)
           : Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [

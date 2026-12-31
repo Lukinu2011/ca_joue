@@ -390,7 +390,7 @@ class _Page_ComptageState extends State<Page_Comptage> {
     child: ElevatedButton.icon(
       style: context.boutons.validerPoints,
       onPressed: _validable ? () => Navigator.of(context).pop(true) : null,
-      icon: const Icon(Icons.check, size: AppIconSize.md),
+      icon: Icon(Icons.check, size: AppIconSize.md),
       label: Text(context.l10n.utiliserpoints, style: AppTypography.button),
     ),
   );
@@ -405,7 +405,7 @@ class _Page_ComptageState extends State<Page_Comptage> {
         actions: [
           IconButton(
             tooltip: context.l10n.effacer,
-            icon: const Icon(Icons.delete_sweep, size: AppIconSize.lg),
+            icon: Icon(Icons.delete_sweep, size: AppIconSize.lg),
             onPressed: () => setState(_comptage.effacer),
           ),
         ],

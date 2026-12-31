@@ -24,10 +24,16 @@ abstract final class AppElevation {
 }
 
 abstract final class AppIconSize {
-  static const double sm = 16, md = 20, lg = 24, xl = 30;
+  /// Taille choisie dans les paramètres ; 1 : moyenne.
+  static double facteur = 1;
+
+  static double get sm => 16 * facteur;
+  static double get md => 20 * facteur;
+  static double get lg => 24 * facteur;
+  static double get xl => 30 * facteur;
 
   /// Pins : à côté d'un nom, dans l'annonce, dans leur page.
-  static const double pin = 22, pinMoyen = 56, pinGrand = 72;
+  static const double pin = 22, pinMoyen = 56, pinGrand = 72, pinFenetre = 112;
 }
 
 abstract final class AppSizes {
@@ -55,6 +61,9 @@ abstract final class AppSizes {
 
   /// Icône d'un bouton de l'accueil.
   static const double pastilleMenu = 40;
+
+  /// Barre d'avancée d'un pin.
+  static const double barrePin = 6;
 
   /// Ligne d'un menu déroulant des statistiques.
   static const double ligneMenu = 44;

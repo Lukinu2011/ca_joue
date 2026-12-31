@@ -117,7 +117,7 @@ class BoutonChibre extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.redo, size: AppIconSize.md),
+              Icon(Icons.redo, size: AppIconSize.md),
               Text(context.l10n.chibrer, style: AppTypography.micro),
             ],
           ),
@@ -520,12 +520,12 @@ class _DialogueTableState extends State<_DialogueTable> {
     segments: [
       ButtonSegment(
         value: false,
-        icon: const Icon(Icons.swap_horiz, size: AppIconSize.md),
+        icon: Icon(Icons.swap_horiz, size: AppIconSize.md),
         label: Text(context.l10n.deplacer, style: AppTypography.body),
       ),
       ButtonSegment(
         value: true,
-        icon: const Icon(Icons.star, size: AppIconSize.md),
+        icon: Icon(Icons.star, size: AppIconSize.md),
         label: Text(
           widget.plot
               ? context.l10n.plot
@@ -566,7 +566,7 @@ class _DialogueTableState extends State<_DialogueTable> {
             ? context.l10n.melanger
             : context.l10n.melangerlesequipes,
         style: context.boutons.iconeCarree,
-        icon: const Icon(Icons.shuffle, size: AppIconSize.md),
+        icon: Icon(Icons.shuffle, size: AppIconSize.md),
         onPressed: _melangeable ? _melanger : null,
       ),
     ],
@@ -651,7 +651,7 @@ class _DialogueTableState extends State<_DialogueTable> {
 
   Widget _buildBoutonAjouter() => TextButton.icon(
     onPressed: () => _ajouter(_plusPetite),
-    icon: const Icon(Icons.person_add, size: AppIconSize.md),
+    icon: Icon(Icons.person_add, size: AppIconSize.md),
     label: Text(context.l10n.ajouterunjoueur, style: AppTypography.body),
   );
 

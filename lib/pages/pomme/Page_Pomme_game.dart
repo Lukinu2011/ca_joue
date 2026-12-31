@@ -980,7 +980,7 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
 
   Widget _buildBoutonTour() => ElevatedButton.icon(
     onPressed: _nbJoueursEnJeu >= 2 ? _demanderTourSuivant : null,
-    icon: const Icon(Icons.skip_next, size: AppIconSize.md),
+    icon: Icon(Icons.skip_next, size: AppIconSize.md),
     label: FittedBox(
       fit: BoxFit.scaleDown,
       child: Text(context.l10n.toursuivant, style: AppTypography.button),

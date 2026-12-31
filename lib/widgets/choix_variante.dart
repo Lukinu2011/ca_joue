@@ -76,7 +76,7 @@ class ChoixVariante extends StatelessWidget {
             IconButton(
               onPressed: () => dialogueVariante(context, valeur),
               tooltip: l.regledelavariante,
-              icon: const Icon(Icons.info_outline, size: AppIconSize.lg),
+              icon: Icon(Icons.info_outline, size: AppIconSize.lg),
             ),
           ],
         ),
@@ -156,7 +156,7 @@ class RappelVariante extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: AppSpacing.xs),
-                  const Icon(Icons.info_outline, size: AppIconSize.sm),
+                  Icon(Icons.info_outline, size: AppIconSize.sm),
                 ],
               ),
             ),

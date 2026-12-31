@@ -21,6 +21,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_dimensions.dart';
 import '../theme/app_theme.dart';
 import '../theme/app_typography.dart';
+import 'champ_recherche.dart';
 
 List<String> nomsDe(dynamic liste) => ((liste as List?) ?? const [])
     .map((j) => (j['nom'] ?? '').toString())
@@ -128,7 +129,7 @@ class BoiteJoueurs extends StatelessWidget {
         InkResponse(
           onTap: () => onRetirer!(i),
           radius: AppSizes.ligneJoueur / 2,
-          child: const Padding(
+          child: Padding(
             padding: EdgeInsets.all(AppSpacing.xs),
             child: FaIcon(
               FontAwesomeIcons.solidTrashAlt,
@@ -148,7 +149,7 @@ class BoiteJoueurs extends StatelessWidget {
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
       ),
     ),
-    icon: const Icon(Icons.person_add, size: AppIconSize.sm),
+    icon: Icon(Icons.person_add, size: AppIconSize.sm),
     label: Text(
       context.l10n.ajouter,
       maxLines: 1,
@@ -230,12 +231,8 @@ void choisirJoueur(
 }
 
 Widget _champRecherche(BuildContext context, ValueChanged<String> onChanged) =>
-    TextField(
-      decoration: InputDecoration(
-        isDense: true,
-        prefixIcon: const Icon(Icons.search),
-        hintText: context.l10n.rechercherjoueur,
-      ),
+    ChampRecherche(
+      indice: context.l10n.rechercherjoueur,
       onChanged: onChanged,
     );
 

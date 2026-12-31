@@ -983,14 +983,14 @@ class _BarreTitre extends StatelessWidget implements PreferredSizeWidget {
       actions: [
         IconButton(
           tooltip: context.l10n.partiesparjour,
-          icon: const Icon(Icons.calendar_month, size: AppIconSize.lg),
+          icon: Icon(Icons.calendar_month, size: AppIconSize.lg),
           onPressed: () => Navigator.of(
             context,
           ).push(MaterialPageRoute(builder: (_) => const Page_Calendrier())),
         ),
         IconButton(
           tooltip: context.l10n.cartedesparties,
-          icon: const Icon(Icons.map, size: AppIconSize.lg),
+          icon: Icon(Icons.map, size: AppIconSize.lg),
           onPressed: () => Navigator.of(
             context,
           ).push(MaterialPageRoute(builder: (_) => const Page_Carte())),

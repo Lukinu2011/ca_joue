@@ -1507,7 +1507,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get forcerinfos => 'Forcer les informations non essentielles';
 
   @override
-  String get forcerinfosaide => 'Active ou désactive d\'un coup les deux réglages ci-dessous.';
+  String get forcerinfosaide => 'Rend obligatoires la couleur d\'atout avant de valider un tour, et le choix de qui commence avant de lancer. Pour choisir l\'un sans l\'autre : « Avancé ».';
 
   @override
   String get designationobligatoire => 'Désigner l\'atout ou la blind';
@@ -1934,7 +1934,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get pinsaide => 'Touchez un pin obtenu pour l\'afficher en premier à côté du nom.';
+  String get pinsaide => 'Touchez un pin pour voir sa description.';
 
   @override
   String get pinsgeneraux => 'Généraux';
@@ -2668,7 +2668,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get aucunlieu => 'Aucun lieu pour l\'instant. La prochaine partie terminée apparaîtra ici.';
 
   @override
-  String get aucunlieudesactive => 'Aucun lieu pour l\'instant. Activez « Enregistrer le lieu des parties » dans les paramètres, partie « Autre ».';
+  String get aucunlieudesactive => 'Aucun lieu pour l\'instant. Activez « Enregistrer le lieu des parties » dans les paramètres, partie « Avancé ».';
 
   @override
   String lieunumero(int numero) {
@@ -2802,6 +2802,57 @@ class AppLocalizationsFr extends AppLocalizations {
   String partiesdujour(String jour, String parties) {
     return '$jour : $parties';
   }
+
+  @override
+  String get rechercherreglage => 'Rechercher un réglage';
+
+  @override
+  String get aucunreglage => 'Aucun réglage trouvé';
+
+  @override
+  String get general => 'Général';
+
+  @override
+  String get avance => 'Avancé';
+
+  @override
+  String get jeuparjeu => 'Jeu par jeu';
+
+  @override
+  String get selonlejeu => 'Selon le jeu';
+
+  @override
+  String get selonlejeuaide => 'Le choix fait ici vaut pour tous les jeux concernés. Pour régler chaque jeu séparément : « Avancé ».';
+
+  @override
+  String get affichagedesparties => 'Affichage des parties';
+
+  @override
+  String get cerclesouchiffres => 'Cercles ou chiffres';
+
+  @override
+  String get tailletexte => 'Taille du texte';
+
+  @override
+  String get tailletexteaide => 'Pour toute l\'application, en plus de la taille réglée dans le téléphone.';
+
+  @override
+  String get tailleicones => 'Taille des icônes';
+
+  @override
+  String get tailleiconesaide => 'Pour toute l\'application, sauf les cartes à jouer et les pins.';
+
+  @override
+  String get rechercherpin => 'Rechercher un pin';
+
+  @override
+  String get aucunpin => 'Aucun pin trouvé';
+
+  @override
+  String get afficherpin => 'Afficher à côté du nom';
+
+  @override
+  String get retirerpin => 'Ne plus afficher en premier';
 }
 
 /// The translations for French, as used in Switzerland (`fr_CH`).
@@ -4307,7 +4358,7 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
   String get forcerinfos => 'Forcer les informations non essentielles';
 
   @override
-  String get forcerinfosaide => 'Active ou désactive d\'un coup les deux réglages ci-dessous.';
+  String get forcerinfosaide => 'Rend obligatoires la couleur d\'atout avant de valider un tour, et le choix de qui commence avant de lancer. Pour choisir l\'un sans l\'autre : « Avancé ».';
 
   @override
   String get designationobligatoire => 'Désigner l\'atout ou la blind';
@@ -4734,7 +4785,7 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
   }
 
   @override
-  String get pinsaide => 'Touchez un pin obtenu pour l\'afficher en premier à côté du nom.';
+  String get pinsaide => 'Touchez un pin pour voir sa description.';
 
   @override
   String get pinsgeneraux => 'Généraux';
@@ -5468,7 +5519,7 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
   String get aucunlieu => 'Aucun lieu pour l\'instant. La prochaine partie terminée apparaîtra ici.';
 
   @override
-  String get aucunlieudesactive => 'Aucun lieu pour l\'instant. Activez « Enregistrer le lieu des parties » dans les paramètres, partie « Autre ».';
+  String get aucunlieudesactive => 'Aucun lieu pour l\'instant. Activez « Enregistrer le lieu des parties » dans les paramètres, partie « Avancé ».';
 
   @override
   String lieunumero(int numero) {
@@ -5602,4 +5653,55 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
   String partiesdujour(String jour, String parties) {
     return '$jour : $parties';
   }
+
+  @override
+  String get rechercherreglage => 'Rechercher un réglage';
+
+  @override
+  String get aucunreglage => 'Aucun réglage trouvé';
+
+  @override
+  String get general => 'Général';
+
+  @override
+  String get avance => 'Avancé';
+
+  @override
+  String get jeuparjeu => 'Jeu par jeu';
+
+  @override
+  String get selonlejeu => 'Selon le jeu';
+
+  @override
+  String get selonlejeuaide => 'Le choix fait ici vaut pour tous les jeux concernés. Pour régler chaque jeu séparément : « Avancé ».';
+
+  @override
+  String get affichagedesparties => 'Affichage des parties';
+
+  @override
+  String get cerclesouchiffres => 'Cercles ou chiffres';
+
+  @override
+  String get tailletexte => 'Taille du texte';
+
+  @override
+  String get tailletexteaide => 'Pour toute l\'application, en plus de la taille réglée dans le téléphone.';
+
+  @override
+  String get tailleicones => 'Taille des icônes';
+
+  @override
+  String get tailleiconesaide => 'Pour toute l\'application, sauf les cartes à jouer et les pins.';
+
+  @override
+  String get rechercherpin => 'Rechercher un pin';
+
+  @override
+  String get aucunpin => 'Aucun pin trouvé';
+
+  @override
+  String get afficherpin => 'Afficher à côté du nom';
+
+  @override
+  String get retirerpin => 'Ne plus afficher en premier';
 }

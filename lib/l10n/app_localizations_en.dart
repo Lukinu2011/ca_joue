@@ -1504,7 +1504,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get forcerinfos => 'Require non-essential information';
 
   @override
-  String get forcerinfosaide => 'Turns both settings below on or off at once.';
+  String get forcerinfosaide => 'Requires the trump suit before confirming a round, and who starts before launching. To choose only one of them, see “Advanced”.';
 
   @override
   String get designationobligatoire => 'Choose trump or blind player';
@@ -1931,7 +1931,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get pinsaide => 'Tap an earned pin to show it first next to the name.';
+  String get pinsaide => 'Tap a pin to see its description.';
 
   @override
   String get pinsgeneraux => 'General';
@@ -2665,7 +2665,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aucunlieu => 'No places yet. The next finished game will appear here.';
 
   @override
-  String get aucunlieudesactive => 'No places yet. Turn on “Record where games are played” in the settings, under the last section.';
+  String get aucunlieudesactive => 'No places yet. Turn on “Record where games are played” in the settings, under “Advanced”.';
 
   @override
   String lieunumero(int numero) {
@@ -2799,4 +2799,55 @@ class AppLocalizationsEn extends AppLocalizations {
   String partiesdujour(String jour, String parties) {
     return '$jour: $parties';
   }
+
+  @override
+  String get rechercherreglage => 'Search settings';
+
+  @override
+  String get aucunreglage => 'No settings found';
+
+  @override
+  String get general => 'General';
+
+  @override
+  String get avance => 'Advanced';
+
+  @override
+  String get jeuparjeu => 'Game by game';
+
+  @override
+  String get selonlejeu => 'Depends on the game';
+
+  @override
+  String get selonlejeuaide => 'This choice applies to every game that has this setting. To set each game separately, see “Advanced”.';
+
+  @override
+  String get affichagedesparties => 'Game display';
+
+  @override
+  String get cerclesouchiffres => 'Circles or numbers';
+
+  @override
+  String get tailletexte => 'Text size';
+
+  @override
+  String get tailletexteaide => 'For the whole app, on top of the size set on the phone.';
+
+  @override
+  String get tailleicones => 'Icon size';
+
+  @override
+  String get tailleiconesaide => 'For the whole app, except playing cards and pins.';
+
+  @override
+  String get rechercherpin => 'Search pins';
+
+  @override
+  String get aucunpin => 'No pins found';
+
+  @override
+  String get afficherpin => 'Show next to the name';
+
+  @override
+  String get retirerpin => 'Stop showing first';
 }

@@ -78,7 +78,7 @@ class Podium extends StatelessWidget {
     mainAxisSize: MainAxisSize.min,
     children: [
       if (i == 0)
-        const FaIcon(
+        FaIcon(
           FontAwesomeIcons.crown,
           color: AppColors.couronne,
           size: AppIconSize.lg,

@@ -16,6 +16,7 @@ import '../../theme/app_dimensions.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/app_typography.dart';
 import '../boutons.dart';
+import '../champ_recherche.dart';
 
 /// Une ligne du menu. [separe] : trait au-dessus.
 typedef ChoixMenu<T> = ({T valeur, String texte, IconData? icone, bool separe});
@@ -52,7 +53,7 @@ class MenuStats<T> extends StatelessWidget {
             SizedBox(
               width: AppIconSize.lg + AppSpacing.xs,
               child: choisie
-                  ? const Icon(Icons.check, size: AppIconSize.md)
+                  ? Icon(Icons.check, size: AppIconSize.md)
                   : null,
             ),
             Expanded(
@@ -254,22 +255,6 @@ class RechercheStats extends StatelessWidget {
     required this.onFiltrer,
   });
 
-  Widget _buildChamp(BuildContext context) => TextField(
-    style: AppTypography.body,
-    onChanged: onRecherche,
-    decoration: InputDecoration(
-      isDense: true,
-      filled: true,
-      fillColor: Theme.of(context).colorScheme.surfaceContainerHighest,
-      contentPadding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-      prefixIcon: const Icon(Icons.search, size: AppIconSize.md),
-      hintText: indice,
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AppRadius.lg),
-        borderSide: BorderSide.none,
-      ),
-    ),
-  );
 
   Widget _buildFiltres(BuildContext context) => Badge(
     isLabelVisible: nbFiltres > 0,
@@ -277,7 +262,7 @@ class RechercheStats extends StatelessWidget {
     child: IconButton.filledTonal(
       tooltip: aideFiltres,
       style: context.boutons.iconeCarree,
-      icon: const Icon(Icons.tune, size: AppIconSize.md),
+      icon: Icon(Icons.tune, size: AppIconSize.md),
       onPressed: onFiltrer,
     ),
   );
@@ -285,7 +270,9 @@ class RechercheStats extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Row(
     children: [
-      Expanded(child: _buildChamp(context)),
+      Expanded(
+        child: ChampRecherche(indice: indice, onChanged: onRecherche),
+      ),
       const SizedBox(width: AppSpacing.sm),
       _buildFiltres(context),
     ],

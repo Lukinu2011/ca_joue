@@ -21,6 +21,8 @@ import 'package:flutter/services.dart';
 
 import 'pages/Page_Acceuil.dart';
 import 'theme/app_theme.dart';
+import 'models/affichage_jeu.dart';
+import 'theme/app_dimensions.dart';
 import 'widgets/mise_a_echelle.dart';
 
 export 'theme/app_theme.dart';
@@ -185,8 +187,13 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
 
     // Reconstruit l'app quand un thème personnalisé change
     return ListenableBuilder(
-      listenable: Listenable.merge([themesPerso, idThemePersoActif]),
+      listenable: Listenable.merge([
+        themesPerso,
+        idThemePersoActif,
+        AffichageJeu.taillesChange,
+      ]),
       builder: (context, child) {
+        AppIconSize.facteur = AffichageJeu.tailleIcones.facteur;
         final ThemeData? themeChoisi = suitLeSysteme
             ? null
             : construireTheme(paletteDe(_theme)!);
@@ -195,6 +202,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
           debugShowCheckedModeBanner: false,
           // Même mise en page sur petit téléphone et sur tablette
           builder: (context, page) => MiseAEchelle(
+            facteurTexte: AffichageJeu.tailleTexte.facteur,
             child: DropdownButtonHideUnderline(child: page!),
           ),
           locale: _locale,

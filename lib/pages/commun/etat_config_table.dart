@@ -96,7 +96,7 @@ abstract class EtatConfigTable<T extends StatefulWidget>
 
   Widget construireBoutonTable() => OutlinedButton.icon(
     onPressed: _ouvrirTable,
-    icon: const Icon(Icons.table_restaurant, size: AppIconSize.md),
+    icon: Icon(Icons.table_restaurant, size: AppIconSize.md),
     label: Text(
       '${context.l10n.joueurs} (${joueurs.length})',
       maxLines: 1,

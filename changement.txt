@@ -128,3 +128,8 @@
 31.12.2026 15:26 - Statistiques : graphique de la partie avec un seul joueur, dans sa carte dépliée
 31.12.2026 15:26 - Statistiques : nouvelle page « Parties par jour », sur toutes les années
 31.12.2026 15:26 - Graphique des points : plus vide quand tout est noté dans la première seconde
+31.12.2026 16:10 - Autres jeux : mêmes boutons que l'accueil
+31.12.2026 16:10 - Paramètres : chaque réglage une seule fois, menus regroupés, recherche, partie « Avancé » avec les choix jeu par jeu
+31.12.2026 16:10 - Paramètres : taille du texte et taille des icônes (petite, moyenne, grande)
+31.12.2026 16:10 - Pins : cases de même taille, description en touchant un pin, recherche
+31.12.2026 16:10 - Ramasse 36 : chute calculée plus finement, les boutons ne dépassent plus du bord

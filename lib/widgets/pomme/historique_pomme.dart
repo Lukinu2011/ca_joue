@@ -95,7 +95,7 @@ class ListeToursPomme extends StatelessWidget {
       visualDensity: VisualDensity.compact,
       leading: pomme
           ? const IconePomme()
-          : const Icon(
+          : Icon(
               Icons.add_circle_outline,
               size: AppIconSize.md,
               color: AppColors.succes,

@@ -51,7 +51,7 @@ class LigneObjectif extends StatelessWidget {
       if (separes) _texte(context, objectif2),
       IconButton(
         onPressed: onChangerVue,
-        icon: const Icon(
+        icon: Icon(
           Icons.swap_horizontal_circle_outlined,
           size: AppIconSize.xl,
         ),

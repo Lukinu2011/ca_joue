@@ -40,8 +40,8 @@ Page_Regles : ouverte depuis les 4 pages de préparation et les 4 parties
 | `Page_Calendrier` | Nombre de parties par jour, une carte par année (un mois par ligne) ; toucher ou glisser montre le jour | `CalendrierParties` (calculé depuis `parties_box` et les anciennes statistiques des comptes, rien d'enregistré) | jeu choisi ou tous, jour choisi, aucune partie |
 | `Page_Regles` | Règles et variantes d'un jeu, avec l'avertissement « Vos règles avant tout ! » | textes de `models/regles_jeu.dart` et `models/variante.dart` | lecture seule, variantes dépliables |
 | `Page_Compte` | Créer, modifier, supprimer des joueurs | Hive `comptes_box` | chargement, recherche, liste vide |
-| `Page_Pins` | Pins d'un joueur : obtenus en relief, les autres gris, secrets en silhouette ; toucher un pin obtenu le met en premier à côté du nom | `CalculPins` (calculé depuis `parties_box`), choix dans `comptes_box` | niveau, avancée, pin choisi |
-| `Page_Parametre` | Partie « Affichage » : thème (« Système » : couleurs d'Android 12+), langue, retour haptique, menus Commun, Jass, Mise, Pomme, Ram's ; partie « Règles » : menus Commun, Jass, Mise, Pomme ; partie « Autre » : Carte des parties (enregistrer le lieu), Pomme · Ram's (apparence, tartes et chips), Ramasse 36 | Hive `settings_box` | thème choisi, interrupteurs |
+| `Page_Pins` | Pins d'un joueur, cases de même taille (médaille, nom, barre, avancée) : obtenus en relief, les autres gris, secrets en silhouette ; recherche (jamais un secret pas obtenu) ; toucher un pin ouvre sa description | `CalculPins` (calculé depuis `parties_box`), choix dans `comptes_box` | niveau, avancée, pin choisi, recherche |
+| `Page_Parametre` | Recherche, « Général » (thème ; « Système » : couleurs d'Android 12+, langue, tailles du texte et des icônes, retour haptique), puis menus « Affichage des parties », « Règles », « Avancé » et « Ramasse 36 ». Un choix vaut pour tous les jeux concernés ; « Avancé » le permet jeu par jeu (« Selon le jeu » s'ils diffèrent) | Hive `settings_box` | recherche, menus dépliés, thème choisi |
 | `Page_Theme_Personnalise` | Créer ou modifier un thème | palette de travail | aperçu en direct |
 
 ## Navigations
@@ -108,6 +108,8 @@ Page_Regles : ouverte depuis les 4 pages de préparation et les 4 parties
 | Statistiques | Filtres parties / joueurs, suppression | `_Dialogue….ouvrir()` | filtres choisis ou `bool?` |
 | Accueil | Nouveaux pins (si activés), au retour d'une partie | `annoncerNouveauxPins()` | aucun |
 | Joueurs | Formulaire, suppression | `_ouvrirPopupCompte()`, `confirmer()` | enregistrement Hive |
+| Paramètres | Explication d'un réglage (icône « i »), nombre à écrire | `TitreReglage`, `LigneNombre` (`widgets/reglages.dart`) | aucun ; nombre choisi |
+| Pins | Description d'un pin, bouton « Afficher à côté du nom » s'il est obtenu | `_ouvrirPin()` | enregistre `pinsChoisis` |
 | Thème | Sélecteur de couleur | `_choisir()` | `Color?` |
 
 ## Données persistantes (ne pas renommer)
@@ -118,6 +120,7 @@ Page_Regles : ouverte depuis les 4 pages de préparation et les 4 parties
 | Affichage (dans `settings_box`) | `disposition_<mode>` (`normal` par défaut, `faceAFace`, `memeSens` ; sinon ancien `faceAFace_<mode>`, bool), `barres_<mode>` (aussi `pomme`, `rams`), `progression_<mode>` (`pomme` : `fond` par défaut, `rams` : `barre` ; `desactivee`), `atout_<mode>` (`jass`, `mise`) ; `objectifBase_<mode>` ; `variante_<mode>` (`jass`, `mise`, `pomme` ; `classique` par défaut, noms de `models/variante.dart`) ; communs : `atoutObligatoire` et `designationObligatoire` (bool, désactivés par défaut ; « Forcer les informations » change les deux), `blindObligatoire` (Pomme, bool, désactivé par défaut), `demandeNoms` (`jamais`, `facultatif` par défaut, `obligatoire`), `cartesAllemandes` (bool), `skinPomme` (`pomme` par défaut, `patate`), `tartesEtChips` (bool, activé par défaut), `tailleCartes` (`ecran` par défaut, `petite`, `moyenne`, `grande`), `saisieObjectif`, `joueursVisibles`, `pinsJoueurs` (bool, activé par défaut ; désactivé : rien à côté des noms ni annonce, mais `Page_Pins` marche), `nombrePins` (1 à 5, 3 par défaut), `affichageNomsJoueurs`, `affichageNomsEquipes` (`actif`, `desactive`, `auto`) |
 | Ramasse 36 (dans `settings_box`) | `chute_<réglage>` (entiers) : `cartes` (0 à 36) ; en % : `poidsBoutons`, `poidsCartes`, `gravite`, `rebond`, `secousses`, `impulsion` |
 | Lieux | `settings_box` : `enregistrerLieux` (bool, désactivé par défaut), `nomsLieux` (liste de `{lieu: [latitude, longitude], nom}`) ; `parties_box` : `lieu` = `[latitude, longitude]`, absent si inconnu |
+| Tailles de l'interface (dans `settings_box`) | `tailleTexte`, `tailleIcones` (`petite`, `moyenne` par défaut, `grande`) |
 | Retour haptique (dans `settings_box`) | `retourHaptique` (bool, désactivé par défaut) |
 | Parties Jass / Mise | `<mode>_saved_games_index`, `<mode>_auto_save`, `<mode>_save_<nom>` |
 | Parties Ram's | `rams_saved_games_index`, `rams_auto_save`, `rams_save_<nom>` ; `joueurs`, `penalite`, `antiHoraire`, `premier` (id, tour en cours), `tours` : `{plis, plot, premier, blind, heure}` (`plis` dans l'ordre des joueurs, `null` : passe ; `plot`, `premier`, `blind` : positions, absents si inconnus) ou, au début, la seule liste des plis. `parties_box` : `joueursRams`, `toursRams`, `penaliteRams` |

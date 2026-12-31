@@ -766,9 +766,14 @@ ThemeData construireTheme(PaletteTheme p) {
       scrolledUnderElevation: 0,
       centerTitle: true,
     ),
+    // Icônes sans taille précise
+    iconTheme: IconThemeData(color: p.texte, size: AppIconSize.lg),
+    iconButtonTheme: IconButtonThemeData(
+      style: IconButton.styleFrom(iconSize: AppIconSize.lg),
+    ),
     actionIconTheme: ActionIconThemeData(
       backButtonIconBuilder: (_) =>
-          const Icon(Icons.arrow_back_ios_new, size: AppIconSize.md),
+          Icon(Icons.arrow_back_ios_new, size: AppIconSize.md),
     ),
     // Entre et sort par le même côté ; le geste de retour suit le doigt
     pageTransitionsTheme: PageTransitionsTheme(

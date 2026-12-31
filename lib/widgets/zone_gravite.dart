@@ -243,7 +243,9 @@ class _ZoneGraviteState extends State<ZoneGravite>
 /// calcule en mètres, avec l'axe y vers le bas comme à l'écran.
 class _Monde extends f2.ContactListener {
   static const double _pointsParMetre = 100;
-  static const double _pas = 1 / 60;
+
+  /// Assez court pour que les boutons, larges, ne dépassent pas du bord.
+  static const double _pas = 1 / 120;
 
   /// Temps rattrapé au plus en une image (ex. retour d'une autre page).
   static const double _retardMax = 0.1;

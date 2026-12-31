@@ -260,7 +260,7 @@ abstract class EtatConfigEquipes<T extends StatefulWidget>
   /// Suivi de l'atout activé : les joueurs se gèrent dans la fenêtre.
   Widget construireBoutonTable() => OutlinedButton.icon(
     onPressed: _ouvrirTable,
-    icon: const Icon(Icons.table_restaurant, size: AppIconSize.md),
+    icon: Icon(Icons.table_restaurant, size: AppIconSize.md),
     label: Text(
       '${context.l10n.equipesetatout} (${equipe1.length + equipe2.length})',
       maxLines: 1,
@@ -306,7 +306,7 @@ abstract class EtatConfigEquipes<T extends StatefulWidget>
     children: [
       IconButton.filledTonal(
         onPressed: equipe1.length + equipe2.length < 2 ? null : melangerEquipes,
-        icon: const Icon(Icons.shuffle, size: AppIconSize.md),
+        icon: Icon(Icons.shuffle, size: AppIconSize.md),
         style: context.boutons.iconeCarree,
         tooltip: context.l10n.melangerlesequipes,
       ),

@@ -11,6 +11,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../l10n/l10n_ext.dart';
 import '../models/comptage_cartes.dart';
 import '../models/reglage_chute.dart';
@@ -53,16 +54,20 @@ class _Page_Autres_Jeux_SelectionState
 
   Widget _buildBoutonMise() => BoutonMenu(
     libelle: context.l10n.mise,
+    icone: Icons.savings,
     onPressed: () => _ouvrir(const Page_Mise_setup()),
   );
 
   Widget _buildBoutonRams() => BoutonMenu(
     libelle: context.l10n.rams,
+    icone: FontAwesomeIcons.dove.data,
     onPressed: () => _ouvrir(const Page_Rams_setup()),
   );
 
   Widget _buildBoutonRamasse36() => BoutonMenu(
     libelle: context.l10n.ramasse36,
+    icone: Icons.layers,
+    fleche: false,
     onPressed: () => setState(() => _appuis++),
   );
 
@@ -72,7 +77,7 @@ class _Page_Autres_Jeux_SelectionState
     body: SafeArea(top: false, child: ZoneGravite(
       active: _appuis > 0,
       impulsions: _appuis,
-      espacement: AppSpacing.xl,
+      espacement: AppSpacing.md,
       enfants: [
         _buildBoutonMise(),
         _buildBoutonRams(),

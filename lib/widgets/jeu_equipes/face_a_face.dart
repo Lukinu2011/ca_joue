@@ -227,12 +227,12 @@ class BandeCentrale extends StatelessWidget {
   Widget _buildGraphique(BuildContext context) => IconButton(
     onPressed: onGraphique,
     tooltip: context.l10n.graphiquedespoints,
-    icon: const Icon(Icons.show_chart, size: AppIconSize.xl),
+    icon: Icon(Icons.show_chart, size: AppIconSize.xl),
   );
 
   Widget _buildHistorique(BuildContext context) => IconButton(
     onPressed: onHistorique,
     tooltip: context.l10n.historique,
-    icon: const Icon(Icons.history_edu, size: AppIconSize.xl),
+    icon: Icon(Icons.history_edu, size: AppIconSize.xl),
   );
 }

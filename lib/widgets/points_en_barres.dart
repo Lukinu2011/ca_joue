@@ -30,7 +30,7 @@ class PointsEnBarres extends StatelessWidget {
 
   int get _lots => AffichageJeu.tartesEtChips ? pommes ~/ pommesParLot : 0;
 
-  static const double _hauteur = AppIconSize.lg;
+  static double get _hauteur => AppIconSize.lg;
 
   /// Un groupe par cinq points, pour passer à la ligne s'il y en a beaucoup.
   Widget _buildPoints(BuildContext context) => Wrap(
@@ -39,7 +39,7 @@ class PointsEnBarres extends StatelessWidget {
     children: [
       for (var reste = points; reste > 0; reste -= 5)
         CustomPaint(
-          size: const Size(_hauteur, _hauteur),
+          size: Size(_hauteur, _hauteur),
           painter: PeintreBarres(
             reste < 5 ? reste : 5,
             _hauteur,
@@ -56,7 +56,7 @@ class PointsEnBarres extends StatelessWidget {
     runSpacing: AppSpacing.xs,
     children: [
       for (var i = 0; i < _lots; i++)
-        const IconeLot(taille: _hauteur),
+        IconeLot(taille: _hauteur),
       for (var i = 0; i < pommes - _lots * pommesParLot; i++) const IconePomme(),
     ],
   );
@@ -67,7 +67,7 @@ class PointsEnBarres extends StatelessWidget {
         '$points ${context.l10n.points}, $pommes ${nomPomme(context.l10n)}',
     excludeSemantics: true,
     child: ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: _hauteur),
+      constraints: BoxConstraints(minHeight: _hauteur),
       child: Row(
         children: [
           Expanded(flex: 3, child: _buildPoints(context)),

@@ -3,8 +3,7 @@
 ///
 /// Contenu principal :
 ///  - Appui : rétrécit un peu dès que le doigt touche.
-///  - BoutonMenu.build() : gros bouton de menu ; avec une icône, une ligne
-///    pleine largeur (accueil), sinon un bouton centré (autres jeux).
+///  - BoutonMenu : ligne d'un menu (accueil, autres jeux), avec son icône.
 /// ============================================================================
 library;
 
@@ -46,65 +45,56 @@ class _AppuiState extends State<Appui> {
 
 class BoutonMenu extends StatelessWidget {
   final String libelle;
-  final IconData? icone;
+  final IconData icone;
+  final bool fleche; // ouvre une page
   final VoidCallback onPressed;
 
   const BoutonMenu({
     super.key,
     required this.libelle,
-    this.icone,
+    required this.icone,
+    this.fleche = true,
     required this.onPressed,
   });
 
-  Widget _buildTexte(TextStyle style) => FittedBox(
-    fit: BoxFit.scaleDown,
-    child: Text(libelle, maxLines: 1, style: style),
+  Widget _buildPastille(ColorScheme couleurs) => Container(
+    width: AppSizes.pastilleMenu,
+    height: AppSizes.pastilleMenu,
+    decoration: BoxDecoration(
+      color: couleurs.secondary,
+      borderRadius: BorderRadius.circular(AppRadius.lg),
+    ),
+    child: Icon(icone, color: couleurs.onSecondary, size: AppIconSize.lg),
   );
 
-  Widget _buildLigne(BuildContext context, IconData icone) {
-    final couleurs = Theme.of(context).colorScheme;
-    return Row(
-      children: [
-        Container(
-          width: AppSizes.pastilleMenu,
-          height: AppSizes.pastilleMenu,
-          decoration: BoxDecoration(
-            color: couleurs.secondary,
-            borderRadius: BorderRadius.circular(AppRadius.lg),
-          ),
-          child: Icon(icone, color: couleurs.onSecondary, size: AppIconSize.lg),
-        ),
-        const SizedBox(width: AppSpacing.lg),
-        Expanded(
-          child: Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: _buildTexte(AppTypography.headline),
-          ),
-        ),
-        Icon(Icons.chevron_right, color: couleurs.onSurfaceVariant),
-      ],
-    );
-  }
+  Widget _buildTexte() => FittedBox(
+    fit: BoxFit.scaleDown,
+    alignment: AlignmentDirectional.centerStart,
+    child: Text(libelle, maxLines: 1, style: AppTypography.headline),
+  );
 
   @override
   Widget build(BuildContext context) {
+    final couleurs = Theme.of(context).colorScheme;
     final taille = MediaQuery.sizeOf(context);
-    final icone = this.icone;
     return Appui(
       child: ElevatedButton(
         style: context.boutons.menu.merge(
           ElevatedButton.styleFrom(
-            padding: icone == null
-                ? null
-                : const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-            fixedSize: Size(taille.width * (icone == null ? 0.6 : 0.86),
-                taille.height * (icone == null ? 0.1 : 0.09)),
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+            fixedSize: Size(taille.width * 0.86, taille.height * 0.09),
           ),
         ),
         onPressed: onPressed,
-        child: icone == null
-            ? _buildTexte(AppTypography.menu)
-            : _buildLigne(context, icone),
+        child: Row(
+          children: [
+            _buildPastille(couleurs),
+            const SizedBox(width: AppSpacing.lg),
+            Expanded(child: _buildTexte()),
+            if (fleche)
+              Icon(Icons.chevron_right, color: couleurs.onSurfaceVariant),
+          ],
+        ),
       ),
     );
   }

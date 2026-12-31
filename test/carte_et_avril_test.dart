@@ -417,13 +417,8 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(
-      find.text('Carte des parties'),
-      200,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await toucher(tester, find.text('Carte des parties'));
-    await tester.drag(find.byType(ListView).first, const Offset(0, -200));
+    // Trouvé par la recherche, sans ouvrir « Avancé »
+    await tester.enterText(find.byType(TextField), 'lieu parties');
     await tester.pumpAndSettle();
     expect(find.text('Enregistrer le lieu des parties'), findsOneWidget);
     await capture(tester, 'x2_reglage');

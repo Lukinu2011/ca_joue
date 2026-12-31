@@ -144,6 +144,6 @@ class BoutonRegles extends StatelessWidget {
   Widget build(BuildContext context) => IconButton(
     onPressed: () => Page_Regles.ouvrir(context, mode),
     tooltip: context.l10n.reglesdujeu,
-    icon: const Icon(Icons.menu_book, size: AppIconSize.lg),
+    icon: Icon(Icons.menu_book, size: AppIconSize.lg),
   );
 }

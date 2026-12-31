@@ -2,6 +2,8 @@
 /// affichage_jeu.dart — Réglages d'affichage propres à chaque mode de jeu.
 ///
 /// Contenu principal :
+///  - AffichageJeu.tailleTexte / tailleIcones : toute l'application.
+///  - AffichageJeu.commun() : réglage partagé par plusieurs jeux.
 ///  - AffichageJeu.disposition() / definirDisposition() : écran normal, face à
 ///    face (équipes en miroir) ou même sens.
 ///  - AffichageJeu.barres() / definirBarres() : points en barres, ou en
@@ -50,12 +52,44 @@ enum Progression { barre, fond, desactivee }
 /// celle du haut étant retournée en face à face. Noms enregistrés.
 enum Disposition { normal, faceAFace, memeSens }
 
+/// Texte et icônes de toute l'application. Noms enregistrés.
+enum TailleInterface {
+  petite(0.85),
+  moyenne(1),
+  grande(1.15);
+
+  final double facteur;
+  const TailleInterface(this.facteur);
+}
+
 /// Jass et Mise : demander qui annonce et qui fait le dernier pli. Noms
 /// enregistrés.
 enum DemandeNoms { jamais, facultatif, obligatoire }
 
 abstract final class AffichageJeu {
   static Box get _box => Hive.box('settings_box');
+
+  static TailleInterface _taille(String cle) =>
+      TailleInterface.values.asNameMap()[_box.get(cle)] ??
+      TailleInterface.moyenne;
+
+  static TailleInterface get tailleTexte => _taille('tailleTexte');
+  static Future<void> definirTailleTexte(TailleInterface valeur) =>
+      _box.put('tailleTexte', valeur.name);
+
+  static TailleInterface get tailleIcones => _taille('tailleIcones');
+  static Future<void> definirTailleIcones(TailleInterface valeur) =>
+      _box.put('tailleIcones', valeur.name);
+
+  /// Prévient toute l'application.
+  static Listenable get taillesChange =>
+      _box.listenable(keys: const ['tailleTexte', 'tailleIcones']);
+
+  /// Réglage de plusieurs jeux à la fois ; null s'ils n'ont pas le même.
+  static T? commun<T>(List<String> modes, T Function(String mode) lire) {
+    final valeurs = {for (final m in modes) lire(m)};
+    return valeurs.length == 1 ? valeurs.single : null;
+  }
 
   static Disposition disposition(String mode) => Disposition.values.firstWhere(
     (d) => d.name == _box.get('disposition_$mode'),

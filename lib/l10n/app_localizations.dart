@@ -2866,7 +2866,7 @@ abstract class AppLocalizations {
   /// No description provided for @forcerinfosaide.
   ///
   /// In en, this message translates to:
-  /// **'Turns both settings below on or off at once.'**
+  /// **'Requires the trump suit before confirming a round, and who starts before launching. To choose only one of them, see “Advanced”.'**
   String get forcerinfosaide;
 
   /// No description provided for @designationobligatoire.
@@ -3712,7 +3712,7 @@ abstract class AppLocalizations {
   /// No description provided for @pinsaide.
   ///
   /// In en, this message translates to:
-  /// **'Tap an earned pin to show it first next to the name.'**
+  /// **'Tap a pin to see its description.'**
   String get pinsaide;
 
   /// No description provided for @pinsgeneraux.
@@ -5152,7 +5152,7 @@ abstract class AppLocalizations {
   /// No description provided for @aucunlieudesactive.
   ///
   /// In en, this message translates to:
-  /// **'No places yet. Turn on “Record where games are played” in the settings, under the last section.'**
+  /// **'No places yet. Turn on “Record where games are played” in the settings, under “Advanced”.'**
   String get aucunlieudesactive;
 
   /// No description provided for @lieunumero.
@@ -5400,6 +5400,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{jour}: {parties}'**
   String partiesdujour(String jour, String parties);
+
+  /// No description provided for @rechercherreglage.
+  ///
+  /// In en, this message translates to:
+  /// **'Search settings'**
+  String get rechercherreglage;
+
+  /// No description provided for @aucunreglage.
+  ///
+  /// In en, this message translates to:
+  /// **'No settings found'**
+  String get aucunreglage;
+
+  /// No description provided for @general.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get general;
+
+  /// No description provided for @avance.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced'**
+  String get avance;
+
+  /// No description provided for @jeuparjeu.
+  ///
+  /// In en, this message translates to:
+  /// **'Game by game'**
+  String get jeuparjeu;
+
+  /// No description provided for @selonlejeu.
+  ///
+  /// In en, this message translates to:
+  /// **'Depends on the game'**
+  String get selonlejeu;
+
+  /// No description provided for @selonlejeuaide.
+  ///
+  /// In en, this message translates to:
+  /// **'This choice applies to every game that has this setting. To set each game separately, see “Advanced”.'**
+  String get selonlejeuaide;
+
+  /// No description provided for @affichagedesparties.
+  ///
+  /// In en, this message translates to:
+  /// **'Game display'**
+  String get affichagedesparties;
+
+  /// No description provided for @cerclesouchiffres.
+  ///
+  /// In en, this message translates to:
+  /// **'Circles or numbers'**
+  String get cerclesouchiffres;
+
+  /// No description provided for @tailletexte.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get tailletexte;
+
+  /// No description provided for @tailletexteaide.
+  ///
+  /// In en, this message translates to:
+  /// **'For the whole app, on top of the size set on the phone.'**
+  String get tailletexteaide;
+
+  /// No description provided for @tailleicones.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon size'**
+  String get tailleicones;
+
+  /// No description provided for @tailleiconesaide.
+  ///
+  /// In en, this message translates to:
+  /// **'For the whole app, except playing cards and pins.'**
+  String get tailleiconesaide;
+
+  /// No description provided for @rechercherpin.
+  ///
+  /// In en, this message translates to:
+  /// **'Search pins'**
+  String get rechercherpin;
+
+  /// No description provided for @aucunpin.
+  ///
+  /// In en, this message translates to:
+  /// **'No pins found'**
+  String get aucunpin;
+
+  /// No description provided for @afficherpin.
+  ///
+  /// In en, this message translates to:
+  /// **'Show next to the name'**
+  String get afficherpin;
+
+  /// No description provided for @retirerpin.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop showing first'**
+  String get retirerpin;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

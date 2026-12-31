@@ -64,9 +64,9 @@ library;
 | Ram's (jeu) | `_Page_Rams_gameState._buildDisposition()` | objectif et valeur d'une pomme, joueurs (blind et plis), validation, historique |
 | Comptage avancé | `Page_Comptage.build()` | atout, cartes, équipes ou joueurs, état, bouton |
 | Accueil | `Page_Acceuil._buildMenu()` | titre, boutons |
-| Paramètres | `build()` | « Affichage » (thème, langue, retour haptique, menus), « Règles » (menus), « Autre » (réglages pour s'amuser : pommes, Ramasse 36) |
+| Paramètres | `_buildMenus()` ; contenu : `_general()`, `_affichage()`, `_regles()`, `_avance()`, `_jeuParJeu()`, `_chute()` | recherche, « Général », menus « Affichage des parties », « Règles », « Avancé », « Ramasse 36 » |
 | Joueurs | `build()` | recherche, liste (toucher un joueur ouvre ses pins), bouton « + » |
-| Pins d'un joueur | `Page_Pins.build()` | nombre et aide, puis un groupe par jeu ; ordre dans `models/pins.dart` |
+| Pins d'un joueur | `Page_Pins.build()`, case : `_buildPin()` | recherche, nombre et aide, puis un groupe par jeu ; ordre dans `models/pins.dart` |
 | Thème | `build()` | aperçu, nom, mode sombre, couleurs, cercles, atout, boutons |
 | Graphique | `GraphiquePoints.build()` (`widgets/graphique_points.dart`) | courbes, légende avec les scores du moment |
 | Parties par jour | `Page_Calendrier.build()` | jeu, jour touché, légende, une carte par année |
@@ -83,7 +83,7 @@ Mode face à face :
 - Page : `SafeArea` autour du corps (`top: false` avec une barre) ; les barres du téléphone sont cachées.
 - Toute fenêtre d'annonce passe par `PanneauDemiEcran` (paramètre `demiEcran`).
 
-Réglages d'affichage : `models/affichage_jeu.dart` (un par mode). Un nouveau réglage s'ajoute là, dans `MenuPartie` (option cochable du sous-menu « Affichage ») **et** dans la section du mode de `Page_Parametre`, partie « Affichage » (ou « Règles » s'il change le déroulement de la partie).
+Réglages d'affichage : `models/affichage_jeu.dart` (un par mode). Un nouveau réglage s'ajoute là, dans `MenuPartie` (option cochable du sous-menu « Affichage ») **et** une seule fois dans `Page_Parametre` (`_affichage()` ou `_regles()`, pour tous les jeux ; `_jeuParJeu()` s'il dépend du jeu ; `_avance()` s'il sert rarement), avec les lignes de `widgets/reglages.dart` et une aide dans l'icône « i ».
 
 Comportements à conserver :
 - Le corps défile ; l'historique Jass / Mise reste en bas.
@@ -124,7 +124,8 @@ Couleur : `AppTypography.body.copyWith(color: …)`.
 - **Champs** : style commun dans `inputDecorationTheme`, pas de bordure dans les pages.
 - **Action principale** : `FilledButton` (couleur d'accent), une seule par écran ; les autres en `ElevatedButton`. `Appui` fait réagir un gros bouton dès le toucher. `TitreGroupe` : titre discret d'un groupe.
 - **Nombres de pommes** : `couleurPommes(context)`, brun avec les patates.
-- **Icônes** : `AppIconSize` (16, 20, 24, 30).
+- **Icônes** : `AppIconSize` (16, 20, 24, 30), qui suit la taille choisie : jamais dans un `const` ni un `static final`.
+- **Recherche** : `ChampRecherche` et `correspond()` (sans accents).
 - **Boutons** : `context.boutons.<style>`, pas de `styleFrom` de couleur dans les pages.
 - **Barre** : toujours `BarreApp`. **Confirmation** : `confirmer()`. **Messages** : `afficherSucces()` / `afficherErreur()`.
 - **Interdit** : valeur hors charte. S'il en manque une, l'ajouter d'abord dans `theme/`. Exception : dimensions de dessin (bâtons, podium, proportions d'écran).

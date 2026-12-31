@@ -22,8 +22,13 @@ import '../theme/app_dimensions.dart';
 
 class MiseAEchelle extends StatelessWidget {
   final Widget child;
+  final double facteurTexte; // réglage de l'application
 
-  const MiseAEchelle({super.key, required this.child});
+  const MiseAEchelle({
+    super.key,
+    this.facteurTexte = 1,
+    required this.child,
+  });
 
   /// Le côté le plus juste décide : la page a toujours au moins la place de
   /// l'écran de référence. Limité pour rester lisible en écran partagé.
@@ -53,6 +58,9 @@ class MiseAEchelle extends StatelessWidget {
     return MediaQuery(
       data: media.copyWith(
         size: taille,
+        textScaler: facteurTexte == 1
+            ? media.textScaler
+            : EchelleTexte(media.textScaler, facteurTexte),
         devicePixelRatio: media.devicePixelRatio * f,
         // Clavier, encoche et barres du téléphone gardent leur vraie taille
         padding: media.viewInsets.bottom > 0
@@ -83,4 +91,28 @@ class MiseAEchelle extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Taille choisie dans l'application, en plus de celle du téléphone.
+class EchelleTexte extends TextScaler {
+  final TextScaler telephone;
+  final double facteur;
+
+  const EchelleTexte(this.telephone, this.facteur);
+
+  @override
+  double scale(double fontSize) => telephone.scale(fontSize * facteur);
+
+  @override
+  // ignore: deprecated_member_use
+  double get textScaleFactor => telephone.textScaleFactor * facteur;
+
+  @override
+  bool operator ==(Object other) =>
+      other is EchelleTexte &&
+      other.telephone == telephone &&
+      other.facteur == facteur;
+
+  @override
+  int get hashCode => Object.hash(telephone, facteur);
 }

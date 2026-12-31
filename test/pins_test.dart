@@ -1237,13 +1237,59 @@ void main() {
       await tester.tap(find.text(nom));
       await Future<void>.delayed(const Duration(milliseconds: 20));
     });
+    // Même place pour tous : barres alignées, noms d'une ou deux lignes
+    final barres = [
+      for (final e in find.byType(LinearProgressIndicator).evaluate().take(3))
+        tester.getRect(find.byWidget(e.widget)),
+    ];
+    expect({for (final r in barres) r.top}.length, 1);
+    expect({for (final r in barres) r.width.round()}.length, 1);
+
     await toucher('Vainqueur');
     await tester.pumpAndSettle();
-    expect(find.byIcon(Icons.check_circle), findsOneWidget);
+    expect(find.text('Parties gagnées'), findsOneWidget);
+    await toucher('Afficher à côté du nom');
+    await tester.pumpAndSettle();
     expect(GestionComptes.trouverJoueurParId('a')!.pinsChoisis, ['vainqueur']);
-    await toucher('Habitué'); // pas obtenu : sans effet
-    await toucher('Vainqueur');
+    await toucher('Ne plus afficher en premier');
     await tester.pumpAndSettle();
     expect(GestionComptes.trouverJoueurParId('a')!.pinsChoisis, isEmpty);
+    await toucher('Fermer');
+    await tester.pumpAndSettle();
+
+    // Pas obtenu : la description, sans le bouton
+    await toucher('Fidèle');
+    await tester.pumpAndSettle();
+    expect(find.text('Fermer'), findsOneWidget);
+    expect(find.text('Afficher à côté du nom'), findsNothing);
+    await toucher('Fermer');
+    await tester.pumpAndSettle();
+
+    // Recherche sans accents ; un secret pas obtenu ne sort jamais
+    await tester.enterText(find.byType(TextField), 'habitue');
+    await tester.pumpAndSettle();
+    expect(find.text('Habitué'), findsOneWidget);
+    expect(find.text('Vainqueur'), findsNothing);
+    final l = tester.element(find.byType(Page_Pins)).l10n;
+    for (final p in pinsDisponibles.where((p) => p.secret)) {
+      await tester.enterText(find.byType(TextField), nomPin(l, p));
+      await tester.pumpAndSettle();
+      expect(find.text('???'), findsNothing);
+    }
+    await tester.enterText(find.byType(TextField), 'zzzz');
+    await tester.pumpAndSettle();
+    expect(find.text('Aucun pin trouvé'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), '');
+    await tester.pumpAndSettle();
+    for (var i = 0; i < 3; i++) {
+      await tester.drag(find.byType(ListView).last, const Offset(0, -9000));
+      await tester.pumpAndSettle();
+    }
+    await tester.ensureVisible(find.text('???').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('???').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Pin secret'), findsOneWidget);
+    expect(find.text('Afficher à côté du nom'), findsNothing);
   });
 }

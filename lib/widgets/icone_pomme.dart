@@ -47,12 +47,12 @@ Color couleurPommes(BuildContext context) => switch (AffichageJeu.skinPomme) {
 
 class IconePomme extends StatelessWidget {
   /// Sur les cartes des joueurs, en chiffres comme en barres.
-  static const double tailleCarte = AppIconSize.md;
+  static double get tailleCarte => AppIconSize.md;
 
-  final double taille;
+  final double? taille; // null : [tailleCarte]
   final SkinPomme? skin; // null : réglage de l'application
 
-  const IconePomme({super.key, this.taille = tailleCarte, this.skin});
+  const IconePomme({super.key, this.taille, this.skin});
 
   // Une icône `const` n'est pas reconstruite avec sa page : elle écoute
   // elle-même le réglage.
@@ -63,6 +63,7 @@ class IconePomme extends StatelessWidget {
   );
 
   Widget _buildIcone(BuildContext context) {
+    final taille = this.taille ?? tailleCarte;
     if (skin == null && PremierAvril.actif) {
       return FaIcon(
         FontAwesomeIcons.fish,
@@ -111,14 +112,14 @@ class IconeLot extends StatelessWidget {
 }
 
 class IconeOiseau extends StatelessWidget {
-  final double taille;
+  final double? taille; // null : [IconePomme.tailleCarte]
 
-  const IconeOiseau({super.key, this.taille = IconePomme.tailleCarte});
+  const IconeOiseau({super.key, this.taille});
 
   @override
   Widget build(BuildContext context) => FaIcon(
     FontAwesomeIcons.dove,
-    size: taille,
+    size: taille ?? IconePomme.tailleCarte,
     color: AppColors.couleurOr(Theme.of(context).brightness),
     semanticLabel: context.l10n.oiseau,
   );

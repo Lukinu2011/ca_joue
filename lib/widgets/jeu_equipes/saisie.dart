@@ -77,7 +77,7 @@ class _CarteEquipeState extends State<CarteEquipe> {
   Widget _buildFleche() => AnimatedRotation(
     turns: _deplie ? 0.5 : 0,
     duration: _duree,
-    child: const Icon(Icons.expand_more, size: AppIconSize.lg),
+    child: Icon(Icons.expand_more, size: AppIconSize.lg),
   );
 
   Widget _buildEntete() => Row(
@@ -229,7 +229,7 @@ class BoutonValider extends StatelessWidget {
     child: Appui(child: ElevatedButton.icon(
       onPressed: actif ? onPressed : null,
       style: context.boutons.validerPoints,
-      icon: const Icon(Icons.add_circle_outline, size: AppIconSize.md),
+      icon: Icon(Icons.add_circle_outline, size: AppIconSize.md),
       label: FittedBox(
         fit: BoxFit.scaleDown,
         child: Text(

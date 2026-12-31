@@ -1506,7 +1506,7 @@ class AppLocalizationsRm extends AppLocalizations {
   String get forcerinfos => 'Pretender infurmaziuns betg essenzialas';
 
   @override
-  String get forcerinfosaide => 'Activescha u deactivescha ensemen ils dus parameters sutvart.';
+  String get forcerinfosaide => 'Fa obligatorica la colur da trumf avant che confermar ina runda, e la tscherna da tgi che cumenza. Per mo ina da las duas: «Avanzà».';
 
   @override
   String get designationobligatoire => 'Tscherner trumf u blind';
@@ -1933,7 +1933,7 @@ class AppLocalizationsRm extends AppLocalizations {
   }
 
   @override
-  String get pinsaide => 'Tutgai in pin obtegnì per al mussar sco emprim sper il num.';
+  String get pinsaide => 'Tutgai in pin per vesair sia descripziun.';
 
   @override
   String get pinsgeneraux => 'Generals';
@@ -2667,7 +2667,7 @@ class AppLocalizationsRm extends AppLocalizations {
   String get aucunlieu => 'Anc nagins lieus. La proxima partida finida cumpara qua.';
 
   @override
-  String get aucunlieudesactive => 'Anc nagins lieus. Activescha «Memorisar il lieu da las partidas» en las configuraziuns, en l\'ultima part.';
+  String get aucunlieudesactive => 'Anc nagins lieus. Activescha «Memorisar il lieu da las partidas» en las configuraziuns, sut «Avanzà».';
 
   @override
   String lieunumero(int numero) {
@@ -2801,4 +2801,55 @@ class AppLocalizationsRm extends AppLocalizations {
   String partiesdujour(String jour, String parties) {
     return '$jour: $parties';
   }
+
+  @override
+  String get rechercherreglage => 'Tschertgar in parameter';
+
+  @override
+  String get aucunreglage => 'Chattà nagin parameter';
+
+  @override
+  String get general => 'General';
+
+  @override
+  String get avance => 'Avanzà';
+
+  @override
+  String get jeuparjeu => 'Gieu per gieu';
+
+  @override
+  String get selonlejeu => 'Tenor il gieu';
+
+  @override
+  String get selonlejeuaide => 'Questa tscherna vala per tut ils gieus pertutgads. Per mintga gieu separadamain: «Avanzà».';
+
+  @override
+  String get affichagedesparties => 'Vista da las partidas';
+
+  @override
+  String get cerclesouchiffres => 'Circuls u cifras';
+
+  @override
+  String get tailletexte => 'Grondezza dal text';
+
+  @override
+  String get tailletexteaide => 'Per l\'entira applicaziun, ultra da la grondezza dal telefonin.';
+
+  @override
+  String get tailleicones => 'Grondezza dals simbols';
+
+  @override
+  String get tailleiconesaide => 'Per l\'entira applicaziun, danor las cartas da gieu ed ils pins.';
+
+  @override
+  String get rechercherpin => 'Tschertgar in pin';
+
+  @override
+  String get aucunpin => 'Chattà nagin pin';
+
+  @override
+  String get afficherpin => 'Mussar sper il num';
+
+  @override
+  String get retirerpin => 'Betg pli mussar sco emprim';
 }

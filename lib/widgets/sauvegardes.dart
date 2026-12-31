@@ -371,7 +371,7 @@ class _CarteSauvegarde extends StatelessWidget {
       ),
       if (!_auto)
         IconButton(
-          icon: const FaIcon(
+          icon: FaIcon(
             FontAwesomeIcons.solidTrashAlt,
             size: AppIconSize.sm,
             color: AppColors.danger,
@@ -391,7 +391,7 @@ class _CarteSauvegarde extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
       child: Row(
         children: [
-          const Icon(
+          Icon(
             Icons.access_time,
             size: AppIconSize.sm,
             color: AppColors.discret,
@@ -421,7 +421,7 @@ class _CarteSauvegarde extends StatelessWidget {
   Widget _buildBoutonCharger(BuildContext context) => Align(
     alignment: Alignment.centerRight,
     child: ElevatedButton.icon(
-      icon: const Icon(Icons.download, size: AppIconSize.md),
+      icon: Icon(Icons.download, size: AppIconSize.md),
       label: Text(context.l10n.charger),
       style: context.boutons.plat,
       onPressed: onCharger,

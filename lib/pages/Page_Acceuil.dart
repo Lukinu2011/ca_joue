@@ -64,7 +64,7 @@ class Page_Acceuil extends StatelessWidget {
     actions: [
       IconButton(
         onPressed: () => _ouvrir(context, _buildParametres()),
-        icon: const Icon(Icons.settings, size: AppIconSize.lg),
+        icon: Icon(Icons.settings, size: AppIconSize.lg),
       ),
     ],
   );

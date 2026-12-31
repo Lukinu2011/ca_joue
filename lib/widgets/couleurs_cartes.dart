@@ -143,7 +143,7 @@ class ChoixCouleur extends StatelessWidget {
           onPressed: onComptage,
           tooltip: context.l10n.comptageavance,
           style: context.boutons.iconeCarree,
-          icon: const Icon(Icons.calculate, size: AppIconSize.lg),
+          icon: Icon(Icons.calculate, size: AppIconSize.lg),
         ),
       ],
     ],
