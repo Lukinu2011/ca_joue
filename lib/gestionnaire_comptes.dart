@@ -76,9 +76,22 @@ class GestionComptes {
   /// Comptes + invités (joueurs sans compte, regroupés par nom) avec leurs
   /// statistiques reconstruites à partir des parties.
   /// ⚠️ Pour l'affichage uniquement : ne pas re-sauvegarder ces objets.
-  static List<CompteJoueur> recupererTousLesJoueursAvecStats() {
+  ///
+  /// [parties] : seulement celles-ci (déjà filtrées) ; [garderAncienne] : la
+  /// même chose pour les statistiques d'avant les parties complètes.
+  static List<CompteJoueur> recupererTousLesJoueursAvecStats({
+    List<PartieEnregistree>? parties,
+    bool Function(PartieStat stat)? garderAncienne,
+  }) {
     final comptes = recupererTousLesComptes();
-    final parties = recupererToutesLesParties();
+    parties ??= recupererToutesLesParties();
+    if (garderAncienne != null) {
+      for (final c in comptes) {
+        for (final stats in [c.partiesJass, c.partiesMise, c.partiesPomme]) {
+          stats.removeWhere((s) => !garderAncienne(s));
+        }
+      }
+    }
     for (final c in comptes) {
       _appliquerParties(c, parties);
     }

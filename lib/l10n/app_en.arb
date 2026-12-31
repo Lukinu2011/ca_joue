@@ -244,35 +244,8 @@
   "exemplehex": "Example: 1E88E5 (blue), FFFFFF (white), 000000 (black)",
   "filtrerjoueurs": "Filter players",
   "filtrerparties": "Filter games",
-  "filtrerpartiesnombre": "Filter games ({n})",
-  "@filtrerpartiesnombre": {
-    "description": "Paramètres : n",
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "filtresnombre": "Filters ({n})",
-  "@filtresnombre": {
-    "description": "Paramètres : n",
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "fonddescercles": "Ring background",
   "fonddespages": "Page background",
-  "identifiantdate": "Date ID: {id}",
-  "@identifiantdate": {
-    "description": "Paramètres : id",
-    "placeholders": {
-      "id": {
-        "type": "String"
-      }
-    }
-  },
   "invites": "Guests",
   "invitesaffiches": "Guests shown",
   "invitescaches": "Guests hidden",
@@ -405,7 +378,6 @@
   "pommes": "Apples",
   "pourcentfrequence": "% Freq.",
   "quantite": "Qty",
-  "ratiopommes": "🍎 ratio",
   "rechercherjoueur": "Search for a player",
   "rechercherpartie": "Search for a game",
   "reinitialiser": "Reset",
@@ -1222,5 +1194,27 @@
   "lieunumero": "Place {numero}",
   "@lieunumero": {"placeholders": {"numero": {"type": "int"}}},
   "nomdulieu": "Place name",
-  "voirparties": "See the games"
+  "voirparties": "See the games",
+  "trierpar": "Sort by",
+  "croissant": "Ascending",
+  "decroissant": "Descending",
+  "periode": "Period",
+  "toutesdates": "All",
+  "jour": "Day",
+  "semaine": "Week",
+  "mois": "Month",
+  "annee": "Year",
+  "periodeprecedente": "Previous period",
+  "periodesuivante": "Next period",
+  "lieu": "Place",
+  "touslieux": "All",
+  "patates": "Potatoes",
+  "poissons": "Fish",
+  "aucuneaveccesfiltres": "Nothing for this period or place.",
+  "toutafficher": "Show all",
+  "resultatvictoire": "Win",
+  "resultatdefaite": "Loss",
+  "resultatnul": "Draw",
+  "ratiode": "{nom} ratio",
+  "@ratiode": {"placeholders": {"nom": {"type": "String"}}}
 }

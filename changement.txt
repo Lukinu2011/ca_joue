@@ -114,3 +114,7 @@
 31.12.2026 14:31 - Jass et Mise : demander qui annonce et qui fait le dernier pli (jamais, facultatif ou obligatoire)
 31.12.2026 14:31 - 1er avril : des poissons nagent sur l'accueil et remplacent les pommes
 31.12.2026 14:31 - Fin de partie : un double appui n'enregistre plus la partie deux fois
+31.12.2026 14:47 - Statistiques : tri dans un menu déroulant, avec le sens, et tri des parties par lieu
+31.12.2026 14:47 - Statistiques : afficher un jour, une semaine, un mois ou une année, et un seul lieu, pour les parties et les joueurs
+31.12.2026 14:47 - Statistiques : nouveau style (menus, recherche, totaux et cartes)
+31.12.2026 14:47 - Statistiques : « Pommes » ou « Patates » en mots, et un résumé à la place de l'identifiant brut des parties

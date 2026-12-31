@@ -569,25 +569,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get filtrerparties => 'Filtrer les parties';
 
   @override
-  String filtrerpartiesnombre(int n) {
-    return 'Filtrer les parties ($n)';
-  }
-
-  @override
-  String filtresnombre(int n) {
-    return 'Filtres ($n)';
-  }
-
-  @override
   String get fonddescercles => 'Fond des cercles';
 
   @override
   String get fonddespages => 'Fond des pages';
-
-  @override
-  String identifiantdate(String id) {
-    return 'Identifiant date : $id';
-  }
 
   @override
   String get invites => 'Invités';
@@ -760,9 +745,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get quantite => 'Qté';
-
-  @override
-  String get ratiopommes => 'Ratio 🍎';
 
   @override
   String get rechercherjoueur => 'Rechercher un joueur';
@@ -2701,6 +2683,71 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get voirparties => 'Voir les parties';
+
+  @override
+  String get trierpar => 'Trier par';
+
+  @override
+  String get croissant => 'Croissant';
+
+  @override
+  String get decroissant => 'Décroissant';
+
+  @override
+  String get periode => 'Période';
+
+  @override
+  String get toutesdates => 'Toutes';
+
+  @override
+  String get jour => 'Jour';
+
+  @override
+  String get semaine => 'Semaine';
+
+  @override
+  String get mois => 'Mois';
+
+  @override
+  String get annee => 'Année';
+
+  @override
+  String get periodeprecedente => 'Période précédente';
+
+  @override
+  String get periodesuivante => 'Période suivante';
+
+  @override
+  String get lieu => 'Lieu';
+
+  @override
+  String get touslieux => 'Tous';
+
+  @override
+  String get patates => 'Patates';
+
+  @override
+  String get poissons => 'Poissons';
+
+  @override
+  String get aucuneaveccesfiltres => 'Rien pour cette période ou ce lieu.';
+
+  @override
+  String get toutafficher => 'Tout afficher';
+
+  @override
+  String get resultatvictoire => 'Victoire';
+
+  @override
+  String get resultatdefaite => 'Défaite';
+
+  @override
+  String get resultatnul => 'Match nul';
+
+  @override
+  String ratiode(String nom) {
+    return 'Ratio $nom';
+  }
 }
 
 /// The translations for French, as used in Switzerland (`fr_CH`).
@@ -3268,25 +3315,10 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
   String get filtrerparties => 'Filtrer les parties';
 
   @override
-  String filtrerpartiesnombre(int n) {
-    return 'Filtrer les parties ($n)';
-  }
-
-  @override
-  String filtresnombre(int n) {
-    return 'Filtres ($n)';
-  }
-
-  @override
   String get fonddescercles => 'Fond des cercles';
 
   @override
   String get fonddespages => 'Fond des pages';
-
-  @override
-  String identifiantdate(String id) {
-    return 'Identifiant date : $id';
-  }
 
   @override
   String get invites => 'Invités';
@@ -3459,9 +3491,6 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
 
   @override
   String get quantite => 'Qté';
-
-  @override
-  String get ratiopommes => 'Ratio 🍎';
 
   @override
   String get rechercherjoueur => 'Rechercher un joueur';
@@ -5400,4 +5429,69 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
 
   @override
   String get voirparties => 'Voir les parties';
+
+  @override
+  String get trierpar => 'Trier par';
+
+  @override
+  String get croissant => 'Croissant';
+
+  @override
+  String get decroissant => 'Décroissant';
+
+  @override
+  String get periode => 'Période';
+
+  @override
+  String get toutesdates => 'Toutes';
+
+  @override
+  String get jour => 'Jour';
+
+  @override
+  String get semaine => 'Semaine';
+
+  @override
+  String get mois => 'Mois';
+
+  @override
+  String get annee => 'Année';
+
+  @override
+  String get periodeprecedente => 'Période précédente';
+
+  @override
+  String get periodesuivante => 'Période suivante';
+
+  @override
+  String get lieu => 'Lieu';
+
+  @override
+  String get touslieux => 'Tous';
+
+  @override
+  String get patates => 'Patates';
+
+  @override
+  String get poissons => 'Poissons';
+
+  @override
+  String get aucuneaveccesfiltres => 'Rien pour cette période ou ce lieu.';
+
+  @override
+  String get toutafficher => 'Tout afficher';
+
+  @override
+  String get resultatvictoire => 'Victoire';
+
+  @override
+  String get resultatdefaite => 'Défaite';
+
+  @override
+  String get resultatnul => 'Match nul';
+
+  @override
+  String ratiode(String nom) {
+    return 'Ratio $nom';
+  }
 }

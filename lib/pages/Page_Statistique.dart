@@ -6,7 +6,9 @@
 ///  - _partiesAffichees() : parties du mode, filtrées et triées.
 ///  - _ouvrirFiltresParties() / _ouvrirFiltresJoueurs() / _supprimerPartie().
 ///  - _VueJoueurs / _VueParties : les deux vues de la page.
-///  - _BarreTriJoueurs / _BarreTriParties / _BarreRechercheFiltre : outils.
+///  - _garder() / _changerPeriode() : période et lieu, pour les deux vues.
+///  - _OutilsStats / _MenuTri / _BarreRechercheFiltre : menus et recherche
+///    (widgets/statistiques/outils_stats.dart).
 ///  - _CarteJoueur / _CartePartieEnregistree / _CartePartieStat : cartes.
 ///  - _StatsGlobales* / _TableauDetails / _BlocEquipe : détails.
 ///  - _ToursAtout : qui a fait atout à chaque tour, et la couleur.
@@ -17,6 +19,8 @@
 /// ============================================================================
 library;
 
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../compte_joueur.dart';
@@ -25,6 +29,8 @@ import '../partie_enregistree.dart';
 import '../gestionnaire_comptes.dart';
 import '../l10n/l10n_ext.dart';
 import '../models/annonces.dart';
+import '../models/lieu.dart';
+import '../models/periode.dart';
 import '../models/variante.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_dimensions.dart';
@@ -35,6 +41,7 @@ import 'Page_Carte.dart';
 import '../widgets/couleurs_cartes.dart';
 import '../widgets/etiquette.dart';
 import '../widgets/icone_pomme.dart';
+import '../widgets/statistiques/outils_stats.dart';
 
 // ============================================================================
 //  CONVENTION DE CE FICHIER
@@ -69,6 +76,7 @@ enum VueStats { parties, joueurs }
 /// Critères de tri de la vue « Parties ».
 enum CritereTriPartie {
   date,
+  lieu,
   points,
   objectif,
   ratioPlis, // Jass / Mise
@@ -159,12 +167,17 @@ String _titrePartie(AppLocalizations l, PartieEnregistree p) =>
 /// _InfosPartie
 /// Rôle   : « Revanche de … » (la partie d'avant) et durée, si connues.
 /// Entrées: [partie] partie enregistrée ; [precedente] partie dont c'est la
-///          revanche, null si elle a été supprimée.
+///          revanche, null si elle a été supprimée ; [lieu] son nom.
 class _InfosPartie extends StatelessWidget {
   final PartieEnregistree partie;
   final PartieEnregistree? precedente;
+  final String? lieu;
 
-  const _InfosPartie({required this.partie, required this.precedente});
+  const _InfosPartie({
+    required this.partie,
+    required this.precedente,
+    required this.lieu,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -184,6 +197,8 @@ class _InfosPartie extends StatelessWidget {
             style: AppTypography.caption,
           ),
         ],
+        if (lieu case final nom?)
+          Text('${l.lieu} : $nom', style: AppTypography.caption),
         if (duree != null)
           Text(
             l.dureepartie(
@@ -281,6 +296,13 @@ class _Page_StatistiquesState extends State<Page_Statistiques> {
   CritereTri _critereActuel = CritereTri.victoires;
   ModeJeu _modeActuel = ModeJeu.jass;
 
+  // Période et lieu : pour les deux vues et tous les jeux
+  Periode _periode = Periode.tout;
+  int? _lieuChoisi; // position dans _lieux
+  List<LieuJoue> _lieux = [];
+  Map<String, int> _lieuDesParties = {}; // id de la partie → position
+  bool _joueursCroissant = false;
+
   // Vue « Parties »
   VueStats _vue = VueStats.joueurs;
   List<PartieEnregistree> _parties = [];
@@ -312,12 +334,39 @@ class _Page_StatistiquesState extends State<Page_Statistiques> {
   // --------------------------------------------------------------------------
 
   void _chargerEtTrierDonnees() {
-    // Comptes + invités (joueurs sans compte), avec leurs statistiques
-    final liste = GestionComptes.recupererTousLesJoueursAvecStats();
-    _trierListe(liste, _critereActuel);
+    _parties = GestionComptes.recupererToutesLesParties();
+    _lieux = LieuJoue.regrouper(_parties);
+    _lieuDesParties = {
+      for (final (i, l) in _lieux.indexed)
+        for (final p in l.parties) p.id: i,
+    };
+    // Le lieu choisi peut avoir perdu sa dernière partie
+    if ((_lieuChoisi ?? 0) >= _lieux.length) _lieuChoisi = null;
+    if (_lieux.isEmpty && _critereParties == CritereTriPartie.lieu) {
+      _critereParties = CritereTriPartie.date;
+      _ordreCroissant = false;
+    }
+    _filtrerJoueurs();
+  }
+
+  bool get _tout => _periode.estTout && _lieuChoisi == null;
+
+  /// Période et lieu choisis.
+  bool _garder(PartieEnregistree p) =>
+      _periode.contient(p.dateInt) &&
+      (_lieuChoisi == null || _lieuDesParties[p.id] == _lieuChoisi);
+
+  /// Comptes + invités (joueurs sans compte), avec leurs statistiques.
+  void _filtrerJoueurs() {
+    final liste = GestionComptes.recupererTousLesJoueursAvecStats(
+      parties: _tout ? _parties : _parties.where(_garder).toList(),
+      // Les plus anciennes n'ont pas de lieu
+      garderAncienne: _tout
+          ? null
+          : (s) => _lieuChoisi == null && _periode.contient(s.dateInt),
+    );
     setState(() {
-      _joueurs = liste;
-      _parties = GestionComptes.recupererToutesLesParties();
+      _joueurs = _trierListe(liste, _critereActuel);
       _comptesParId = {
         for (final c in liste)
           if (!c.estInvite) c.id: c,
@@ -326,7 +375,62 @@ class _Page_StatistiquesState extends State<Page_Statistiques> {
     });
   }
 
-  void _trierListe(List<CompteJoueur> liste, CritereTri critere) {
+  // --------------------------------------------------------------------------
+  //  PÉRIODE ET LIEU
+  // --------------------------------------------------------------------------
+
+  void _afficherPeriode(Periode periode) {
+    _periode = periode;
+    _filtrerJoueurs();
+  }
+
+  /// Aujourd'hui, ou la dernière partie si rien n'a été joué récemment.
+  void _changerPeriode(TypePeriode type) {
+    if (type == TypePeriode.tout) return _afficherPeriode(Periode.tout);
+    final depart = _periode.estTout ? DateTime.now() : _periode.debut;
+    final actuelle = Periode.contenant(type, depart);
+    final jouees = _parties.where(_partieDuMode).map((p) => p.dateInt);
+    _afficherPeriode(
+      jouees.isEmpty || jouees.any(actuelle.contient)
+          ? actuelle
+          : Periode.contenant(
+              type,
+              DateTime.fromMillisecondsSinceEpoch(jouees.reduce(max)),
+            ),
+    );
+  }
+
+  Future<void> _choisirDate() async {
+    final maintenant = DateTime.now();
+    final date = await showDatePicker(
+      context: context,
+      initialDate: _periode.debut,
+      firstDate: DateTime(2000),
+      lastDate: maintenant.isAfter(_periode.debut)
+          ? maintenant
+          : _periode.debut,
+    );
+    if (date == null || !mounted) return;
+    _afficherPeriode(Periode.contenant(_periode.type, date));
+  }
+
+  void _changerLieu(int? lieu) {
+    _lieuChoisi = lieu;
+    _filtrerJoueurs();
+  }
+
+  void _effacerPeriodeEtLieu() {
+    _periode = Periode.tout;
+    _lieuChoisi = null;
+    _filtrerJoueurs();
+  }
+
+  String? _nomLieu(PartieEnregistree p) => switch (_lieuDesParties[p.id]) {
+    final i? => nomDuLieu(context.l10n, _lieux, i),
+    null => null,
+  };
+
+  List<CompteJoueur> _trierListe(List<CompteJoueur> liste, CritereTri critere) {
     final ModeJeu mode = _modeActuel;
     switch (critere) {
       case CritereTri.victoires:
@@ -411,24 +515,28 @@ class _Page_StatistiquesState extends State<Page_Statistiques> {
         liste.sort((a, b) => b.totalPommesRams.compareTo(a.totalPommesRams));
         break;
     }
+    return _joueursCroissant ? liste.reversed.toList() : liste;
   }
 
   void _changerCritereTri(CritereTri nouveauCritere) {
     setState(() {
       _critereActuel = nouveauCritere;
-      _trierListe(_joueurs, _critereActuel);
+      _joueurs = _trierListe(_joueurs, _critereActuel);
     });
   }
 
-  /// Un second appui sur le critère déjà choisi inverse l'ordre.
+  void _changerSensJoueurs(bool croissant) {
+    setState(() {
+      _joueursCroissant = croissant;
+      _joueurs = _trierListe(_joueurs, _critereActuel);
+    });
+  }
+
+  /// Les lieux de A à Z, le reste du plus grand au plus petit.
   void _changerCritereParties(CritereTriPartie critere) {
     setState(() {
-      if (_critereParties == critere) {
-        _ordreCroissant = !_ordreCroissant;
-      } else {
-        _critereParties = critere;
-        _ordreCroissant = false;
-      }
+      _critereParties = critere;
+      _ordreCroissant = critere == CritereTriPartie.lieu;
     });
   }
 
@@ -437,6 +545,7 @@ class _Page_StatistiquesState extends State<Page_Statistiques> {
     setState(() {
       _modeActuel = nouveauMode;
       _critereActuel = CritereTri.victoires;
+      _joueursCroissant = false;
       // Les critères et filtres de la vue « Parties » dépendent du mode
       _critereParties = CritereTriPartie.date;
       _ordreCroissant = false;
@@ -483,7 +592,7 @@ class _Page_StatistiquesState extends State<Page_Statistiques> {
   List<PartieEnregistree> _partiesAffichees() {
     final String recherche = _recherche.trim().toLowerCase();
     final liste = _parties.where((p) {
-      if (!_partieDuMode(p)) return false;
+      if (!_partieDuMode(p) || !_garder(p)) return false;
       if (recherche.isNotEmpty && !p.nom.toLowerCase().contains(recherche)) {
         return false;
       }
@@ -510,6 +619,7 @@ class _Page_StatistiquesState extends State<Page_Statistiques> {
 
     double valeur(PartieEnregistree p) => switch (_critereParties) {
       CritereTriPartie.date => p.dateInt.toDouble(),
+      CritereTriPartie.lieu => 0, // par nom, plus bas
       CritereTriPartie.points => p.pointsTotaux.toDouble(),
       CritereTriPartie.objectif => p.objectifMax.toDouble(),
       CritereTriPartie.ratioPlis => p.ratioPlis,
@@ -517,7 +627,20 @@ class _Page_StatistiquesState extends State<Page_Statistiques> {
       CritereTriPartie.ratioPommes => p.ratioPommes,
     };
 
+    /// Sans lieu : toujours à la fin.
+    int parLieu(PartieEnregistree a, PartieEnregistree b) {
+      final na = _nomLieu(a)?.toLowerCase(), nb = _nomLieu(b)?.toLowerCase();
+      if (na == null || nb == null) {
+        return (na == null ? 1 : 0) - (nb == null ? 1 : 0);
+      }
+      return _ordreCroissant ? na.compareTo(nb) : nb.compareTo(na);
+    }
+
     liste.sort((a, b) {
+      if (_critereParties == CritereTriPartie.lieu) {
+        final c = parLieu(a, b);
+        return c != 0 ? c : b.dateInt.compareTo(a.dateInt);
+      }
       final int c = valeur(a).compareTo(valeur(b));
       final int resultat = _ordreCroissant ? c : -c;
       // À égalité : la plus récente d'abord
@@ -598,6 +721,8 @@ class _Page_StatistiquesState extends State<Page_Statistiques> {
           !_nomAffiche(j).toLowerCase().contains(recherche)) {
         return false;
       }
+      // Pas joué pendant cette période ou dans ce lieu
+      if (!_tout && _getParties(j, _modeActuel) == 0) return false;
       if (_filtreInvites == FiltreInvites.masquer && j.estInvite) return false;
       if (_filtreInvites == FiltreInvites.seulement && !j.estInvite) {
         return false;
@@ -658,6 +783,29 @@ class _Page_StatistiquesState extends State<Page_Statistiques> {
   //  BUILD : assemble les widgets de la page
   // --------------------------------------------------------------------------
 
+  Widget _buildOutils(Widget tri) {
+    final jouees = _parties.where(_partieDuMode);
+    return _OutilsStats(
+      tri: tri,
+      periode: _periode,
+      onTypePeriode: _changerPeriode,
+      onPrecedente:
+          jouees.any((p) => p.dateInt < _periode.debut.millisecondsSinceEpoch)
+          ? () => _afficherPeriode(_periode.decalee(-1))
+          : null,
+      onSuivante: _periode.fin.isBefore(DateTime.now())
+          ? () => _afficherPeriode(_periode.decalee(1))
+          : null,
+      onChoisirDate: _choisirDate,
+      lieux: [
+        for (final (i, l) in _lieux.indexed)
+          (nom: nomDuLieu(context.l10n, _lieux, i), parties: l.parties.length),
+      ],
+      lieuChoisi: _lieuChoisi,
+      onLieu: _changerLieu,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final langue = AppLocalizations.of(context)!;
@@ -671,91 +819,108 @@ class _Page_StatistiquesState extends State<Page_Statistiques> {
 
     return Scaffold(
       appBar: _BarreTitre(titre: langue.statistiques),
-      body: SafeArea(top: false, child: _chargement
-          ? const _Chargement()
-          : Column(
-              children: [
-                _SelecteurMode(mode: _modeActuel, onChange: _changerModeJeu),
-                _SelecteurVue(
-                  vue: _vue,
-                  onChange: (v) => setState(() => _vue = v),
-                ),
-                if (vueParties)
-                  _VueParties(
-                    parties: partiesAffichees,
-                    nomJoueur: _nomJoueurPartie,
-                    partieParId: (id) => id == null
-                        ? null
-                        : _parties.where((p) => p.id == id).firstOrNull,
-                    onSupprimer: _supprimerPartie,
-                    barreTri: _BarreTriParties(
-                      mode: _modeActuel,
-                      critereActuel: _critereParties,
-                      ordreCroissant: _ordreCroissant,
-                      onChange: _changerCritereParties,
-                    ),
-                    filtres: _FiltresParties(
-                      nbFiltres:
-                          _filtreJoueurs.length +
-                          _filtreVariantes.length +
-                          _selectionParties.length,
-                      filtreJoueurs: _filtreJoueurs,
-                      filtreVariantes: _filtreVariantes,
-                      onSupprimerVariante: (v) =>
-                          setState(() => _filtreVariantes.remove(v)),
-                      selectionParties: _selectionParties,
-                      modeSelection: _modeSelectionParties,
-                      nomPourCle: _nomPourCle,
-                      onOuvrir: _ouvrirFiltresParties,
-                      onRecherche: (v) => setState(() => _recherche = v),
-                      onSupprimerJoueur: (cle) =>
-                          setState(() => _filtreJoueurs.remove(cle)),
-                      onSupprimerSelection: () => setState(() {
-                        _selectionParties.clear();
-                        _modeSelectionParties = ModeSelectionJoueurs.voir;
-                      }),
-                    ),
-                    statsGlobales: _StatsGlobalesParties(
-                      parties: partiesAffichees,
-                      mode: _modeActuel,
-                    ),
-                  )
-                else
-                  _VueJoueurs(
-                    joueurs: joueursAffiches,
-                    mode: _modeActuel,
-                    barreTri: _BarreTriJoueurs(
-                      mode: _modeActuel,
-                      critereActuel: _critereActuel,
-                      onChange: _changerCritereTri,
-                    ),
-                    filtres: _FiltresJoueurs(
-                      nbFiltres: _nbFiltresJoueurs,
-                      filtreInvites: _filtreInvites,
-                      modeSelection: _modeSelection,
-                      selectionJoueurs: _selectionJoueurs,
-                      nomPourCle: _nomJoueurPourCle,
-                      onOuvrir: _ouvrirFiltresJoueurs,
-                      onReinitialiser: _reinitialiserFiltresJoueurs,
-                      onRecherche: (v) =>
-                          setState(() => _rechercheJoueur = v),
-                      onSupprimerInvites: () => setState(
-                        () => _filtreInvites = _filtreInvitesParDefaut,
-                      ),
-                      onSupprimerJoueur: (cle) =>
-                          setState(() => _selectionJoueurs.remove(cle)),
-                    ),
-                    // Les statistiques globales suivent les filtres de joueurs
-                    statsGlobales: _StatsGlobalesJoueurs(
-                      mode: _modeActuel,
-                      parties: [
-                        for (final j in joueursAffiches)
-                          ..._getPartiesList(j, _modeActuel),
-                      ],
-                    ),
+      body: SafeArea(
+        top: false,
+        child: _chargement
+            ? const _Chargement()
+            : Column(
+                children: [
+                  _SelecteurMode(mode: _modeActuel, onChange: _changerModeJeu),
+                  _SelecteurVue(
+                    vue: _vue,
+                    onChange: (v) => setState(() => _vue = v),
                   ),
-              ],
-            )),
+                  if (vueParties)
+                    _VueParties(
+                      parties: partiesAffichees,
+                      nomJoueur: _nomJoueurPartie,
+                      partieParId: (id) => id == null
+                          ? null
+                          : _parties.where((p) => p.id == id).firstOrNull,
+                      onSupprimer: _supprimerPartie,
+                      nomLieu: _nomLieu,
+                      onEffacer: _tout ? null : _effacerPeriodeEtLieu,
+                      outils: _buildOutils(
+                        _MenuTri(
+                          criteres: _criteresParties(
+                            langue,
+                            _modeActuel,
+                            avecLieu: _lieux.isNotEmpty,
+                          ),
+                          actuel: _critereParties,
+                          croissant: _ordreCroissant,
+                          onCritere: _changerCritereParties,
+                          onSens: (v) => setState(() => _ordreCroissant = v),
+                        ),
+                      ),
+                      filtres: _FiltresParties(
+                        nbFiltres:
+                            _filtreJoueurs.length +
+                            _filtreVariantes.length +
+                            _selectionParties.length,
+                        filtreJoueurs: _filtreJoueurs,
+                        filtreVariantes: _filtreVariantes,
+                        onSupprimerVariante: (v) =>
+                            setState(() => _filtreVariantes.remove(v)),
+                        selectionParties: _selectionParties,
+                        modeSelection: _modeSelectionParties,
+                        nomPourCle: _nomPourCle,
+                        onOuvrir: _ouvrirFiltresParties,
+                        onRecherche: (v) => setState(() => _recherche = v),
+                        onSupprimerJoueur: (cle) =>
+                            setState(() => _filtreJoueurs.remove(cle)),
+                        onSupprimerSelection: () => setState(() {
+                          _selectionParties.clear();
+                          _modeSelectionParties = ModeSelectionJoueurs.voir;
+                        }),
+                      ),
+                      statsGlobales: _StatsGlobalesParties(
+                        parties: partiesAffichees,
+                        mode: _modeActuel,
+                      ),
+                    )
+                  else
+                    _VueJoueurs(
+                      joueurs: joueursAffiches,
+                      mode: _modeActuel,
+                      onEffacer: _tout ? null : _effacerPeriodeEtLieu,
+                      outils: _buildOutils(
+                        _MenuTri(
+                          criteres: _criteresJoueurs(langue, _modeActuel),
+                          actuel: _critereActuel,
+                          croissant: _joueursCroissant,
+                          onCritere: _changerCritereTri,
+                          onSens: _changerSensJoueurs,
+                        ),
+                      ),
+                      filtres: _FiltresJoueurs(
+                        nbFiltres: _nbFiltresJoueurs,
+                        filtreInvites: _filtreInvites,
+                        modeSelection: _modeSelection,
+                        selectionJoueurs: _selectionJoueurs,
+                        nomPourCle: _nomJoueurPourCle,
+                        onOuvrir: _ouvrirFiltresJoueurs,
+                        onReinitialiser: _reinitialiserFiltresJoueurs,
+                        onRecherche: (v) =>
+                            setState(() => _rechercheJoueur = v),
+                        onSupprimerInvites: () => setState(
+                          () => _filtreInvites = _filtreInvitesParDefaut,
+                        ),
+                        onSupprimerJoueur: (cle) =>
+                            setState(() => _selectionJoueurs.remove(cle)),
+                      ),
+                      // Les statistiques globales suivent les filtres de joueurs
+                      statsGlobales: _StatsGlobalesJoueurs(
+                        mode: _modeActuel,
+                        parties: [
+                          for (final j in joueursAffiches)
+                            ..._getPartiesList(j, _modeActuel),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+      ),
     );
   }
 }
@@ -783,9 +948,9 @@ class _BarreTitre extends StatelessWidget implements PreferredSizeWidget {
         IconButton(
           tooltip: context.l10n.cartedesparties,
           icon: const Icon(Icons.map, size: AppIconSize.lg),
-          onPressed: () => Navigator.of(context).push(
-            MaterialPageRoute(builder: (_) => const Page_Carte()),
-          ),
+          onPressed: () => Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (_) => const Page_Carte())),
         ),
       ],
     );
@@ -817,12 +982,10 @@ class _SelecteurMode extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final langue = AppLocalizations.of(context)!;
-    final double largeurecran = MediaQuery.of(context).size.width;
-
     return Padding(
-      padding: EdgeInsets.symmetric(
-        horizontal: largeurecran * 0.04,
-        vertical: 4,
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.md,
+        vertical: AppSpacing.xs,
       ),
       child: SegmentedButton<ModeJeu>(
         segments: [
@@ -842,7 +1005,8 @@ class _SelecteurMode extends StatelessWidget {
         ],
         showSelectedIcon: false, // quatre jeux : la place est comptée
         selected: {mode},
-        onSelectionChanged: (Set<ModeJeu> selection) => onChange(selection.first),
+        onSelectionChanged: (Set<ModeJeu> selection) =>
+            onChange(selection.first),
       ),
     );
   }
@@ -859,12 +1023,10 @@ class _SelecteurVue extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double largeurecran = MediaQuery.of(context).size.width;
-
     return Padding(
-      padding: EdgeInsets.symmetric(
-        horizontal: largeurecran * 0.04,
-        vertical: 4,
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.md,
+        vertical: AppSpacing.xs,
       ),
       child: SegmentedButton<VueStats>(
         showSelectedIcon: false,
@@ -893,19 +1055,43 @@ class _SelecteurVue extends StatelessWidget {
 ///          un message si elle est vide.
 /// Entrées: [entete] widgets de l'en-tête ; [nbElements] taille de la liste ;
 ///          [constructeurElement] construit l'élément n ;
-///          [messageVide] texte affiché si la liste est vide.
+///          [messageVide] texte affiché si la liste est vide ;
+///          [onEffacer] enlève la période et le lieu, null s'il n'y en a pas.
 class _ListeDefilante extends StatelessWidget {
   final List<Widget> entete;
   final int nbElements;
   final IndexedWidgetBuilder constructeurElement;
   final String messageVide;
+  final VoidCallback? onEffacer;
 
   const _ListeDefilante({
     required this.entete,
     required this.nbElements,
     required this.constructeurElement,
     required this.messageVide,
+    this.onEffacer,
   });
+
+  Widget _buildVide(BuildContext context) => Center(
+    child: Padding(
+      padding: const EdgeInsets.all(AppSpacing.xl),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            onEffacer == null ? messageVide : context.l10n.aucuneaveccesfiltres,
+            textAlign: TextAlign.center,
+            style: AppTypography.body,
+          ),
+          if (onEffacer != null)
+            TextButton(
+              onPressed: onEffacer,
+              child: Text(context.l10n.toutafficher),
+            ),
+        ],
+      ),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -917,7 +1103,7 @@ class _ListeDefilante extends StatelessWidget {
           if (nbElements == 0)
             SliverFillRemaining(
               hasScrollBody: false,
-              child: Center(child: Text(messageVide)),
+              child: _buildVide(context),
             )
           else
             SliverPadding(
@@ -934,21 +1120,24 @@ class _ListeDefilante extends StatelessWidget {
 }
 
 /// _VueJoueurs
-/// Rôle   : vue « Joueurs » : barre de tri, filtres, statistiques globales,
+/// Rôle   : vue « Joueurs » : recherche, menus, statistiques globales,
 ///          puis la liste des joueurs classés.
 /// Entrées: [joueurs] joueurs à afficher ; [mode] mode de jeu ;
-///          [barreTri], [filtres], [statsGlobales] widgets de l'en-tête.
+///          [outils], [filtres], [statsGlobales] widgets de l'en-tête ;
+///          [onEffacer] enlève la période et le lieu.
 class _VueJoueurs extends StatelessWidget {
   final List<CompteJoueur> joueurs;
   final ModeJeu mode;
-  final Widget barreTri;
+  final Widget outils;
+  final VoidCallback? onEffacer;
   final Widget filtres;
   final Widget statsGlobales;
 
   const _VueJoueurs({
     required this.joueurs,
     required this.mode,
-    required this.barreTri,
+    required this.outils,
+    required this.onEffacer,
     required this.filtres,
     required this.statsGlobales,
   });
@@ -958,7 +1147,8 @@ class _VueJoueurs extends StatelessWidget {
     final langue = AppLocalizations.of(context)!;
 
     return _ListeDefilante(
-      entete: [barreTri, filtres, const Divider(height: 1), statsGlobales],
+      entete: [filtres, outils, statsGlobales],
+      onEffacer: onEffacer,
       nbElements: joueurs.length,
       messageVide: langue.aucunjoueurenregistre,
       constructeurElement: (context, index) =>
@@ -968,18 +1158,21 @@ class _VueJoueurs extends StatelessWidget {
 }
 
 /// _VueParties
-/// Rôle   : vue « Parties » : barre de tri, filtres, statistiques globales,
+/// Rôle   : vue « Parties » : recherche, menus, statistiques globales,
 ///          puis la liste des parties enregistrées.
 /// Entrées: [parties] parties à afficher ; [nomJoueur] nom d'un joueur ;
 ///          [partieParId] retrouve la partie d'avant une revanche ;
 ///          [onSupprimer] appelé pour supprimer une partie ;
-///          [barreTri], [filtres], [statsGlobales] widgets de l'en-tête.
+///          [outils], [filtres], [statsGlobales] widgets de l'en-tête ;
+///          [onEffacer] enlève la période et le lieu.
 class _VueParties extends StatelessWidget {
   final List<PartieEnregistree> parties;
   final _NomJoueurPartie nomJoueur;
   final PartieEnregistree? Function(String? id) partieParId;
+  final String? Function(PartieEnregistree partie) nomLieu;
   final ValueChanged<PartieEnregistree> onSupprimer;
-  final Widget barreTri;
+  final Widget outils;
+  final VoidCallback? onEffacer;
   final Widget filtres;
   final Widget statsGlobales;
 
@@ -987,8 +1180,10 @@ class _VueParties extends StatelessWidget {
     required this.parties,
     required this.nomJoueur,
     required this.partieParId,
+    required this.nomLieu,
     required this.onSupprimer,
-    required this.barreTri,
+    required this.outils,
+    required this.onEffacer,
     required this.filtres,
     required this.statsGlobales,
   });
@@ -996,18 +1191,14 @@ class _VueParties extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _ListeDefilante(
-      entete: [
-        barreTri,
-        filtres,
-        const SizedBox(height: 4),
-        const Divider(height: 1),
-        statsGlobales,
-      ],
+      entete: [filtres, outils, statsGlobales],
+      onEffacer: onEffacer,
       nbElements: parties.length,
       messageVide: context.l10n.aucunepartie,
       constructeurElement: (context, index) => _CartePartieEnregistree(
         partie: parties[index],
         precedente: partieParId(parties[index].revancheDe),
+        lieu: nomLieu(parties[index]),
         nomJoueur: nomJoueur,
         onSupprimer: () => onSupprimer(parties[index]),
       ),
@@ -1019,220 +1210,273 @@ class _VueParties extends StatelessWidget {
 //  WIDGETS : BARRES DE TRI
 // ============================================================================
 
-/// _BarreDefilante
-/// Rôle   : bande horizontale défilante qui contient une rangée de boutons.
-/// Entrées: [children] les boutons à afficher.
-class _BarreDefilante extends StatelessWidget {
-  final List<Widget> children;
+/// Un critère de tri proposé dans un menu : texte et icône.
+typedef _Critere<T> = ({T valeur, String texte, IconData icone});
 
-  const _BarreDefilante({required this.children});
+/// _MenuTri
+/// Rôle   : menu déroulant « Trier par » : les critères, puis le sens.
+/// Entrées: [criteres] choix proposés ; [actuel] critère choisi ;
+///          [croissant] sens du tri ; [onCritere] et [onSens] appelés avec le
+///          nouveau choix.
+class _MenuTri<T> extends StatelessWidget {
+  final List<_Critere<T>> criteres;
+  final T actuel;
+  final bool croissant;
+  final ValueChanged<T> onCritere;
+  final ValueChanged<bool> onSens;
 
-  @override
-  Widget build(BuildContext context) {
-    final Size ecran = MediaQuery.of(context).size;
-
-    return Container(
-      height: ecran.height * 0.06,
-      margin: EdgeInsets.symmetric(vertical: ecran.height * 0.01),
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        padding: EdgeInsets.symmetric(horizontal: ecran.width * 0.02),
-        children: children,
-      ),
-    );
-  }
-}
-
-/// _BoutonTri
-/// Rôle   : bouton (puce) d'un critère de tri ; en gras quand il est choisi.
-/// Entrées: [label] texte ; [icone] icône ; [selectionne] critère actif ;
-///          [onPressed] appelé au clic ; [iconeSelectionnee] icône à la place
-///          de [icone] quand il est actif (ex. flèche d'ordre) ;
-///          [couleurIconeSelectionnee] couleur de l'icône quand il est actif.
-class _BoutonTri extends StatelessWidget {
-  final String label;
-  final IconData icone;
-  final bool selectionne;
-  final VoidCallback onPressed;
-  final IconData? iconeSelectionnee;
-  final Color? couleurIconeSelectionnee;
-
-  const _BoutonTri({
-    required this.label,
-    required this.icone,
-    required this.selectionne,
-    required this.onPressed,
-    this.iconeSelectionnee,
-    this.couleurIconeSelectionnee,
+  const _MenuTri({
+    required this.criteres,
+    required this.actuel,
+    required this.croissant,
+    required this.onCritere,
+    required this.onSens,
   });
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
+    return MenuStats<({T? critere, bool? sens})>(
+      nom: l.trierpar,
+      choix: criteres.firstWhere((c) => c.valeur == actuel).texte,
+      icone: croissant ? Icons.arrow_upward : Icons.arrow_downward,
+      lignes: [
+        for (final c in criteres)
+          (
+            valeur: (critere: c.valeur, sens: null),
+            texte: c.texte,
+            icone: c.icone,
+            separe: false,
+          ),
+        for (final sens in [false, true])
+          (
+            valeur: (critere: null, sens: sens),
+            texte: sens ? l.croissant : l.decroissant,
+            icone: sens ? Icons.arrow_upward : Icons.arrow_downward,
+            separe: !sens,
+          ),
+      ],
+      coche: (v) => v.sens == null ? v.critere == actuel : v.sens == croissant,
+      onChoix: (v) {
+        if (v.sens case final sens?) return onSens(sens);
+        if (v.critere case final critere?) onCritere(critere);
+      },
+    );
+  }
+}
+
+/// Critères de la vue « Joueurs », selon le mode.
+List<_Critere<CritereTri>> _criteresJoueurs(
+  AppLocalizations l,
+  ModeJeu mode,
+) => [
+  (valeur: CritereTri.victoires, texte: l.victoires, icone: Icons.emoji_events),
+  (valeur: CritereTri.defaites, texte: l.defaites, icone: Icons.close),
+  if (mode != ModeJeu.pomme)
+    (valeur: CritereTri.nuls, texte: l.nuls, icone: Icons.remove),
+  (valeur: CritereTri.parties, texte: l.parties, icone: Icons.sports_esports),
+  (
+    valeur: CritereTri.ratioVictoires,
+    texte: l.ratiodevictoire,
+    icone: Icons.percent,
+  ),
+  ...switch (mode) {
+    ModeJeu.rams => [
+      (
+        valeur: CritereTri.totalPointsRams,
+        texte: l.pointstotal,
+        icone: Icons.stars,
+      ),
+      (
+        valeur: CritereTri.totalPommesRams,
+        texte: nomPommes(l),
+        icone: Icons.tag,
+      ),
+    ],
+    ModeJeu.pomme => [
+      (
+        valeur: CritereTri.totalPointsPomme,
+        texte: l.pointstotal,
+        icone: Icons.stars,
+      ),
+      (valeur: CritereTri.totalPommes, texte: nomPommes(l), icone: Icons.tag),
+      (valeur: CritereTri.totalNet, texte: l.pointsnet, icone: Icons.calculate),
+      (
+        valeur: CritereTri.ratioPommes,
+        texte: l.ratiode(nomPommes(l)),
+        icone: Icons.percent,
+      ),
+    ],
+    _ => [
+      (valeur: CritereTri.points, texte: l.pointstotal, icone: Icons.stars),
+      (
+        valeur: CritereTri.plies,
+        texte: '${l.pts} ${l.plies}',
+        icone: Icons.style,
+      ),
+      (
+        valeur: CritereTri.annonces,
+        texte: '${l.pts} ${l.annonces}',
+        icone: Icons.campaign,
+      ),
+      (valeur: CritereTri.ratioplie, texte: l.ratioplie, icone: Icons.percent),
+      (
+        valeur: CritereTri.ratioannonce,
+        texte: l.ratioannonce,
+        icone: Icons.percent,
+      ),
+    ],
+  },
+];
+
+/// Critères de la vue « Parties » ; [avecLieu] : des lieux sont enregistrés.
+List<_Critere<CritereTriPartie>> _criteresParties(
+  AppLocalizations l,
+  ModeJeu mode, {
+  required bool avecLieu,
+}) => [
+  (valeur: CritereTriPartie.date, texte: l.date, icone: Icons.event),
+  if (avecLieu)
+    (valeur: CritereTriPartie.lieu, texte: l.lieu, icone: Icons.location_on),
+  (valeur: CritereTriPartie.points, texte: l.pointstotal, icone: Icons.stars),
+  (valeur: CritereTriPartie.objectif, texte: l.objectif, icone: Icons.flag),
+  if (mode == ModeJeu.pomme)
+    (
+      valeur: CritereTriPartie.ratioPommes,
+      texte: l.ratiode(nomPommes(l)),
+      icone: Icons.percent,
+    )
+  else if (mode != ModeJeu.rams) ...[
+    (
+      valeur: CritereTriPartie.ratioPlis,
+      texte: l.ratioplie,
+      icone: Icons.percent,
+    ),
+    (
+      valeur: CritereTriPartie.ratioAnnonces,
+      texte: l.ratioannonce,
+      icone: Icons.percent,
+    ),
+  ],
+];
+
+/// _OutilsStats
+/// Rôle   : menus (tri, période, lieu) et, si une période est choisie, sa
+///          barre de navigation.
+/// Entrées: [tri] menu de tri ; [periode] période affichée ; [lieux] noms des
+///          lieux et nombre de parties, vide sans lieu enregistré ;
+///          [lieuChoisi] position dans [lieux], null pour tous ; callbacks.
+class _OutilsStats extends StatelessWidget {
+  final Widget tri;
+  final Periode periode;
+  final ValueChanged<TypePeriode> onTypePeriode;
+  final VoidCallback? onPrecedente;
+  final VoidCallback? onSuivante;
+  final VoidCallback onChoisirDate;
+  final List<({String nom, int parties})> lieux;
+  final int? lieuChoisi;
+  final ValueChanged<int?> onLieu;
+
+  const _OutilsStats({
+    required this.tri,
+    required this.periode,
+    required this.onTypePeriode,
+    required this.onPrecedente,
+    required this.onSuivante,
+    required this.onChoisirDate,
+    required this.lieux,
+    required this.lieuChoisi,
+    required this.onLieu,
+  });
+
+  static String _nomPeriode(AppLocalizations l, TypePeriode type) =>
+      switch (type) {
+        TypePeriode.tout => l.toutesdates,
+        TypePeriode.jour => l.jour,
+        TypePeriode.semaine => l.semaine,
+        TypePeriode.mois => l.mois,
+        TypePeriode.annee => l.annee,
+      };
+
+  Widget _buildMenuPeriode(AppLocalizations l) => MenuStats<TypePeriode>(
+    nom: l.periode,
+    choix: _nomPeriode(l, periode.type),
+    icone: Icons.calendar_today,
+    actif: !periode.estTout,
+    lignes: [
+      for (final t in TypePeriode.values)
+        (
+          valeur: t,
+          texte: _nomPeriode(l, t),
+          icone: null,
+          separe: t == TypePeriode.jour,
+        ),
+    ],
+    coche: (t) => t == periode.type,
+    onChoix: onTypePeriode,
+  );
+
+  /// -1 : tous les lieux (un menu n'accepte pas null comme choix).
+  Widget _buildMenuLieu(AppLocalizations l) => MenuStats<int>(
+    nom: l.lieu,
+    choix: lieuChoisi == null ? l.touslieux : lieux[lieuChoisi!].nom,
+    icone: Icons.location_on,
+    actif: lieuChoisi != null,
+    lignes: [
+      (valeur: -1, texte: l.touslieux, icone: null, separe: false),
+      for (final (i, lieu) in lieux.indexed)
+        (
+          valeur: i,
+          texte: '${lieu.nom} (${lieu.parties})',
+          icone: null,
+          separe: i == 0,
+        ),
+    ],
+    coche: (i) => i == (lieuChoisi ?? -1),
+    onChoix: (i) => onLieu(i < 0 ? null : i),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final duree = MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : const Duration(milliseconds: 250);
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4.0),
-      child: ChoiceChip(
-        avatar: Icon(
-          selectionne ? (iconeSelectionnee ?? icone) : icone,
-          size: 16,
-          color: selectionne ? couleurIconeSelectionnee : null,
-        ),
-        label: TextePomme(label),
-        selected: selectionne,
-        labelStyle: TextStyle(
-          fontWeight: selectionne ? FontWeight.bold : FontWeight.normal,
-        ),
-        onSelected: (_) => onPressed(),
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.md,
+        AppSpacing.sm,
+        AppSpacing.md,
+        0,
       ),
-    );
-  }
-}
-
-/// _BarreTriJoueurs
-/// Rôle   : rangée des critères de tri de la vue « Joueurs » (la liste des
-///          critères dépend du mode : Pomme ou Jass / Mise).
-/// Entrées: [mode] mode de jeu ; [critereActuel] critère choisi ;
-///          [onChange] appelé avec le nouveau critère.
-class _BarreTriJoueurs extends StatelessWidget {
-  final ModeJeu mode;
-  final CritereTri critereActuel;
-  final ValueChanged<CritereTri> onChange;
-
-  const _BarreTriJoueurs({
-    required this.mode,
-    required this.critereActuel,
-    required this.onChange,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final langue = AppLocalizations.of(context)!;
-
-    Widget bouton(String label, CritereTri critere, IconData icone) {
-      return _BoutonTri(
-        label: label,
-        icone: icone,
-        selectionne: critereActuel == critere,
-        couleurIconeSelectionnee: AppColors.iconeSelectionnee,
-        onPressed: () => onChange(critere),
-      );
-    }
-
-    return _BarreDefilante(
-      children: mode == ModeJeu.rams
-          ? [
-              bouton(langue.victoires, CritereTri.victoires, Icons.emoji_events),
-              bouton(langue.pointstotal, CritereTri.totalPointsRams, Icons.stars),
-              bouton(langue.parties, CritereTri.parties, Icons.sports_esports),
-              bouton(langue.defaites, CritereTri.defaites, Icons.close),
-              bouton(langue.nuls, CritereTri.nuls, Icons.remove),
-              bouton(symbolePomme, CritereTri.totalPommesRams, Icons.tag),
-              bouton(
-                langue.ratiodevictoire,
-                CritereTri.ratioVictoires,
-                Icons.percent,
-              ),
-            ]
-          : mode == ModeJeu.pomme
-          ? [
-              bouton(langue.victoires, CritereTri.victoires, Icons.emoji_events),
-              bouton(langue.defaites, CritereTri.defaites, Icons.close),
-              bouton(langue.parties, CritereTri.parties, Icons.sports_esports),
-              bouton(
-                langue.pointstotal,
-                CritereTri.totalPointsPomme,
-                Icons.stars,
-              ),
-              bouton(symbolePomme, CritereTri.totalPommes, Icons.tag),
-              bouton(context.l10n.pointsnet, CritereTri.totalNet, Icons.calculate),
-              bouton(
-                langue.ratiodevictoire,
-                CritereTri.ratioVictoires,
-                Icons.percent,
-              ),
-              bouton(context.l10n.ratiopommes, CritereTri.ratioPommes, Icons.percent),
-            ]
-          : [
-              bouton(langue.victoires, CritereTri.victoires, Icons.emoji_events),
-              bouton(langue.pointstotal, CritereTri.points, Icons.stars),
-              bouton(langue.parties, CritereTri.parties, Icons.sports_esports),
-              bouton(langue.defaites, CritereTri.defaites, Icons.close),
-              bouton(langue.nuls, CritereTri.nuls, Icons.remove),
-              bouton(
-                "${langue.pts} ${langue.plies}",
-                CritereTri.plies,
-                Icons.style,
-              ),
-              bouton(
-                "${langue.pts} ${langue.annonces}",
-                CritereTri.annonces,
-                Icons.campaign,
-              ),
-              bouton(
-                langue.ratiodevictoire,
-                CritereTri.ratioVictoires,
-                Icons.percent,
-              ),
-              bouton(langue.ratioplie, CritereTri.ratioplie, Icons.percent),
-              bouton(
-                langue.ratioannonce,
-                CritereTri.ratioannonce,
-                Icons.percent,
-              ),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Expanded(child: tri),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(child: _buildMenuPeriode(l)),
+              if (lieux.isNotEmpty) ...[
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(child: _buildMenuLieu(l)),
+              ],
             ],
-    );
-  }
-}
-
-/// _BarreTriParties
-/// Rôle   : rangée des critères de tri de la vue « Parties » ; un second
-///          appui sur le critère choisi inverse l'ordre (flèche affichée).
-/// Entrées: [mode] mode de jeu ; [critereActuel] critère choisi ;
-///          [ordreCroissant] sens du tri ; [onChange] appelé avec le critère.
-class _BarreTriParties extends StatelessWidget {
-  final ModeJeu mode;
-  final CritereTriPartie critereActuel;
-  final bool ordreCroissant;
-  final ValueChanged<CritereTriPartie> onChange;
-
-  const _BarreTriParties({
-    required this.mode,
-    required this.critereActuel,
-    required this.ordreCroissant,
-    required this.onChange,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final langue = AppLocalizations.of(context)!;
-
-    Widget bouton(String label, CritereTriPartie critere, IconData icone) {
-      return _BoutonTri(
-        label: label,
-        icone: icone,
-        selectionne: critereActuel == critere,
-        iconeSelectionnee: ordreCroissant
-            ? Icons.arrow_upward
-            : Icons.arrow_downward,
-        onPressed: () => onChange(critere),
-      );
-    }
-
-    return _BarreDefilante(
-      children: [
-        bouton(context.l10n.date, CritereTriPartie.date, Icons.event),
-        bouton(langue.pointstotal, CritereTriPartie.points, Icons.stars),
-        bouton(context.l10n.objectif, CritereTriPartie.objectif, Icons.flag),
-        if (mode == ModeJeu.pomme)
-          bouton(context.l10n.ratiopommes, CritereTriPartie.ratioPommes, Icons.percent)
-        else if (mode != ModeJeu.rams) ...[
-          bouton(langue.ratioplie, CritereTriPartie.ratioPlis, Icons.percent),
-          bouton(
-            langue.ratioannonce,
-            CritereTriPartie.ratioAnnonces,
-            Icons.percent,
+          ),
+          AnimatedSize(
+            duration: duree,
+            curve: Curves.easeOutCubic,
+            alignment: Alignment.topCenter,
+            child: periode.estTout
+                ? const SizedBox(width: double.infinity)
+                : BarrePeriode(
+                    periode: periode,
+                    onPrecedente: onPrecedente,
+                    onSuivante: onSuivante,
+                    onChoisir: onChoisirDate,
+                  ),
           ),
         ],
-      ],
+      ),
     );
   }
 }
@@ -1257,93 +1501,54 @@ class _PuceFiltre extends StatelessWidget {
 }
 
 /// _BarreRechercheFiltre
-/// Rôle   : ligne « bouton Filtrer (taille réduite et adaptative) + champ de recherche », 
-///          suivie des puces des filtres actifs (affichées seulement s'il y en a).
-/// Entrées: [libelleFiltre] texte du bouton ; [onFiltrer] clic sur le bouton ;
-///          [indiceRecherche] texte d'aide du champ ; [onRecherche] appelé à
-///          chaque saisie ; [puces] filtres actifs ; [margeVerticale] marge
-///          au-dessus et en dessous.
+/// Rôle   : champ de recherche et bouton des filtres, suivis des puces des
+///          filtres actifs (s'il y en a).
+/// Entrées: [aideFiltres] nom du bouton ; [nbFiltres] nombre affiché dessus ;
+///          [onFiltrer] clic sur le bouton ; [indiceRecherche] texte d'aide du
+///          champ ; [onRecherche] appelé à chaque saisie ; [puces].
 class _BarreRechercheFiltre extends StatelessWidget {
-  final String libelleFiltre;
+  final String aideFiltres;
+  final int nbFiltres;
   final VoidCallback onFiltrer;
   final String indiceRecherche;
   final ValueChanged<String> onRecherche;
   final List<Widget> puces;
-  final double margeVerticale;
 
   const _BarreRechercheFiltre({
-    required this.libelleFiltre,
+    required this.aideFiltres,
+    required this.nbFiltres,
     required this.onFiltrer,
     required this.indiceRecherche,
     required this.onRecherche,
     required this.puces,
-    this.margeVerticale = 0,
   });
 
   @override
-  Widget build(BuildContext context) {
-    final double largeurEcran = MediaQuery.of(context).size.width;
-    // Calcul adaptatif de la taille de police et du padding selon l'écran
-
-    return Padding(
-      padding: EdgeInsets.symmetric(
-        horizontal: largeurEcran * 0.03,
-        vertical: margeVerticale,
-      ),
-      child: Column(
-        children: [
-          Row(
-            children: [
-              // Bouton de filtre réduit et adaptatif
-              SizedBox(
-                height: 38,
-                child: ActionChip(
-                  visualDensity: VisualDensity.compact,
-                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  avatar: const Icon(Icons.filter_list, size: 14),
-                  label: Text(
-                    libelleFiltre,
-                    style: AppTypography.body,
-                  ),
-                  onPressed: onFiltrer,
-                ),
-              ),
-              const SizedBox(width: 8),
-              // Recherche par nom (Expanded : largeur bornée)
-              Expanded(
-                child: SizedBox(
-                  height: 38,
-                  child: TextField(
-                    style: AppTypography.body,
-                    decoration: InputDecoration(
-                      isDense: true,
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 8,
-                      ),
-                      prefixIcon: const Icon(Icons.search, size: 16),
-                      hintText: indiceRecherche,
-                      hintStyle: AppTypography.body,
-                      border: const OutlineInputBorder(),
-                    ),
-                    onChanged: onRecherche,
-                  ),
-                ),
-              ),
-            ],
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(
+      AppSpacing.md,
+      AppSpacing.xs,
+      AppSpacing.md,
+      0,
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        RechercheStats(
+          indice: indiceRecherche,
+          onRecherche: onRecherche,
+          aideFiltres: aideFiltres,
+          nbFiltres: nbFiltres,
+          onFiltrer: onFiltrer,
+        ),
+        if (puces.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.xs),
+            child: Wrap(spacing: AppSpacing.sm, children: puces),
           ),
-          if (puces.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(top: 4.0),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Wrap(spacing: 6, runSpacing: 0, children: puces),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
+      ],
+    ),
+  );
 }
 
 /// _FiltresJoueurs
@@ -1385,8 +1590,8 @@ class _FiltresJoueurs extends StatelessWidget {
     final bool actif = nbFiltres > 0;
 
     return _BarreRechercheFiltre(
-      margeVerticale: 6,
-      libelleFiltre: actif ? context.l10n.filtresnombre(nbFiltres) : context.l10n.filtrerjoueurs,
+      aideFiltres: context.l10n.filtrerjoueurs,
+      nbFiltres: nbFiltres,
       indiceRecherche: context.l10n.rechercherjoueur,
       onFiltrer: onOuvrir,
       onRecherche: onRecherche,
@@ -1458,9 +1663,8 @@ class _FiltresParties extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _BarreRechercheFiltre(
-      libelleFiltre: nbFiltres == 0
-          ? context.l10n.filtrerparties
-          : context.l10n.filtrerpartiesnombre(nbFiltres),
+      aideFiltres: context.l10n.filtrerparties,
+      nbFiltres: nbFiltres,
       indiceRecherche: context.l10n.rechercherpartie,
       onFiltrer: onOuvrir,
       onRecherche: onRecherche,
@@ -1492,42 +1696,51 @@ class _FiltresParties extends StatelessWidget {
 // ============================================================================
 
 /// _ElementStat
-/// Rôle   : petite case de statistique : une valeur colorée au-dessus de
-///          son titre.
+/// Rôle   : petite case de statistique : la valeur, son titre, puis sa part.
+///          À mettre dans une rangée : toutes ont la même largeur.
 /// Entrées: [titre] libellé ; [valeur] texte de la valeur ; [couleur] de la
-///          valeur.
+///          valeur ; [detail] pourcentage, optionnel.
 class _ElementStat extends StatelessWidget {
   final String titre;
   final String valeur;
+  final String? detail;
   final Color couleur;
 
   const _ElementStat({
     required this.titre,
     required this.valeur,
+    this.detail,
     required this.couleur,
   });
 
+  Widget _ligne(String texte, TextStyle style) => FittedBox(
+    fit: BoxFit.scaleDown,
+    child: Text(texte, maxLines: 1, style: style),
+  );
+
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Text(
-          valeur,
-          style: AppTypography.subtitle.copyWith(color: couleur),
+    final discret = AppTypography.caption.copyWith(
+      color: Theme.of(context).colorScheme.onSurfaceVariant,
+    );
+    return Expanded(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxs),
+        child: Column(
+          children: [
+            _ligne(valeur, AppTypography.score.copyWith(color: couleur)),
+            _ligne(titre, discret),
+            if (detail != null) _ligne(detail!, discret),
+          ],
         ),
-        TextePomme(
-          titre,
-          style: AppTypography.caption.copyWith(color: AppColors.texteSecondaire),
-        ),
-      ],
+      ),
     );
   }
 }
 
 /// _PanneauStats
-/// Rôle   : cadre « Statistiques Globales » : un titre vert puis une rangée
-///          de cases de statistiques.
-/// Entrées: [elements] les cases à afficher ; [couleurFond] fond optionnel.
+/// Rôle   : cadre des totaux : son titre, puis une rangée de cases.
+/// Entrées: [elements] les cases à afficher.
 class _PanneauStats extends StatelessWidget {
   final List<Widget> elements;
 
@@ -1535,20 +1748,32 @@ class _PanneauStats extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final couleurs = Theme.of(context).colorScheme;
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+      margin: const EdgeInsets.fromLTRB(
+        AppSpacing.md,
+        AppSpacing.md,
+        AppSpacing.md,
+        0,
+      ),
+      padding: const EdgeInsets.all(AppSpacing.md),
+      decoration: BoxDecoration(
+        color: couleurs.surfaceContainer,
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+      ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            context.l10n.statistiquesglobales,
-            style: AppTypography.bodyStrong.copyWith(color: AppColors.victoire),
+          Semantics(
+            header: true,
+            child: Text(
+              context.l10n.statistiquesglobales,
+              style: AppTypography.bodyStrong,
+            ),
           ),
-          const SizedBox(height: 4),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: elements,
-          ),
+          const SizedBox(height: AppSpacing.sm),
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: elements),
         ],
       ),
     );
@@ -1563,7 +1788,7 @@ List<Widget> _elementsRams(BuildContext context, int points, int pommes) => [
     couleur: AppColors.statPoints,
   ),
   _ElementStat(
-    titre: symbolePomme,
+    titre: nomPommes(context.l10n),
     valeur: '$pommes',
     couleur: AppColors.statPommes,
   ),
@@ -1621,20 +1846,21 @@ class _StatsGlobalesJoueurs extends StatelessWidget {
         _ElementStat(
           titre: context.l10n.parties,
           valeur: "$totalParties",
-          couleur: AppColors.statParties,
+          couleur: Theme.of(context).colorScheme.onSurface,
         ),
         if (rams)
           ..._elementsRams(context, totalPlies, totalPommes)
         else if (pomme) ...[
           _ElementStat(
             titre: context.l10n.points,
-            valeur:
-                "$totalPointsPomme (${_pourcentage(totalPointsPomme, totalPomme)}%)",
+            valeur: '$totalPointsPomme',
+            detail: '${_pourcentage(totalPointsPomme, totalPomme)}%',
             couleur: AppColors.statPoints,
           ),
           _ElementStat(
-            titre: symbolePomme,
-            valeur: "$totalPommes (${_pourcentage(totalPommes, totalPomme)}%)",
+            titre: nomPommes(context.l10n),
+            valeur: '$totalPommes',
+            detail: '${_pourcentage(totalPommes, totalPomme)}%',
             couleur: AppColors.statPommes,
           ),
         ] else ...[
@@ -1645,20 +1871,21 @@ class _StatsGlobalesJoueurs extends StatelessWidget {
           ),
           _ElementStat(
             titre: context.l10n.plis,
-            valeur: "$totalPlies (${_pourcentage(totalPlies, totalJass)}%)",
+            valeur: '$totalPlies',
+            detail: '${_pourcentage(totalPlies, totalJass)}%',
             couleur: AppColors.statPlis,
           ),
           _ElementStat(
             titre: context.l10n.annonces,
-            valeur:
-                "$totalAnnonces (${_pourcentage(totalAnnonces, totalJass)}%)",
+            valeur: '$totalAnnonces',
+            detail: '${_pourcentage(totalAnnonces, totalJass)}%',
             couleur: AppColors.statAnnonces,
           ),
           if (totalSpeciaux > 0)
             _ElementStat(
               titre: context.l10n.speciaux,
-              valeur:
-                  "$totalSpeciaux (${_pourcentage(totalSpeciaux, totalJass)}%)",
+              valeur: '$totalSpeciaux',
+              detail: '${_pourcentage(totalSpeciaux, totalJass)}%',
               couleur: AppColors.statSpeciaux,
             ),
         ],
@@ -1707,19 +1934,21 @@ class _StatsGlobalesParties extends StatelessWidget {
         _ElementStat(
           titre: context.l10n.parties,
           valeur: '${parties.length}',
-          couleur: AppColors.statParties,
+          couleur: Theme.of(context).colorScheme.onSurface,
         ),
         if (mode == ModeJeu.rams)
           ..._elementsRams(context, points, pommes)
         else if (pomme) ...[
           _ElementStat(
             titre: context.l10n.points,
-            valeur: '$points (${_pourcentage(points, totalPomme)}%)',
+            valeur: '$points',
+            detail: '${_pourcentage(points, totalPomme)}%',
             couleur: AppColors.statPoints,
           ),
           _ElementStat(
-            titre: symbolePomme,
-            valeur: '$pommes (${_pourcentage(pommes, totalPomme)}%)',
+            titre: nomPommes(context.l10n),
+            valeur: '$pommes',
+            detail: '${_pourcentage(pommes, totalPomme)}%',
             couleur: AppColors.statPommes,
           ),
         ] else ...[
@@ -1730,20 +1959,21 @@ class _StatsGlobalesParties extends StatelessWidget {
           ),
           _ElementStat(
             titre: context.l10n.plis,
-            valeur: '${plis.toInt()} (${_pourcentage(plis, totalJass)}%)',
+            valeur: '${plis.toInt()}',
+            detail: '${_pourcentage(plis, totalJass)}%',
             couleur: AppColors.statPlis,
           ),
           _ElementStat(
             titre: context.l10n.annonces,
-            valeur:
-                '${annonces.toInt()} (${_pourcentage(annonces, totalJass)}%)',
+            valeur: '${annonces.toInt()}',
+            detail: '${_pourcentage(annonces, totalJass)}%',
             couleur: AppColors.statAnnonces,
           ),
           if (speciaux > 0)
             _ElementStat(
               titre: context.l10n.speciaux,
-              valeur:
-                  '${speciaux.toInt()} (${_pourcentage(speciaux, totalJass)}%)',
+              valeur: '${speciaux.toInt()}',
+              detail: '${_pourcentage(speciaux, totalJass)}%',
               couleur: AppColors.statSpeciaux,
             ),
         ],
@@ -1807,7 +2037,6 @@ class _CarteJoueur extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final langue = AppLocalizations.of(context)!;
-    final Size ecran = MediaQuery.of(context).size;
 
     // Extraction des données selon le mode actuel
     final int parties = _getParties(joueur, mode);
@@ -1824,73 +2053,71 @@ class _CarteJoueur extends StatelessWidget {
               : (rang == 2 ? AppColors.rangBronze : AppColors.rangAutre));
 
     return Card(
-      margin: EdgeInsets.symmetric(vertical: ecran.height * 0.008),
-      elevation: 2,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      margin: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+      elevation: AppElevation.basse,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+      ),
       child: Theme(
         // Annule le padding interne de surbrillance de ListTile
         data: Theme.of(context).copyWith(dividerColor: AppColors.transparent),
         child: ExpansionTile(
           childrenPadding: EdgeInsets.zero,
-          tilePadding: const EdgeInsets.only(left: 8, top: 8, bottom: 8),
+          tilePadding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.md,
+            vertical: AppSpacing.xs,
+          ),
           shape: const Border(),
-          trailing: const SizedBox.shrink(),
-          title: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+          title: Row(
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: Text(
-                      _nomAffiche(joueur),
-                      style: AppTypography.title,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                  _BadgeRang(
-                    place: rang + 1,
-                    rayon: ecran.width * 0.04,
-                    couleurFond: couleurFondRang,
-                    couleurTexte: rang < 3
-                        ? AppColors.surAccent
-                        : AppColors.rangAutreTexte,
-                  ),
-                ],
+              _BadgeRang(
+                place: rang + 1,
+                rayon: AppIconSize.sm,
+                couleurFond: couleurFondRang,
+                couleurTexte: rang < 3
+                    ? AppColors.surAccent
+                    : AppColors.rangAutreTexte,
               ),
-              SizedBox(height: ecran.height * 0.01),
-              // Rangée de statistiques adaptative
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  _ElementStat(
-                    titre: langue.parties,
-                    valeur: "$parties",
-                    couleur: AppColors.statNeutre,
-                  ),
-                  _ElementStat(
-                    titre: langue.victoires,
-                    valeur: "$victoires",
-                    couleur: AppColors.victoire,
-                  ),
-                  _ElementStat(
-                    titre: langue.nuls,
-                    valeur: "$nuls",
-                    couleur: AppColors.nul,
-                  ),
-                  _ElementStat(
-                    titre: langue.defaites,
-                    valeur: "$defaites",
-                    couleur: AppColors.defaite,
-                  ),
-                  _ElementStat(
-                    titre: langue.ratiodevictoire,
-                    valeur: "${ratioVictoires.toStringAsFixed(1)}%",
-                    couleur: AppColors.statPoints,
-                  ),
-                ],
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Text(
+                  _nomAffiche(joueur),
+                  style: AppTypography.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
             ],
+          ),
+          subtitle: Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.sm),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _ElementStat(
+                  titre: langue.parties,
+                  valeur: '$parties',
+                  couleur: Theme.of(context).colorScheme.onSurface,
+                ),
+                _ElementStat(
+                  titre: langue.victoires,
+                  valeur: '$victoires',
+                  detail: '${ratioVictoires.toStringAsFixed(1)}%',
+                  couleur: AppColors.victoire,
+                ),
+                _ElementStat(
+                  titre: langue.nuls,
+                  valeur: '$nuls',
+                  couleur: AppColors.nul,
+                ),
+                _ElementStat(
+                  titre: langue.defaites,
+                  valeur: '$defaites',
+                  couleur: AppColors.defaite,
+                ),
+              ],
+            ),
           ),
           children: [
             if (listeParties.isEmpty)
@@ -1977,7 +2204,10 @@ class _StatsGlobalesDuJoueur extends StatelessWidget {
               (context.l10n.points, totalPlies),
               (context.l10n.plis, parties.fold(0, (s, p) => s + p.nbPlis)),
               (symboleOiseau, parties.fold(0, (s, p) => s + p.oiseaux)),
-              (symbolePomme, parties.fold(0, (s, p) => s + p.pommes)),
+              (
+                nomPommes(context.l10n),
+                parties.fold(0, (s, p) => s + p.pommes),
+              ),
               (context.l10n.passes, parties.fold(0, (s, p) => s + p.passes)),
               (
                 context.l10n.blindsprises,
@@ -2027,7 +2257,9 @@ class _CelluleTableau extends StatelessWidget {
       padding: EdgeInsets.all(entete ? 2 : 3),
       child: Text(
         texte,
-        style: AppTypography.captionStrong.copyWith(fontWeight: entete ? FontWeight.bold : null),
+        style: AppTypography.captionStrong.copyWith(
+          fontWeight: entete ? FontWeight.bold : null,
+        ),
         maxLines: 1,
       ),
     );
@@ -2080,9 +2312,15 @@ class _TableauDetails extends StatelessWidget {
               children: [
                 _CelluleTableau(" $titreColonne", entete: true),
                 _CelluleTableau(" ${context.l10n.quantite}", entete: true),
-                _CelluleTableau(" ${context.l10n.pourcentfrequence}", entete: true),
+                _CelluleTableau(
+                  " ${context.l10n.pourcentfrequence}",
+                  entete: true,
+                ),
                 _CelluleTableau(" % ${context.l10n.pts}", entete: true),
-                _CelluleTableau(" ${context.l10n.total} ${langue.pts}", entete: true),
+                _CelluleTableau(
+                  " ${context.l10n.total} ${langue.pts}",
+                  entete: true,
+                ),
               ],
             ),
             for (final ligne in lignes)
@@ -2138,6 +2376,11 @@ class _CartePartieStat extends StatelessWidget {
         ? (partie.pointsAnnonces / totalPts) * 100
         : 0.0;
 
+    final resultat = switch (partie.resultat) {
+      'victoire' => context.l10n.resultatvictoire,
+      'defaite' => context.l10n.resultatdefaite,
+      _ => context.l10n.resultatnul,
+    };
     // Points des plis : total partie, dont les matchs (257 pts, ou le double)
     final int ptsMatch = partie.pointsDe(Annonces.match, partie.match, 257);
     final List<_LigneDetail> lignesPlies = [
@@ -2155,20 +2398,74 @@ class _CartePartieStat extends StatelessWidget {
 
     // Types d'annonces avec leur valeur en points
     final List<({String cle, String nom, int nb, int val})> annoncesDefs = [
-      (cle: Annonces.troisCartes, nom: context.l10n.courttroiscartes, nb: partie.troisCartes, val: 20),
-      (cle: Annonces.cinquante, nom: '50 ${context.l10n.pts}', nb: partie.cinquante, val: 50),
-      (cle: Annonces.cent, nom: '100 ${context.l10n.pts}', nb: partie.cent, val: 100),
-      (cle: Annonces.centAs, nom: context.l10n.courtcentas, nb: partie.centLesAs, val: 100),
-      (cle: Annonces.centRois, nom: context.l10n.courtcentrois, nb: partie.centLesRois, val: 100),
-      (cle: Annonces.centDames, nom: context.l10n.courtcentdames, nb: partie.centLesDames, val: 100),
-      (cle: Annonces.centDix, nom: context.l10n.courtcentdix, nb: partie.centLesDix, val: 100),
-      (cle: Annonces.centCinquanteNells, nom: context.l10n.courtnells, nb: partie.centCinquanteLesNells, val: 150),
-      (cle: Annonces.deuxCentsBuurs, nom: context.l10n.courtbuurs, nb: partie.deuxCentsLesBuugs, val: 200),
-      (cle: Annonces.stock, nom: context.l10n.annoncestock, nb: partie.stock, val: 20),
+      (
+        cle: Annonces.troisCartes,
+        nom: context.l10n.courttroiscartes,
+        nb: partie.troisCartes,
+        val: 20,
+      ),
+      (
+        cle: Annonces.cinquante,
+        nom: '50 ${context.l10n.pts}',
+        nb: partie.cinquante,
+        val: 50,
+      ),
+      (
+        cle: Annonces.cent,
+        nom: '100 ${context.l10n.pts}',
+        nb: partie.cent,
+        val: 100,
+      ),
+      (
+        cle: Annonces.centAs,
+        nom: context.l10n.courtcentas,
+        nb: partie.centLesAs,
+        val: 100,
+      ),
+      (
+        cle: Annonces.centRois,
+        nom: context.l10n.courtcentrois,
+        nb: partie.centLesRois,
+        val: 100,
+      ),
+      (
+        cle: Annonces.centDames,
+        nom: context.l10n.courtcentdames,
+        nb: partie.centLesDames,
+        val: 100,
+      ),
+      (
+        cle: Annonces.centDix,
+        nom: context.l10n.courtcentdix,
+        nb: partie.centLesDix,
+        val: 100,
+      ),
+      (
+        cle: Annonces.centCinquanteNells,
+        nom: context.l10n.courtnells,
+        nb: partie.centCinquanteLesNells,
+        val: 150,
+      ),
+      (
+        cle: Annonces.deuxCentsBuurs,
+        nom: context.l10n.courtbuurs,
+        nb: partie.deuxCentsLesBuugs,
+        val: 200,
+      ),
+      (
+        cle: Annonces.stock,
+        nom: context.l10n.annoncestock,
+        nb: partie.stock,
+        val: 20,
+      ),
     ];
     final List<_LigneDetail> lignesAnnonces = [
       for (final a in annoncesDefs)
-        _LigneDetail(nom: a.nom, quantite: a.nb, points: partie.pointsDe(a.cle, a.nb, a.val)),
+        _LigneDetail(
+          nom: a.nom,
+          quantite: a.nb,
+          points: partie.pointsDe(a.cle, a.nb, a.val),
+        ),
     ];
     final int totalNombreAnnonces = annoncesDefs.fold(
       0,
@@ -2181,13 +2478,21 @@ class _CartePartieStat extends StatelessWidget {
       elevation: 1,
       child: ExpansionTile(
         title: Text(
-          "${titre ?? "Partie ${index + 1}"} - ${partie.resultat.toUpperCase()}",
-          style: AppTypography.bodyStrong.copyWith(color: partie.resultat == 'victoire'
+          '${titre ?? '${context.l10n.partie} ${index + 1}'} · $resultat',
+          style: AppTypography.bodyStrong.copyWith(
+            color: partie.resultat == 'victoire'
                 ? AppColors.victoireVive
-                : (partie.resultat == 'defaite' ? AppColors.defaite : AppColors.nul)),
+                : (partie.resultat == 'defaite'
+                      ? AppColors.defaite
+                      : AppColors.nul),
+          ),
         ),
         subtitle: Text(
-          context.l10n.identifiantdate(partie.dateInt.toString()),
+          modePomme || modeRams
+              ? '${context.l10n.points} : ${partie.pointsPlies} · '
+                    '${nomPommes(context.l10n)} : ${partie.pommes}'
+              : '${context.l10n.plis} : ${partie.pointsPlies} · '
+                    '${context.l10n.annonces} : ${partie.pointsAnnonces}',
           style: AppTypography.caption,
         ),
         children: [
@@ -2196,12 +2501,19 @@ class _CartePartieStat extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                if (partie.dateInt > 0)
+                  Text(
+                    MaterialLocalizations.of(context).formatFullDate(
+                      DateTime.fromMillisecondsSinceEpoch(partie.dateInt),
+                    ),
+                    style: AppTypography.captionStrong,
+                  ),
                 if (modeRams) ...[
                   for (final (nom, valeur) in [
                     (context.l10n.points, partie.pointsPlies),
                     (context.l10n.plis, partie.nbPlis),
                     (symboleOiseau, partie.oiseaux),
-                    (symbolePomme, partie.pommes),
+                    (nomPommes(context.l10n), partie.pommes),
                     (context.l10n.passes, partie.passes),
                     (context.l10n.blindsprises, partie.blinds),
                     (context.l10n.objectif, partie.objectif),
@@ -2209,7 +2521,7 @@ class _CartePartieStat extends StatelessWidget {
                     TextePomme('$nom : $valeur'),
                 ] else if (modePomme) ...[
                   Text("${context.l10n.points} : ${partie.pointsPlies}"),
-                  TextePomme('$symbolePomme : ${partie.pommes}'),
+                  Text('${nomPommes(context.l10n)} : ${partie.pommes}'),
                   Text("${context.l10n.objectif} : ${partie.objectif}"),
                 ] else ...[
                   Text("${context.l10n.equipe} : ${partie.equipe}"),
@@ -2312,7 +2624,9 @@ class _BlocEquipe extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               '${partie.scoreEquipe(equipe).toInt()} ${context.l10n.pts}',
-              style: AppTypography.bodyStrong.copyWith(color: gagnante ? AppColors.victoire : null),
+              style: AppTypography.bodyStrong.copyWith(
+                color: gagnante ? AppColors.victoire : null,
+              ),
             ),
           ],
         ),
@@ -2431,11 +2745,14 @@ class _ClassementPomme extends StatelessWidget {
             nom: nomJoueur(
               JoueurPartie(id: classes[i].id, nom: classes[i].nom),
             ),
-            detail: context.l10n.pointsetpommes(classes[i].points, classes[i].pommes),
+            detail: context.l10n.pointsetpommes(
+              classes[i].points,
+              classes[i].pommes,
+            ),
           ),
         const SizedBox(height: 4),
         TextePomme(
-          '${context.l10n.objectif} ${partie.objectif} · ${context.l10n.ratiopommes} ${partie.ratioPommes.toStringAsFixed(1)}%',
+          '${context.l10n.objectif} ${partie.objectif} · ${context.l10n.ratiode(nomPommes(context.l10n))} ${partie.ratioPommes.toStringAsFixed(1)}%',
           style: AppTypography.caption,
         ),
       ],
@@ -2562,11 +2879,13 @@ class _CartePartieEnregistree extends StatelessWidget {
   final PartieEnregistree partie;
   final _NomJoueurPartie nomJoueur;
   final PartieEnregistree? precedente; // revanche : la partie d'avant
+  final String? lieu; // null : pas enregistré
   final VoidCallback onSupprimer;
 
   const _CartePartieEnregistree({
     required this.partie,
     required this.precedente,
+    required this.lieu,
     required this.nomJoueur,
     required this.onSupprimer,
   });
@@ -2579,9 +2898,12 @@ class _CartePartieEnregistree extends StatelessWidget {
     final classes = partie.joueursPommeClasses;
 
     return Card(
-      margin: const EdgeInsets.symmetric(vertical: 4),
-      elevation: 2,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      margin: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+      elevation: AppElevation.basse,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+      ),
       child: Theme(
         data: Theme.of(context).copyWith(dividerColor: AppColors.transparent),
         child: ExpansionTile(
@@ -2596,16 +2918,17 @@ class _CartePartieEnregistree extends StatelessWidget {
                   style: AppTypography.bodyStrong,
                 ),
               ),
-              Text(
-                _formatDate(partie.date),
-                style: AppTypography.caption,
-              ),
+              Text(_formatDate(partie.date), style: AppTypography.caption),
               IconButton(
                 tooltip: context.l10n.supprimerlapartie,
                 visualDensity: VisualDensity.compact,
                 padding: const EdgeInsets.only(left: 6),
                 constraints: const BoxConstraints(),
-                icon: const Icon(Icons.delete, color: AppColors.danger, size: 22),
+                icon: const Icon(
+                  Icons.delete,
+                  color: AppColors.danger,
+                  size: 22,
+                ),
                 onPressed: onSupprimer,
               ),
             ],
@@ -2616,7 +2939,11 @@ class _CartePartieEnregistree extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 RappelVariante(Variante.parNom(partie.variante)),
-                _InfosPartie(partie: partie, precedente: precedente),
+                _InfosPartie(
+                  partie: partie,
+                  precedente: precedente,
+                  lieu: lieu,
+                ),
                 rams
                     ? _ClassementRams(partie: partie, nomJoueur: nomJoueur)
                     : pomme
@@ -2855,7 +3182,9 @@ class _DialogueFiltresPartiesState extends State<_DialogueFiltresParties> {
 
   /// Seulement les variantes déjà jouées.
   List<Variante> get _variantes {
-    final jouees = {for (final p in widget.parties) Variante.parNom(p.variante)};
+    final jouees = {
+      for (final p in widget.parties) Variante.parNom(p.variante),
+    };
     return Variante.values.where(jouees.contains).toList();
   }
 
@@ -2914,7 +3243,9 @@ class _DialogueFiltresPartiesState extends State<_DialogueFiltresParties> {
                   ],
                 ),
               _SectionDepliable(
-                titre: context.l10n.partieschoisiestitre(_partiesChoisies.length),
+                titre: context.l10n.partieschoisiestitre(
+                  _partiesChoisies.length,
+                ),
                 sousTitre: context.l10n.partieschoisiesaide,
                 ouverteInitialement: _partiesChoisies.isNotEmpty,
                 children: [
@@ -2930,7 +3261,8 @@ class _DialogueFiltresPartiesState extends State<_DialogueFiltresParties> {
                   for (final p in widget.parties)
                     _CaseSelection(
                       titre: _titrePartie(context.l10n, p),
-                      sousTitre: '${_formatDate(p.date)} · ${p.pointsTotaux} ${context.l10n.pts}',
+                      sousTitre:
+                          '${_formatDate(p.date)} · ${p.pointsTotaux} ${context.l10n.pts}',
                       coche: _partiesChoisies.contains(p.id),
                       onChange: (v) => _cocher(_partiesChoisies, p.id, v),
                     ),
@@ -3056,7 +3388,9 @@ class _DialogueFiltresJoueursState extends State<_DialogueFiltresJoueurs> {
                   padding: EdgeInsets.symmetric(vertical: 4),
                   child: Text(
                     context.l10n.aucunjoueurcoche,
-                    style: AppTypography.caption.copyWith(fontStyle: FontStyle.italic),
+                    style: AppTypography.caption.copyWith(
+                      fontStyle: FontStyle.italic,
+                    ),
                   ),
                 ),
               for (final j in widget.joueurs)
@@ -3131,7 +3465,10 @@ class _DialogueSuppressionPartie extends StatelessWidget {
     return AlertDialog(
       title: Text(context.l10n.supprimerlapartie),
       content: Text(
-        context.l10n.supprimerpartiemessage(_titrePartie(context.l10n, partie), _formatDate(partie.date)),
+        context.l10n.supprimerpartiemessage(
+          _titrePartie(context.l10n, partie),
+          _formatDate(partie.date),
+        ),
       ),
       actions: [
         TextButton(

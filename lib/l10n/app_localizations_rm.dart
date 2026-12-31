@@ -569,25 +569,10 @@ class AppLocalizationsRm extends AppLocalizations {
   String get filtrerparties => 'Filtrar las partidas';
 
   @override
-  String filtrerpartiesnombre(int n) {
-    return 'Filtrar las partidas ($n)';
-  }
-
-  @override
-  String filtresnombre(int n) {
-    return 'Filters ($n)';
-  }
-
-  @override
   String get fonddescercles => 'Fund dals rintgs';
 
   @override
   String get fonddespages => 'Fund da las paginas';
-
-  @override
-  String identifiantdate(String id) {
-    return 'Identificaziun da la data: $id';
-  }
 
   @override
   String get invites => 'Giasts';
@@ -760,9 +745,6 @@ class AppLocalizationsRm extends AppLocalizations {
 
   @override
   String get quantite => 'Quant.';
-
-  @override
-  String get ratiopommes => 'Quota da 🍎';
 
   @override
   String get rechercherjoueur => 'Tschertgar in giugader';
@@ -2700,4 +2682,69 @@ class AppLocalizationsRm extends AppLocalizations {
 
   @override
   String get voirparties => 'Vesair las partidas';
+
+  @override
+  String get trierpar => 'Zavrar tenor';
+
+  @override
+  String get croissant => 'Creschent';
+
+  @override
+  String get decroissant => 'Decreschent';
+
+  @override
+  String get periode => 'Perioda';
+
+  @override
+  String get toutesdates => 'Tuttas';
+
+  @override
+  String get jour => 'Di';
+
+  @override
+  String get semaine => 'Emna';
+
+  @override
+  String get mois => 'Mais';
+
+  @override
+  String get annee => 'Onn';
+
+  @override
+  String get periodeprecedente => 'Perioda precedenta';
+
+  @override
+  String get periodesuivante => 'Proxima perioda';
+
+  @override
+  String get lieu => 'Lieu';
+
+  @override
+  String get touslieux => 'Tuts';
+
+  @override
+  String get patates => 'Tartuffels';
+
+  @override
+  String get poissons => 'Peschs';
+
+  @override
+  String get aucuneaveccesfiltres => 'Nagut per questa perioda u quest lieu.';
+
+  @override
+  String get toutafficher => 'Mussar tut';
+
+  @override
+  String get resultatvictoire => 'Victoria';
+
+  @override
+  String get resultatdefaite => 'Terrada';
+
+  @override
+  String get resultatnul => 'Egualitad';
+
+  @override
+  String ratiode(String nom) {
+    return 'Part $nom';
+  }
 }

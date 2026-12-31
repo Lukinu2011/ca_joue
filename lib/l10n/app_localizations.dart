@@ -1189,18 +1189,6 @@ abstract class AppLocalizations {
   /// **'Filter games'**
   String get filtrerparties;
 
-  /// Paramètres : n
-  ///
-  /// In en, this message translates to:
-  /// **'Filter games ({n})'**
-  String filtrerpartiesnombre(int n);
-
-  /// Paramètres : n
-  ///
-  /// In en, this message translates to:
-  /// **'Filters ({n})'**
-  String filtresnombre(int n);
-
   /// No description provided for @fonddescercles.
   ///
   /// In en, this message translates to:
@@ -1212,12 +1200,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Page background'**
   String get fonddespages;
-
-  /// Paramètres : id
-  ///
-  /// In en, this message translates to:
-  /// **'Date ID: {id}'**
-  String identifiantdate(String id);
 
   /// No description provided for @invites.
   ///
@@ -1494,12 +1476,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Qty'**
   String get quantite;
-
-  /// No description provided for @ratiopommes.
-  ///
-  /// In en, this message translates to:
-  /// **'🍎 ratio'**
-  String get ratiopommes;
 
   /// No description provided for @rechercherjoueur.
   ///
@@ -5202,6 +5178,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See the games'**
   String get voirparties;
+
+  /// No description provided for @trierpar.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get trierpar;
+
+  /// No description provided for @croissant.
+  ///
+  /// In en, this message translates to:
+  /// **'Ascending'**
+  String get croissant;
+
+  /// No description provided for @decroissant.
+  ///
+  /// In en, this message translates to:
+  /// **'Descending'**
+  String get decroissant;
+
+  /// No description provided for @periode.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get periode;
+
+  /// No description provided for @toutesdates.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get toutesdates;
+
+  /// No description provided for @jour.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get jour;
+
+  /// No description provided for @semaine.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get semaine;
+
+  /// No description provided for @mois.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get mois;
+
+  /// No description provided for @annee.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get annee;
+
+  /// No description provided for @periodeprecedente.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous period'**
+  String get periodeprecedente;
+
+  /// No description provided for @periodesuivante.
+  ///
+  /// In en, this message translates to:
+  /// **'Next period'**
+  String get periodesuivante;
+
+  /// No description provided for @lieu.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get lieu;
+
+  /// No description provided for @touslieux.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get touslieux;
+
+  /// No description provided for @patates.
+  ///
+  /// In en, this message translates to:
+  /// **'Potatoes'**
+  String get patates;
+
+  /// No description provided for @poissons.
+  ///
+  /// In en, this message translates to:
+  /// **'Fish'**
+  String get poissons;
+
+  /// No description provided for @aucuneaveccesfiltres.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing for this period or place.'**
+  String get aucuneaveccesfiltres;
+
+  /// No description provided for @toutafficher.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all'**
+  String get toutafficher;
+
+  /// No description provided for @resultatvictoire.
+  ///
+  /// In en, this message translates to:
+  /// **'Win'**
+  String get resultatvictoire;
+
+  /// No description provided for @resultatdefaite.
+  ///
+  /// In en, this message translates to:
+  /// **'Loss'**
+  String get resultatdefaite;
+
+  /// No description provided for @resultatnul.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw'**
+  String get resultatnul;
+
+  /// No description provided for @ratiode.
+  ///
+  /// In en, this message translates to:
+  /// **'{nom} ratio'**
+  String ratiode(String nom);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -4,6 +4,7 @@
 /// Contenu principal :
 ///  - Lieu : position ; memeQue() : moins de 50 m d'écart.
 ///  - LieuJoue.regrouper() : parties rassemblées par lieu.
+///  - nomDuLieu() : nom choisi, sinon « Lieu 2 ».
 ///  - NomsLieux : noms donnés aux lieux (Hive `settings_box`).
 /// ============================================================================
 library;
@@ -12,6 +13,7 @@ import 'dart:math';
 
 import 'package:hive_flutter/hive_flutter.dart';
 
+import '../l10n/l10n_ext.dart';
 import '../partie_enregistree.dart';
 
 class Lieu {
@@ -70,6 +72,10 @@ class LieuJoue {
     return lieux..sort((a, b) => b.parties.length.compareTo(a.parties.length));
   }
 }
+
+/// [lieux] : ceux de toutes les parties, pour garder les mêmes numéros partout.
+String nomDuLieu(AppLocalizations l, List<LieuJoue> lieux, int i) =>
+    NomsLieux.pour(lieux[i].lieu) ?? l.lieunumero(i + 1);
 
 abstract final class NomsLieux {
   static const String _cle = 'nomsLieux';

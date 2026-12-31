@@ -52,8 +52,7 @@ class _Page_CarteState extends State<Page_Carte> {
   // ================= VALEURS =================
   LatLng _point(LieuJoue l) => LatLng(l.lieu.latitude, l.lieu.longitude);
 
-  String _nom(int i) =>
-      NomsLieux.pour(_lieux[i].lieu) ?? context.l10n.lieunumero(i + 1);
+  String _nom(int i) => nomDuLieu(context.l10n, _lieux, i);
 
   static String _date(DateTime d) {
     String deux(int n) => n.toString().padLeft(2, '0');

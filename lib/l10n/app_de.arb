@@ -244,35 +244,8 @@
   "exemplehex": "Beispiel: 1E88E5 (blau), FFFFFF (weiss), 000000 (schwarz)",
   "filtrerjoueurs": "Spieler filtern",
   "filtrerparties": "Partien filtern",
-  "filtrerpartiesnombre": "Partien filtern ({n})",
-  "@filtrerpartiesnombre": {
-    "description": "Paramètres : n",
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "filtresnombre": "Filter ({n})",
-  "@filtresnombre": {
-    "description": "Paramètres : n",
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "fonddescercles": "Ringhintergrund",
   "fonddespages": "Seitenhintergrund",
-  "identifiantdate": "Datums-ID: {id}",
-  "@identifiantdate": {
-    "description": "Paramètres : id",
-    "placeholders": {
-      "id": {
-        "type": "String"
-      }
-    }
-  },
   "invites": "Gäste",
   "invitesaffiches": "Gäste angezeigt",
   "invitescaches": "Gäste ausgeblendet",
@@ -405,7 +378,6 @@
   "pommes": "Äpfel",
   "pourcentfrequence": "% Häuf.",
   "quantite": "Anz.",
-  "ratiopommes": "🍎-Quote",
   "rechercherjoueur": "Spieler suchen",
   "rechercherpartie": "Partie suchen",
   "reinitialiser": "Zurücksetzen",
@@ -1222,5 +1194,27 @@
   "lieunumero": "Ort {numero}",
   "@lieunumero": {"placeholders": {"numero": {"type": "int"}}},
   "nomdulieu": "Name des Ortes",
-  "voirparties": "Partien ansehen"
+  "voirparties": "Partien ansehen",
+  "trierpar": "Sortieren",
+  "croissant": "Aufsteigend",
+  "decroissant": "Absteigend",
+  "periode": "Zeitraum",
+  "toutesdates": "Alle",
+  "jour": "Tag",
+  "semaine": "Woche",
+  "mois": "Monat",
+  "annee": "Jahr",
+  "periodeprecedente": "Vorheriger Zeitraum",
+  "periodesuivante": "Nächster Zeitraum",
+  "lieu": "Ort",
+  "touslieux": "Alle",
+  "patates": "Kartoffeln",
+  "poissons": "Fische",
+  "aucuneaveccesfiltres": "Nichts für diesen Zeitraum oder Ort.",
+  "toutafficher": "Alles anzeigen",
+  "resultatvictoire": "Sieg",
+  "resultatdefaite": "Niederlage",
+  "resultatnul": "Unentschieden",
+  "ratiode": "Anteil {nom}",
+  "@ratiode": {"placeholders": {"nom": {"type": "String"}}}
 }

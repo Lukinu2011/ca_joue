@@ -244,35 +244,8 @@
   "exemplehex": "Exemple : 1E88E5 (bleu), FFFFFF (blanc), 000000 (noir)",
   "filtrerjoueurs": "Filtrer les joueurs",
   "filtrerparties": "Filtrer les parties",
-  "filtrerpartiesnombre": "Filtrer les parties ({n})",
-  "@filtrerpartiesnombre": {
-    "description": "Paramètres : n",
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "filtresnombre": "Filtres ({n})",
-  "@filtresnombre": {
-    "description": "Paramètres : n",
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "fonddescercles": "Fond des cercles",
   "fonddespages": "Fond des pages",
-  "identifiantdate": "Identifiant date : {id}",
-  "@identifiantdate": {
-    "description": "Paramètres : id",
-    "placeholders": {
-      "id": {
-        "type": "String"
-      }
-    }
-  },
   "invites": "Invités",
   "invitesaffiches": "Invités affichés",
   "invitescaches": "Invités cachés",
@@ -405,7 +378,6 @@
   "pommes": "Pommes",
   "pourcentfrequence": "% Fréq.",
   "quantite": "Qté",
-  "ratiopommes": "Ratio 🍎",
   "rechercherjoueur": "Rechercher un joueur",
   "rechercherpartie": "Rechercher une partie",
   "reinitialiser": "Réinitialiser",
@@ -1222,5 +1194,27 @@
   "lieunumero": "Lieu {numero}",
   "@lieunumero": {"placeholders": {"numero": {"type": "int"}}},
   "nomdulieu": "Nom du lieu",
-  "voirparties": "Voir les parties"
+  "voirparties": "Voir les parties",
+  "trierpar": "Trier par",
+  "croissant": "Croissant",
+  "decroissant": "Décroissant",
+  "periode": "Période",
+  "toutesdates": "Toutes",
+  "jour": "Jour",
+  "semaine": "Semaine",
+  "mois": "Mois",
+  "annee": "Année",
+  "periodeprecedente": "Période précédente",
+  "periodesuivante": "Période suivante",
+  "lieu": "Lieu",
+  "touslieux": "Tous",
+  "patates": "Patates",
+  "poissons": "Poissons",
+  "aucuneaveccesfiltres": "Rien pour cette période ou ce lieu.",
+  "toutafficher": "Tout afficher",
+  "resultatvictoire": "Victoire",
+  "resultatdefaite": "Défaite",
+  "resultatnul": "Match nul",
+  "ratiode": "Ratio {nom}",
+  "@ratiode": {"placeholders": {"nom": {"type": "String"}}}
 }

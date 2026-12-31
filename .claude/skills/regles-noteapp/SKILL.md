@@ -69,7 +69,7 @@ library;
 | Pins d'un joueur | `Page_Pins.build()` | nombre et aide, puis un groupe par jeu ; ordre dans `models/pins.dart` |
 | Thème | `build()` | aperçu, nom, mode sombre, couleurs, cercles, atout, boutons |
 | Carte | `Page_Carte.build()` | carte, liste des lieux |
-| Statistiques | `Page_Statistiques.build()` | sélecteurs, tri, filtres, liste |
+| Statistiques | `Page_Statistiques.build()` | sélecteurs, recherche et filtres, menus (tri, période, lieu ; `_OutilsStats`), totaux, liste |
 | Jass + Mise (face à face) | `EtatJeuEquipes._buildFaceAFace()` | équipe 2 retournée, `BandeCentrale`, équipe 1 |
 | Jass + Mise (même sens) | `EtatJeuEquipes._buildMemeSens()` | équipe 1, `BandeCentrale`, équipe 2 ; rien de retourné |
 | Fenêtre de la table (atout) | `_DialogueTableState._buildContenu()` | mode, table, aide, outils (cadenas, mélange), équipes |

@@ -569,25 +569,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get filtrerparties => 'Filter games';
 
   @override
-  String filtrerpartiesnombre(int n) {
-    return 'Filter games ($n)';
-  }
-
-  @override
-  String filtresnombre(int n) {
-    return 'Filters ($n)';
-  }
-
-  @override
   String get fonddescercles => 'Ring background';
 
   @override
   String get fonddespages => 'Page background';
-
-  @override
-  String identifiantdate(String id) {
-    return 'Date ID: $id';
-  }
 
   @override
   String get invites => 'Guests';
@@ -758,9 +743,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quantite => 'Qty';
-
-  @override
-  String get ratiopommes => '🍎 ratio';
 
   @override
   String get rechercherjoueur => 'Search for a player';
@@ -2698,4 +2680,69 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get voirparties => 'See the games';
+
+  @override
+  String get trierpar => 'Sort by';
+
+  @override
+  String get croissant => 'Ascending';
+
+  @override
+  String get decroissant => 'Descending';
+
+  @override
+  String get periode => 'Period';
+
+  @override
+  String get toutesdates => 'All';
+
+  @override
+  String get jour => 'Day';
+
+  @override
+  String get semaine => 'Week';
+
+  @override
+  String get mois => 'Month';
+
+  @override
+  String get annee => 'Year';
+
+  @override
+  String get periodeprecedente => 'Previous period';
+
+  @override
+  String get periodesuivante => 'Next period';
+
+  @override
+  String get lieu => 'Place';
+
+  @override
+  String get touslieux => 'All';
+
+  @override
+  String get patates => 'Potatoes';
+
+  @override
+  String get poissons => 'Fish';
+
+  @override
+  String get aucuneaveccesfiltres => 'Nothing for this period or place.';
+
+  @override
+  String get toutafficher => 'Show all';
+
+  @override
+  String get resultatvictoire => 'Win';
+
+  @override
+  String get resultatdefaite => 'Loss';
+
+  @override
+  String get resultatnul => 'Draw';
+
+  @override
+  String ratiode(String nom) {
+    return '$nom ratio';
+  }
 }

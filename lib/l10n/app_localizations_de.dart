@@ -569,25 +569,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get filtrerparties => 'Partien filtern';
 
   @override
-  String filtrerpartiesnombre(int n) {
-    return 'Partien filtern ($n)';
-  }
-
-  @override
-  String filtresnombre(int n) {
-    return 'Filter ($n)';
-  }
-
-  @override
   String get fonddescercles => 'Ringhintergrund';
 
   @override
   String get fonddespages => 'Seitenhintergrund';
-
-  @override
-  String identifiantdate(String id) {
-    return 'Datums-ID: $id';
-  }
 
   @override
   String get invites => 'Gäste';
@@ -758,9 +743,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get quantite => 'Anz.';
-
-  @override
-  String get ratiopommes => '🍎-Quote';
 
   @override
   String get rechercherjoueur => 'Spieler suchen';
@@ -2698,4 +2680,69 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get voirparties => 'Partien ansehen';
+
+  @override
+  String get trierpar => 'Sortieren';
+
+  @override
+  String get croissant => 'Aufsteigend';
+
+  @override
+  String get decroissant => 'Absteigend';
+
+  @override
+  String get periode => 'Zeitraum';
+
+  @override
+  String get toutesdates => 'Alle';
+
+  @override
+  String get jour => 'Tag';
+
+  @override
+  String get semaine => 'Woche';
+
+  @override
+  String get mois => 'Monat';
+
+  @override
+  String get annee => 'Jahr';
+
+  @override
+  String get periodeprecedente => 'Vorheriger Zeitraum';
+
+  @override
+  String get periodesuivante => 'Nächster Zeitraum';
+
+  @override
+  String get lieu => 'Ort';
+
+  @override
+  String get touslieux => 'Alle';
+
+  @override
+  String get patates => 'Kartoffeln';
+
+  @override
+  String get poissons => 'Fische';
+
+  @override
+  String get aucuneaveccesfiltres => 'Nichts für diesen Zeitraum oder Ort.';
+
+  @override
+  String get toutafficher => 'Alles anzeigen';
+
+  @override
+  String get resultatvictoire => 'Sieg';
+
+  @override
+  String get resultatdefaite => 'Niederlage';
+
+  @override
+  String get resultatnul => 'Unentschieden';
+
+  @override
+  String ratiode(String nom) {
+    return 'Anteil $nom';
+  }
 }

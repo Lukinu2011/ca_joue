@@ -65,6 +65,9 @@ abstract final class AppSizes {
   /// Bouton « Chibrer », à côté des couleurs.
   static const double boutonChibre = 50;
 
+  /// Ligne d'un menu déroulant des statistiques.
+  static const double ligneMenu = 44;
+
   /// Repère d'un lieu sur la carte.
   static const double repereCarte = 44;
 

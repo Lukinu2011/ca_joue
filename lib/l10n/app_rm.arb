@@ -244,35 +244,8 @@
   "exemplehex": "Exempel: 1E88E5 (blau), FFFFFF (alv), 000000 (nair)",
   "filtrerjoueurs": "Filtrar ils giugaders",
   "filtrerparties": "Filtrar las partidas",
-  "filtrerpartiesnombre": "Filtrar las partidas ({n})",
-  "@filtrerpartiesnombre": {
-    "description": "Paramètres : n",
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "filtresnombre": "Filters ({n})",
-  "@filtresnombre": {
-    "description": "Paramètres : n",
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "fonddescercles": "Fund dals rintgs",
   "fonddespages": "Fund da las paginas",
-  "identifiantdate": "Identificaziun da la data: {id}",
-  "@identifiantdate": {
-    "description": "Paramètres : id",
-    "placeholders": {
-      "id": {
-        "type": "String"
-      }
-    }
-  },
   "invites": "Giasts",
   "invitesaffiches": "Giasts mussads",
   "invitescaches": "Giasts zuppentads",
@@ -405,7 +378,6 @@
   "pommes": "Poms",
   "pourcentfrequence": "% Freq.",
   "quantite": "Quant.",
-  "ratiopommes": "Quota da 🍎",
   "rechercherjoueur": "Tschertgar in giugader",
   "rechercherpartie": "Tschertgar ina partida",
   "reinitialiser": "Reinizialisar",
@@ -1222,5 +1194,27 @@
   "lieunumero": "Lieu {numero}",
   "@lieunumero": {"placeholders": {"numero": {"type": "int"}}},
   "nomdulieu": "Num dal lieu",
-  "voirparties": "Vesair las partidas"
+  "voirparties": "Vesair las partidas",
+  "trierpar": "Zavrar tenor",
+  "croissant": "Creschent",
+  "decroissant": "Decreschent",
+  "periode": "Perioda",
+  "toutesdates": "Tuttas",
+  "jour": "Di",
+  "semaine": "Emna",
+  "mois": "Mais",
+  "annee": "Onn",
+  "periodeprecedente": "Perioda precedenta",
+  "periodesuivante": "Proxima perioda",
+  "lieu": "Lieu",
+  "touslieux": "Tuts",
+  "patates": "Tartuffels",
+  "poissons": "Peschs",
+  "aucuneaveccesfiltres": "Nagut per questa perioda u quest lieu.",
+  "toutafficher": "Mussar tut",
+  "resultatvictoire": "Victoria",
+  "resultatdefaite": "Terrada",
+  "resultatnul": "Egualitad",
+  "ratiode": "Part {nom}",
+  "@ratiode": {"placeholders": {"nom": {"type": "String"}}}
 }
