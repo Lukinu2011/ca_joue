@@ -180,7 +180,6 @@ Future<bool> dialogueSauvegarde(
             autofocus: true,
             decoration: InputDecoration(
               labelText: l.nomdelasauvegarde,
-              border: const OutlineInputBorder(),
             ),
           ),
         ],
@@ -320,7 +319,6 @@ class _CarteSauvegarde extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       margin: const EdgeInsets.symmetric(vertical: AppRadius.sm),
-      elevation: AppElevation.moyenne,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onApercu,
@@ -350,7 +348,7 @@ class _CarteSauvegarde extends StatelessWidget {
     title: _buildTitre(context),
     expandedCrossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      const Divider(thickness: 1),
+      const Divider(),
       _buildVariante(),
       _buildDate(),
       for (final ligne in lignes) Text(ligne, style: AppTypography.caption),

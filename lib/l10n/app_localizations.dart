@@ -5370,6 +5370,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Action {n}'**
   String actionnumero(int n);
+
+  /// No description provided for @partiesparjour.
+  ///
+  /// In en, this message translates to:
+  /// **'Games per day'**
+  String get partiesparjour;
+
+  /// No description provided for @toucherunnom.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a name to see only that one'**
+  String get toucherunnom;
+
+  /// No description provided for @retoucherlenom.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap it again to see them all'**
+  String get retoucherlenom;
+
+  /// No description provided for @toucherunjour.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a day to see the details'**
+  String get toucherunjour;
+
+  /// No description provided for @partiesdujour.
+  ///
+  /// In en, this message translates to:
+  /// **'{jour}: {parties}'**
+  String partiesdujour(String jour, String parties);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

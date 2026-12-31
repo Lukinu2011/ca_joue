@@ -19,6 +19,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/app_typography.dart';
+import '../boutons.dart';
 import '../pins_joueur.dart';
 import 'ordre_atout.dart';
 
@@ -129,10 +130,13 @@ class _CarteEquipeState extends State<CarteEquipe> {
   Widget _buildCarte() => TapRegion(
     onTapOutside: (_) => _fermer(),
     child: Material(
-      elevation: AppElevation.carte,
-      shape: widget.equipe == 1
-          ? AppRadius.carteEquipe1
-          : AppRadius.carteEquipe2,
+      // Dépliée, elle passe au-dessus de la suite de la page
+      elevation: _ouvert ? AppElevation.haute : 0,
+      shadowColor: AppColors.ombreForte,
+      color: Theme.of(context).colorScheme.surfaceContainer,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.carte),
+      ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: _depliable ? () => setState(() => _ouvert = !_ouvert) : null,
@@ -183,15 +187,8 @@ class ChampPoints extends StatelessWidget {
     this.libelle,
   });
 
-  OutlineInputBorder _bordure(Color couleur, double largeur) =>
-      OutlineInputBorder(
-        borderSide: BorderSide(color: couleur, width: largeur),
-        borderRadius: BorderRadius.circular(AppRadius.md),
-      );
-
   @override
   Widget build(BuildContext context) {
-    final contour = Theme.of(context).colorScheme.outline;
     return TextFormField(
       controller: controleur,
       keyboardType: TextInputType.number,
@@ -204,16 +201,10 @@ class ChampPoints extends StatelessWidget {
       onChanged: onChanged,
       decoration: InputDecoration(
         isDense: true,
-        filled: true,
-        fillColor: AppColors.voileChamp,
         contentPadding: const EdgeInsets.all(AppSpacing.md),
         labelText: libelle ?? context.l10n.pointsdesplies,
         suffixText: context.l10n.pts,
         errorText: invalide ? context.l10n.invalide : null,
-        enabledBorder: _bordure(contour, 1),
-        focusedBorder: _bordure(contour, 2),
-        errorBorder: _bordure(AppColors.danger, 2),
-        focusedErrorBorder: _bordure(AppColors.danger, 2),
       ),
     );
   }
@@ -234,8 +225,8 @@ class BoutonValider extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SizedBox(
     width: MediaQuery.sizeOf(context).width * 0.7,
-    height: 44,
-    child: ElevatedButton.icon(
+    height: 48,
+    child: Appui(child: ElevatedButton.icon(
       onPressed: actif ? onPressed : null,
       style: context.boutons.validerPoints,
       icon: const Icon(Icons.add_circle_outline, size: AppIconSize.md),
@@ -248,7 +239,7 @@ class BoutonValider extends StatelessWidget {
           style: AppTypography.button,
         ),
       ),
-    ),
+    )),
   );
 }
 
@@ -258,7 +249,7 @@ class ZoneAnnonces extends StatelessWidget {
   const ZoneAnnonces({super.key, required this.onAnnonce});
 
   Widget _buildBouton(BuildContext context, int equipe) => Expanded(
-    child: ElevatedButton(
+    child: Appui(child: ElevatedButton(
       onPressed: () => onAnnonce(equipe),
       style: context.boutons.annonce.merge(
         ElevatedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
@@ -266,7 +257,7 @@ class ZoneAnnonces extends StatelessWidget {
       child: FittedBox(
         child: Text(context.l10n.annonces, style: AppTypography.button),
       ),
-    ),
+    )),
   );
 
   @override
@@ -309,7 +300,7 @@ class BoutonDernierPli extends StatelessWidget {
           foregroundColor: choisi
               ? couleurs.onPrimaryContainer
               : couleurs.onSurface,
-          side: BorderSide(color: couleurs.outline),
+          side: BorderSide(color: couleurs.outlineVariant),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppRadius.md),
           ),
@@ -368,9 +359,12 @@ class BoutonHistorique extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    height: 44,
-    width: double.infinity,
-    color: AppColors.noir.withValues(alpha: 0.09),
+    height: 48,
+    margin: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+    decoration: BoxDecoration(
+      color: Theme.of(context).colorScheme.surfaceContainer,
+      borderRadius: BorderRadius.circular(AppRadius.carte),
+    ),
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

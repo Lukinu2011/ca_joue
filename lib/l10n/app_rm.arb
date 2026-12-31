@@ -1228,5 +1228,11 @@
   "completertable": "I dovra almain {n} giugaders. «Cumplettar» agiunta giasts senza num fin a quest dumber:",
   "@completertable": {"placeholders": {"n": {"type": "int"}}},
   "actionnumero": "Acziun {n}",
-  "@actionnumero": {"placeholders": {"n": {"type": "int"}}}
+  "@actionnumero": {"placeholders": {"n": {"type": "int"}}},
+  "partiesparjour": "Partidas per di",
+  "toucherunnom": "Tutgar in num per vesair mo quel",
+  "retoucherlenom": "Tutgar anc ina giada per vesair tuts",
+  "toucherunjour": "Tutgar in di per vesair ils detagls",
+  "partiesdujour": "{jour}: {parties}",
+  "@partiesdujour": {"placeholders": {"jour": {"type": "String"}, "parties": {"type": "String"}}}
 }

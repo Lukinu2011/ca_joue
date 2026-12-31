@@ -6,6 +6,8 @@
 ///  - `AppTypography.<role>` : styles par rôle (taille, graisse, interligne).
 ///  - AppTypography.textTheme : TextTheme Material construit depuis ces rôles.
 ///
+/// Les grands textes sont resserrés, les petits un peu espacés.
+///
 /// Règle : aucune `fontSize` en dur ailleurs. Une couleur s'ajoute avec
 /// `.copyWith(color: ...)`, sans toucher à la taille ni à la graisse.
 /// ============================================================================
@@ -33,8 +35,8 @@ abstract final class AppTypography {
     fontFamily: police,
     fontSize: 40,
     fontWeight: FontWeight.w700,
-    height: 1.15,
-    letterSpacing: 0,
+    height: 1.1,
+    letterSpacing: -0.8,
   );
 
   /// Gros boutons de menu.
@@ -43,7 +45,7 @@ abstract final class AppTypography {
     fontSize: 28,
     fontWeight: FontWeight.w600,
     height: 1.2,
-    letterSpacing: 0,
+    letterSpacing: -0.4,
   );
 
   /// Titre de barre d'application.
@@ -52,7 +54,7 @@ abstract final class AppTypography {
     fontSize: 22,
     fontWeight: FontWeight.w600,
     height: 1.25,
-    letterSpacing: 0,
+    letterSpacing: -0.3,
   );
 
   /// Titre de section ou de dialogue.
@@ -61,7 +63,7 @@ abstract final class AppTypography {
     fontSize: 18,
     fontWeight: FontWeight.w700,
     height: 1.3,
-    letterSpacing: 0,
+    letterSpacing: -0.2,
   );
 
   /// Titre de carte, nom d'équipe.
@@ -95,14 +97,14 @@ abstract final class AppTypography {
     fontSize: 12,
     fontWeight: FontWeight.w400,
     height: 1.35,
-    letterSpacing: 0,
+    letterSpacing: 0.1,
   );
   static const TextStyle captionStrong = TextStyle(
     fontFamily: police,
     fontSize: 12,
     fontWeight: FontWeight.w700,
     height: 1.35,
-    letterSpacing: 0,
+    letterSpacing: 0.1,
   );
 
   /// Très petit libellé (sous une icône).
@@ -111,7 +113,7 @@ abstract final class AppTypography {
     fontSize: 10,
     fontWeight: FontWeight.w700,
     height: 1.2,
-    letterSpacing: 0,
+    letterSpacing: 0.2,
   );
 
   /// Libellé de bouton.
@@ -138,7 +140,7 @@ abstract final class AppTypography {
     fontSize: 20,
     fontWeight: FontWeight.w800,
     height: 1.2,
-    letterSpacing: 0,
+    letterSpacing: -0.2,
   );
 
   static TextTheme get textTheme => TextTheme(

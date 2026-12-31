@@ -109,7 +109,7 @@ class ListeToursPomme extends StatelessWidget {
       trailing: TextePomme(
         pomme ? l.nombrepommes(valeur) : '${l.point}: $valeur',
         style: AppTypography.captionStrong.copyWith(
-          color: pomme ? AppColors.danger : couleurGain(context, valeur),
+          color: pomme ? couleurPommes(context) : couleurGain(context, valeur),
         ),
       ),
     );
@@ -129,7 +129,6 @@ class ListeToursPomme extends StatelessWidget {
         horizontal: AppSpacing.md,
         vertical: AppSpacing.xs,
       ),
-      elevation: AppElevation.basse,
       clipBehavior: Clip.antiAlias,
       child: ExpansionTile(
         shape: const Border(),

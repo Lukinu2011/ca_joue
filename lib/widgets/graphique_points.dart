@@ -3,7 +3,9 @@
 ///
 /// Contenu principal :
 ///  - GraphiquePoints : les courbes, l'objectif en tirets, et la légende.
-///    Toucher ou glisser montre les scores à ce moment.
+///    Toucher ou glisser montre les scores à ce moment ; toucher un nom ne
+///    laisse que sa courbe, le retoucher les remet toutes.
+///  - GraphiquePoints.compact() : petit graphique d'un seul joueur.
 ///  - couleurCourbe() : une couleur fixe par équipe ou joueur.
 ///  - _PeintreCourbes : axes, courbes et repère.
 /// ============================================================================
@@ -11,6 +13,7 @@ library;
 
 import 'dart:math';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../l10n/l10n_ext.dart';
@@ -37,20 +40,39 @@ String dureeCourte(double secondes) {
 
 class GraphiquePoints extends StatefulWidget {
   final CourbePoints courbe;
+  final bool compact;
 
-  const GraphiquePoints({super.key, required this.courbe});
+  /// Couleur de la première courbe : celle du joueur dans toute la partie.
+  final int premiereCouleur;
+
+  const GraphiquePoints({super.key, required this.courbe})
+    : compact = false,
+      premiereCouleur = 0;
+
+  const GraphiquePoints.compact({
+    super.key,
+    required this.courbe,
+    required this.premiereCouleur,
+  }) : compact = true;
 
   @override
   State<GraphiquePoints> createState() => _GraphiquePointsState();
 }
 
 class _GraphiquePointsState extends State<GraphiquePoints>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   late final AnimationController _dessin = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 700),
   );
+  late final AnimationController _fondu = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 250),
+    value: 1,
+  );
   int? _choisi; // moment touché ; null : la fin
+  int? _seul; // courbe seule à l'écran ; null : toutes
+  late List<double> _depuis = List.filled(_courbe.noms.length, 1);
 
   CourbePoints get _courbe => widget.courbe;
   int get _moment => min(_choisi ?? _courbe.x.length - 1, _courbe.x.length - 1);
@@ -69,6 +91,7 @@ class _GraphiquePointsState extends State<GraphiquePoints>
   @override
   void dispose() {
     _dessin.dispose();
+    _fondu.dispose();
     super.dispose();
   }
 
@@ -80,6 +103,26 @@ class _GraphiquePointsState extends State<GraphiquePoints>
     final i = _courbe.plusProche(zone.valeurX(position.dx));
     if (i != _choisi) setState(() => _choisi = i);
   }
+
+  /// Visibilité de chaque courbe, de 0 à 1, à cet instant.
+  List<double> get _opacites {
+    final t = Curves.easeOut.transform(_fondu.value);
+    return [
+      for (final (i, depart) in _depuis.indexed)
+        depart + ((_seul == null || _seul == i ? 1 : 0) - depart) * t,
+    ];
+  }
+
+  /// Repart de ce qui est à l'écran : deux appuis rapides ne sautent pas.
+  void _isoler(int? i) {
+    _depuis = _opacites;
+    setState(() => _seul = i == _seul ? null : i);
+    MediaQuery.disableAnimationsOf(context)
+        ? _fondu.value = 1
+        : _fondu.forward(from: 0);
+  }
+
+  Color _couleur(int i) => couleurCourbe(context, widget.premiereCouleur + i);
 
   // ================= ÉLÉMENTS VISUELS =================
   Widget _buildCourbes() => LayoutBuilder(
@@ -102,7 +145,7 @@ class _GraphiquePointsState extends State<GraphiquePoints>
           onHorizontalDragStart: (d) => _toucher(d.localPosition, zone),
           onHorizontalDragUpdate: (d) => _toucher(d.localPosition, zone),
           child: AnimatedBuilder(
-            animation: _dessin,
+            animation: Listenable.merge([_dessin, _fondu]),
             builder: (context, _) => CustomPaint(
               size: contraintes.biggest,
               painter: _PeintreCourbes(
@@ -110,11 +153,14 @@ class _GraphiquePointsState extends State<GraphiquePoints>
                 zone: zone,
                 avancee: Curves.easeOutCubic.transform(_dessin.value),
                 choisi: _choisi,
+                opacites: _opacites,
                 couleurs: [
                   for (var i = 0; i < _courbe.noms.length; i++)
-                    couleurCourbe(context, i),
+                    _couleur(i),
                 ],
-                fond: Theme.of(context).scaffoldBackgroundColor,
+                fond: widget.compact
+                    ? couleurs.surfaceContainerHighest
+                    : Theme.of(context).scaffoldBackgroundColor,
                 grille: couleurs.onSurface.withValues(alpha: 0.12),
                 axe: couleurs.onSurface.withValues(alpha: 0.4),
                 style: style,
@@ -133,15 +179,31 @@ class _GraphiquePointsState extends State<GraphiquePoints>
     },
   );
 
+  /// Sous un seul nom, les autres restent là, estompés : on passe de l'un à
+  /// l'autre sans tout réafficher.
+  Widget _buildLigneTouchable(int i) => Semantics(
+    button: true,
+    selected: _seul == i,
+    child: InkWell(
+      onTap: () => _isoler(i),
+      borderRadius: BorderRadius.circular(AppRadius.md),
+      child: AnimatedOpacity(
+        opacity: _seul == null || _seul == i ? 1 : 0.4,
+        duration: _fondu.duration!,
+        child: _buildLigne(i),
+      ),
+    ),
+  );
+
   Widget _buildLigne(int i) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+    padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
     child: Row(
       children: [
         Container(
           width: AppSpacing.lg,
           height: AppSpacing.xs,
           decoration: BoxDecoration(
-            color: couleurCourbe(context, i),
+            color: _couleur(i),
             borderRadius: BorderRadius.circular(AppSpacing.xxs),
           ),
         ),
@@ -162,9 +224,7 @@ class _GraphiquePointsState extends State<GraphiquePoints>
     ),
   );
 
-  /// Légende et valeurs du moment choisi : rien ne cache les courbes.
-  Widget _buildLegende() => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
+  Widget _buildEnteteLegende() => Row(
     children: [
       Text(
         _choisi == null
@@ -172,13 +232,49 @@ class _GraphiquePointsState extends State<GraphiquePoints>
             : _texteMoment(_courbe.x[_moment]),
         style: AppTypography.bodyStrong,
       ),
-      const SizedBox(height: AppSpacing.xs),
-      for (var i = 0; i < _courbe.noms.length; i++) _buildLigne(i),
+      const SizedBox(width: AppSpacing.md),
+      if (_courbe.noms.length > 1)
+        Expanded(
+          child: Text(
+            _seul == null
+                ? context.l10n.toucherunnom
+                : context.l10n.retoucherlenom,
+            textAlign: TextAlign.end,
+            style: AppTypography.caption.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
+    ],
+  );
+
+  /// Légende et valeurs du moment choisi : rien ne cache les courbes.
+  Widget _buildLegende() => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      _buildEnteteLegende(),
+      if (_courbe.noms.length == 1)
+        _buildLigne(0)
+      else
+        for (var i = 0; i < _courbe.noms.length; i++) _buildLigneTouchable(i),
     ],
   );
 
   @override
-  Widget build(BuildContext context) => Column(
+  Widget build(BuildContext context) => widget.compact
+      ? _buildCompact()
+      : _buildComplet();
+
+  Widget _buildCompact() => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      SizedBox(height: AppSizes.graphiqueCarte, child: _buildCourbes()),
+      const SizedBox(height: AppSpacing.sm),
+      _buildLegende(),
+    ],
+  );
+
+  Widget _buildComplet() => Column(
     children: [
       Expanded(flex: 3, child: _buildCourbes()),
       const SizedBox(height: AppSpacing.md),
@@ -241,6 +337,7 @@ class _PeintreCourbes extends CustomPainter {
   final _Zone zone;
   final double avancee; // 0 à 1 : part déjà dessinée
   final int? choisi;
+  final List<double> opacites; // une par courbe
   final List<Color> couleurs;
   final Color fond;
   final Color grille;
@@ -255,6 +352,7 @@ class _PeintreCourbes extends CustomPainter {
     required this.zone,
     required this.avancee,
     required this.choisi,
+    required this.opacites,
     required this.couleurs,
     required this.fond,
     required this.grille,
@@ -293,10 +391,12 @@ class _PeintreCourbes extends CustomPainter {
     }
   }
 
-  void _objectif(Canvas canvas, ObjectifCourbe objectif) {
+  void _objectif(Canvas canvas, ObjectifCourbe objectif, double opacite) {
+    if (opacite == 0) return;
+    final couleur = style.color!.withValues(alpha: style.color!.a * opacite);
     final y = zone.y(objectif.valeur);
     final trait = Paint()
-      ..color = style.color!
+      ..color = couleur
       ..strokeWidth = 1.5;
     for (var x = zone.cadre.left; x < zone.cadre.right; x += 10) {
       canvas.drawLine(
@@ -305,7 +405,11 @@ class _PeintreCourbes extends CustomPainter {
         trait,
       );
     }
-    final t = _texte(texteObjectif(objectif), style, textes);
+    final t = _texte(
+      texteObjectif(objectif),
+      style.copyWith(color: couleur),
+      textes,
+    );
     t.paint(canvas, Offset(zone.cadre.left + AppSpacing.xs, y - t.height));
   }
 
@@ -327,15 +431,18 @@ class _PeintreCourbes extends CustomPainter {
     return chemin;
   }
 
+  Color _teinte(int i) => couleurs[i].withValues(alpha: opacites[i]);
+
   void _point(Canvas canvas, Offset centre, Color couleur) => canvas
-    ..drawCircle(centre, 7, Paint()..color = fond)
+    ..drawCircle(centre, 7, Paint()..color = fond.withValues(alpha: couleur.a))
     ..drawCircle(centre, 5, Paint()..color = couleur);
 
   @override
   void paint(Canvas canvas, Size size) {
     _axes(canvas);
-    for (final o in courbe.objectifs) {
-      _objectif(canvas, o);
+    for (final (i, o) in courbe.objectifs.indexed) {
+      // Un objectif par équipe : il suit sa courbe
+      _objectif(canvas, o, courbe.objectifs.length > 1 ? opacites[i] : 1);
     }
     final moment = choisi;
     if (moment != null) {
@@ -361,7 +468,7 @@ class _PeintreCourbes extends CustomPainter {
       canvas.drawPath(
         _chemin(y),
         Paint()
-          ..color = couleurs[i]
+          ..color = _teinte(i)
           ..style = PaintingStyle.stroke
           ..strokeWidth = _epaisseur
           ..strokeCap = StrokeCap.round
@@ -373,7 +480,7 @@ class _PeintreCourbes extends CustomPainter {
       _point(
         canvas,
         Offset(zone.x(courbe.x[reperes]), zone.y(y[reperes])),
-        couleurs[i],
+        _teinte(i),
       );
     }
     canvas.restore();
@@ -384,6 +491,7 @@ class _PeintreCourbes extends CustomPainter {
       old.courbe != courbe ||
       old.avancee != avancee ||
       old.choisi != choisi ||
+      !listEquals(old.opacites, opacites) ||
       old.zone.cadre != zone.cadre ||
       old.fond != fond ||
       old.style != style;

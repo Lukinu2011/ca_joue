@@ -57,7 +57,7 @@ class PanneauHistorique extends StatelessWidget {
           _buildRepartition(context),
           const Padding(
             padding: EdgeInsets.all(AppSpacing.sm),
-            child: Divider(thickness: 1.5),
+            child: Divider(),
           ),
           Expanded(child: _buildListe(context)),
         ],
@@ -68,17 +68,15 @@ class PanneauHistorique extends StatelessWidget {
   Widget _buildEntete(BuildContext context) => Container(
     width: double.infinity,
     padding: const EdgeInsets.all(AppSpacing.lg),
-    color: Theme.of(context).primaryColor,
     child: Text(
       context.l10n.historiquedelapartie,
-      style: AppTypography.title.copyWith(color: AppColors.surAccent),
+      style: AppTypography.headline,
     ),
   );
 
   Widget _buildRepartition(BuildContext context) => Padding(
     padding: const EdgeInsets.all(AppSpacing.md),
     child: Card(
-      elevation: AppElevation.moyenne,
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.md),
         child: Column(
@@ -192,7 +190,6 @@ class CarteTour extends StatelessWidget {
         horizontal: AppSpacing.md,
         vertical: AppSpacing.xs,
       ),
-      elevation: AppElevation.basse,
       child: ExpansionTile(
         shape: const Border(),
         title: Row(

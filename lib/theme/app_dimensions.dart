@@ -3,35 +3,20 @@
 ///
 /// Contenu principal :
 ///  - AppSpacing : marges et espaces (grille de 4).
-///  - AppRadius : arrondis (+ formes asymétriques des cartes d'équipe).
+///  - AppRadius : arrondis.
 ///  - AppElevation : ombres.
 ///  - AppIconSize / AppSizes : tailles des icônes et éléments fixes.
 /// ============================================================================
 library;
 
-import 'package:flutter/material.dart';
+import 'dart:ui';
 
 abstract final class AppSpacing {
   static const double xxs = 2, xs = 4, sm = 8, md = 12, lg = 16, xl = 24;
 }
 
 abstract final class AppRadius {
-  static const double sm = 6, md = 8, lg = 12, xl = 20, xxl = 30;
-
-  static const RoundedRectangleBorder carteEquipe1 = RoundedRectangleBorder(
-    borderRadius: BorderRadius.only(
-      topRight: Radius.circular(xl),
-      bottomLeft: Radius.circular(xxl),
-      bottomRight: Radius.circular(xl),
-    ),
-  );
-  static const RoundedRectangleBorder carteEquipe2 = RoundedRectangleBorder(
-    borderRadius: BorderRadius.only(
-      topLeft: Radius.circular(xl),
-      bottomLeft: Radius.circular(xl),
-      bottomRight: Radius.circular(xxl),
-    ),
-  );
+  static const double sm = 6, md = 8, lg = 12, carte = 16, xl = 20, xxl = 30;
 }
 
 abstract final class AppElevation {
@@ -54,7 +39,7 @@ abstract final class AppSizes {
   static const double echelleMin = 0.7;
 
   /// Hauteur de toutes les barres d'application.
-  static const double appBar = 40;
+  static const double appBar = 44;
 
   /// Largeur réservée à l'icône d'un champ (préparation).
   static const double iconeChamp = 36;
@@ -65,8 +50,20 @@ abstract final class AppSizes {
   /// Bouton « Chibrer », à côté des couleurs.
   static const double boutonChibre = 50;
 
+  /// Bouton « + » de la page des joueurs.
+  static const double boutonAjout = 60;
+
+  /// Icône d'un bouton de l'accueil.
+  static const double pastilleMenu = 40;
+
   /// Ligne d'un menu déroulant des statistiques.
   static const double ligneMenu = 44;
+
+  /// Graphique d'un seul joueur, dans une carte dépliée.
+  static const double graphiqueCarte = 170;
+
+  /// Un mois du calendrier des parties.
+  static const double ligneCalendrier = 15;
 
   /// Repère d'un lieu sur la carte.
   static const double repereCarte = 44;

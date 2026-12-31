@@ -12,7 +12,8 @@ MyApp (main.dart)
    ├─ Page_Pomme_setup ──> Page_Pomme_game
    ├─ Page_Autres_Jeux_Selection ─┬─> Page_Mise_setup ──> Page_Mise_game
    │                              └─> Page_Rams_setup ──> Page_Rams_game
-   ├─ Page_Statistiques ──> Page_Carte
+   ├─ Page_Statistiques ─┬─> Page_Carte
+   │                     └─> Page_Calendrier
    └─ Page_Compte ──> Page_Pins   (Page_Compte : aussi ouverte depuis les 4 pages de préparation)
 
 Page_Regles : ouverte depuis les 4 pages de préparation et les 4 parties
@@ -33,9 +34,10 @@ Page_Regles : ouverte depuis les 4 pages de préparation et les 4 parties
 | `Page_Rams_setup` | Préparer un Ram's | comptes, objectif (21), points perdus par pomme (5), joueurs | idem ; moins de 2 joueurs : fenêtre pour compléter ; pas de variante |
 | `Page_Rams_game` | Plis de chaque joueur (passe, 0 à 5) à chaque tour | joueurs, tours, blind prise ; carte du plot (donneur) et blind en premier (joueur suivant) ; calcul dans `models/rams.dart` | tour incomplet (chaque joueur indiqué, 5 plis répartis ou tous passent), terminée, égalité, fin manuelle |
 | `Page_Comptage` (`commun/`) | Comptage avancé : répartir les cartes, toutes ou en partie | `Comptage` de la partie (en mémoire, vidé à la fin du tour) | atout, cartes restantes, plis incomplets (cartes pas multiples du nombre de joueurs : validation bloquée), dernier pli, match |
-| `Page_Statistiques` | Statistiques et parties enregistrées | Hive `comptes_box`, `parties_box` | vue parties / joueurs, mode, recherche, filtres ; menus : tri (critère et sens), période (jour, semaine, mois, année, avec flèches et calendrier), lieu (absent sans lieu enregistré) ; période et lieu valent pour les deux vues, rien d'enregistré |
+| `Page_Statistiques` | Statistiques et parties enregistrées | Hive `comptes_box`, `parties_box` | vue parties / joueurs, mode, recherche, filtres ; menus : tri (critère et sens), période (jour, semaine, mois, année, avec flèches et calendrier), lieu (absent sans lieu enregistré) ; période et lieu valent pour les deux vues, rien d'enregistré ; la carte dépliée d'un joueur montre sa courbe seule (`GraphiquePoints.compact`), sauf pour les anciennes statistiques |
 | `Page_Carte` | Où les parties ont été jouées : carte OpenStreetMap (internet) et liste des lieux ; deux parties à moins de 50 m sont au même lieu | `lieu` des parties (`parties_box`), `nomsLieux` | aucun lieu (réglage activé ou non), hors ligne (fond vide, liste visible) |
-| `Page_Graphique` | Courbes lisses des scores, selon l'heure des actions (sinon une action par pas) ; toucher ou glisser montre les scores à ce moment | `CourbePoints` (calculé, rien d'enregistré) | aucun point, moment choisi |
+| `Page_Graphique` | Courbes lisses des scores, selon l'heure des actions (sinon une action par pas) ; toucher ou glisser montre les scores à ce moment ; toucher un nom ne laisse que sa courbe, le retoucher les remet toutes | `CourbePoints` (calculé, rien d'enregistré) | aucun point, moment choisi, courbe seule |
+| `Page_Calendrier` | Nombre de parties par jour, une carte par année (un mois par ligne) ; toucher ou glisser montre le jour | `CalendrierParties` (calculé depuis `parties_box` et les anciennes statistiques des comptes, rien d'enregistré) | jeu choisi ou tous, jour choisi, aucune partie |
 | `Page_Regles` | Règles et variantes d'un jeu, avec l'avertissement « Vos règles avant tout ! » | textes de `models/regles_jeu.dart` et `models/variante.dart` | lecture seule, variantes dépliables |
 | `Page_Compte` | Créer, modifier, supprimer des joueurs | Hive `comptes_box` | chargement, recherche, liste vide |
 | `Page_Pins` | Pins d'un joueur : obtenus en relief, les autres gris, secrets en silhouette ; toucher un pin obtenu le met en premier à côté du nom | `CalculPins` (calculé depuis `parties_box`), choix dans `comptes_box` | niveau, avancée, pin choisi |
@@ -51,6 +53,7 @@ Page_Regles : ouverte depuis les 4 pages de préparation et les 4 parties
 | Autres jeux | Mise setup, Rams setup | boutons « Mise », « Ram's » | aucun | aucun |
 | Partie (×4), Statistiques | `Page_Graphique` | « Graphique » à côté de l'historique ; icône d'une partie terminée | `courbe` (`CourbePoints`) | aucun |
 | Statistiques | `Page_Carte` | icône carte de la barre | aucun | aucun |
+| Statistiques | `Page_Calendrier` | icône calendrier de la barre | aucun | aucun |
 | Paramètres | Thème personnalisé | « Ajouter un thème » ou ✏ | `existant` (`ThemePerso?`), `depart` (palette du thème utilisé), `onThemeChanged` | `String?` : id du thème enregistré |
 | `Page_Compte` | `Page_Pins` | toucher un joueur (même avec les pins désactivés) | `compte` | au retour : recharge les comptes |
 | Setup (×3) | Partie | « Commencer » (mémorise d'abord la configuration) | voir ci-dessous, `ouvrirchargementauto: false` | au retour : revérifie les sauvegardes |

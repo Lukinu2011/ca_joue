@@ -2,6 +2,7 @@
 /// etiquette.dart — Petit texte encadré, à côté d'un titre.
 ///
 /// Contenu principal :
+///  - TitreGroupe : titre discret au-dessus d'un groupe de réglages.
 ///  - Etiquette : texte sur fond du thème (« Points ×2 », variantes…).
 /// ============================================================================
 library;
@@ -43,4 +44,29 @@ class Etiquette extends StatelessWidget {
       ),
     );
   }
+}
+
+class TitreGroupe extends StatelessWidget {
+  final String texte;
+
+  const TitreGroupe(this.texte, {super.key});
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(
+      AppSpacing.xs,
+      AppSpacing.md,
+      AppSpacing.xs,
+      AppSpacing.xs,
+    ),
+    child: Semantics(
+      header: true,
+      child: Text(
+        texte,
+        style: AppTypography.captionStrong.copyWith(
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
+        ),
+      ),
+    ),
+  );
 }

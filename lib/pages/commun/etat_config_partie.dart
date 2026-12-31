@@ -28,7 +28,9 @@ import '../../models/variante.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_typography.dart';
 import '../../widgets/barre_app.dart';
+import '../../widgets/boutons.dart';
 import '../../widgets/choix_variante.dart';
+import '../../widgets/etiquette.dart';
 import '../../widgets/icone_pomme.dart';
 import '../../widgets/joueurs.dart';
 import '../../widgets/messages.dart';
@@ -228,11 +230,6 @@ abstract class EtatConfigPartie<T extends StatefulWidget> extends State<T> {
     IconData icone,
     String? suffixe,
   ) {
-    final couleurs = Theme.of(context).colorScheme;
-    OutlineInputBorder bordure(Color c, double largeur) => OutlineInputBorder(
-      borderSide: BorderSide(color: c, width: largeur),
-      borderRadius: BorderRadius.circular(AppRadius.md),
-    );
     return InputDecoration(
       isDense: true,
       contentPadding: const EdgeInsets.fromLTRB(
@@ -253,8 +250,6 @@ abstract class EtatConfigPartie<T extends StatefulWidget> extends State<T> {
         minWidth: AppSizes.iconeChamp,
         minHeight: kMinInteractiveDimension,
       ),
-      enabledBorder: bordure(couleurs.outline, 1),
-      focusedBorder: bordure(couleurs.primary, 2),
     );
   }
 
@@ -297,22 +292,43 @@ abstract class EtatConfigPartie<T extends StatefulWidget> extends State<T> {
   Widget _construireBouton(
     String libelle,
     IconData icone,
-    VoidCallback? onPressed,
-  ) => Expanded(
-    child: ElevatedButton.icon(
-      onPressed: onPressed,
-      icon: Icon(icone, size: AppIconSize.md),
-      label: FittedBox(
-        fit: BoxFit.scaleDown,
-        child: Text(libelle, style: AppTypography.button),
+    VoidCallback? onPressed, {
+    bool principal = false,
+  }) {
+    final image = Icon(icone, size: AppIconSize.md);
+    final texte = FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Text(libelle, style: AppTypography.button),
+    );
+    const taille = ButtonStyle(
+      minimumSize: WidgetStatePropertyAll(
+        Size.fromHeight(kMinInteractiveDimension),
       ),
-    ),
-  );
+    );
+    return Expanded(
+      child: Appui(
+        child: principal
+            ? FilledButton.icon(
+                onPressed: onPressed,
+                style: taille,
+                icon: image,
+                label: texte,
+              )
+            : ElevatedButton.icon(
+                onPressed: onPressed,
+                style: taille,
+                icon: image,
+                label: texte,
+              ),
+      ),
+    );
+  }
 
   Widget _construireGroupe(String titreGroupe, Widget a, Widget b) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      Text(titreGroupe, style: AppTypography.body),
-      Row(children: [a, const SizedBox(width: AppSpacing.lg), b]),
+      TitreGroupe(titreGroupe),
+      Row(children: [a, const SizedBox(width: AppSpacing.md), b]),
     ],
   );
 
@@ -322,6 +338,7 @@ abstract class EtatConfigPartie<T extends StatefulWidget> extends State<T> {
       context.l10n.commencer,
       Icons.flag,
       peutCommencer ? _commencer : null,
+      principal: true,
     ),
     _construireBouton(
       context.l10n.charger,

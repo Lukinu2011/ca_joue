@@ -298,7 +298,6 @@ void dialoguePointsSpeciaux(
                 decoration: InputDecoration(
                   labelText: ctx.l10n.points,
                   suffixText: ctx.l10n.pts,
-                  border: const OutlineInputBorder(),
                   counterText: '',
                 ),
                 onChanged: (_) => maj(() {}),

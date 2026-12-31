@@ -66,13 +66,12 @@ class ChoixVariante extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          l.variante,
-          textAlign: TextAlign.center,
-          style: AppTypography.body,
-        ),
-        Row(
+        TitreGroupe(l.variante),
+        Card(
+          margin: EdgeInsets.zero,
+          child: Row(
           children: [
+            const SizedBox(width: AppSpacing.md),
             Expanded(child: _buildListe(context)),
             IconButton(
               onPressed: () => dialogueVariante(context, valeur),
@@ -80,6 +79,7 @@ class ChoixVariante extends StatelessWidget {
               icon: const Icon(Icons.info_outline, size: AppIconSize.lg),
             ),
           ],
+        ),
         ),
       ],
     );

@@ -1218,13 +1218,21 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
     ),
   );
 
-  Widget _buildEquipes() => Row(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      _buildCarteEquipe(1),
-      const SizedBox(width: AppSpacing.lg),
-      _buildCarteEquipe(2),
-    ],
+  Widget _buildEquipes() => Padding(
+    padding: const EdgeInsets.fromLTRB(
+      AppSpacing.sm,
+      AppSpacing.xs,
+      AppSpacing.sm,
+      0,
+    ),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildCarteEquipe(1),
+        const SizedBox(width: AppSpacing.md),
+        _buildCarteEquipe(2),
+      ],
+    ),
   );
 
   /// Garde la place des cartes fermées : ouvertes, elles passent par-dessus
@@ -1316,7 +1324,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
   /// ORDRE des blocs de l'écran : déplacer une ligne pour réorganiser.
   Widget _buildDisposition() {
     const petit = SizedBox(height: AppSpacing.sm);
-    const separateur = Divider(thickness: 1.5);
+    const separateur = Divider();
     return Column(
       children: [
         Expanded(

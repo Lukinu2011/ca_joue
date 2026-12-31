@@ -2,7 +2,6 @@
 /// outils_stats.dart — Commandes au-dessus des statistiques.
 ///
 /// Contenu principal :
-///  - Appui : rétrécit un peu dès que le doigt touche.
 ///  - MenuStats : bouton à deux lignes (nom, choix) qui ouvre un menu.
 ///  - BarrePeriode : période affichée, avec la précédente et la suivante.
 ///  - RechercheStats : champ arrondi et bouton des filtres.
@@ -16,37 +15,7 @@ import '../../models/periode.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/app_typography.dart';
-
-class Appui extends StatefulWidget {
-  final Widget child;
-
-  const Appui({super.key, required this.child});
-
-  @override
-  State<Appui> createState() => _AppuiState();
-}
-
-class _AppuiState extends State<Appui> {
-  bool _appuye = false;
-
-  void _changer(bool valeur) {
-    if (_appuye != valeur) setState(() => _appuye = valeur);
-  }
-
-  @override
-  Widget build(BuildContext context) => Listener(
-    onPointerDown: (_) => _changer(true),
-    onPointerUp: (_) => _changer(false),
-    onPointerCancel: (_) => _changer(false),
-    child: AnimatedScale(
-      // Animations réduites : l'encre du bouton suffit
-      scale: _appuye && !MediaQuery.disableAnimationsOf(context) ? 0.97 : 1,
-      duration: const Duration(milliseconds: 100),
-      curve: Curves.easeOut,
-      child: widget.child,
-    ),
-  );
-}
+import '../boutons.dart';
 
 /// Une ligne du menu. [separe] : trait au-dessus.
 typedef ChoixMenu<T> = ({T valeur, String texte, IconData? icone, bool separe});

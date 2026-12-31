@@ -122,3 +122,9 @@
 31.12.2026 14:59 - Jass et Mise : dernier pli par équipe, avec un bouton sous chaque saisie à la place de la fenêtre
 31.12.2026 14:59 - Pomme et Ram's : lancer sans joueurs ouvre une fenêtre pour compléter avec des invités
 31.12.2026 14:59 - Invités sans nom (« Invité 1 », « Invité 2 »…), ajoutés d'un seul appui
+31.12.2026 15:26 - Nouveau style de toutes les pages : cartes sans ombre, champs remplis, action principale en couleur, titres centrés, retour en glissant
+31.12.2026 15:26 - Nombres de pommes en brun quand l'apparence « Patate » est choisie
+31.12.2026 15:26 - Graphique des points : toucher un nom ne montre que sa courbe
+31.12.2026 15:26 - Statistiques : graphique de la partie avec un seul joueur, dans sa carte dépliée
+31.12.2026 15:26 - Statistiques : nouvelle page « Parties par jour », sur toutes les années
+31.12.2026 15:26 - Graphique des points : plus vide quand tout est noté dans la première seconde

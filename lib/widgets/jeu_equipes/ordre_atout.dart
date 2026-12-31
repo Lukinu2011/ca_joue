@@ -684,7 +684,6 @@ class _DialogueTableState extends State<_DialogueTable> {
       hintStyle: AppTypography.body.copyWith(color: AppColors.discret),
       suffixText: context.l10n.pts,
       errorText: _manque(o) ? context.l10n.obligatoire : null,
-      border: const OutlineInputBorder(),
     ),
   );
 

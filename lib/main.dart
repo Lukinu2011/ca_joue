@@ -194,7 +194,9 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           // Même mise en page sur petit téléphone et sur tablette
-          builder: (context, page) => MiseAEchelle(child: page!),
+          builder: (context, page) => MiseAEchelle(
+            child: DropdownButtonHideUnderline(child: page!),
+          ),
           locale: _locale,
           localizationsDelegates: [
             AppLocalizations.localizationsDelegates[0],

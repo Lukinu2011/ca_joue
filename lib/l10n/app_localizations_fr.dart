@@ -2785,6 +2785,23 @@ class AppLocalizationsFr extends AppLocalizations {
   String actionnumero(int n) {
     return 'Action $n';
   }
+
+  @override
+  String get partiesparjour => 'Parties par jour';
+
+  @override
+  String get toucherunnom => 'Touchez un nom pour ne voir que lui';
+
+  @override
+  String get retoucherlenom => 'Touchez-le de nouveau pour tout revoir';
+
+  @override
+  String get toucherunjour => 'Touchez un jour pour voir le détail';
+
+  @override
+  String partiesdujour(String jour, String parties) {
+    return '$jour : $parties';
+  }
 }
 
 /// The translations for French, as used in Switzerland (`fr_CH`).
@@ -5567,5 +5584,22 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
   @override
   String actionnumero(int n) {
     return 'Action $n';
+  }
+
+  @override
+  String get partiesparjour => 'Parties par jour';
+
+  @override
+  String get toucherunnom => 'Touchez un nom pour ne voir que lui';
+
+  @override
+  String get retoucherlenom => 'Touchez-le de nouveau pour tout revoir';
+
+  @override
+  String get toucherunjour => 'Touchez un jour pour voir le détail';
+
+  @override
+  String partiesdujour(String jour, String parties) {
+    return '$jour : $parties';
   }
 }

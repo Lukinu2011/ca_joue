@@ -7,6 +7,7 @@
 ///  - IconeLot : plusieurs pommes en barres (tarte, ou paquet de chips).
 ///  - IconeOiseau : tous les plis d'un tour de Ram's.
 ///  - nomPomme() / nomPommes() : « Pomme » ou « Patate », et au pluriel.
+///  - couleurPommes() : couleur des nombres de pommes ou de patates.
 ///  - symbolePomme / symboleOiseau / TextePomme : texte dont les symboles
 ///    deviennent des icônes.
 ///  - _PeintrePatate / _PeintreTarte / _PeintreChips : dessins, dans un carré de 100.
@@ -37,6 +38,12 @@ String nomPommes(AppLocalizations l) => PremierAvril.actif
         SkinPomme.pomme => l.pommes,
         SkinPomme.patate => l.patates,
       };
+
+/// Nombres de pommes : rouges, ou bruns quand ce sont des patates.
+Color couleurPommes(BuildContext context) => switch (AffichageJeu.skinPomme) {
+  SkinPomme.pomme => AppColors.statPommes,
+  SkinPomme.patate => AppColors.nombrePatates(Theme.of(context).brightness),
+};
 
 class IconePomme extends StatelessWidget {
   /// Sur les cartes des joueurs, en chiffres comme en barres.

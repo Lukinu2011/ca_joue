@@ -247,7 +247,6 @@ class _Page_Theme_PersonnaliseState extends State<Page_Theme_Personnalise> {
     maxLength: 24,
     decoration: InputDecoration(
       labelText: context.l10n.nomdutheme,
-      border: const OutlineInputBorder(),
     ),
   );
 
@@ -456,7 +455,7 @@ class _Apercu extends StatelessWidget {
                   ),
                   child: Row(
                     children: [
-                      Icon(Icons.arrow_back, color: p.texte),
+                      Icon(Icons.arrow_back_ios_new, color: p.texte),
                       const SizedBox(width: 10),
                       Text(
                         context.l10n.joueurs,
@@ -761,7 +760,6 @@ class _OngletHexState extends State<_OngletHex> {
             decoration: InputDecoration(
               labelText: context.l10n.codehexadecimal,
               prefixText: '#',
-              border: const OutlineInputBorder(),
               errorText: valide ? null : context.l10n.erreurhex,
             ),
             onChanged: (t) {

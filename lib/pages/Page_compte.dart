@@ -20,9 +20,9 @@ import '../gestionnaire_comptes.dart';
 import '../l10n/l10n_ext.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_dimensions.dart';
-import '../theme/app_theme.dart';
 import '../theme/app_typography.dart';
 import '../widgets/barre_app.dart';
+import '../widgets/boutons.dart';
 import '../widgets/confirmation.dart';
 import '../widgets/pins_joueur.dart';
 import 'Page_Pins.dart';
@@ -119,19 +119,6 @@ class _Page_CompteState extends State<Page_Compte> {
       );
 
   // ================= FORMULAIRE =================
-  InputDecoration _decoration(String libelle) {
-    final contour = Theme.of(context).colorScheme.outline;
-    OutlineInputBorder bordure(Color c, [double largeur = 1]) =>
-        OutlineInputBorder(borderSide: BorderSide(color: c, width: largeur));
-    return InputDecoration(
-      labelText: libelle,
-      enabledBorder: bordure(contour),
-      focusedBorder: bordure(contour, 2),
-      errorBorder: bordure(AppColors.danger),
-      focusedErrorBorder: bordure(AppColors.danger, 2),
-    );
-  }
-
   void _ouvrirPopupCompte({CompteJoueur? compteAModifier}) {
     final l = context.l10n;
     final formKey = GlobalKey<FormState>();
@@ -146,14 +133,14 @@ class _Page_CompteState extends State<Page_Compte> {
       children: [
         TextFormField(
           initialValue: prenom,
-          decoration: _decoration(l.prenom),
+          decoration: InputDecoration(labelText: l.prenom),
           validator: obligatoire,
           onChanged: (v) => prenom = v.trim(),
         ),
         const SizedBox(height: AppSpacing.lg),
         TextFormField(
           initialValue: nom,
-          decoration: _decoration(l.nom),
+          decoration: InputDecoration(labelText: l.nom),
           validator: (v) =>
               obligatoire(v) ??
               (_existe(prenom, v!.trim(), compteAModifier)
@@ -177,13 +164,9 @@ class _Page_CompteState extends State<Page_Compte> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: Text(
-              l.annuler,
-              style: AppTypography.button.copyWith(color: AppColors.danger),
-            ),
+            child: Text(l.annuler),
           ),
           FilledButton(
-            style: ctx.boutons.valider,
             onPressed: () async {
               if (!formKey.currentState!.validate()) return;
               await _enregistrer(compteAModifier, prenom, nom);
@@ -195,10 +178,7 @@ class _Page_CompteState extends State<Page_Compte> {
                 Navigator.of(context).pop();
               }
             },
-            child: Text(
-              compteAModifier == null ? l.ajouter : l.modifier,
-              style: AppTypography.button.copyWith(color: AppColors.succes),
-            ),
+            child: Text(compteAModifier == null ? l.ajouter : l.modifier),
           ),
         ],
       ),
@@ -218,7 +198,6 @@ class _Page_CompteState extends State<Page_Compte> {
         isDense: true,
         prefixIcon: const Icon(Icons.search, size: AppIconSize.md),
         hintText: context.l10n.rechercherjoueur,
-        border: const OutlineInputBorder(),
       ),
       onChanged: (v) => setState(() => _recherche = v),
     ),
@@ -289,24 +268,30 @@ class _Page_CompteState extends State<Page_Compte> {
       );
     }
     return ListView.builder(
+      // Le bouton « + » ne cache pas le dernier joueur
+      padding: const EdgeInsets.only(
+        top: AppSpacing.xs,
+        bottom: AppSizes.boutonAjout + AppSpacing.xl * 2,
+      ),
       itemCount: filtres.length,
       itemBuilder: (_, i) => _buildCarteJoueur(filtres[i]),
     );
   }
 
   Widget _buildBoutonAjout() => Align(
-    alignment: const AlignmentDirectional(0.9, 0.8),
-    child: IconButton.filled(
+    alignment: const AlignmentDirectional(0.9, 0.9),
+    child: Appui(child: IconButton.filled(
       onPressed: _ouvrirPopupCompte,
-      icon: const Icon(Icons.add, size: 48),
+      icon: const Icon(Icons.add, size: AppIconSize.xl),
       tooltip: context.l10n.ajouterunnouveaujoueur,
-      style: context.boutons.iconeCarree.merge(
-        IconButton.styleFrom(
-          fixedSize: const Size(72, 72),
-          minimumSize: Size.zero,
-        ),
+      style: IconButton.styleFrom(
+        fixedSize: const Size.square(AppSizes.boutonAjout),
+        backgroundColor: Theme.of(context).colorScheme.secondary,
+        foregroundColor: Theme.of(context).colorScheme.onSecondary,
+        elevation: AppElevation.carte,
+        shadowColor: AppColors.ombreLegere,
       ),
-    ),
+    )),
   );
 
   @override

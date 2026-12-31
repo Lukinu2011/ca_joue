@@ -5,6 +5,7 @@
 ///  - EvenementPoints : points gagnés ou perdus à un moment.
 ///  - CourbePoints() : scores cumulés, placés selon l'heure des actions.
 ///  - CourbePoints.dePartie() : à partir d'une partie enregistrée.
+///  - seule() : la courbe d'un seul joueur ou d'une équipe.
 ///  - tangentes() : courbe lisse qui ne dépasse jamais les vrais scores.
 ///  - graduations() : valeurs rondes de l'axe.
 /// ============================================================================
@@ -50,7 +51,8 @@ class CourbePoints {
     List<ObjectifCourbe> objectifs = const [],
     Iterable<(int, int)> pauses = const [],
   }) {
-    final parHeure = evenements.any((e) => e.heure != null);
+    // Tout dans la première seconde : pas de durée à montrer
+    final parHeure = evenements.any((e) => (e.heure ?? 0) > 0);
     double temps(int heure) => pauses
         .fold<int>(
           heure,
@@ -133,6 +135,18 @@ class CourbePoints {
         if (n != null) j: n == 0 ? -penalite.toDouble() : n.toDouble(),
     },
     heure: heure,
+  );
+
+  /// Courbe d'un seul joueur ou d'une équipe, avec son objectif.
+  CourbePoints seule(int i, {String? nom}) => CourbePoints._(
+    [nom ?? noms[i]],
+    [
+      if (objectifs.isNotEmpty)
+        (nom: null, valeur: objectifs[objectifs.length > 1 ? i : 0].valeur),
+    ],
+    parHeure,
+    x,
+    [scores[i]],
   );
 
   /// Rien à dessiner avant le premier point.

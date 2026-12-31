@@ -15,6 +15,7 @@
 library;
 
 import 'package:dynamic_color/dynamic_color.dart';
+import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -103,6 +104,22 @@ class PaletteTheme {
 
   /// Couleur du joueur qui fait atout (rose par défaut).
   Color get atoutEffectif => atout ?? AppColors.atout;
+
+  /// Cartes et menus. Un thème où ils se confondent avec le fond (créé avant
+  /// les cartes sans ombre) reçoit une nuance un peu décalée.
+  Color get carte {
+    double clarte(Color c) => Hct.fromInt(c.toARGB32()).tone;
+    return (clarte(surfaceContainer) - clarte(fond)).abs() < 3
+        ? Color.lerp(surfaceContainer, texte, 0.07)!
+        : surfaceContainer;
+  }
+
+  /// Boutons et champs : visibles sur le fond comme sur une carte.
+  Color get remplissage => Color.lerp(carte, texte, 0.11)!;
+
+  /// Fenêtres, feuilles et historique. En sombre, plus clair que la page.
+  Color get fenetre =>
+      brightness == Brightness.dark ? Color.lerp(fond, carte, 0.4)! : fond;
 
   /// Les nuances non fournies ([primary], [surface], [ombres],
   /// [texteAccent]) sont déduites des couleurs choisies.
@@ -203,36 +220,36 @@ class PaletteTheme {
 const Map<ThemeApp, PaletteTheme> palettesThemes = {
   ThemeApp.clair: PaletteTheme(
     brightness: Brightness.light,
-    fond: Colors.white,
-    appBar: Color.fromARGB(255, 235, 235, 235),
+    fond: Color(0xFFF2F2F7),
+    appBar: Color(0xFFF2F2F7),
     primary: Color(0xFF2E2E2E),
     outline: Color(0xFF000000),
-    surfaceContainer: Color(0xFFEAEAEA),
-    surface: Color(0xFFE0E0E0),
-    texte: Color(0xFF2D2D2D),
+    surfaceContainer: Color(0xFFFFFFFF),
+    surface: Color(0xFFF7F7FA),
+    texte: Color(0xFF1C1C1E),
     bordure: Color(0xFF000000),
-    fillBouton: Color(0xFFEAEAEA),
+    fillBouton: Color(0xFFFFFFFF),
     ombres: Color.fromARGB(65, 0, 0, 0),
     tint: Color(0xFF000000),
-    accent: Colors.green,
+    accent: Color(0xFF248A3D),
     texteAccent: Colors.white,
     cerclePropre: Color.fromARGB(255, 14, 224, 21), // cercle de l'équipe + barre Pomme
     cercleFond: Color(0xB24E4E4E), // fond des cercles de score
   ),
   ThemeApp.sombre: PaletteTheme(
     brightness: Brightness.dark,
-    fond: Color(0xFF212121),
-    appBar: Color(0xFF191919),
+    fond: Color(0xFF1C1C1E),
+    appBar: Color(0xFF1C1C1E),
     primary: Color(0xFFF7F7F7),
     outline: Color(0xFFFFFFFF),
-    surfaceContainer: Color(0xFF222222),
-    surface: Color(0xFF131313),
+    surfaceContainer: Color(0xFF2C2C2E),
+    surface: Color(0xFF242426),
     texte: Color(0xFFF7F7F7),
     bordure: Color(0xFFFFFFFF),
-    fillBouton: Color(0xFF222222),
+    fillBouton: Color(0xFF2C2C2E),
     ombres: Color(0xFFC6C6C6),
     tint: Color(0xFFFFFFFF),
-    accent: Colors.green,
+    accent: Color(0xFF2F9E44),
     texteAccent: Colors.white,
     cerclePropre: Color.fromARGB(255, 14, 224, 21), // cercle de l'équipe + barre Pomme
     cercleFond: Color(0xB24E4E4E), // fond des cercles de score
@@ -244,11 +261,11 @@ const Map<ThemeApp, PaletteTheme> palettesThemes = {
     appBar: Color(0xFF000000),
     primary: Color(0xFFF2F2F2),
     outline: Color(0xFFBDBDBD),
-    surfaceContainer: Color(0xFF141414),
-    surface: Color(0xFF0A0A0A),
+    surfaceContainer: Color(0xFF1C1C1E),
+    surface: Color(0xFF101011),
     texte: Color(0xFFF2F2F2),
     bordure: Color(0xFFBDBDBD),
-    fillBouton: Color(0xFF141414),
+    fillBouton: Color(0xFF1C1C1E),
     ombres: Color(0xFF8A8A8A),
     tint: Color(0xFFBDBDBD),
     accent: Color(0xFF43A047),
@@ -591,7 +608,6 @@ class ThemeBoutons extends ThemeExtension<ThemeBoutons> {
   final ButtonStyle plat; // bouton sans ombre (ex: "Charger")
   final ButtonStyle transparent; // bouton sans fond (ex: "Historique")
   final ButtonStyle suppression; // action destructive (rouge)
-  final ButtonStyle valider; // validation d'un formulaire
   final ButtonStyle validerPoints; // validation des points (vert, arrondi)
   final ButtonStyle iconeCarree; // IconButton à coins arrondis
 
@@ -602,7 +618,6 @@ class ThemeBoutons extends ThemeExtension<ThemeBoutons> {
     required this.plat,
     required this.transparent,
     required this.suppression,
-    required this.valider,
     required this.validerPoints,
     required this.iconeCarree,
   });
@@ -612,13 +627,12 @@ class ThemeBoutons extends ThemeExtension<ThemeBoutons> {
         RoundedRectangleBorder(borderRadius: BorderRadius.circular(r));
 
     return ThemeBoutons(
-      menu: ElevatedButton.styleFrom(elevation: 10, shape: arrondi(14)),
-      annonce: ElevatedButton.styleFrom(
-        elevation: 10,
-        backgroundColor: p.surfaceContainer,
-        shape: arrondi(12),
+      menu: ElevatedButton.styleFrom(
+        backgroundColor: p.carte,
+        shape: arrondi(AppRadius.xl),
       ),
-      ajouter: ElevatedButton.styleFrom(elevation: 3, shape: arrondi(6)),
+      annonce: ElevatedButton.styleFrom(shape: arrondi(AppRadius.carte)),
+      ajouter: ElevatedButton.styleFrom(shape: arrondi(AppRadius.md)),
       plat: ElevatedButton.styleFrom(elevation: 0),
       transparent: ElevatedButton.styleFrom(
         elevation: 0,
@@ -629,7 +643,6 @@ class ThemeBoutons extends ThemeExtension<ThemeBoutons> {
         backgroundColor: p.danger,
         foregroundColor: Colors.white,
       ),
-      valider: FilledButton.styleFrom(backgroundColor: p.fillBouton),
       validerPoints: ElevatedButton.styleFrom(
         backgroundColor: const Color.fromARGB(255, 48, 179, 8),
         foregroundColor: Colors.white,
@@ -647,7 +660,6 @@ class ThemeBoutons extends ThemeExtension<ThemeBoutons> {
     ButtonStyle? plat,
     ButtonStyle? transparent,
     ButtonStyle? suppression,
-    ButtonStyle? valider,
     ButtonStyle? validerPoints,
     ButtonStyle? iconeCarree,
   }) {
@@ -658,7 +670,6 @@ class ThemeBoutons extends ThemeExtension<ThemeBoutons> {
       plat: plat ?? this.plat,
       transparent: transparent ?? this.transparent,
       suppression: suppression ?? this.suppression,
-      valider: valider ?? this.valider,
       validerPoints: validerPoints ?? this.validerPoints,
       iconeCarree: iconeCarree ?? this.iconeCarree,
     );
@@ -692,20 +703,47 @@ Color couleurAdversaire(Color equipe) {
   return Color(Hct.from(c.hue, c.chroma * 0.6, clarte).toInt());
 }
 
+/// L'étiquette d'un champ rempli reste dans le champ, au lieu de couper son
+/// bord.
+class _BordureChamp extends OutlineInputBorder {
+  const _BordureChamp({super.borderRadius, super.borderSide});
+
+  @override
+  bool get isOutline => false;
+}
+
+/// Champ sans contour ; un trait de couleur dit qu'il est choisi ou incorrect.
+OutlineInputBorder _bordureChamp([Color? couleur]) => _BordureChamp(
+  borderRadius: BorderRadius.circular(AppRadius.lg),
+  borderSide: couleur == null
+      ? BorderSide.none
+      : BorderSide(color: couleur, width: 2),
+);
+
 ThemeData construireTheme(PaletteTheme p) {
   final ColorScheme schema = p.brightness == Brightness.light
-      ? ColorScheme.light(
-          primary: p.primary,
-          outline: p.outline,
-          surfaceContainer: p.surfaceContainer,
-          surface: p.surface,
-        )
-      : ColorScheme.dark(
-          primary: p.primary,
-          outline: p.outline,
-          surfaceContainer: p.surfaceContainer,
-          surface: p.surface,
-        );
+      ? const ColorScheme.light()
+      : const ColorScheme.dark();
+  final couleurs = schema.copyWith(
+    primary: p.primary,
+    onPrimary: p.brightness == Brightness.light
+        ? AppColors.blanc
+        : AppColors.noir,
+    primaryContainer: p.primary,
+    secondary: p.accent,
+    onSecondary: p.texteAccent,
+    secondaryContainer: p.remplissage,
+    onSecondaryContainer: p.texte,
+    outline: p.outline,
+    outlineVariant: p.texte.withValues(alpha: 0.14),
+    onSurface: p.texte,
+    onSurfaceVariant: p.texte.withValues(alpha: 0.72),
+    surface: p.surface,
+    surfaceContainerLow: p.carte,
+    surfaceContainer: p.carte,
+    surfaceContainerHigh: p.fenetre,
+    surfaceContainerHighest: p.remplissage,
+  );
 
   final formeBouton = RoundedRectangleBorder(
     borderRadius: BorderRadius.circular(AppRadius.lg),
@@ -714,28 +752,116 @@ ThemeData construireTheme(PaletteTheme p) {
   return ThemeData(
     brightness: p.brightness,
     scaffoldBackgroundColor: p.fond,
-    appBarTheme: AppBarTheme(backgroundColor: p.appBar),
-    colorScheme: schema,
+    canvasColor: p.carte, // listes déroulantes
+    appBarTheme: AppBarTheme(
+      // Se teinte quand le contenu passe dessous, à la place d'un trait
+      backgroundColor: WidgetStateColor.resolveWith(
+        (etats) => etats.contains(WidgetState.scrolledUnder)
+            ? Color.lerp(p.appBar, p.texte, 0.06)!
+            : p.appBar,
+      ),
+      foregroundColor: p.texte,
+      surfaceTintColor: AppColors.transparent,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      centerTitle: true,
+    ),
+    actionIconTheme: ActionIconThemeData(
+      backButtonIconBuilder: (_) =>
+          const Icon(Icons.arrow_back_ios_new, size: AppIconSize.md),
+    ),
+    // Entre et sort par le même côté ; le geste de retour suit le doigt
+    pageTransitionsTheme: PageTransitionsTheme(
+      builders: {
+        for (final plateforme in TargetPlatform.values)
+          plateforme: const CupertinoPageTransitionsBuilder(),
+      },
+    ),
+    colorScheme: couleurs,
     splashFactory: const EncreHaptique(), // vibration des boutons
     fontFamily: AppTypography.police,
     textTheme: AppTypography.textTheme.copyWith(
       bodyMedium: AppTypography.body.copyWith(color: p.texte),
     ),
-    cardTheme: CardThemeData(surfaceTintColor: p.tint),
+    // Le relief vient de la couleur, pas d'une ombre
+    cardTheme: CardThemeData(
+      color: p.carte,
+      surfaceTintColor: AppColors.transparent,
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.carte),
+      ),
+    ),
+    dividerTheme: DividerThemeData(
+      color: couleurs.outlineVariant,
+      thickness: 1,
+    ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: p.fenetre,
+      surfaceTintColor: AppColors.transparent,
+      titleTextStyle: AppTypography.headline.copyWith(color: p.texte),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.xl),
+      ),
+    ),
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: p.fenetre,
+      surfaceTintColor: AppColors.transparent,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xl)),
+      ),
+    ),
+    drawerTheme: DrawerThemeData(
+      backgroundColor: p.fenetre,
+      surfaceTintColor: AppColors.transparent,
+    ),
+    popupMenuTheme: PopupMenuThemeData(
+      color: p.carte,
+      surfaceTintColor: AppColors.transparent,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.carte),
+      ),
+    ),
+    snackBarTheme: SnackBarThemeData(
+      behavior: SnackBarBehavior.floating,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.carte),
+      ),
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: p.remplissage,
+      border: _bordureChamp(),
+      enabledBorder: _bordureChamp(),
+      focusedBorder: _bordureChamp(p.accent),
+      errorBorder: _bordureChamp(p.danger),
+      focusedErrorBorder: _bordureChamp(p.danger),
+    ),
+    switchTheme: SwitchThemeData(
+      thumbColor: const WidgetStatePropertyAll(AppColors.blanc),
+      trackColor: WidgetStateProperty.resolveWith(
+        (etats) => etats.contains(WidgetState.selected)
+            ? p.accent
+            : p.texte.withValues(alpha: 0.25),
+      ),
+      trackOutlineColor: const WidgetStatePropertyAll(AppColors.transparent),
+    ),
 
     // --- Styles par défaut des boutons ---
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        backgroundColor: p.surfaceContainer,
+        backgroundColor: p.remplissage,
         foregroundColor: p.primary,
-        elevation: 4,
+        elevation: 0,
+        // Inactif : s'efface, au lieu de ressortir plus foncé
+        disabledBackgroundColor: p.remplissage.withValues(alpha: 0.5),
         shape: formeBouton,
       ),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        backgroundColor: p.primary,
-        foregroundColor: p.fond,
+        backgroundColor: p.accent,
+        foregroundColor: p.texteAccent,
         shape: formeBouton,
       ),
     ),
@@ -745,7 +871,7 @@ ThemeData construireTheme(PaletteTheme p) {
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         foregroundColor: p.primary,
-        side: BorderSide(color: p.bordure),
+        side: BorderSide(color: p.bordure.withValues(alpha: 0.35)),
         shape: formeBouton,
       ),
     ),
@@ -753,6 +879,10 @@ ThemeData construireTheme(PaletteTheme p) {
       style: SegmentedButton.styleFrom(
         selectedBackgroundColor: p.accent,
         selectedForegroundColor: p.texteAccent,
+        backgroundColor: p.remplissage,
+        foregroundColor: p.texte,
+        side: BorderSide.none,
+        shape: formeBouton,
       ),
     ),
     chipTheme: ChipThemeData(
@@ -760,8 +890,6 @@ ThemeData construireTheme(PaletteTheme p) {
       backgroundColor: p.fond,
       labelStyle: AppTypography.caption.copyWith(color: p.texte),
     ),
-
-    
 
     extensions: [
       ThemeCouleurs(

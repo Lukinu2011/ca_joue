@@ -1228,5 +1228,11 @@
   "completertable": "Il faut au moins {n} joueurs. « Compléter » ajoute des invités sans nom jusqu'à ce nombre :",
   "@completertable": {"placeholders": {"n": {"type": "int"}}},
   "actionnumero": "Action {n}",
-  "@actionnumero": {"placeholders": {"n": {"type": "int"}}}
+  "@actionnumero": {"placeholders": {"n": {"type": "int"}}},
+  "partiesparjour": "Parties par jour",
+  "toucherunnom": "Touchez un nom pour ne voir que lui",
+  "retoucherlenom": "Touchez-le de nouveau pour tout revoir",
+  "toucherunjour": "Touchez un jour pour voir le détail",
+  "partiesdujour": "{jour} : {parties}",
+  "@partiesdujour": {"placeholders": {"jour": {"type": "String"}, "parties": {"type": "String"}}}
 }

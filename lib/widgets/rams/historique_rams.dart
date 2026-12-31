@@ -35,7 +35,7 @@ class PanneauHistoriqueRams extends StatelessWidget {
     final l = context.l10n;
     final (texte, couleur) = switch (tour.plis[joueur]) {
       null => (l.passe, AppColors.discret),
-      0 => ('$symbolePomme ${-penalite} ${l.pts}', AppColors.danger),
+      0 => ('$symbolePomme ${-penalite} ${l.pts}', couleurPommes(context)),
       final plis => (
         '${plis == ScoresRams.plisParTour ? '$symboleOiseau ' : ''}+$plis ${l.pts}',
         couleurGain(context, plis),
@@ -97,7 +97,6 @@ class PanneauHistoriqueRams extends StatelessWidget {
       horizontal: AppSpacing.md,
       vertical: AppSpacing.xs,
     ),
-    elevation: AppElevation.basse,
     child: Padding(
       padding: const EdgeInsets.all(AppSpacing.md),
       child: Column(

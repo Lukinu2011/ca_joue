@@ -62,8 +62,8 @@ class BoiteJoueurs extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(AppSpacing.xs),
       decoration: BoxDecoration(
-        border: Border.all(color: Theme.of(context).colorScheme.outline),
-        borderRadius: BorderRadius.circular(AppRadius.md),
+        color: Theme.of(context).colorScheme.surfaceContainer,
+        borderRadius: BorderRadius.circular(AppRadius.lg),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -100,18 +100,15 @@ class BoiteJoueurs extends StatelessWidget {
     );
   }
 
-  /// Étiquette en relief, détachée du fond de la boîte.
+  /// Étiquette détachée du fond de la boîte.
   Widget _buildLigneJoueur(BuildContext context, int i) => Card(
-    elevation: AppElevation.moyenne,
+    color: Theme.of(context).colorScheme.surfaceContainerHighest,
     margin: const EdgeInsets.symmetric(
       horizontal: AppSpacing.xxs,
       vertical: AppSpacing.xxs,
     ),
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(AppRadius.sm),
-      side: BorderSide(
-        color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.4),
-      ),
     ),
     child: _buildContenuLigne(i),
   );
@@ -238,7 +235,6 @@ Widget _champRecherche(BuildContext context, ValueChanged<String> onChanged) =>
         isDense: true,
         prefixIcon: const Icon(Icons.search),
         hintText: context.l10n.rechercherjoueur,
-        border: const OutlineInputBorder(),
       ),
       onChanged: onChanged,
     );

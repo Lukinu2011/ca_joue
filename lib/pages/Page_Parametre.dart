@@ -904,7 +904,12 @@ class _Page_ParametreState extends State<Page_Parametre> {
   ];
 
   Widget _buildTitre(String titre) => Padding(
-    padding: const EdgeInsets.only(top: AppSpacing.xl, bottom: AppSpacing.sm),
+    padding: const EdgeInsets.fromLTRB(
+      AppSpacing.xs,
+      AppSpacing.lg,
+      AppSpacing.xs,
+      AppSpacing.sm,
+    ),
     child: Semantics(
       header: true,
       child: Text(titre, style: AppTypography.headline),
@@ -921,10 +926,17 @@ class _Page_ParametreState extends State<Page_Parametre> {
         padding: const EdgeInsets.all(AppSpacing.lg),
         children: [
           _buildTitre(l.affichage),
-          _buildSelecteurTheme(),
-          _buildThemeActif(),
-          _buildSelecteurLangue(),
-          _buildRetourHaptique(),
+          Card(
+            margin: const EdgeInsets.only(bottom: AppSpacing.xs),
+            child: Column(
+              children: [
+                _buildSelecteurTheme(),
+                _buildThemeActif(),
+                _buildSelecteurLangue(),
+                _buildRetourHaptique(),
+              ],
+            ),
+          ),
           _buildSectionMode(l.commun, _buildAffichageCommun()),
           _buildSectionMode(l.jass, _buildAffichageEquipes('jass')),
           _buildSectionMode(l.mise, _buildAffichageEquipes('mise')),

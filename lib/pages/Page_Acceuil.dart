@@ -11,10 +11,10 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../l10n/l10n_ext.dart';
 import '../main.dart';
 import '../theme/app_dimensions.dart';
-import '../theme/app_colors.dart';
 import '../theme/app_typography.dart';
 import '../widgets/barre_app.dart';
 import '../widgets/boutons.dart';
@@ -69,32 +69,26 @@ class Page_Acceuil extends StatelessWidget {
     ],
   );
 
-  Widget _buildTitre(BuildContext context) {
-    final ombre =
-        Theme.of(context).extension<ThemeCouleurs>()?.couleurshadowscustom ??
-        AppColors.ombreTitre;
-    return Text(
-      context.l10n.apptitre,
-      maxLines: 2,
-      textAlign: TextAlign.center,
-      style: AppTypography.display.copyWith(
-        // Effet de relief du titre
-        shadows: [
-          for (var d = 1.0; d <= 4; d += 0.5)
-            Shadow(offset: Offset(d, d), color: ombre),
-        ],
-      ),
-    );
-  }
+  Widget _buildTitre(BuildContext context) => Text(
+    context.l10n.apptitre,
+    maxLines: 2,
+    textAlign: TextAlign.center,
+    style: AppTypography.display,
+  );
 
-  Widget _buildBouton(BuildContext context, String libelle, Widget page) =>
-      Padding(
-        padding: const EdgeInsets.only(top: AppSpacing.lg),
-        child: BoutonMenu(
-          libelle: libelle,
-          onPressed: () => _ouvrir(context, page),
-        ),
-      );
+  Widget _buildBouton(
+    BuildContext context,
+    String libelle,
+    IconData icone,
+    Widget page,
+  ) => Padding(
+    padding: const EdgeInsets.only(top: AppSpacing.md),
+    child: BoutonMenu(
+      libelle: libelle,
+      icone: icone,
+      onPressed: () => _ouvrir(context, page),
+    ),
+  );
 
   Widget _buildMenu(BuildContext context) {
     final l = context.l10n;
@@ -102,11 +96,27 @@ class Page_Acceuil extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         _buildTitre(context),
-        _buildBouton(context, l.jass, const Page_Jass_setup()),
-        _buildBouton(context, l.pomme, const Page_Pomme_setup()),
-        _buildBouton(context, l.autresjeux, const Page_Autres_Jeux_Selection()),
-        _buildBouton(context, l.statistiques, const Page_Statistiques()),
-        _buildBouton(context, l.joueurs, const Page_Compte()),
+        const SizedBox(height: AppSpacing.lg),
+        _buildBouton(context, l.jass, Icons.style, const Page_Jass_setup()),
+        _buildBouton(
+          context,
+          l.pomme,
+          FontAwesomeIcons.appleWhole.data,
+          const Page_Pomme_setup(),
+        ),
+        _buildBouton(
+          context,
+          l.autresjeux,
+          Icons.casino,
+          const Page_Autres_Jeux_Selection(),
+        ),
+        _buildBouton(
+          context,
+          l.statistiques,
+          Icons.bar_chart,
+          const Page_Statistiques(),
+        ),
+        _buildBouton(context, l.joueurs, Icons.people, const Page_Compte()),
       ],
     );
   }

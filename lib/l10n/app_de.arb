@@ -1228,5 +1228,11 @@
   "completertable": "Es braucht mindestens {n} Spieler. «Ergänzen» fügt Gäste ohne Namen bis zu dieser Zahl hinzu:",
   "@completertable": {"placeholders": {"n": {"type": "int"}}},
   "actionnumero": "Aktion {n}",
-  "@actionnumero": {"placeholders": {"n": {"type": "int"}}}
+  "@actionnumero": {"placeholders": {"n": {"type": "int"}}},
+  "partiesparjour": "Spiele pro Tag",
+  "toucherunnom": "Auf einen Namen tippen, um nur ihn zu sehen",
+  "retoucherlenom": "Nochmals tippen, um alle zu sehen",
+  "toucherunjour": "Auf einen Tag tippen, um Details zu sehen",
+  "partiesdujour": "{jour}: {parties}",
+  "@partiesdujour": {"placeholders": {"jour": {"type": "String"}, "parties": {"type": "String"}}}
 }

@@ -1328,7 +1328,7 @@ void main() {
     await toucher(tester, carte(CouleurCarte.coeur, '6'));
     expect(find.textContaining('impossible'), findsNothing);
     // Fermer puis rouvrir ne perd rien
-    await toucher(tester, find.byIcon(Icons.arrow_back));
+    await toucher(tester, find.byIcon(Icons.arrow_back_ios_new));
     await toucher(tester, find.byIcon(Icons.calculate));
     expect(find.text('45 pts'), findsOneWidget);
     await toucher(tester, find.text('Reste').last);

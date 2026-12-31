@@ -221,7 +221,7 @@ void main() {
       find.descendant(
         of: find.byType(GraphiquePoints),
         matching: find.byType(GestureDetector),
-      ),
+      ).first,
     );
     final doigt = await tester.startGesture(
       Offset(zone.left + zone.width * 0.32, zone.center.dy),

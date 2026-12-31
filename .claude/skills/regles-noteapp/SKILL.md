@@ -69,6 +69,7 @@ library;
 | Pins d'un joueur | `Page_Pins.build()` | nombre et aide, puis un groupe par jeu ; ordre dans `models/pins.dart` |
 | Thème | `build()` | aperçu, nom, mode sombre, couleurs, cercles, atout, boutons |
 | Graphique | `GraphiquePoints.build()` (`widgets/graphique_points.dart`) | courbes, légende avec les scores du moment |
+| Parties par jour | `Page_Calendrier.build()` | jeu, jour touché, légende, une carte par année |
 | Carte | `Page_Carte.build()` | carte, liste des lieux |
 | Statistiques | `Page_Statistiques.build()` | sélecteurs, recherche et filtres, menus (tri, période, lieu ; `_OutilsStats`), totaux, liste |
 | Jass + Mise (face à face) | `EtatJeuEquipes._buildFaceAFace()` | équipe 2 retournée, `BandeCentrale`, équipe 1 |
@@ -118,8 +119,12 @@ Couleur : `AppTypography.body.copyWith(color: …)`.
 - **Couleurs d'état** : `AppColors` (`danger`, `succes`, `edition`, `annonce` orange, `special` violet, `pli` bleu, `discret`). Jass et Mise : mêmes codes.
 - **Scores** : anneau de l'équipe par-dessus celui de l'adversaire, couleurs issues du thème.
 - **Espacements** : `AppSpacing` (2, 4, 8, 12, 16, 24).
-- **Arrondis** : `AppRadius` (6, 8, 12, 20, 30) ; cartes d'équipe `carteEquipe1` / `carteEquipe2`.
-- **Ombres** : `AppElevation` (2, 3, 6, 10). **Icônes** : `AppIconSize` (16, 20, 24, 30).
+- **Arrondis** : `AppRadius` (6, 8, 12, 16 pour les cartes, 20, 30).
+- **Relief** : pas d'ombre sur les cartes ni les boutons, la couleur suffit (`surfaceContainer` pour une carte, `surfaceContainerHighest` pour un bouton ou un champ). `AppElevation` (2, 3, 6, 10) seulement pour ce qui passe au-dessus de la page.
+- **Champs** : style commun dans `inputDecorationTheme`, pas de bordure dans les pages.
+- **Action principale** : `FilledButton` (couleur d'accent), une seule par écran ; les autres en `ElevatedButton`. `Appui` fait réagir un gros bouton dès le toucher. `TitreGroupe` : titre discret d'un groupe.
+- **Nombres de pommes** : `couleurPommes(context)`, brun avec les patates.
+- **Icônes** : `AppIconSize` (16, 20, 24, 30).
 - **Boutons** : `context.boutons.<style>`, pas de `styleFrom` de couleur dans les pages.
 - **Barre** : toujours `BarreApp`. **Confirmation** : `confirmer()`. **Messages** : `afficherSucces()` / `afficherErreur()`.
 - **Interdit** : valeur hors charte. S'il en manque une, l'ajouter d'abord dans `theme/`. Exception : dimensions de dessin (bâtons, podium, proportions d'écran).

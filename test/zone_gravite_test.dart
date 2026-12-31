@@ -263,6 +263,8 @@ void main() {
   });
 
   testWidgets('Le doigt déplace un bouton', (tester) async {
+    // Sans cartes : une pile, au hasard, retient parfois le bouton relâché
+    await regler(tester, {ReglageChute.cartes: 0});
     await ouvrir(tester);
     await tester.tap(ramasse);
     await avancer(tester, 3);
@@ -278,6 +280,7 @@ void main() {
     await doigt.up();
     await avancer(tester, 2);
     expect(centre(tester, mise).dy, greaterThan(cible.dy + 100));
+    await regler(tester, {});
   });
 
   testWidgets('Mise s\'ouvre pendant la chute, tout est rangé au retour', (

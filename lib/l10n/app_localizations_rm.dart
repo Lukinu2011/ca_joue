@@ -2784,4 +2784,21 @@ class AppLocalizationsRm extends AppLocalizations {
   String actionnumero(int n) {
     return 'Acziun $n';
   }
+
+  @override
+  String get partiesparjour => 'Partidas per di';
+
+  @override
+  String get toucherunnom => 'Tutgar in num per vesair mo quel';
+
+  @override
+  String get retoucherlenom => 'Tutgar anc ina giada per vesair tuts';
+
+  @override
+  String get toucherunjour => 'Tutgar in di per vesair ils detagls';
+
+  @override
+  String partiesdujour(String jour, String parties) {
+    return '$jour: $parties';
+  }
 }

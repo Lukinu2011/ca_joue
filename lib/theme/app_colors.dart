@@ -25,7 +25,6 @@ abstract final class AppColors {
   static const Color discret = Colors.grey;
   static const Color surAccent = Colors.white; // texte sur fond coloré
   static const Color couronne = Color(0xFFFFC107);
-  static const Color voileChamp = Color(0x1A4A423B);
   static const Color voile = Color(0x1E7F7F7F);
   static const Color transparent = Colors.transparent;
 
@@ -116,6 +115,20 @@ abstract final class AppColors {
     Color(0xFFEB6263),
   ];
 
+  // Calendrier des parties : 1, 2, 3, puis 4 parties et plus par jour
+  static const List<Color> calendrierClair = [
+    Color(0xFF86B6EF),
+    Color(0xFF4A90E2),
+    Color(0xFF256ABF),
+    Color(0xFF0D366B),
+  ];
+  static const List<Color> calendrierSombre = [
+    Color(0xFF256ABF),
+    Color(0xFF3F8BE8),
+    Color(0xFF86B6EF),
+    Color(0xFFCDE2FB),
+  ];
+
   // Poissons du 1er avril
   static const Color poissonOrange = Color(0xFFFF8A3D);
   static const Color poissonBleu = Color(0xFF3FA7E0);
@@ -155,7 +168,6 @@ abstract final class AppColors {
   static const Color ombreMoyenne = Colors.black38;
   static const Color ombreTexte = Colors.black45;
   static const Color ombreForte = Colors.black54;
-  static const Color ombreTitre = Colors.blue; // si le thème n'en fournit pas
 
   // Podium d'une partie
   static const Color podiumOr = couronne;
@@ -180,9 +192,13 @@ abstract final class AppColors {
   static const Color statParties = Color(0xFF585858);
   static const Color iconeSelectionnee = Color(0xFFBEBEBE);
   static const Color texteSecondaire = Color(0xFF7F7F7F);
-  static const Color teinteCarte = Color(0x1F7F7F7F);
   static const Color statPoints = Colors.blue;
   static const Color statPommes = Colors.red;
+
+  /// Nombre de patates : lisible sur une carte claire ou sombre.
+  static Color nombrePatates(Brightness fond) =>
+      fond == Brightness.dark ? patate : pinPatate;
+
   static const Color statPlis = Colors.teal;
   static const Color statAnnonces = Colors.purple;
   static const Color statSpeciaux = Colors.orange;

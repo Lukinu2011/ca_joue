@@ -275,7 +275,7 @@ class _Page_ComptageState extends State<Page_Comptage> {
         return texte('+1 ${l.point}', AppColors.succes);
       }
       if (_comptage.aPomme(cle, _atout)) {
-        return texte('+1 $symbolePomme', AppColors.danger);
+        return texte('+1 $symbolePomme', couleurPommes(context));
       }
     }
     return _comptage.aMatch(cle)

@@ -2782,4 +2782,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String actionnumero(int n) {
     return 'Aktion $n';
   }
+
+  @override
+  String get partiesparjour => 'Spiele pro Tag';
+
+  @override
+  String get toucherunnom => 'Auf einen Namen tippen, um nur ihn zu sehen';
+
+  @override
+  String get retoucherlenom => 'Nochmals tippen, um alle zu sehen';
+
+  @override
+  String get toucherunjour => 'Auf einen Tag tippen, um Details zu sehen';
+
+  @override
+  String partiesdujour(String jour, String parties) {
+    return '$jour: $parties';
+  }
 }

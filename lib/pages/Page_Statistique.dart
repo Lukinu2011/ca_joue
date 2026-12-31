@@ -38,10 +38,12 @@ import '../theme/app_dimensions.dart';
 import '../theme/app_typography.dart';
 import '../theme/retour_haptique.dart';
 import '../widgets/choix_variante.dart';
+import 'Page_Calendrier.dart';
 import 'Page_Carte.dart';
 import 'Page_Graphique.dart';
 import '../widgets/couleurs_cartes.dart';
 import '../widgets/etiquette.dart';
+import '../widgets/graphique_points.dart';
 import '../widgets/icone_pomme.dart';
 import '../widgets/statistiques/outils_stats.dart';
 
@@ -564,6 +566,36 @@ class _Page_StatistiquesState extends State<Page_Statistiques> {
   //  VUE « PARTIES » : noms, filtrage, fenêtre de filtres, suppression
   // --------------------------------------------------------------------------
 
+  /// Null pour une statistique d'avant les parties complètes.
+  _CourbeJoueur? _courbeDe(CompteJoueur joueur, PartieStat stat) {
+    bool estLui(JoueurPartie j) => joueur.estInvite
+        ? j.estInvite && 'invite:${j.nom.trim().toLowerCase()}' == joueur.id
+        : j.id == joueur.id;
+    final partie = _parties
+        .where(
+          (p) =>
+              p.dateInt == stat.dateInt &&
+              _partieDuMode(p) &&
+              p.tousLesJoueurs.any(estLui),
+        )
+        .firstOrNull;
+    if (partie == null) return null;
+    final position = partie.mode == 'pomme' || partie.mode == 'rams'
+        ? partie.tousLesJoueurs.indexWhere(estLui)
+        : stat.equipe == '2'
+        ? 1
+        : 0;
+    final courbe = CourbePoints.dePartie(
+      partie,
+      nomEquipe: context.l10n.equipenumero,
+      nomJoueur: _nomJoueurPartie,
+    );
+    return (
+      courbe: courbe.seule(position, nom: _nomAffiche(joueur)),
+      position: position,
+    );
+  }
+
   bool _partieDuMode(PartieEnregistree p) => _modeActuel == ModeJeu.jass
       ? !const ['mise', 'pomme', 'rams'].contains(p.mode)
       : p.mode == _modeActuel.name;
@@ -883,6 +915,7 @@ class _Page_StatistiquesState extends State<Page_Statistiques> {
                     )
                   else
                     _VueJoueurs(
+                      courbeDe: _courbeDe,
                       joueurs: joueursAffiches,
                       mode: _modeActuel,
                       onEffacer: _tout ? null : _effacerPeriodeEtLieu,
@@ -940,13 +973,21 @@ class _BarreTitre extends StatelessWidget implements PreferredSizeWidget {
   const _BarreTitre({required this.titre});
 
   @override
-  Size get preferredSize => const Size.fromHeight(40);
+  Size get preferredSize => const Size.fromHeight(AppSizes.appBar);
 
   @override
   Widget build(BuildContext context) {
     return AppBar(
       title: Text(titre, style: AppTypography.headline),
+      toolbarHeight: AppSizes.appBar,
       actions: [
+        IconButton(
+          tooltip: context.l10n.partiesparjour,
+          icon: const Icon(Icons.calendar_month, size: AppIconSize.lg),
+          onPressed: () => Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (_) => const Page_Calendrier())),
+        ),
         IconButton(
           tooltip: context.l10n.cartedesparties,
           icon: const Icon(Icons.map, size: AppIconSize.lg),
@@ -1005,6 +1046,7 @@ class _SelecteurMode extends StatelessWidget {
               ),
             ),
         ],
+        expandedInsets: EdgeInsets.zero,
         showSelectedIcon: false, // quatre jeux : la place est comptée
         selected: {mode},
         onSelectionChanged: (Set<ModeJeu> selection) =>
@@ -1031,6 +1073,7 @@ class _SelecteurVue extends StatelessWidget {
         vertical: AppSpacing.xs,
       ),
       child: SegmentedButton<VueStats>(
+        expandedInsets: EdgeInsets.zero,
         showSelectedIcon: false,
         segments: [
           ButtonSegment<VueStats>(
@@ -1134,8 +1177,10 @@ class _VueJoueurs extends StatelessWidget {
   final VoidCallback? onEffacer;
   final Widget filtres;
   final Widget statsGlobales;
+  final _CourbeDe courbeDe;
 
   const _VueJoueurs({
+    required this.courbeDe,
     required this.joueurs,
     required this.mode,
     required this.outils,
@@ -1153,8 +1198,12 @@ class _VueJoueurs extends StatelessWidget {
       onEffacer: onEffacer,
       nbElements: joueurs.length,
       messageVide: langue.aucunjoueurenregistre,
-      constructeurElement: (context, index) =>
-          _CarteJoueur(joueur: joueurs[index], rang: index, mode: mode),
+      constructeurElement: (context, index) => _CarteJoueur(
+        joueur: joueurs[index],
+        rang: index,
+        mode: mode,
+        courbeDe: courbeDe,
+      ),
     );
   }
 }
@@ -1792,7 +1841,7 @@ List<Widget> _elementsRams(BuildContext context, int points, int pommes) => [
   _ElementStat(
     titre: nomPommes(context.l10n),
     valeur: '$pommes',
-    couleur: AppColors.statPommes,
+    couleur: couleurPommes(context),
   ),
 ];
 
@@ -1863,7 +1912,7 @@ class _StatsGlobalesJoueurs extends StatelessWidget {
             titre: nomPommes(context.l10n),
             valeur: '$totalPommes',
             detail: '${_pourcentage(totalPommes, totalPomme)}%',
-            couleur: AppColors.statPommes,
+            couleur: couleurPommes(context),
           ),
         ] else ...[
           _ElementStat(
@@ -1951,7 +2000,7 @@ class _StatsGlobalesParties extends StatelessWidget {
             titre: nomPommes(context.l10n),
             valeur: '$pommes',
             detail: '${_pourcentage(pommes, totalPomme)}%',
-            couleur: AppColors.statPommes,
+            couleur: couleurPommes(context),
           ),
         ] else ...[
           _ElementStat(
@@ -2019,6 +2068,10 @@ class _BadgeRang extends StatelessWidget {
   }
 }
 
+/// Courbe d'un joueur pour une de ses parties ; null si elle est inconnue.
+typedef _CourbeDe =
+    _CourbeJoueur? Function(CompteJoueur joueur, PartieStat stat);
+
 /// _CarteJoueur
 /// Rôle   : carte d'un joueur classé : nom, rang, résumé (parties, victoires,
 ///          nuls, défaites, ratio). Dépliée, elle montre les statistiques
@@ -2029,11 +2082,13 @@ class _CarteJoueur extends StatelessWidget {
   final CompteJoueur joueur;
   final int rang;
   final ModeJeu mode;
+  final _CourbeDe courbeDe;
 
   const _CarteJoueur({
     required this.joueur,
     required this.rang,
     required this.mode,
+    required this.courbeDe,
   });
 
   @override
@@ -2056,11 +2111,7 @@ class _CarteJoueur extends StatelessWidget {
 
     return Card(
       margin: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-      elevation: AppElevation.basse,
       clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppRadius.lg),
-      ),
       child: Theme(
         // Annule le padding interne de surbrillance de ListTile
         data: Theme.of(context).copyWith(dividerColor: AppColors.transparent),
@@ -2139,6 +2190,7 @@ class _CarteJoueur extends StatelessWidget {
                   index: pIndex,
                   modePomme: mode == ModeJeu.pomme,
                   modeRams: mode == ModeJeu.rams,
+                  courbe: () => courbeDe(joueur, listeParties[pIndex]),
                 ),
               ),
             ],
@@ -2359,6 +2411,7 @@ class _CartePartieStat extends StatelessWidget {
   final bool modePomme;
   final bool modeRams;
   final String? titre;
+  final _CourbeJoueur? Function()? courbe; // calculée une fois dépliée
 
   const _CartePartieStat({
     required this.partie,
@@ -2366,7 +2419,24 @@ class _CartePartieStat extends StatelessWidget {
     required this.modePomme,
     this.modeRams = false,
     this.titre,
+    this.courbe,
   });
+
+  Widget _buildGraphique() => Builder(
+    builder: (context) {
+      final donnees = courbe?.call();
+      if (donnees == null || donnees.courbe.vide) {
+        return const SizedBox.shrink();
+      }
+      return Padding(
+        padding: const EdgeInsets.only(bottom: AppSpacing.md),
+        child: GraphiquePoints.compact(
+          courbe: donnees.courbe,
+          premiereCouleur: donnees.position,
+        ),
+      );
+    },
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -2475,10 +2545,14 @@ class _CartePartieStat extends StatelessWidget {
     );
 
     return Card(
-      surfaceTintColor: AppColors.teinteCarte,
-      margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      elevation: 1,
+      color: Theme.of(context).colorScheme.surfaceContainerHighest,
+      clipBehavior: Clip.antiAlias,
+      margin: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.sm,
+        vertical: AppSpacing.xs,
+      ),
       child: ExpansionTile(
+        shape: const Border(),
         title: Text(
           '${titre ?? '${context.l10n.partie} ${index + 1}'} · $resultat',
           style: AppTypography.bodyStrong.copyWith(
@@ -2503,6 +2577,7 @@ class _CartePartieStat extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                _buildGraphique(),
                 if (partie.dateInt > 0)
                   Text(
                     MaterialLocalizations.of(context).formatFullDate(
@@ -2872,6 +2947,9 @@ class _ToursAtout extends StatelessWidget {
 }
 
 /// _CartePartieEnregistree
+/// Courbe d'un joueur (ou de son équipe) et sa position dans la partie.
+typedef _CourbeJoueur = ({CourbePoints courbe, int position});
+
 /// Rôle   : carte d'une partie enregistrée : titre, date, bouton supprimer et
 ///          résumé (podium en Pomme, équipes en Jass / Mise). Dépliée, elle
 ///          montre le détail de chaque joueur ou équipe.
@@ -2903,14 +2981,11 @@ class _CartePartieEnregistree extends StatelessWidget {
       nomJoueur: nomJoueur,
     );
     final classes = partie.joueursPommeClasses;
+    _CourbeJoueur seule(int i) => (courbe: courbe.seule(i), position: i);
 
     return Card(
       margin: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-      elevation: AppElevation.basse,
       clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppRadius.lg),
-      ),
       child: Theme(
         data: Theme.of(context).copyWith(dividerColor: AppColors.transparent),
         child: ExpansionTile(
@@ -2976,6 +3051,7 @@ class _CartePartieEnregistree extends StatelessWidget {
                       index: i,
                       modePomme: false,
                       modeRams: true,
+                      courbe: () => seule(i),
                       titre:
                           '${partie.scoresRams.place(i)}. ${nomJoueur(partie.joueursRams[i])}',
                     ),
@@ -2987,6 +3063,8 @@ class _CartePartieEnregistree extends StatelessWidget {
                       partie: partie.statPourJoueurPomme(classes[i]),
                       index: i,
                       modePomme: true,
+                      courbe: () =>
+                          seule(partie.joueursPomme.indexOf(classes[i])),
                       titre:
                           '${i + 1}. ${nomJoueur(JoueurPartie(id: classes[i].id, nom: classes[i].nom))}',
                     ),
@@ -2997,12 +3075,14 @@ class _CartePartieEnregistree extends StatelessWidget {
                     index: 0,
                     modePomme: false,
                     titre: context.l10n.equipe1,
+                    courbe: () => seule(0),
                   ),
                   _CartePartieStat(
                     partie: partie.statPourEquipe(2),
                     index: 1,
                     modePomme: false,
                     titre: context.l10n.equipe2,
+                    courbe: () => seule(1),
                   ),
                   if (partie.plis.any(
                     (p) => p.atoutPar != null || p.couleurAtout != null,

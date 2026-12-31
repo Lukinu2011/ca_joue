@@ -1228,5 +1228,11 @@
   "completertable": "At least {n} players are needed. “Fill up” adds unnamed guests up to this number:",
   "@completertable": {"placeholders": {"n": {"type": "int"}}},
   "actionnumero": "Action {n}",
-  "@actionnumero": {"placeholders": {"n": {"type": "int"}}}
+  "@actionnumero": {"placeholders": {"n": {"type": "int"}}},
+  "partiesparjour": "Games per day",
+  "toucherunnom": "Tap a name to see only that one",
+  "retoucherlenom": "Tap it again to see them all",
+  "toucherunjour": "Tap a day to see the details",
+  "partiesdujour": "{jour}: {parties}",
+  "@partiesdujour": {"placeholders": {"jour": {"type": "String"}, "parties": {"type": "String"}}}
 }
