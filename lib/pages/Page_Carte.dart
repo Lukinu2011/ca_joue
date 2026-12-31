@@ -212,7 +212,8 @@ class _Page_CarteState extends State<Page_Carte> {
     children: [
       TileLayer(
         urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-        // Nom public de l'app : OpenStreetMap bloque « com.example… »
+        // Nom public de l'app, demandé par OpenStreetMap (« com.example.app »
+        // est bloqué)
         userAgentPackageName: 'ca_joue',
         tileProvider: Page_Carte.tuiles,
       ),
