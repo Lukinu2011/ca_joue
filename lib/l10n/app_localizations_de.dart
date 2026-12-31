@@ -1967,17 +1967,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get pinchoisi => 'Wird neben dem Namen gezeigt';
 
   @override
-  String get sansniveau => 'Ohne Stufe';
-
-  @override
   String get niveaumaximum => 'Höchste Stufe';
 
   @override
   String get nouveauxpins => 'Neue Pins';
 
   @override
-  String pinobtenu(String pin) {
-    return '$pin erhalten';
+  String pinobtenu(String pin, String rarete) {
+    return '$pin erhalten ($rarete)';
   }
 
   @override
@@ -2406,4 +2403,299 @@ class AppLocalizationsDe extends AppLocalizations {
   String dureepartie(String duree) {
     return 'Dauer: $duree';
   }
+
+  @override
+  String get pinpatatechaudenom => 'Heisse Kartoffel';
+
+  @override
+  String get pinpatatechaudeaide => 'So oft hat der Spieler geschoben';
+
+  @override
+  String get pincadeauempoisonnenom => 'Vergiftetes Geschenk';
+
+  @override
+  String get pincadeauempoisonneaide => 'Verlorene Runden nach dem Schieben';
+
+  @override
+  String get pinconfianceaveuglenom => 'Blindes Vertrauen';
+
+  @override
+  String get pinconfianceaveugleaide => 'Gewonnene Runden nach dem Schieben';
+
+  @override
+  String get pinsauveurnom => 'Retter';
+
+  @override
+  String get pinsauveuraide => 'Matche mit geschobenem Trumpf';
+
+  @override
+  String get pintoujoursmoinom => 'Immer ich';
+
+  @override
+  String get pintoujoursmoiaide => 'Gewinnen und jeden Trumpf des Teams machen, mindestens dreimal';
+
+  @override
+  String get pindoublechibrenom => 'Doppelt geschoben';
+
+  @override
+  String get pindoublechibreaide => 'In einer Runde schieben, in der das Team zweimal schiebt';
+
+  @override
+  String get pinjamaisdeuxnom => 'Aller guten Dinge sind drei';
+
+  @override
+  String get pinjamaisdeuxaide => 'Eine Partie und ihre zwei Revanchen gewinnen';
+
+  @override
+  String get pinencoreunenom => 'Noch eine';
+
+  @override
+  String get pinencoreuneaide => 'Fünf Revanchen in Folge am selben Abend';
+
+  @override
+  String get pinrancuniernom => 'Nachtragend';
+
+  @override
+  String get pinrancunieraide => 'Partien, die Revanchen sind';
+
+  @override
+  String get pinretournementnom => 'Wendung';
+
+  @override
+  String get pinretournementaide => 'Zwei Partien verlieren, dann die zweite Revanche gewinnen';
+
+  @override
+  String get pinvainqueureclairnom => 'Blitzsieger';
+
+  @override
+  String get pinvainqueureclairaide => 'Gewonnene Expresspartien';
+
+  @override
+  String get pinreflexenom => 'Reflex';
+
+  @override
+  String get pinreflexeaide => 'Eine Runde in weniger als 30 Sekunden';
+
+  @override
+  String get pinescargotnom => 'Schnecke';
+
+  @override
+  String get pinescargotaide => 'Eine Runde von über zwanzig Minuten, ohne die Partie zu verlassen';
+
+  @override
+  String get pinpausefonduenom => 'Fonduepause';
+
+  @override
+  String get pinpausefondueaide => 'Partien, die nach über einer Stunde fortgesetzt wurden';
+
+  @override
+  String get pinfeuilletonnom => 'Fortsetzung folgt';
+
+  @override
+  String get pinfeuilletonaide => 'Eine Partie beenden, die am Vortag oder früher begann';
+
+  @override
+  String get pincentheuresnom => 'Hundert Stunden';
+
+  @override
+  String get pincentheuresaide => 'Gespielte Stunden insgesamt';
+
+  @override
+  String get pinsaintnicolasnom => 'Samichlaus';
+
+  @override
+  String get pinsaintnicolasaide => 'An einem 6. Dezember spielen';
+
+  @override
+  String get pincarnavalnom => 'Fasnacht';
+
+  @override
+  String get pincarnavalaide => 'An einem Fasnachtsdienstag spielen';
+
+  @override
+  String get pinjeunefederalnom => 'Bettag';
+
+  @override
+  String get pinjeunefederalaide => 'Am dritten Sonntag im September spielen';
+
+  @override
+  String get pinreveillonnom => 'Silvester';
+
+  @override
+  String get pinreveillonaide => 'Partie am 31. Dezember begonnen und am 1. Januar beendet';
+
+  @override
+  String get pinpoissonavrilnom => 'Aprilscherz';
+
+  @override
+  String get pinpoissonavrilaide => 'An einem 1. April spielen';
+
+  @override
+  String get pininseparablesnom => 'Unzertrennlich';
+
+  @override
+  String get pininseparablesaide => 'Partien im selben Team mit demselben Spieler';
+
+  @override
+  String get pinfreresennemisnom => 'Feindliche Brüder';
+
+  @override
+  String get pinfreresennemisaide => 'Am selben Tag mit einem Spieler und dann gegen ihn gewinnen';
+
+  @override
+  String get pintourdetablenom => 'Reihum';
+
+  @override
+  String get pintourdetableaide => 'Mit fünf verschiedenen Partnern gewinnen';
+
+  @override
+  String get pinbizuteurnom => 'Feuertaufe';
+
+  @override
+  String get pinbizuteuraide => 'Siege gegen einen Spieler in seiner ersten Partie';
+
+  @override
+  String get pinpresquenom => 'Fast';
+
+  @override
+  String get pinpresqueaide => 'Niederlagen mit höchstens 10 Punkten Rückstand';
+
+  @override
+  String get pinnoyenom => 'Untergegangen';
+
+  @override
+  String get pinnoyeaide => 'Niederlagen mit weniger als der Hälfte der gegnerischen Punkte';
+
+  @override
+  String get pinpainsecnom => 'Trockenes Brot';
+
+  @override
+  String get pinpainsecaide => 'Fünf Runden in Folge mit weniger als 40 Stichpunkten';
+
+  @override
+  String get pinmauvaisjournom => 'Schlechter Tag';
+
+  @override
+  String get pinmauvaisjouraide => 'Fünf Niederlagen am selben Tag';
+
+  @override
+  String get pinfestivalnom => 'Festival';
+
+  @override
+  String get pinfestivalaide => 'Vier Weise des Teams in derselben Runde';
+
+  @override
+  String get pinmetronomenom => 'Metronom';
+
+  @override
+  String get pinmetronomeaide => 'Alle Runden einer Partie gewinnen, mindestens fünf';
+
+  @override
+  String get pinfinalenom => 'Krönender Abschluss';
+
+  @override
+  String get pinfinaleaide => 'Die Partie mit einem Match gewinnen';
+
+  @override
+  String get pinpileobjectifnom => 'Volltreffer';
+
+  @override
+  String get pinpileobjectifaide => 'Mit genau dem Ziel enden';
+
+  @override
+  String get pinvoixequipenom => 'Stimme des Teams';
+
+  @override
+  String get pinvoixequipeaide => 'Zehn vom Spieler selbst gemachte Weise';
+
+  @override
+  String get pinbuursieclenom => 'Jahrhundert-Buur';
+
+  @override
+  String get pinbuursiecleaide => 'Alle vier Buur auf der Hand haben';
+
+  @override
+  String get pindernierplinom => 'Letzter Stich';
+
+  @override
+  String get pindernierpliaide => 'Gewonnene letzte Stiche';
+
+  @override
+  String get pinglobetrotteurnom => 'Weltenbummler';
+
+  @override
+  String get pinglobetrotteuraide => 'Orte, an denen gespielt wurde, bei eingeschalteter Ortsspeicherung';
+
+  @override
+  String get raretecommun => 'gewöhnlich';
+
+  @override
+  String get rareterare => 'selten';
+
+  @override
+  String get rareteepique => 'episch';
+
+  @override
+  String get raretelegendaire => 'legendär';
+
+  @override
+  String get poisson => 'Fisch';
+
+  @override
+  String get poissondavril => 'April, April!';
+
+  @override
+  String get passer => 'Überspringen';
+
+  @override
+  String get quiannonce => 'Wer hat gewiesen?';
+
+  @override
+  String dernierplide(String nom) {
+    return 'Letzter Stich: $nom';
+  }
+
+  @override
+  String get demandenoms => 'Weise und letzter Stich';
+
+  @override
+  String get demandenomsaide => 'Fragen, wer gewiesen und wer den letzten Stich einer Runde gemacht hat.';
+
+  @override
+  String get jamais => 'Nie';
+
+  @override
+  String get facultatif => 'Freiwillig';
+
+  @override
+  String get cartedesparties => 'Karte der Partien';
+
+  @override
+  String get enregistrerlieux => 'Ort der Partien speichern';
+
+  @override
+  String get enregistrerlieuxaide => 'Die Position wird mit der Partie gespeichert, für die Karte (in den Statistiken) und den Pin «Weltenbummler». Internet dient nur zum Anzeigen der Karte von OpenStreetMap.';
+
+  @override
+  String get positionrefusee => 'Position verweigert: Erlaube sie der App in den Telefoneinstellungen.';
+
+  @override
+  String get positioneteinte => 'Der Standort des Telefons ist aus: Schalte ihn ein und versuche es erneut.';
+
+  @override
+  String get aucunlieu => 'Noch keine Orte. Die nächste beendete Partie erscheint hier.';
+
+  @override
+  String get aucunlieudesactive => 'Noch keine Orte. Schalte «Ort der Partien speichern» in den Einstellungen ein, im letzten Teil.';
+
+  @override
+  String lieunumero(int numero) {
+    return 'Ort $numero';
+  }
+
+  @override
+  String get nomdulieu => 'Name des Ortes';
+
+  @override
+  String get voirparties => 'Partien ansehen';
 }

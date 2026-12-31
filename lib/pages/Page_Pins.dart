@@ -115,7 +115,7 @@ class _Page_PinsState extends State<Page_Pins> {
 
   String _texteNiveau(Pin pin) {
     final l = context.l10n;
-    if (pin.sansNiveau) return l.sansniveau;
+    if (pin.rarete case final rarete?) return nomRarete(l, rarete);
     final niveau = pin.niveau(_valeur(pin));
     return niveau == null ? '' : nomNiveau(l, niveau);
   }

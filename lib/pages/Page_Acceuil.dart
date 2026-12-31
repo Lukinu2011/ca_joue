@@ -19,6 +19,7 @@ import '../theme/app_typography.dart';
 import '../widgets/barre_app.dart';
 import '../widgets/boutons.dart';
 import '../widgets/pins_joueur.dart';
+import '../widgets/poissons_avril.dart';
 import 'Page_Autres_Jeux_Selection.dart';
 import 'Page_Parametre.dart';
 import 'Page_Statistique.dart';
@@ -113,6 +114,6 @@ class Page_Acceuil extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: _buildBarre(context),
-    body: SafeArea(top: false, child: Center(child: SingleChildScrollView(child: _buildMenu(context)))),
+    body: SafeArea(top: false, child: PoissonsAvril(child: Center(child: SingleChildScrollView(child: _buildMenu(context))))),
   );
 }

@@ -7,6 +7,7 @@
 /// Contenu principal :
 ///  - PanneauAnnoncesEquipe._buildChoix() : liste des annonces.
 ///  - _buildEntete() / _buildLigne() / _buildBouton()
+///  - question : à la place de la liste, qui a annoncé.
 ///  - _buildConflit() : confirmation si l'adversaire a déjà annoncé.
 /// ============================================================================
 library;
@@ -27,6 +28,7 @@ class PanneauAnnoncesEquipe extends StatelessWidget {
   final double adverse; // plus grosse annonce adverse du tour
   final Set<String> dejaFaites; // annonces du tour en cours
   final String? conflit; // annonce en attente de confirmation
+  final Widget? question; // remplace la liste des annonces
   final ValueChanged<String> onChoix;
   final VoidCallback onRetirerAdverse;
   final VoidCallback onContinuer;
@@ -40,6 +42,7 @@ class PanneauAnnoncesEquipe extends StatelessWidget {
     required this.adverse,
     required this.dejaFaites,
     required this.conflit,
+    this.question,
     required this.onChoix,
     required this.onRetirerAdverse,
     required this.onContinuer,
@@ -59,11 +62,20 @@ class PanneauAnnoncesEquipe extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.sm),
-        child: conflit == null
+        child: question != null
+            ? _buildQuestion(context)
+            : conflit == null
             ? _buildChoix(context)
             : _buildConflit(context, conflit!),
       ),
     ),
+  );
+
+  Widget _buildQuestion(BuildContext context) => Column(
+    children: [
+      _buildEntete(context),
+      Expanded(child: Center(child: question)),
+    ],
   );
 
   Widget _buildChoix(BuildContext context) {

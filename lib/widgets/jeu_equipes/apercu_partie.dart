@@ -162,6 +162,7 @@ class _ApercuPartie extends StatelessWidget {
             nom1: _nomEquipe(context, 1),
             nom2: _nomEquipe(context, 2),
             nomAtout: nomParId(tours[i].actions.last.atoutPar, joueurs),
+            nomJoueur: (id) => nomParId(id, joueurs),
             nomsChibres: nomsParIds(tours[i].actions.last.chibres, joueurs),
           ),
         ),

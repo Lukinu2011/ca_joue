@@ -28,6 +28,7 @@ class PanneauHistorique extends StatelessWidget {
   final List<Tour> tours;
   final String? Function(EntreePoint pli) nomAtout;
   final String? Function(EntreePoint pli) nomsChibres;
+  final String? Function(String? id) nomJoueur;
   final ValueChanged<int> onRevenir;
 
   const PanneauHistorique({
@@ -38,6 +39,7 @@ class PanneauHistorique extends StatelessWidget {
     required this.tours,
     required this.nomAtout,
     required this.nomsChibres,
+    required this.nomJoueur,
     required this.onRevenir,
   });
 
@@ -150,6 +152,7 @@ class PanneauHistorique extends StatelessWidget {
         nom2: nom2,
         nomAtout: nomAtout(tours[i].actions.last),
         nomsChibres: nomsChibres(tours[i].actions.last),
+        nomJoueur: nomJoueur,
         onRevenir: () => onRevenir(i),
       ),
     );
@@ -163,6 +166,7 @@ class CarteTour extends StatelessWidget {
   final String nom2;
   final String? nomAtout; // null : atout non suivi
   final String? nomsChibres; // null : personne n'a chibré
+  final String? Function(String? id) nomJoueur; // annonces, dernier pli
   final VoidCallback? onRevenir; // null : lecture seule
 
   const CarteTour({
@@ -172,6 +176,7 @@ class CarteTour extends StatelessWidget {
     required this.nom2,
     this.nomAtout,
     this.nomsChibres,
+    required this.nomJoueur,
     this.onRevenir,
   });
 
@@ -249,6 +254,8 @@ class CarteTour extends StatelessWidget {
         ? base
         : '$base (${aRebours ? l.matcharebours : libelleAnnonce(l, detail)})';
     final pli = action.type == TypeGain.plie;
+    final auteur = nomJoueur(action.annoncePar);
+    final dernier = nomJoueur(action.dernierPli);
     return Container(
       color: pli
           ? AppColors.noir.withValues(alpha: 0.03)
@@ -257,12 +264,13 @@ class CarteTour extends StatelessWidget {
         dense: true,
         leading: Icon(icone, size: AppIconSize.md, color: couleur),
         title: Text(
-          titre,
+          auteur == null ? titre : '$titre · $auteur',
           style: pli ? AppTypography.bodyStrong : AppTypography.body,
         ),
         subtitle: Text(
           '$nom1: ${action.brut(1).toInt()} ${l.pts}   |   '
-          '$nom2: ${action.brut(2).toInt()} ${l.pts}',
+          '$nom2: ${action.brut(2).toInt()} ${l.pts}'
+          '${dernier == null ? '' : '\n${l.dernierplide(dernier)}'}',
           style: AppTypography.caption,
         ),
       ),

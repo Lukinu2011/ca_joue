@@ -31,6 +31,7 @@ import '../theme/app_dimensions.dart';
 import '../theme/app_typography.dart';
 import '../theme/retour_haptique.dart';
 import '../widgets/choix_variante.dart';
+import 'Page_Carte.dart';
 import '../widgets/couleurs_cartes.dart';
 import '../widgets/etiquette.dart';
 import '../widgets/icone_pomme.dart';
@@ -778,6 +779,15 @@ class _BarreTitre extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return AppBar(
       title: Text(titre, style: AppTypography.headline),
+      actions: [
+        IconButton(
+          tooltip: context.l10n.cartedesparties,
+          icon: const Icon(Icons.map, size: AppIconSize.lg),
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const Page_Carte()),
+          ),
+        ),
+      ],
     );
   }
 }

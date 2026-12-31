@@ -2,7 +2,8 @@
 /// icone_pomme.dart — Pommes de pénalité et oiseaux (Pomme et Ram's).
 ///
 /// Contenu principal :
-///  - IconePomme : pomme, ou patate selon l'apparence réglée.
+///  - IconePomme : pomme, ou patate selon l'apparence réglée ; poisson le
+///    1er avril.
 ///  - IconeLot : plusieurs pommes en barres (tarte, ou paquet de chips).
 ///  - IconeOiseau : tous les plis d'un tour de Ram's.
 ///  - nomPomme() : « Pomme » ou « Patate ».
@@ -17,11 +18,14 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../l10n/l10n_ext.dart';
 import '../models/affichage_jeu.dart';
+import '../models/premier_avril.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_dimensions.dart';
 
 String nomPomme(AppLocalizations l, [SkinPomme? skin]) =>
-    switch (skin ?? AffichageJeu.skinPomme) {
+    skin == null && PremierAvril.actif
+    ? l.poisson
+    : switch (skin ?? AffichageJeu.skinPomme) {
       SkinPomme.pomme => l.pomme,
       SkinPomme.patate => l.patate,
     };
@@ -44,6 +48,14 @@ class IconePomme extends StatelessWidget {
   );
 
   Widget _buildIcone(BuildContext context) {
+    if (skin == null && PremierAvril.actif) {
+      return FaIcon(
+        FontAwesomeIcons.fish,
+        size: taille,
+        color: AppColors.poissonBleu,
+        semanticLabel: context.l10n.poisson,
+      );
+    }
     final choisi = skin ?? AffichageJeu.skinPomme;
     final nom = nomPomme(context.l10n, choisi);
     return switch (choisi) {

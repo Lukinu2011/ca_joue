@@ -12,7 +12,7 @@ MyApp (main.dart)
    ├─ Page_Pomme_setup ──> Page_Pomme_game
    ├─ Page_Autres_Jeux_Selection ─┬─> Page_Mise_setup ──> Page_Mise_game
    │                              └─> Page_Rams_setup ──> Page_Rams_game
-   ├─ Page_Statistiques
+   ├─ Page_Statistiques ──> Page_Carte
    └─ Page_Compte ──> Page_Pins   (Page_Compte : aussi ouverte depuis les 4 pages de préparation)
 
 Page_Regles : ouverte depuis les 4 pages de préparation et les 4 parties
@@ -34,10 +34,11 @@ Page_Regles : ouverte depuis les 4 pages de préparation et les 4 parties
 | `Page_Rams_game` | Plis de chaque joueur (passe, 0 à 5) à chaque tour | joueurs, tours, blind prise ; carte du plot (donneur) et blind en premier (joueur suivant) ; calcul dans `models/rams.dart` | tour incomplet (chaque joueur indiqué, 5 plis répartis ou tous passent), terminée, égalité, fin manuelle |
 | `Page_Comptage` (`commun/`) | Comptage avancé : répartir les cartes, toutes ou en partie | `Comptage` de la partie (en mémoire, vidé à la fin du tour) | atout, cartes restantes, plis incomplets (cartes pas multiples du nombre de joueurs : validation bloquée), dernier pli, match |
 | `Page_Statistiques` | Statistiques et parties enregistrées | Hive `comptes_box`, `parties_box` | vue parties / joueurs, mode, tri, recherche, filtres |
+| `Page_Carte` | Où les parties ont été jouées : carte OpenStreetMap (internet) et liste des lieux ; deux parties à moins de 50 m sont au même lieu | `lieu` des parties (`parties_box`), `nomsLieux` | aucun lieu (réglage activé ou non), hors ligne (fond vide, liste visible) |
 | `Page_Regles` | Règles et variantes d'un jeu, avec l'avertissement « Vos règles avant tout ! » | textes de `models/regles_jeu.dart` et `models/variante.dart` | lecture seule, variantes dépliables |
 | `Page_Compte` | Créer, modifier, supprimer des joueurs | Hive `comptes_box` | chargement, recherche, liste vide |
 | `Page_Pins` | Pins d'un joueur : obtenus en relief, les autres gris, secrets en silhouette ; toucher un pin obtenu le met en premier à côté du nom | `CalculPins` (calculé depuis `parties_box`), choix dans `comptes_box` | niveau, avancée, pin choisi |
-| `Page_Parametre` | Partie « Affichage » : thème (« Système » : couleurs d'Android 12+), langue, retour haptique, menus Commun, Jass, Mise, Pomme, Ram's ; partie « Règles » : menus Commun, Jass, Mise, Pomme ; partie « Autre » : Pomme · Ram's (apparence, tartes et chips), Ramasse 36 | Hive `settings_box` | thème choisi, interrupteurs |
+| `Page_Parametre` | Partie « Affichage » : thème (« Système » : couleurs d'Android 12+), langue, retour haptique, menus Commun, Jass, Mise, Pomme, Ram's ; partie « Règles » : menus Commun, Jass, Mise, Pomme ; partie « Autre » : Carte des parties (enregistrer le lieu), Pomme · Ram's (apparence, tartes et chips), Ramasse 36 | Hive `settings_box` | thème choisi, interrupteurs |
 | `Page_Theme_Personnalise` | Créer ou modifier un thème | palette de travail | aperçu en direct |
 
 ## Navigations
@@ -47,6 +48,7 @@ Page_Regles : ouverte depuis les 4 pages de préparation et les 4 parties
 | Accueil | Paramètres | icône ⚙ | `actuelTheme`, `actuelLocale`, `egaliteraobjectif` et les 3 callbacks `on…Changed` | callbacks |
 | Accueil | Jass / Pomme / Autres jeux / Statistiques / Joueurs | boutons | aucun | aucun |
 | Autres jeux | Mise setup, Rams setup | boutons « Mise », « Ram's » | aucun | aucun |
+| Statistiques | `Page_Carte` | icône carte de la barre | aucun | aucun |
 | Paramètres | Thème personnalisé | « Ajouter un thème » ou ✏ | `existant` (`ThemePerso?`), `depart` (palette du thème utilisé), `onThemeChanged` | `String?` : id du thème enregistré |
 | `Page_Compte` | `Page_Pins` | toucher un joueur (même avec les pins désactivés) | `compte` | au retour : recharge les comptes |
 | Setup (×3) | Partie | « Commencer » (mémorise d'abord la configuration) | voir ci-dessous, `ouvrirchargementauto: false` | au retour : revérifie les sauvegardes |
@@ -83,6 +85,8 @@ Page_Regles : ouverte depuis les 4 pages de préparation et les 4 parties
 | Pomme | Aperçu d'une partie à charger (toucher la carte) | `dialogueApercuPomme()` | lecture seule |
 | Jass / Mise | Annonces | `dialogueAnnonces()` | `onChoix(ctx, clé, points)` |
 | Jass / Mise (face à face) | Ajouter les points (bande centrale) | `dialogueSaisiePlis()` | `bool` : validé ; retournable vers l'autre côté |
+| Jass / Mise | Qui a annoncé, qui a fait le dernier pli (réglage `demandeNoms`) ; face à face : question dans le panneau d'annonces | `dialogueChoixJoueur()` | `ReponseJoueur?` : `id` null = passé |
+| Carte | Parties d'un lieu, nom du lieu | `_ouvrirLieu()`, `_renommer()` | enregistre `nomsLieux` |
 | Jass / Mise | Conflit d'annonces | `dialogueConflitAnnonce()` | `'retirer'`, `'continuer'` ou `null` |
 | Jass / Mise | Annonce / points spéciaux | `dialogueMenuSpecial()` puis `dialogueAnnonceForcee()` ou `dialoguePointsSpeciaux()` | callbacks |
 | Jass / Mise | Fin de partie | `_dialogueFin()` | accueil, annuler/reprendre, résumé (ouvre le panneau), revanche |
@@ -105,19 +109,20 @@ Page_Regles : ouverte depuis les 4 pages de préparation et les 4 parties
 | Stockage | Clés |
 |---|---|
 | Hive | `comptes_box`, `parties_box`, `settings_box` |
-| Affichage (dans `settings_box`) | `disposition_<mode>` (`normal` par défaut, `faceAFace`, `memeSens` ; sinon ancien `faceAFace_<mode>`, bool), `barres_<mode>` (aussi `pomme`, `rams`), `progression_<mode>` (`pomme` : `fond` par défaut, `rams` : `barre` ; `desactivee`), `atout_<mode>` (`jass`, `mise`) ; `objectifBase_<mode>` ; `variante_<mode>` (`jass`, `mise`, `pomme` ; `classique` par défaut, noms de `models/variante.dart`) ; communs : `atoutObligatoire` et `designationObligatoire` (bool, désactivés par défaut ; « Forcer les informations » change les deux), `blindObligatoire` (Pomme, bool, désactivé par défaut), `cartesAllemandes` (bool), `skinPomme` (`pomme` par défaut, `patate`), `tartesEtChips` (bool, activé par défaut), `tailleCartes` (`ecran` par défaut, `petite`, `moyenne`, `grande`), `saisieObjectif`, `joueursVisibles`, `pinsJoueurs` (bool, activé par défaut ; désactivé : rien à côté des noms ni annonce, mais `Page_Pins` marche), `nombrePins` (1 à 5, 3 par défaut), `affichageNomsJoueurs`, `affichageNomsEquipes` (`actif`, `desactive`, `auto`) |
+| Affichage (dans `settings_box`) | `disposition_<mode>` (`normal` par défaut, `faceAFace`, `memeSens` ; sinon ancien `faceAFace_<mode>`, bool), `barres_<mode>` (aussi `pomme`, `rams`), `progression_<mode>` (`pomme` : `fond` par défaut, `rams` : `barre` ; `desactivee`), `atout_<mode>` (`jass`, `mise`) ; `objectifBase_<mode>` ; `variante_<mode>` (`jass`, `mise`, `pomme` ; `classique` par défaut, noms de `models/variante.dart`) ; communs : `atoutObligatoire` et `designationObligatoire` (bool, désactivés par défaut ; « Forcer les informations » change les deux), `blindObligatoire` (Pomme, bool, désactivé par défaut), `demandeNoms` (`jamais`, `facultatif` par défaut, `obligatoire`), `cartesAllemandes` (bool), `skinPomme` (`pomme` par défaut, `patate`), `tartesEtChips` (bool, activé par défaut), `tailleCartes` (`ecran` par défaut, `petite`, `moyenne`, `grande`), `saisieObjectif`, `joueursVisibles`, `pinsJoueurs` (bool, activé par défaut ; désactivé : rien à côté des noms ni annonce, mais `Page_Pins` marche), `nombrePins` (1 à 5, 3 par défaut), `affichageNomsJoueurs`, `affichageNomsEquipes` (`actif`, `desactive`, `auto`) |
 | Ramasse 36 (dans `settings_box`) | `chute_<réglage>` (entiers) : `cartes` (0 à 36) ; en % : `poidsBoutons`, `poidsCartes`, `gravite`, `rebond`, `secousses`, `impulsion` |
+| Lieux | `settings_box` : `enregistrerLieux` (bool, désactivé par défaut), `nomsLieux` (liste de `{lieu: [latitude, longitude], nom}`) ; `parties_box` : `lieu` = `[latitude, longitude]`, absent si inconnu |
 | Retour haptique (dans `settings_box`) | `retourHaptique` (bool, désactivé par défaut) |
 | Parties Jass / Mise | `<mode>_saved_games_index`, `<mode>_auto_save`, `<mode>_save_<nom>` |
 | Parties Ram's | `rams_saved_games_index`, `rams_auto_save`, `rams_save_<nom>` ; `joueurs`, `penalite`, `antiHoraire`, `premier` (id, tour en cours), `tours` : `{plis, plot, premier, blind, heure}` (`plis` dans l'ordre des joueurs, `null` : passe ; `plot`, `premier`, `blind` : positions, absents si inconnus) ou, au début, la seule liste des plis. `parties_box` : `joueursRams`, `toursRams`, `penaliteRams` |
 | Parties Pomme | `sauvegarde_partie_pomme`, `sauvegarde_auto_pomme`, `pomme_save_<nom>` |
-| Champs JSON de l'atout | partie : `atout` (`depart`, `antiHoraire`) ; pli : `atoutPar` (id du joueur qui choisit vraiment), `atoutEquipe` (1 ou 2), `chibres` (ids de ceux qui ont chibré, dans l'ordre) ; tour en cours : `chibres` (longueur de l'historique à chaque chibre, pour annuler) ; configuration : `atoutAntiHoraire` |
+| Champs JSON de l'atout | partie : `atout` (`depart`, `antiHoraire`) ; pli : `atoutPar` (id du joueur qui choisit vraiment), `atoutEquipe` (1 ou 2), `chibres` (ids de ceux qui ont chibré, dans l'ordre) ; annonce : `annoncePar`, pli : `dernierPli` (ids, absents si pas indiqués) ; tour en cours : `chibres` (longueur de l'historique à chaque chibre, pour annuler) ; configuration : `atoutAntiHoraire` |
 | Champs JSON de la couleur d'atout | `couleurAtout` (`pique`, `coeur`, `trefle`, `carreau`, quel que soit le jeu de cartes affiché) : partie en cours (tour actuel), pli (Jass, Mise, aussi dans `parties_box`), ligne `tour` (Pomme) |
 | Variante | partie, configuration et `parties_box` : `variante` (absent = `classique` ; absent d'une configuration = choix actuel gardé) |
 | Pins | jamais enregistrés : calculés par `calcul_pins.dart`. `comptes_box` : `pinsChoisis` (ids de `models/pins.dart`, à ne pas renommer ; absent si vide). `parties_box`, Mise : `objectifBase` (absent s'il vaut 1000) |
 | Points doublés (Jass, Mise, selon la variante) | entrée d'historique (partie et `parties_box`) : `compteDouble` (absent = false), les points enregistrés sont déjà × 2 ; partie seulement : `atoutsRemplaces` (atouts changés pendant le tour, pour annuler) ; anciennes parties : entrée `special` séparée, description `Atout double` |
 | Champs JSON de la blind (Pomme) | partie : `suiviBlind`, `blind`, `blindAntiHoraire`, ligne d'historique `{'type': 'tour', 'avant', 'cartes', 'blinds'}` (`blinds` : clés de ceux qui l'ont prise, vide = personne, absent = pas indiqué ; tour en cours : `blindPrise`) (`cartes` : points du comptage avancé par joueur, facultatif), action `comptage: true` (ajoutée par le comptage, annulée avec le tour) ; configuration : `blindAntiHoraire` ; ancienne variante `pommeBlind` lue comme `classique` |
-| Heures | partie en cours et `parties_box` : `chrono` = `[début (s depuis 1970), dernière action, puis de, à de chaque absence retirée]`, en secondes depuis le début (`models/chronometre.dart`) ; une absence est retirée si elle dépasse une heure et que la partie est rechargée. Chaque pli, annonce, action ou tour : `heure` (`h` dans `actionsPomme`). Absent : ancienne partie |
+| Heures | partie en cours et `parties_box` : `chrono` = `[début (s depuis 1970), dernière action, puis de, à de chaque absence retirée]`, en secondes depuis le début (`models/chronometre.dart`) ; une absence est notée si elle dépasse dix minutes et que la partie est rechargée, et retirée de la durée au-delà d'une heure. Chaque pli, annonce, action ou tour : `heure` (`h` dans `actionsPomme`). Absent : ancienne partie |
 | Revanche | partie en cours et `parties_box` : `revancheDe` (id de la partie juste avant ; elle peut avoir été supprimée) |
 | Autres champs de `parties_box` | `actionsPomme` (déroulement, `models/action_pomme.dart`), `antiHoraire`, `atoutDepart`, `egaliteObjectif`, `classementComplet`. Les valeurs vides, fausses ou nulles ne sont pas écrites |
 | Configurations | `<mode>_config_saves_index`, `<mode>_config_auto_save`, `<mode>_config_save_<nom>` |

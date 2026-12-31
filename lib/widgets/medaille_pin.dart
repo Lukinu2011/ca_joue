@@ -129,6 +129,7 @@ class MedaillePin extends StatelessWidget {
             child: CustomPaint(
               painter: _PeintreMedaille(
                 niveau: niveau,
+                rarete: pin.rarete,
                 obtenu: obtenu,
                 centre: obtenu ? couleurPin(pin) : gris(0.08),
                 grisBord: gris(0.2),
@@ -186,6 +187,7 @@ final Path _bordDiamant = _polygone([
 
 class _PeintreMedaille extends CustomPainter {
   final NiveauPin? niveau;
+  final RaretePin? rarete; // pin sans niveau
   final bool obtenu;
   final Color centre;
   final Color grisBord;
@@ -194,6 +196,7 @@ class _PeintreMedaille extends CustomPainter {
 
   const _PeintreMedaille({
     required this.niveau,
+    required this.rarete,
     required this.obtenu,
     required this.centre,
     required this.grisBord,
@@ -229,6 +232,10 @@ class _PeintreMedaille extends CustomPainter {
     } else {
       _dessinerBord(canvas);
       _dessinerDisque(canvas);
+      if (rarete == RaretePin.legendaire) {
+        _eclat(canvas, const Offset(84, 22), 10);
+        _eclat(canvas, const Offset(14, 74), 7);
+      }
     }
     canvas.restore();
   }
@@ -238,7 +245,7 @@ class _PeintreMedaille extends CustomPainter {
     final n = niveau;
     final forme = n == null ? _bordTissu : _bords[n.index];
     final (haut, bas, tranche) = n == null
-        ? AppColors.pinTissu
+        ? AppColors.pinRaretes[(rarete ?? RaretePin.commun).index]
         : AppColors.pinNiveaux[n.index];
 
     // Ombre, puis la tranche : l'épaisseur de la médaille
@@ -580,6 +587,7 @@ class _PeintreMedaille extends CustomPainter {
   @override
   bool shouldRepaint(_PeintreMedaille old) =>
       old.niveau != niveau ||
+      old.rarete != rarete ||
       old.obtenu != obtenu ||
       old.centre != centre ||
       old.grisBord != grisBord ||

@@ -28,12 +28,14 @@ library;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../l10n/l10n_ext.dart';
+import '../localisation.dart';
 import '../main.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_dimensions.dart';
 import '../theme/app_typography.dart';
 import '../theme/retour_haptique.dart';
 import '../widgets/barre_app.dart';
+import '../widgets/messages.dart';
 import '../widgets/choix_affichage.dart';
 import '../widgets/confirmation.dart';
 import '../widgets/couleurs_cartes.dart';
@@ -718,6 +720,60 @@ class _Page_ParametreState extends State<Page_Parametre> {
     },
   );
 
+  Widget _buildDemandeNoms() => ListTile(
+    leading: const Icon(Icons.record_voice_over),
+    title: Text(context.l10n.demandenoms, style: AppTypography.body),
+    subtitle: Text(
+      '${context.l10n.communjassmise}. ${context.l10n.demandenomsaide}',
+      style: AppTypography.caption,
+    ),
+    trailing: DropdownButton<DemandeNoms>(
+      value: AffichageJeu.demandeNoms,
+      items: [
+        for (final d in DemandeNoms.values)
+          DropdownMenuItem(
+            value: d,
+            child: Text(switch (d) {
+              DemandeNoms.jamais => context.l10n.jamais,
+              DemandeNoms.facultatif => context.l10n.facultatif,
+              DemandeNoms.obligatoire => context.l10n.obligatoire,
+            }),
+          ),
+      ],
+      onChanged: (v) => setState(() {
+        if (v != null) AffichageJeu.definirDemandeNoms(v);
+      }),
+    ),
+  );
+
+  /// Reste désactivé si le téléphone refuse la position.
+  Future<void> _changerLieux(bool actif) async {
+    if (!actif) {
+      await Localisation.desactiver();
+    } else {
+      final resultat = await Localisation.activer();
+      if (!mounted) return;
+      switch (resultat) {
+        case ResultatActivation.active:
+          break;
+        case ResultatActivation.refusee:
+          afficherErreur(context, context.l10n.positionrefusee);
+        case ResultatActivation.gpsEteint:
+          afficherErreur(context, context.l10n.positioneteinte);
+      }
+    }
+    if (mounted) setState(() {});
+  }
+
+  Widget _buildLieux() => _buildInterrupteur(
+    titre: context.l10n.enregistrerlieux,
+    sousTitre: context.l10n.tousjeux,
+    aide: context.l10n.enregistrerlieuxaide,
+    icone: Icons.location_on,
+    valeur: Localisation.active,
+    onChanged: _changerLieux,
+  );
+
   Widget _buildBlindObligatoire() => _buildInterrupteur(
     titre: context.l10n.blindobligatoire,
     aide: context.l10n.blindobligatoireaide,
@@ -829,6 +885,7 @@ class _Page_ParametreState extends State<Page_Parametre> {
     _buildForcerInfos(),
     _buildDesignationObligatoire(),
     _buildAtoutObligatoire(),
+    _buildDemandeNoms(),
     const Divider(),
     _buildEgalite(),
     _buildChoixAffichage(
@@ -882,6 +939,7 @@ class _Page_ParametreState extends State<Page_Parametre> {
             _buildBlindObligatoire(),
           ]),
           _buildTitre(l.autresparametres),
+          _buildSectionMode(l.cartedesparties, [_buildLieux()]),
           _buildSectionMode('${l.pomme} · ${l.rams}', [
             _buildSkinPomme(),
             _buildTartesEtChips(),

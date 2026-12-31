@@ -23,7 +23,7 @@ lib/
     pomme/                   composants Pomme
     rams/                    composants Ram's
   pages/                     écrans ; jass/, mise/, pomme/, rams/, commun/ (bases partagées)
-  compte_joueur, gestionnaire_comptes, partie_enregistree, partie_stat, calcul_pins
+  compte_joueur, gestionnaire_comptes, partie_enregistree, partie_stat, calcul_pins, localisation
 ```
 
 ## 2. Créer un fichier
@@ -68,6 +68,7 @@ library;
 | Joueurs | `build()` | recherche, liste (toucher un joueur ouvre ses pins), bouton « + » |
 | Pins d'un joueur | `Page_Pins.build()` | nombre et aide, puis un groupe par jeu ; ordre dans `models/pins.dart` |
 | Thème | `build()` | aperçu, nom, mode sombre, couleurs, cercles, atout, boutons |
+| Carte | `Page_Carte.build()` | carte, liste des lieux |
 | Statistiques | `Page_Statistiques.build()` | sélecteurs, tri, filtres, liste |
 | Jass + Mise (face à face) | `EtatJeuEquipes._buildFaceAFace()` | équipe 2 retournée, `BandeCentrale`, équipe 1 |
 | Jass + Mise (même sens) | `EtatJeuEquipes._buildMemeSens()` | équipe 1, `BandeCentrale`, équipe 2 ; rien de retourné |
@@ -153,7 +154,7 @@ Garder le plus d'information possible en prenant le moins de place :
 
 ### Pins
 
-Un pin est calculé depuis les parties, jamais enregistré, et ne doit pas pouvoir être perdu en jouant : un total, un record ou un exploit, pas un pourcentage qui redescend. Pour en ajouter un : `models/pins.dart` (dessin, paliers), `calcul_pins.dart` (valeur), `models/textes_pins.dart` et les cinq `.arb` (`pin<cle>nom`, `pin<cle>aide`), puis un test dans `test/pins_test.dart`. Icône pleine seulement (`solid…` si elle existe). Aucun pin dans l'ajout de joueur ni la préparation (trop lent). Idées : `Idees_pins.md`.
+Un pin est calculé depuis les parties, jamais enregistré, et ne doit pas pouvoir être perdu en jouant : un total, un record ou un exploit, pas un pourcentage qui redescend. Pour en ajouter un : `models/pins.dart` (dessin, paliers), `calcul_pins.dart` (valeur), `models/textes_pins.dart` et les cinq `.arb` (`pin<cle>nom`, `pin<cle>aide`), sa rareté dans `raretesPins` s'il est sans niveau, puis un test dans `test/pins_test.dart`. Icône pleine seulement (`solid…` si elle existe). Aucun pin dans l'ajout de joueur ni la préparation (trop lent). Idées : `Idees_pins.md`.
 
 ## 10. Vérifier avant de rendre
 

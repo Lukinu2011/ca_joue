@@ -1967,17 +1967,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pinchoisi => 'Shown next to the name';
 
   @override
-  String get sansniveau => 'No level';
-
-  @override
   String get niveaumaximum => 'Highest level';
 
   @override
   String get nouveauxpins => 'New pins';
 
   @override
-  String pinobtenu(String pin) {
-    return '$pin earned';
+  String pinobtenu(String pin, String rarete) {
+    return '$pin earned ($rarete)';
   }
 
   @override
@@ -2406,4 +2403,299 @@ class AppLocalizationsEn extends AppLocalizations {
   String dureepartie(String duree) {
     return 'Duration: $duree';
   }
+
+  @override
+  String get pinpatatechaudenom => 'Hot potato';
+
+  @override
+  String get pinpatatechaudeaide => 'Times the player passed on trump';
+
+  @override
+  String get pincadeauempoisonnenom => 'Poisoned gift';
+
+  @override
+  String get pincadeauempoisonneaide => 'Rounds lost after passing on trump';
+
+  @override
+  String get pinconfianceaveuglenom => 'Blind trust';
+
+  @override
+  String get pinconfianceaveugleaide => 'Rounds won after passing on trump';
+
+  @override
+  String get pinsauveurnom => 'Saviour';
+
+  @override
+  String get pinsauveuraide => 'Matches made after trump was passed on to the player';
+
+  @override
+  String get pintoujoursmoinom => 'Always me';
+
+  @override
+  String get pintoujoursmoiaide => 'Win while choosing every trump of the team, at least three times';
+
+  @override
+  String get pindoublechibrenom => 'Double pass';
+
+  @override
+  String get pindoublechibreaide => 'Pass on trump in a round where the team passes twice';
+
+  @override
+  String get pinjamaisdeuxnom => 'Third time lucky';
+
+  @override
+  String get pinjamaisdeuxaide => 'Win a game and both of its rematches';
+
+  @override
+  String get pinencoreunenom => 'One more';
+
+  @override
+  String get pinencoreuneaide => 'Five rematches in a row on the same evening';
+
+  @override
+  String get pinrancuniernom => 'Grudge holder';
+
+  @override
+  String get pinrancunieraide => 'Games that are rematches';
+
+  @override
+  String get pinretournementnom => 'Turnaround';
+
+  @override
+  String get pinretournementaide => 'Lose two games, then win the second rematch';
+
+  @override
+  String get pinvainqueureclairnom => 'Lightning winner';
+
+  @override
+  String get pinvainqueureclairaide => 'Express games won';
+
+  @override
+  String get pinreflexenom => 'Quick reflexes';
+
+  @override
+  String get pinreflexeaide => 'A round in under 30 seconds';
+
+  @override
+  String get pinescargotnom => 'Snail';
+
+  @override
+  String get pinescargotaide => 'A round lasting over twenty minutes without leaving the game';
+
+  @override
+  String get pinpausefonduenom => 'Fondue break';
+
+  @override
+  String get pinpausefondueaide => 'Games resumed after more than an hour';
+
+  @override
+  String get pinfeuilletonnom => 'Serial';
+
+  @override
+  String get pinfeuilletonaide => 'Finish a game started the day before or earlier';
+
+  @override
+  String get pincentheuresnom => 'Hundred hours';
+
+  @override
+  String get pincentheuresaide => 'Total hours played';
+
+  @override
+  String get pinsaintnicolasnom => 'Saint Nicholas';
+
+  @override
+  String get pinsaintnicolasaide => 'Play on 6 December';
+
+  @override
+  String get pincarnavalnom => 'Carnival';
+
+  @override
+  String get pincarnavalaide => 'Play on Shrove Tuesday';
+
+  @override
+  String get pinjeunefederalnom => 'Federal fast';
+
+  @override
+  String get pinjeunefederalaide => 'Play on the third Sunday of September';
+
+  @override
+  String get pinreveillonnom => 'New Year\'s Eve';
+
+  @override
+  String get pinreveillonaide => 'Game started on 31 December and finished on 1 January';
+
+  @override
+  String get pinpoissonavrilnom => 'April fool';
+
+  @override
+  String get pinpoissonavrilaide => 'Play on 1 April';
+
+  @override
+  String get pininseparablesnom => 'Inseparable';
+
+  @override
+  String get pininseparablesaide => 'Games on the same team as the same player';
+
+  @override
+  String get pinfreresennemisnom => 'Frenemies';
+
+  @override
+  String get pinfreresennemisaide => 'Win with a player, then against them, on the same day';
+
+  @override
+  String get pintourdetablenom => 'Round the table';
+
+  @override
+  String get pintourdetableaide => 'Win with five different teammates';
+
+  @override
+  String get pinbizuteurnom => 'Initiation';
+
+  @override
+  String get pinbizuteuraide => 'Wins against a player in their very first game';
+
+  @override
+  String get pinpresquenom => 'So close';
+
+  @override
+  String get pinpresqueaide => 'Losses by 10 points or fewer';
+
+  @override
+  String get pinnoyenom => 'Drowned';
+
+  @override
+  String get pinnoyeaide => 'Losses with less than half the opponent\'s points';
+
+  @override
+  String get pinpainsecnom => 'Dry bread';
+
+  @override
+  String get pinpainsecaide => 'Five rounds in a row under 40 trick points';
+
+  @override
+  String get pinmauvaisjournom => 'Bad day';
+
+  @override
+  String get pinmauvaisjouraide => 'Five losses on the same day';
+
+  @override
+  String get pinfestivalnom => 'Festival';
+
+  @override
+  String get pinfestivalaide => 'Four team melds in the same round';
+
+  @override
+  String get pinmetronomenom => 'Metronome';
+
+  @override
+  String get pinmetronomeaide => 'Win every round of a game, at least five';
+
+  @override
+  String get pinfinalenom => 'Grand finale';
+
+  @override
+  String get pinfinaleaide => 'Win the game with a match';
+
+  @override
+  String get pinpileobjectifnom => 'Right on target';
+
+  @override
+  String get pinpileobjectifaide => 'Finish with exactly the target';
+
+  @override
+  String get pinvoixequipenom => 'Voice of the team';
+
+  @override
+  String get pinvoixequipeaide => 'Ten melds declared by the player';
+
+  @override
+  String get pinbuursieclenom => 'Jacks of the century';
+
+  @override
+  String get pinbuursiecleaide => 'Hold all four Jacks';
+
+  @override
+  String get pindernierplinom => 'Last trick';
+
+  @override
+  String get pindernierpliaide => 'Last tricks won';
+
+  @override
+  String get pinglobetrotteurnom => 'Globetrotter';
+
+  @override
+  String get pinglobetrotteuraide => 'Places where the player has played, with place recording on';
+
+  @override
+  String get raretecommun => 'common';
+
+  @override
+  String get rareterare => 'rare';
+
+  @override
+  String get rareteepique => 'epic';
+
+  @override
+  String get raretelegendaire => 'legendary';
+
+  @override
+  String get poisson => 'Fish';
+
+  @override
+  String get poissondavril => 'April fool!';
+
+  @override
+  String get passer => 'Skip';
+
+  @override
+  String get quiannonce => 'Who declared it?';
+
+  @override
+  String dernierplide(String nom) {
+    return 'Last trick: $nom';
+  }
+
+  @override
+  String get demandenoms => 'Melds and last trick';
+
+  @override
+  String get demandenomsaide => 'Ask which player declared a meld, and who won the last trick of a round.';
+
+  @override
+  String get jamais => 'Never';
+
+  @override
+  String get facultatif => 'Optional';
+
+  @override
+  String get cartedesparties => 'Map of games';
+
+  @override
+  String get enregistrerlieux => 'Record where games are played';
+
+  @override
+  String get enregistrerlieuxaide => 'The position is kept with the game, for the map (in the statistics) and the Globetrotter pin. Internet is only used to show the map, provided by OpenStreetMap.';
+
+  @override
+  String get positionrefusee => 'Position denied: allow it for the app in the phone settings.';
+
+  @override
+  String get positioneteinte => 'The phone\'s location is off: turn it on, then try again.';
+
+  @override
+  String get aucunlieu => 'No places yet. The next finished game will appear here.';
+
+  @override
+  String get aucunlieudesactive => 'No places yet. Turn on “Record where games are played” in the settings, under the last section.';
+
+  @override
+  String lieunumero(int numero) {
+    return 'Place $numero';
+  }
+
+  @override
+  String get nomdulieu => 'Place name';
+
+  @override
+  String get voirparties => 'See the games';
 }

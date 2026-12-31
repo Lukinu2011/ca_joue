@@ -21,10 +21,18 @@ import 'models/action_pomme.dart';
 import 'models/affichage_jeu.dart';
 import 'models/annonces.dart';
 import 'models/couleur_carte.dart';
+import 'models/lieu.dart';
 import 'models/pins.dart';
 import 'models/rams.dart';
 import 'partie_enregistree.dart';
 import 'partie_stat.dart';
+
+/// Résultat d'un joueur, et ses séries depuis la première partie d'une suite de
+/// revanches.
+typedef _Resultat = ({String resultat, int victoires, int defaites});
+
+/// [rang] : nombre de revanches de suite dans la même soirée.
+typedef _Bilan = ({Map<String, _Resultat> joueurs, int rang, int date});
 
 /// Un pin gagné (ou un niveau de plus) pendant une partie.
 typedef NouveauPin = ({String idJoueur, String nom, PinObtenu obtenu});
@@ -36,7 +44,7 @@ abstract final class CalculPins {
   static int _derniereDate = 0;
 
   /// Partie → joueur → résultat : la revanche dépend de la partie d'avant.
-  static final Map<String, Map<String, String>> _resultats = {};
+  static final Map<String, _Bilan> _resultats = {};
 
   /// Pins déjà choisis pour un nom : évite de les trier à chaque affichage.
   static final Map<
@@ -94,14 +102,19 @@ abstract final class CalculPins {
 
   /// Compte la partie pour tous ses joueurs ; retourne leurs ids.
   static Set<String> _ajouterPartie(PartieEnregistree p) {
-    final commun = _DetailPartie(p, _resultats[p.revancheDe]);
     final ids = {
       for (final j in p.tousLesJoueurs)
         if (!_estInvite(j.id)) j.id,
     };
-    _resultats[p.id] = {
-      for (final id in ids) id: _suivi(id).ajouterPartie(commun),
-    };
+    final commun = _DetailPartie(p, _resultats[p.revancheDe], {
+      for (final id in ids)
+        if (!_suivi(id).aJoue) id,
+    });
+    _resultats[p.id] = (
+      joueurs: {for (final id in ids) id: _suivi(id).ajouterPartie(commun)},
+      rang: commun.rang,
+      date: p.dateInt,
+    );
     return ids;
   }
 
@@ -138,8 +151,16 @@ abstract final class CalculPins {
       if (o.pin.visibleEn(mode)) o,
   ];
 
-  /// Un pin sans niveau vaut un pin en or.
-  static int _rang(PinObtenu o) => (o.niveau ?? NiveauPin.or).index;
+  /// Un pin sans niveau vaut un pin à niveaux aussi difficile.
+  static int _rang(PinObtenu o) =>
+      (o.niveau ??
+              switch (o.pin.rarete) {
+                RaretePin.commun => NiveauPin.alu,
+                RaretePin.epique => NiveauPin.silicium,
+                RaretePin.legendaire => NiveauPin.diamant,
+                _ => NiveauPin.argent,
+              })
+          .index;
 
   /// Pins à côté du nom : ceux choisis par le joueur, puis ses meilleurs.
   static ({List<PinObtenu> pins, int reste}) affiches(
@@ -233,8 +254,34 @@ class _DetailPartie {
 
   /// Revanche : résultat de chaque joueur à la partie d'avant ; null si ce
   /// n'en est pas une, ou si cette partie a été supprimée.
-  final Map<String, String>? avant;
-  _DetailPartie(this.partie, this.avant);
+  final _Bilan? avant;
+
+  /// Comptes dont c'est la première partie.
+  final Set<String> debutants;
+  _DetailPartie(this.partie, this.avant, this.debutants);
+
+  /// Plus de six heures après : ce n'est plus la même soirée.
+  late final int rang = partie.revancheDe == null
+      ? 0
+      : avant == null ||
+            partie.dateInt - avant!.date > const Duration(hours: 6).inMilliseconds
+      ? 1
+      : avant!.rang + 1;
+
+  /// Durée de chaque tour, et s'il contient une absence.
+  late final List<({int secondes, bool absence})> durees = () {
+    final absences = partie.chrono?.absences ?? const [];
+    final resultat = <({int secondes, bool absence})>[];
+    var debut = 0;
+    for (final fin in partie.finsDeTour) {
+      resultat.add((
+        secondes: fin - debut,
+        absence: absences.any((a) => a.$1 < fin && a.$2 > debut),
+      ));
+      debut = fin;
+    }
+    return resultat;
+  }();
 
   /// Objectif à partir duquel une partie compte comme express.
   static const _objectifsExpress = {
@@ -323,6 +370,9 @@ class _DetailEquipe {
   int matchsSubis = 0;
   int memeCouleur = 0; // atouts de l'équipe dans sa couleur préférée
   bool deuxMatchsDeSuite = false;
+  int annoncesMax = 0; // dans un tour
+  int toursPauvres = 0; // plus longue série sous 40 points de plis
+  bool tousGagnes = false; // au moins cinq tours
 
   _DetailEquipe(PartieEnregistree partie, int equipe) {
     double points(EntreeHistorique e, int eq) =>
@@ -331,15 +381,24 @@ class _DetailEquipe {
     final couleurs = <CouleurCarte, int>{};
     var tour = 0.0;
     var matchAvant = false;
+    var annoncesDuTour = 0, pauvres = 0, plis = 0, gagnes = 0;
     for (final e in partie.historique) {
       if (e.estSpecial) continue;
       tour += points(e, equipe);
       tourMax = max(tourMax, tour.toInt());
       if (e.estAnnonce) {
-        if (points(e, equipe) > 0) annonces++;
+        if (points(e, equipe) > 0) {
+          annonces++;
+          annoncesMax = max(annoncesMax, ++annoncesDuTour);
+        }
         continue;
       }
       tour = 0; // un pli ferme le tour
+      annoncesDuTour = 0;
+      plis++;
+      if (e.brut(equipe) > e.brut(autre)) gagnes++;
+      pauvres = e.brut(equipe) < 40 ? pauvres + 1 : 0;
+      toursPauvres = max(toursPauvres, pauvres);
       final match = e.description == Annonces.match;
       if (match && points(e, autre) > 0) matchsSubis++;
       final reussi = match && points(e, equipe) > 0;
@@ -351,6 +410,7 @@ class _DetailEquipe {
         }
       }
     }
+    tousGagnes = plis >= 5 && gagnes == plis;
   }
 }
 
@@ -376,6 +436,14 @@ class _Suivi {
   final Set<int> _mois = {};
   final Set<String> _variantesGagnees = {}; // `<mode>_<variante>`
   DateTime? _premiere, _derniere;
+  final Map<int, int> _defaitesParJour = {};
+  final Map<String, int> _ensemble = {}; // coéquipier → parties
+  final Set<String> _allies = {}; // coéquipiers d'une victoire
+  final Map<int, Set<String>> _alliesParJour = {};
+  final List<Lieu> _lieux = [];
+  int _secondes = 0; // temps de jeu
+
+  bool get aJoue => _v.containsKey('habitue');
 
   void _plus(String pin, [int n = 1]) => _v[pin] = (_v[pin] ?? 0) + max(0, n);
   void _record(String pin, int n) => _v[pin] = max(_v[pin] ?? 0, n);
@@ -408,9 +476,11 @@ class _Suivi {
     }
   }
 
+  static int _jour(DateTime d) => d.year * 10000 + d.month * 100 + d.day;
+
   void _ajouterDate(int dateInt, String mode, bool victoire) {
     final d = DateTime.fromMillisecondsSinceEpoch(dateInt);
-    final jour = d.year * 10000 + d.month * 100 + d.day;
+    final jour = _jour(d);
     _jours.add(jour);
     _record('marathon', _parJour[jour] = (_parJour[jour] ?? 0) + 1);
     _si(d.month == 1 && d.day == 1, 'bonneannee');
@@ -420,6 +490,14 @@ class _Suivi {
     _si(d.weekday >= DateTime.saturday, 'weekend');
     _si(d.month == 12 && (d.day == 24 || d.day == 25), 'souslesapin');
     _si(d.month == 2 && d.day == 29, 'bissextile');
+    _si(d.month == 12 && d.day == 6, 'saintnicolas');
+    _si(d.month == 4 && d.day == 1, 'poissonavril');
+    _si(jour == _jour(mardiGras(d.year)), 'carnaval');
+    // Troisième dimanche : entre le 15 et le 21
+    _si(
+      d.month == 9 && d.weekday == DateTime.sunday && d.day >= 15 && d.day <= 21,
+      'jeunefederal',
+    );
     _mois.add(d.month);
     final modes = _modesParJour.putIfAbsent(jour, () => {})..add(mode);
     _record('menucomplet', modes.length);
@@ -435,6 +513,15 @@ class _Suivi {
     _premiere ??= d;
     _derniere = d;
     _record('ancien', _moisEntre(_premiere!, d));
+  }
+
+  /// Quarante-sept jours avant Pâques (calcul grégorien de Meeus).
+  static DateTime mardiGras(int annee) {
+    final a = annee % 19, b = annee ~/ 100, c = annee % 100;
+    final d = (19 * a + b - b ~/ 4 - (b - (b + 8) ~/ 25 + 1) ~/ 3 + 15) % 30;
+    final e = (32 + 2 * (b % 4) + 2 * (c ~/ 4) - d - c % 4) % 7;
+    final f = d + e - 7 * ((a + 11 * d + 22 * e) ~/ 451) + 114;
+    return DateTime(annee, f ~/ 31, f % 31 + 1 - 47);
   }
 
   /// Mois entiers écoulés.
@@ -506,7 +593,7 @@ class _Suivi {
 
   // ================= PARTIES COMPLÈTES =================
   /// Retourne le résultat du joueur.
-  String ajouterPartie(_DetailPartie d) {
+  _Resultat ajouterPartie(_DetailPartie d) {
     final p = d.partie;
     final int equipe;
     final PartieStat stat;
@@ -525,6 +612,7 @@ class _Suivi {
     if (p.variante != 'classique') _variantes.add(p.variante);
 
     final victoire = stat.resultat == 'victoire';
+    final avant = d.avant?.joueurs[id];
     if (victoire && p.variante != 'classique') {
       _variantesGagnees.add('${p.mode}_${p.variante}');
     }
@@ -533,8 +621,10 @@ class _Suivi {
     _si(d.express, 'partieexpress');
     _si(d.longue, 'nuitblanche');
     if (victoire) {
-      _si(d.avant?[id] == 'victoire', 'championtitre');
-      _si(d.avant?[id] == 'defaite', 'heurerevanche');
+      _si(avant?.resultat == 'victoire', 'championtitre');
+      _si(avant?.resultat == 'defaite', 'heurerevanche');
+      _si((avant?.defaites ?? 0) >= 2, 'retournement');
+      _si(d.express, 'vainqueureclair');
       final battus = switch (equipe) {
         1 => p.equipe2,
         2 => p.equipe1,
@@ -544,6 +634,28 @@ class _Suivi {
         if (autre == id || CalculPins._estInvite(autre)) continue;
         _record('betenoire', _battus[autre] = (_battus[autre] ?? 0) + 1);
       }
+      _si(
+        !d.debutants.contains(id) &&
+            battus.any((j) => j.id != id && d.debutants.contains(j.id)),
+        'bizuteur',
+      );
+    }
+    final victoires = victoire ? (avant?.victoires ?? 0) + 1 : 0;
+    final perdue = stat.resultat == 'defaite';
+    final defaites = perdue ? (avant?.defaites ?? 0) + 1 : 0;
+    _record('jamaisdeux', victoires);
+    _record('encoreune', d.rang);
+    _si(p.revancheDe != null, 'rancunier');
+    if (perdue && p.dateInt > 0) {
+      final jour = _jour(p.date);
+      _record(
+        'mauvaisjour',
+        _defaitesParJour[jour] = (_defaitesParJour[jour] ?? 0) + 1,
+      );
+    }
+    _ajouterHeures(d);
+    if (p.lieu case final lieu? when !_lieux.any(lieu.memeQue)) {
+      _lieux.add(lieu);
     }
     switch (p.mode) {
       case 'pomme':
@@ -562,7 +674,28 @@ class _Suivi {
       default:
         _ajouterDetailEquipe(d, equipe, stat, victoire);
     }
-    return stat.resultat;
+    return (
+      resultat: stat.resultat,
+      victoires: victoires,
+      defaites: defaites,
+    );
+  }
+
+  void _ajouterHeures(_DetailPartie d) {
+    final chrono = d.partie.chrono;
+    if (chrono == null) return;
+    _secondes += chrono.duree.inSeconds;
+    _si(chrono.pauses.isNotEmpty, 'pausefondue');
+    final debut = chrono.dateDebut, fin = chrono.dateFin;
+    _si(_jour(debut) < _jour(fin), 'feuilleton');
+    _si(
+      debut.month == 12 &&
+          debut.day == 31 &&
+          _jour(fin) == _jour(DateTime(debut.year + 1)),
+      'reveillon',
+    );
+    _si(d.durees.any((t) => t.secondes < 30), 'reflexe');
+    _si(d.durees.any((t) => t.secondes > 1200 && !t.absence), 'escargot');
   }
 
   void _ajouterDetailPomme(PartieEnregistree p, bool victoire) {
@@ -622,9 +755,28 @@ class _Suivi {
       if (e.couleurAtout case final couleur?) {
         _plus('${mode}_atout${couleur.name}');
       }
+      _si(e.dernierPli == id, '${mode}_dernierpli');
+      if (e.annoncePar == id) {
+        _plus('${mode}_voixequipe');
+        _si(e.description == Annonces.deuxCentsBuurs, '${mode}_buursiecle');
+      }
+      final gagne = e.brut(equipe) > e.brut(autre);
+      if (e.chibres.contains(id)) {
+        _plus('${mode}_patatechaude');
+        _si(gagne, '${mode}_confianceaveugle');
+        _si(e.brut(equipe) < e.brut(autre), 'cadeauempoisonne');
+        _si(e.chibres.length >= 2, 'doublechibre');
+      }
+      _si(
+        e.atoutPar == id &&
+            e.chibres.isNotEmpty &&
+            e.description == Annonces.match &&
+            gagne,
+        '${mode}_sauveur',
+      );
       if (e.atoutPar != id || mode != 'jass') continue;
       _plus('jass_maitreatout');
-      _si(e.brut(equipe) > e.brut(autre), 'jass_mainsure');
+      _si(gagne, 'jass_mainsure');
       if (e.couleurAtout case final couleur?) _atouts.add(couleur);
     }
 
@@ -632,6 +784,21 @@ class _Suivi {
     _record('${mode}_tourdefolie', exploits.tourMax);
     _record('${mode}_fidelecouleur', exploits.memeCouleur);
     _si(exploits.deuxMatchsDeSuite, '${mode}_coupdouble');
+    _record('${mode}_festival', exploits.annoncesMax);
+    _record('painsec', exploits.toursPauvres);
+    _si(victoire && exploits.tousGagnes, '${mode}_metronome');
+    final fin = p.historique.lastOrNull;
+    _si(
+      victoire &&
+          normale &&
+          fin?.description == Annonces.match &&
+          points(fin!, equipe) > 0,
+      '${mode}_finale',
+    );
+    _si(
+      normale && p.scoreEquipe(equipe) == stat.objectif,
+      'pileobjectif',
+    );
     _plus('bredouille', exploits.matchsSubis);
     if (stat.nbTours >= 6) {
       _record(
@@ -664,12 +831,30 @@ class _Suivi {
     final adversaires = equipe == 1 ? p.equipe2 : p.equipe1;
     for (final mate in {for (final j in equipiers) j.id}) {
       if (mate == id || CalculPins._estInvite(mate)) continue;
+      _record('inseparables', _ensemble[mate] = (_ensemble[mate] ?? 0) + 1);
       final serie = victoire ? (_duos[(mode, mate)] ?? 0) + 1 : 0;
       _duos[(mode, mate)] = serie;
       _record('${mode}_duo', serie);
     }
 
-    if (!victoire) return;
+    // Atout toujours fait par lui quand c'était à son équipe de choisir
+    final atouts = p.plis.where((e) => e.atoutEquipe == equipe);
+    if (victoire &&
+        equipiers.length >= 2 &&
+        atouts.every((e) => e.atoutPar == id)) {
+      _record('${mode}_toujoursmoi', atouts.length);
+    }
+    if (victoire && p.dateInt > 0) {
+      final allies = _alliesParJour.putIfAbsent(_jour(p.date), () => {});
+      _si(adversaires.any((j) => allies.contains(j.id)), 'freresennemis');
+      final mates = [
+        for (final j in equipiers)
+          if (j.id != id && !CalculPins._estInvite(j.id)) j.id,
+      ];
+      allies.addAll(mates);
+      _allies.addAll(mates);
+    }
+
     final monObjectif = stat.objectif;
     final sonObjectif = d.stats[autre]!.objectif;
     final monScore = p.scoreEquipe(equipe), sonScore = p.scoreEquipe(autre);
@@ -677,6 +862,11 @@ class _Suivi {
     final ecart = mode == 'mise' && normale
         ? (monScore - monObjectif) - (sonScore - sonObjectif)
         : monScore - sonScore;
+    if (stat.resultat == 'defaite') {
+      _si(ecart >= -10, 'presque');
+      _si(2 * monScore < sonScore, 'noye');
+    }
+    if (!victoire) return;
     _si(ecart <= 10, 'photofinish');
     if (mode == 'jass') {
       _si(monScore >= 2 * sonScore, 'jass_ecrasant');
@@ -713,6 +903,9 @@ class _Suivi {
     'grandchelem': _gagnes.length,
     'explorateur': _variantes.length,
     'touteannee': _mois.length,
+    'centheures': _secondes ~/ 3600,
+    'globetrotteur': _lieux.length,
+    'tourdetable': _allies.length,
     // Hiver : décembre, janvier et février
     'quatresaisons': {for (final m in _mois) m % 12 ~/ 3}.length,
     'jass_maitrevariantes': _variantesGagneesEn('jass'),

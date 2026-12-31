@@ -25,6 +25,7 @@ import 'package:flutter/material.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 import '../../gestionnaire_comptes.dart';
 import '../../l10n/l10n_ext.dart';
+import '../../localisation.dart';
 import '../../main.dart';
 import '../../models/action_pomme.dart';
 import '../../models/chronometre.dart';
@@ -107,6 +108,7 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
   Set<String>? _blindPrise;
   Chronometre? _chrono = Chronometre.demarrer(); // null : ancienne partie
   String? _revancheDe; // id de la partie juste avant
+  bool _enregistrement = false; // un double appui l'enregistrerait deux fois
 
   static const ClesSauvegarde _cles = ClesSauvegarde.partiePomme;
 
@@ -114,6 +116,7 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
   void initState() {
     super.initState();
     WakelockPlus.enable();
+    Localisation.preparer();
     _objectif = widget.objectif.trim().isEmpty ? '7' : widget.objectif.trim();
     _nompartie = widget.nompartie;
 
@@ -584,6 +587,7 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
         finManuelle: _terminerManuellement,
         chrono: _chrono,
         revancheDe: _revancheDe,
+        lieu: await Localisation.lire(),
         antiHoraire: _suiviBlind ? _antiHoraire : null,
         classementComplet: classementPomme.value,
       ),
@@ -829,6 +833,8 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
         ),
       TextButton(
         onPressed: () async {
+          if (_enregistrement) return;
+          _enregistrement = true;
           await _statistique();
           await supprimerSauvegardeAuto(_cles);
           if (mounted) _retourAccueil();
@@ -852,7 +858,10 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
   Widget _buildBoutonRevanche(BuildContext ctx) => Center(
     child: ElevatedButton(
       onPressed: () async {
+        if (_enregistrement) return;
+        _enregistrement = true;
         final precedente = await _statistique();
+        _enregistrement = false;
         // Revanche : les scores et le classement repartent à zéro
         setState(() {
           _revancheDe = precedente;

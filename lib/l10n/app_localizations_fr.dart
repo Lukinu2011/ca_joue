@@ -1970,17 +1970,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pinchoisi => 'Affiché à côté du nom';
 
   @override
-  String get sansniveau => 'Sans niveau';
-
-  @override
   String get niveaumaximum => 'Niveau maximum';
 
   @override
   String get nouveauxpins => 'Nouveaux pins';
 
   @override
-  String pinobtenu(String pin) {
-    return '$pin obtenu';
+  String pinobtenu(String pin, String rarete) {
+    return '$pin obtenu ($rarete)';
   }
 
   @override
@@ -2409,6 +2406,301 @@ class AppLocalizationsFr extends AppLocalizations {
   String dureepartie(String duree) {
     return 'Durée : $duree';
   }
+
+  @override
+  String get pinpatatechaudenom => 'Patate chaude';
+
+  @override
+  String get pinpatatechaudeaide => 'Fois où le joueur a chibré';
+
+  @override
+  String get pincadeauempoisonnenom => 'Cadeau empoisonné';
+
+  @override
+  String get pincadeauempoisonneaide => 'Tours perdus après avoir chibré';
+
+  @override
+  String get pinconfianceaveuglenom => 'Confiance aveugle';
+
+  @override
+  String get pinconfianceaveugleaide => 'Tours gagnés après avoir chibré';
+
+  @override
+  String get pinsauveurnom => 'Sauveur';
+
+  @override
+  String get pinsauveuraide => 'Matchs réussis avec un atout reçu par chibre';
+
+  @override
+  String get pintoujoursmoinom => 'Toujours moi';
+
+  @override
+  String get pintoujoursmoiaide => 'Gagner en faisant toujours l\'atout de son équipe, au moins trois fois';
+
+  @override
+  String get pindoublechibrenom => 'Double chibre';
+
+  @override
+  String get pindoublechibreaide => 'Chibrer dans un tour où l\'équipe chibre deux fois';
+
+  @override
+  String get pinjamaisdeuxnom => 'Jamais deux sans trois';
+
+  @override
+  String get pinjamaisdeuxaide => 'Gagner une partie et ses deux revanches';
+
+  @override
+  String get pinencoreunenom => 'Encore une';
+
+  @override
+  String get pinencoreuneaide => 'Cinq revanches de suite dans la même soirée';
+
+  @override
+  String get pinrancuniernom => 'Rancunier';
+
+  @override
+  String get pinrancunieraide => 'Parties qui sont des revanches';
+
+  @override
+  String get pinretournementnom => 'Retournement';
+
+  @override
+  String get pinretournementaide => 'Perdre deux parties, puis gagner la deuxième revanche';
+
+  @override
+  String get pinvainqueureclairnom => 'Vainqueur éclair';
+
+  @override
+  String get pinvainqueureclairaide => 'Parties express gagnées';
+
+  @override
+  String get pinreflexenom => 'Réflexe';
+
+  @override
+  String get pinreflexeaide => 'Un tour en moins de 30 secondes';
+
+  @override
+  String get pinescargotnom => 'Escargot';
+
+  @override
+  String get pinescargotaide => 'Un tour de plus de vingt minutes, sans quitter la partie';
+
+  @override
+  String get pinpausefonduenom => 'Pause fondue';
+
+  @override
+  String get pinpausefondueaide => 'Parties reprises après plus d\'une heure';
+
+  @override
+  String get pinfeuilletonnom => 'Feuilleton';
+
+  @override
+  String get pinfeuilletonaide => 'Finir une partie commencée la veille ou avant';
+
+  @override
+  String get pincentheuresnom => 'Cent heures';
+
+  @override
+  String get pincentheuresaide => 'Heures de jeu en tout';
+
+  @override
+  String get pinsaintnicolasnom => 'Saint-Nicolas';
+
+  @override
+  String get pinsaintnicolasaide => 'Jouer un 6 décembre';
+
+  @override
+  String get pincarnavalnom => 'Carnaval';
+
+  @override
+  String get pincarnavalaide => 'Jouer un Mardi gras';
+
+  @override
+  String get pinjeunefederalnom => 'Jeûne fédéral';
+
+  @override
+  String get pinjeunefederalaide => 'Jouer le troisième dimanche de septembre';
+
+  @override
+  String get pinreveillonnom => 'Réveillon';
+
+  @override
+  String get pinreveillonaide => 'Partie commencée le 31 décembre et finie le 1er janvier';
+
+  @override
+  String get pinpoissonavrilnom => 'Poisson d\'avril';
+
+  @override
+  String get pinpoissonavrilaide => 'Jouer un 1er avril';
+
+  @override
+  String get pininseparablesnom => 'Inséparables';
+
+  @override
+  String get pininseparablesaide => 'Parties dans la même équipe que le même joueur';
+
+  @override
+  String get pinfreresennemisnom => 'Frères ennemis';
+
+  @override
+  String get pinfreresennemisaide => 'Gagner avec un joueur, puis contre lui, le même jour';
+
+  @override
+  String get pintourdetablenom => 'Tour de table';
+
+  @override
+  String get pintourdetableaide => 'Gagner avec cinq coéquipiers différents';
+
+  @override
+  String get pinbizuteurnom => 'Bizuteur';
+
+  @override
+  String get pinbizuteuraide => 'Victoires contre un joueur qui fait sa première partie';
+
+  @override
+  String get pinpresquenom => 'Presque';
+
+  @override
+  String get pinpresqueaide => 'Défaites avec 10 points d\'écart ou moins';
+
+  @override
+  String get pinnoyenom => 'Noyé';
+
+  @override
+  String get pinnoyeaide => 'Défaites avec moins de la moitié des points de l\'adversaire';
+
+  @override
+  String get pinpainsecnom => 'Pain sec';
+
+  @override
+  String get pinpainsecaide => 'Cinq tours de suite à moins de 40 points de plis';
+
+  @override
+  String get pinmauvaisjournom => 'Mauvais jour';
+
+  @override
+  String get pinmauvaisjouraide => 'Cinq défaites le même jour';
+
+  @override
+  String get pinfestivalnom => 'Festival';
+
+  @override
+  String get pinfestivalaide => 'Quatre annonces de l\'équipe dans le même tour';
+
+  @override
+  String get pinmetronomenom => 'Métronome';
+
+  @override
+  String get pinmetronomeaide => 'Gagner tous les tours d\'une partie, au moins cinq';
+
+  @override
+  String get pinfinalenom => 'Finale en beauté';
+
+  @override
+  String get pinfinaleaide => 'Gagner la partie sur un match';
+
+  @override
+  String get pinpileobjectifnom => 'Pile l\'objectif';
+
+  @override
+  String get pinpileobjectifaide => 'Finir avec exactement l\'objectif';
+
+  @override
+  String get pinvoixequipenom => 'La voix de l\'équipe';
+
+  @override
+  String get pinvoixequipeaide => 'Dix annonces faites par le joueur lui-même';
+
+  @override
+  String get pinbuursieclenom => 'Le Buur du siècle';
+
+  @override
+  String get pinbuursiecleaide => 'Avoir les quatre Buurs dans sa main';
+
+  @override
+  String get pindernierplinom => 'Dernier pli';
+
+  @override
+  String get pindernierpliaide => 'Derniers plis gagnés';
+
+  @override
+  String get pinglobetrotteurnom => 'Globe-trotteur';
+
+  @override
+  String get pinglobetrotteuraide => 'Lieux où le joueur a joué, avec le réglage des lieux activé';
+
+  @override
+  String get raretecommun => 'commun';
+
+  @override
+  String get rareterare => 'rare';
+
+  @override
+  String get rareteepique => 'épique';
+
+  @override
+  String get raretelegendaire => 'légendaire';
+
+  @override
+  String get poisson => 'Poisson';
+
+  @override
+  String get poissondavril => 'Poisson d\'avril !';
+
+  @override
+  String get passer => 'Passer';
+
+  @override
+  String get quiannonce => 'Qui a annoncé ?';
+
+  @override
+  String dernierplide(String nom) {
+    return 'Dernier pli : $nom';
+  }
+
+  @override
+  String get demandenoms => 'Annonces et dernier pli';
+
+  @override
+  String get demandenomsaide => 'Demander quel joueur a annoncé, et qui a fait le dernier pli d\'un tour.';
+
+  @override
+  String get jamais => 'Jamais';
+
+  @override
+  String get facultatif => 'Facultatif';
+
+  @override
+  String get cartedesparties => 'Carte des parties';
+
+  @override
+  String get enregistrerlieux => 'Enregistrer le lieu des parties';
+
+  @override
+  String get enregistrerlieuxaide => 'La position est gardée dans la partie, pour la carte (dans les statistiques) et le pin Globe-trotteur. Internet sert seulement à afficher la carte, fournie par OpenStreetMap.';
+
+  @override
+  String get positionrefusee => 'Position refusée : autorisez-la pour l\'app dans les réglages du téléphone.';
+
+  @override
+  String get positioneteinte => 'La localisation du téléphone est éteinte : allumez-la, puis réessayez.';
+
+  @override
+  String get aucunlieu => 'Aucun lieu pour l\'instant. La prochaine partie terminée apparaîtra ici.';
+
+  @override
+  String get aucunlieudesactive => 'Aucun lieu pour l\'instant. Activez « Enregistrer le lieu des parties » dans les paramètres, partie « Autre ».';
+
+  @override
+  String lieunumero(int numero) {
+    return 'Lieu $numero';
+  }
+
+  @override
+  String get nomdulieu => 'Nom du lieu';
+
+  @override
+  String get voirparties => 'Voir les parties';
 }
 
 /// The translations for French, as used in Switzerland (`fr_CH`).
@@ -4377,17 +4669,14 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
   String get pinchoisi => 'Affiché à côté du nom';
 
   @override
-  String get sansniveau => 'Sans niveau';
-
-  @override
   String get niveaumaximum => 'Niveau maximum';
 
   @override
   String get nouveauxpins => 'Nouveaux pins';
 
   @override
-  String pinobtenu(String pin) {
-    return '$pin obtenu';
+  String pinobtenu(String pin, String rarete) {
+    return '$pin obtenu ($rarete)';
   }
 
   @override
@@ -4816,4 +5105,299 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
   String dureepartie(String duree) {
     return 'Durée : $duree';
   }
+
+  @override
+  String get pinpatatechaudenom => 'Patate chaude';
+
+  @override
+  String get pinpatatechaudeaide => 'Fois où le joueur a chibré';
+
+  @override
+  String get pincadeauempoisonnenom => 'Cadeau empoisonné';
+
+  @override
+  String get pincadeauempoisonneaide => 'Tours perdus après avoir chibré';
+
+  @override
+  String get pinconfianceaveuglenom => 'Confiance aveugle';
+
+  @override
+  String get pinconfianceaveugleaide => 'Tours gagnés après avoir chibré';
+
+  @override
+  String get pinsauveurnom => 'Sauveur';
+
+  @override
+  String get pinsauveuraide => 'Matchs réussis avec un atout reçu par chibre';
+
+  @override
+  String get pintoujoursmoinom => 'Toujours moi';
+
+  @override
+  String get pintoujoursmoiaide => 'Gagner en faisant toujours l\'atout de son équipe, au moins trois fois';
+
+  @override
+  String get pindoublechibrenom => 'Double chibre';
+
+  @override
+  String get pindoublechibreaide => 'Chibrer dans un tour où l\'équipe chibre deux fois';
+
+  @override
+  String get pinjamaisdeuxnom => 'Jamais deux sans trois';
+
+  @override
+  String get pinjamaisdeuxaide => 'Gagner une partie et ses deux revanches';
+
+  @override
+  String get pinencoreunenom => 'Encore une';
+
+  @override
+  String get pinencoreuneaide => 'Cinq revanches de suite dans la même soirée';
+
+  @override
+  String get pinrancuniernom => 'Rancunier';
+
+  @override
+  String get pinrancunieraide => 'Parties qui sont des revanches';
+
+  @override
+  String get pinretournementnom => 'Retournement';
+
+  @override
+  String get pinretournementaide => 'Perdre deux parties, puis gagner la deuxième revanche';
+
+  @override
+  String get pinvainqueureclairnom => 'Vainqueur éclair';
+
+  @override
+  String get pinvainqueureclairaide => 'Parties express gagnées';
+
+  @override
+  String get pinreflexenom => 'Réflexe';
+
+  @override
+  String get pinreflexeaide => 'Un tour en moins de 30 secondes';
+
+  @override
+  String get pinescargotnom => 'Escargot';
+
+  @override
+  String get pinescargotaide => 'Un tour de plus de vingt minutes, sans quitter la partie';
+
+  @override
+  String get pinpausefonduenom => 'Pause fondue';
+
+  @override
+  String get pinpausefondueaide => 'Parties reprises après plus d\'une heure';
+
+  @override
+  String get pinfeuilletonnom => 'Feuilleton';
+
+  @override
+  String get pinfeuilletonaide => 'Finir une partie commencée la veille ou avant';
+
+  @override
+  String get pincentheuresnom => 'Cent heures';
+
+  @override
+  String get pincentheuresaide => 'Heures de jeu en tout';
+
+  @override
+  String get pinsaintnicolasnom => 'Saint-Nicolas';
+
+  @override
+  String get pinsaintnicolasaide => 'Jouer un 6 décembre';
+
+  @override
+  String get pincarnavalnom => 'Carnaval';
+
+  @override
+  String get pincarnavalaide => 'Jouer un Mardi gras';
+
+  @override
+  String get pinjeunefederalnom => 'Jeûne fédéral';
+
+  @override
+  String get pinjeunefederalaide => 'Jouer le troisième dimanche de septembre';
+
+  @override
+  String get pinreveillonnom => 'Réveillon';
+
+  @override
+  String get pinreveillonaide => 'Partie commencée le 31 décembre et finie le 1er janvier';
+
+  @override
+  String get pinpoissonavrilnom => 'Poisson d\'avril';
+
+  @override
+  String get pinpoissonavrilaide => 'Jouer un 1er avril';
+
+  @override
+  String get pininseparablesnom => 'Inséparables';
+
+  @override
+  String get pininseparablesaide => 'Parties dans la même équipe que le même joueur';
+
+  @override
+  String get pinfreresennemisnom => 'Frères ennemis';
+
+  @override
+  String get pinfreresennemisaide => 'Gagner avec un joueur, puis contre lui, le même jour';
+
+  @override
+  String get pintourdetablenom => 'Tour de table';
+
+  @override
+  String get pintourdetableaide => 'Gagner avec cinq coéquipiers différents';
+
+  @override
+  String get pinbizuteurnom => 'Bizuteur';
+
+  @override
+  String get pinbizuteuraide => 'Victoires contre un joueur qui fait sa première partie';
+
+  @override
+  String get pinpresquenom => 'Presque';
+
+  @override
+  String get pinpresqueaide => 'Défaites avec 10 points d\'écart ou moins';
+
+  @override
+  String get pinnoyenom => 'Noyé';
+
+  @override
+  String get pinnoyeaide => 'Défaites avec moins de la moitié des points de l\'adversaire';
+
+  @override
+  String get pinpainsecnom => 'Pain sec';
+
+  @override
+  String get pinpainsecaide => 'Cinq tours de suite à moins de 40 points de plis';
+
+  @override
+  String get pinmauvaisjournom => 'Mauvais jour';
+
+  @override
+  String get pinmauvaisjouraide => 'Cinq défaites le même jour';
+
+  @override
+  String get pinfestivalnom => 'Festival';
+
+  @override
+  String get pinfestivalaide => 'Quatre annonces de l\'équipe dans le même tour';
+
+  @override
+  String get pinmetronomenom => 'Métronome';
+
+  @override
+  String get pinmetronomeaide => 'Gagner tous les tours d\'une partie, au moins cinq';
+
+  @override
+  String get pinfinalenom => 'Finale en beauté';
+
+  @override
+  String get pinfinaleaide => 'Gagner la partie sur un match';
+
+  @override
+  String get pinpileobjectifnom => 'Pile l\'objectif';
+
+  @override
+  String get pinpileobjectifaide => 'Finir avec exactement l\'objectif';
+
+  @override
+  String get pinvoixequipenom => 'La voix de l\'équipe';
+
+  @override
+  String get pinvoixequipeaide => 'Dix annonces faites par le joueur lui-même';
+
+  @override
+  String get pinbuursieclenom => 'Le Buur du siècle';
+
+  @override
+  String get pinbuursiecleaide => 'Avoir les quatre Buurs dans sa main';
+
+  @override
+  String get pindernierplinom => 'Dernier pli';
+
+  @override
+  String get pindernierpliaide => 'Derniers plis gagnés';
+
+  @override
+  String get pinglobetrotteurnom => 'Globe-trotteur';
+
+  @override
+  String get pinglobetrotteuraide => 'Lieux où le joueur a joué, avec le réglage des lieux activé';
+
+  @override
+  String get raretecommun => 'commun';
+
+  @override
+  String get rareterare => 'rare';
+
+  @override
+  String get rareteepique => 'épique';
+
+  @override
+  String get raretelegendaire => 'légendaire';
+
+  @override
+  String get poisson => 'Poisson';
+
+  @override
+  String get poissondavril => 'Poisson d\'avril !';
+
+  @override
+  String get passer => 'Passer';
+
+  @override
+  String get quiannonce => 'Qui a annoncé ?';
+
+  @override
+  String dernierplide(String nom) {
+    return 'Dernier pli : $nom';
+  }
+
+  @override
+  String get demandenoms => 'Annonces et dernier pli';
+
+  @override
+  String get demandenomsaide => 'Demander quel joueur a annoncé, et qui a fait le dernier pli d\'un tour.';
+
+  @override
+  String get jamais => 'Jamais';
+
+  @override
+  String get facultatif => 'Facultatif';
+
+  @override
+  String get cartedesparties => 'Carte des parties';
+
+  @override
+  String get enregistrerlieux => 'Enregistrer le lieu des parties';
+
+  @override
+  String get enregistrerlieuxaide => 'La position est gardée dans la partie, pour la carte (dans les statistiques) et le pin Globe-trotteur. Internet sert seulement à afficher la carte, fournie par OpenStreetMap.';
+
+  @override
+  String get positionrefusee => 'Position refusée : autorisez-la pour l\'app dans les réglages du téléphone.';
+
+  @override
+  String get positioneteinte => 'La localisation du téléphone est éteinte : allumez-la, puis réessayez.';
+
+  @override
+  String get aucunlieu => 'Aucun lieu pour l\'instant. La prochaine partie terminée apparaîtra ici.';
+
+  @override
+  String get aucunlieudesactive => 'Aucun lieu pour l\'instant. Activez « Enregistrer le lieu des parties » dans les paramètres, partie « Autre ».';
+
+  @override
+  String lieunumero(int numero) {
+    return 'Lieu $numero';
+  }
+
+  @override
+  String get nomdulieu => 'Nom du lieu';
+
+  @override
+  String get voirparties => 'Voir les parties';
 }

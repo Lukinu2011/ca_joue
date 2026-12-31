@@ -4,6 +4,7 @@
 /// Contenu principal :
 ///  - nomPin() : nom du pin, selon l'apparence (pommes ou patates).
 ///  - aidePin() : ce qu'il faut faire ; à afficher avec TextePomme.
+///  - nomRarete() : commun à légendaire, pour les pins sans niveau.
 ///  - nomNiveau() / nomGroupe() : bois à diamant, et groupes de la page.
 ///  - annonceNiveau() : « Les Buurs : niveau or ».
 /// ============================================================================
@@ -129,6 +130,43 @@ String nomPin(AppLocalizations l, Pin pin) {
     'casedepart' => l.pincasedepartnom,
     'blindratee' => l.pinblindrateenom,
     'poulemouillee' => l.pinpoulemouilleenom,
+    'patatechaude' => l.pinpatatechaudenom,
+    'cadeauempoisonne' => l.pincadeauempoisonnenom,
+    'confianceaveugle' => l.pinconfianceaveuglenom,
+    'sauveur' => l.pinsauveurnom,
+    'toujoursmoi' => l.pintoujoursmoinom,
+    'doublechibre' => l.pindoublechibrenom,
+    'jamaisdeux' => l.pinjamaisdeuxnom,
+    'encoreune' => l.pinencoreunenom,
+    'rancunier' => l.pinrancuniernom,
+    'retournement' => l.pinretournementnom,
+    'vainqueureclair' => l.pinvainqueureclairnom,
+    'reflexe' => l.pinreflexenom,
+    'escargot' => l.pinescargotnom,
+    'pausefondue' => l.pinpausefonduenom,
+    'feuilleton' => l.pinfeuilletonnom,
+    'centheures' => l.pincentheuresnom,
+    'saintnicolas' => l.pinsaintnicolasnom,
+    'carnaval' => l.pincarnavalnom,
+    'jeunefederal' => l.pinjeunefederalnom,
+    'reveillon' => l.pinreveillonnom,
+    'poissonavril' => l.pinpoissonavrilnom,
+    'inseparables' => l.pininseparablesnom,
+    'freresennemis' => l.pinfreresennemisnom,
+    'tourdetable' => l.pintourdetablenom,
+    'bizuteur' => l.pinbizuteurnom,
+    'presque' => l.pinpresquenom,
+    'noye' => l.pinnoyenom,
+    'painsec' => l.pinpainsecnom,
+    'mauvaisjour' => l.pinmauvaisjournom,
+    'festival' => l.pinfestivalnom,
+    'metronome' => l.pinmetronomenom,
+    'finale' => l.pinfinalenom,
+    'pileobjectif' => l.pinpileobjectifnom,
+    'voixequipe' => l.pinvoixequipenom,
+    'buursiecle' => l.pinbuursieclenom,
+    'dernierpli' => l.pindernierplinom,
+    'globetrotteur' => l.pinglobetrotteurnom,
     _ => pin.cle,
   };
 }
@@ -258,6 +296,43 @@ String aidePin(AppLocalizations l, Pin pin) => switch (pin.cle) {
   'casedepart' => l.pincasedepartaide,
   'blindratee' => l.pinblindrateeaide,
   'poulemouillee' => l.pinpoulemouilleeaide,
+  'patatechaude' => l.pinpatatechaudeaide,
+  'cadeauempoisonne' => l.pincadeauempoisonneaide,
+  'confianceaveugle' => l.pinconfianceaveugleaide,
+  'sauveur' => l.pinsauveuraide,
+  'toujoursmoi' => l.pintoujoursmoiaide,
+  'doublechibre' => l.pindoublechibreaide,
+  'jamaisdeux' => l.pinjamaisdeuxaide,
+  'encoreune' => l.pinencoreuneaide,
+  'rancunier' => l.pinrancunieraide,
+  'retournement' => l.pinretournementaide,
+  'vainqueureclair' => l.pinvainqueureclairaide,
+  'reflexe' => l.pinreflexeaide,
+  'escargot' => l.pinescargotaide,
+  'pausefondue' => l.pinpausefondueaide,
+  'feuilleton' => l.pinfeuilletonaide,
+  'centheures' => l.pincentheuresaide,
+  'saintnicolas' => l.pinsaintnicolasaide,
+  'carnaval' => l.pincarnavalaide,
+  'jeunefederal' => l.pinjeunefederalaide,
+  'reveillon' => l.pinreveillonaide,
+  'poissonavril' => l.pinpoissonavrilaide,
+  'inseparables' => l.pininseparablesaide,
+  'freresennemis' => l.pinfreresennemisaide,
+  'tourdetable' => l.pintourdetableaide,
+  'bizuteur' => l.pinbizuteuraide,
+  'presque' => l.pinpresqueaide,
+  'noye' => l.pinnoyeaide,
+  'painsec' => l.pinpainsecaide,
+  'mauvaisjour' => l.pinmauvaisjouraide,
+  'festival' => l.pinfestivalaide,
+  'metronome' => l.pinmetronomeaide,
+  'finale' => l.pinfinaleaide,
+  'pileobjectif' => l.pinpileobjectifaide,
+  'voixequipe' => l.pinvoixequipeaide,
+  'buursiecle' => l.pinbuursiecleaide,
+  'dernierpli' => l.pindernierpliaide,
+  'globetrotteur' => l.pinglobetrotteuraide,
   _ => '',
 };
 
@@ -272,6 +347,13 @@ String nomNiveau(AppLocalizations l, NiveauPin niveau) => switch (niveau) {
   NiveauPin.diamant => l.niveaudiamant,
 };
 
+String nomRarete(AppLocalizations l, RaretePin rarete) => switch (rarete) {
+  RaretePin.commun => l.raretecommun,
+  RaretePin.rare => l.rareterare,
+  RaretePin.epique => l.rareteepique,
+  RaretePin.legendaire => l.raretelegendaire,
+};
+
 String nomGroupe(AppLocalizations l, GroupePin groupe) => switch (groupe) {
   GroupePin.general => l.pinsgeneraux,
   GroupePin.jass => l.jass,
@@ -283,5 +365,8 @@ String nomGroupe(AppLocalizations l, GroupePin groupe) => switch (groupe) {
 
 String annonceNiveau(AppLocalizations l, PinObtenu o) => switch (o.niveau) {
   final niveau? => l.pinniveau(nomPin(l, o.pin), nomNiveau(l, niveau)),
-  null => l.pinobtenu(nomPin(l, o.pin)),
+  null => l.pinobtenu(
+    nomPin(l, o.pin),
+    nomRarete(l, o.pin.rarete ?? RaretePin.commun),
+  ),
 };

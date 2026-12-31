@@ -88,6 +88,8 @@ void main() {
       await Hive.openBox(b, bytes: Uint8List(0));
     }
     await Hive.box('settings_box').put('languageCode', 'fr');
+    // Questions « qui ? » : voir carte_et_avril_test.dart
+    await AffichageJeu.definirDemandeNoms(DemandeNoms.jamais);
   });
   tearDownAll(Hive.close);
 

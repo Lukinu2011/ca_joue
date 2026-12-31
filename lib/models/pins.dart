@@ -3,6 +3,7 @@
 ///
 /// Contenu principal :
 ///  - NiveauPin : bois à diamant, un par palier.
+///  - RaretePin / raretesPins : difficulté des pins sans niveau.
 ///  - Pin : dessin du centre, paliers, jeux concernés.
 ///  - Pin.niveau() / prochainPalier() : selon la valeur atteinte.
 ///  - pinsDisponibles : ORDRE et paliers de tous les pins.
@@ -19,6 +20,79 @@ import 'couleur_carte.dart';
 
 /// Un par palier, du plus facile au plus difficile.
 enum NiveauPin { bois, alu, bronze, argent, or, silicium, rubis, diamant }
+
+/// Pour les pins sans niveau, du plus facile au plus dur.
+enum RaretePin { commun, rare, epique, legendaire }
+
+/// Clé de chaque pin sans niveau : à compléter pour un nouveau pin.
+const Map<String, RaretePin> raretesPins = {
+  // Communs : arrivent vite en jouant
+  'bienvenue': RaretePin.commun,
+  'championtitre': RaretePin.commun,
+  'heurerevanche': RaretePin.commun,
+  'arcenciel': RaretePin.commun,
+  'podium': RaretePin.commun,
+  'aveuglebon': RaretePin.commun,
+  'tropgourmand': RaretePin.commun,
+  'dernierclasse': RaretePin.commun,
+  'reflexe': RaretePin.commun,
+  'freresennemis': RaretePin.commun,
+  'tourdetable': RaretePin.commun,
+  'voixequipe': RaretePin.commun,
+  // Rares
+  'grandchelem': RaretePin.rare,
+  'marathon': RaretePin.rare,
+  'bonneannee': RaretePin.rare,
+  'explorateur': RaretePin.rare,
+  'quatresaisons': RaretePin.rare,
+  'menucomplet': RaretePin.rare,
+  'partieexpress': RaretePin.rare,
+  'goliath': RaretePin.rare,
+  'fidelecouleur': RaretePin.rare,
+  'seulverger': RaretePin.rare,
+  'croquelavie': RaretePin.rare,
+  'remonteeverger': RaretePin.rare,
+  'sansfaute': RaretePin.rare,
+  'tetebrulee': RaretePin.rare,
+  'justecompte': RaretePin.rare,
+  'souslesapin': RaretePin.rare,
+  'poulemouillee': RaretePin.rare,
+  'doublechibre': RaretePin.rare,
+  'jamaisdeux': RaretePin.rare,
+  'retournement': RaretePin.rare,
+  'escargot': RaretePin.rare,
+  'feuilleton': RaretePin.rare,
+  'saintnicolas': RaretePin.rare,
+  'carnaval': RaretePin.rare,
+  'jeunefederal': RaretePin.rare,
+  'poissonavril': RaretePin.rare,
+  'mauvaisjour': RaretePin.rare,
+  // Épiques
+  'touteannee': RaretePin.epique,
+  'leretour': RaretePin.epique,
+  'remontada': RaretePin.epique,
+  'toutpuissant': RaretePin.epique,
+  'coupdouble': RaretePin.epique,
+  'vergersauvage': RaretePin.epique,
+  'voliere': RaretePin.epique,
+  'danslespommes': RaretePin.epique,
+  'nuitblanche': RaretePin.epique,
+  'toujoursmoi': RaretePin.epique,
+  'encoreune': RaretePin.epique,
+  'painsec': RaretePin.epique,
+  'metronome': RaretePin.epique,
+  'finale': RaretePin.epique,
+  'pileobjectif': RaretePin.epique,
+  // Légendaires
+  'collection': RaretePin.legendaire,
+  'maitrevariantes': RaretePin.legendaire,
+  'courroyale': RaretePin.legendaire,
+  'superjackpot': RaretePin.legendaire,
+  'bissextile': RaretePin.legendaire,
+  'reveillon': RaretePin.legendaire,
+  'festival': RaretePin.legendaire,
+  'buursiecle': RaretePin.legendaire,
+};
 
 enum GroupePin { general, jass, mise, pomme, rams, secret }
 
@@ -63,6 +137,9 @@ class Pin {
 
   bool get secret => groupe == GroupePin.secret;
   bool get sansNiveau => paliers.length == 1;
+
+  /// null : pin à niveaux.
+  RaretePin? get rarete => sansNiveau ? raretesPins[cle] : null;
 
   /// null : tous les pins (hors partie).
   bool visibleEn(String? mode) =>
@@ -149,6 +226,38 @@ List<Pin> _general() => const [
   Pin('partieexpress', GroupePin.general, FontAwesomeIcons.stopwatch, [1]),
   Pin('championtitre', GroupePin.general, FontAwesomeIcons.award, [1]),
   Pin('heurerevanche', GroupePin.general, FontAwesomeIcons.arrowsRotate, [1]),
+  Pin('rancunier', GroupePin.general, FontAwesomeIcons.solidHandBackFist, [
+    1, 5, 15, 30, 60, 120, 250, 500, //
+  ]),
+  Pin('vainqueureclair', GroupePin.general, FontAwesomeIcons.boltLightning, _exploits),
+  Pin('pausefondue', GroupePin.general, FontAwesomeIcons.solidCirclePause, _exploits),
+  Pin('centheures', GroupePin.general, FontAwesomeIcons.solidClock, [
+    1, 5, 15, 30, 60, 100, 200, 400, //
+  ]),
+  Pin('globetrotteur', GroupePin.general, FontAwesomeIcons.earthEurope, [
+    2, 3, 5, 8, 12, 18, 25, 40, //
+  ]),
+  Pin('inseparables', GroupePin.general, FontAwesomeIcons.link, [
+    3, 10, 25, 50, 100, 200, 400, 700, //
+  ], modes: {'jass', 'mise'}),
+  Pin('jamaisdeux', GroupePin.general, FontAwesomeIcons.diceThree, [3]),
+  Pin('encoreune', GroupePin.general, FontAwesomeIcons.repeat, [5]),
+  Pin('retournement', GroupePin.general, FontAwesomeIcons.arrowsUpDown, [1]),
+  Pin('feuilleton', GroupePin.general, FontAwesomeIcons.tv, [1]),
+  Pin(
+    'freresennemis',
+    GroupePin.general,
+    FontAwesomeIcons.peopleArrows,
+    [1],
+    modes: {'jass', 'mise'},
+  ),
+  Pin(
+    'tourdetable',
+    GroupePin.general,
+    FontAwesomeIcons.chair,
+    [5],
+    modes: {'jass', 'mise'},
+  ),
 ];
 
 /// Pins du Jass ou de la Mise : communs dans leur principe, comptés à part.
@@ -252,6 +361,22 @@ List<Pin> _equipes(String mode) {
     pin('coupdouble', FontAwesomeIcons.checkDouble, const [1]),
     pin('fidelecouleur', FontAwesomeIcons.fillDrip, const [5]),
     pin('courroyale', FontAwesomeIcons.solidChessQueen, const [1]),
+    pin('patatechaude', FontAwesomeIcons.arrowRightFromBracket, const [
+      1, 5, 15, 40, 80, 160, 320, 600, //
+    ]),
+    pin('confianceaveugle', FontAwesomeIcons.solidHandshakeSimple, const [
+      1, 3, 10, 25, 60, 120, 250, 500, //
+    ]),
+    pin('sauveur', FontAwesomeIcons.solidLifeRing, _rares),
+    pin('dernierpli', FontAwesomeIcons.solidFlag, const [
+      5, 20, 60, 150, 300, 600, 1200, 2000, //
+    ]),
+    pin('toujoursmoi', FontAwesomeIcons.solidUser, const [3]),
+    pin('festival', FontAwesomeIcons.music, const [4]),
+    pin('metronome', FontAwesomeIcons.drum, const [1]),
+    pin('finale', FontAwesomeIcons.masksTheater, const [1]),
+    pin('voixequipe', FontAwesomeIcons.microphone, const [10]),
+    pin('buursiecle', FontAwesomeIcons.solidChessKing, const [1]),
   ];
 }
 
@@ -459,6 +584,57 @@ List<Pin> _secrets() => const [
     FontAwesomeIcons.egg,
     [5],
     modes: {'rams'},
+  ),
+  Pin('reflexe', GroupePin.secret, FontAwesomeIcons.gaugeHigh, [1]),
+  Pin('escargot', GroupePin.secret, FontAwesomeIcons.solidHourglassHalf, [1]),
+  Pin('saintnicolas', GroupePin.secret, FontAwesomeIcons.candyCane, [1]),
+  Pin('carnaval', GroupePin.secret, FontAwesomeIcons.hatWizard, [1]),
+  Pin('jeunefederal', GroupePin.secret, FontAwesomeIcons.church, [1]),
+  Pin('reveillon', GroupePin.secret, FontAwesomeIcons.wineGlass, [1]),
+  Pin('poissonavril', GroupePin.secret, FontAwesomeIcons.fishFins, [1]),
+  Pin('mauvaisjour', GroupePin.secret, FontAwesomeIcons.cloudBolt, [5]),
+  Pin('bizuteur', GroupePin.secret, FontAwesomeIcons.baby, _rares),
+  Pin(
+    'cadeauempoisonne',
+    GroupePin.secret,
+    FontAwesomeIcons.bomb,
+    [1, 3, 8, 20, 40, 80, 160, 300],
+    modes: {'jass', 'mise'},
+  ),
+  Pin(
+    'doublechibre',
+    GroupePin.secret,
+    FontAwesomeIcons.anglesRight,
+    [1],
+    modes: {'jass', 'mise'},
+  ),
+  Pin(
+    'presque',
+    GroupePin.secret,
+    FontAwesomeIcons.rulerHorizontal,
+    _rares,
+    modes: {'jass', 'mise'},
+  ),
+  Pin(
+    'noye',
+    GroupePin.secret,
+    FontAwesomeIcons.water,
+    _exploits,
+    modes: {'jass', 'mise'},
+  ),
+  Pin(
+    'painsec',
+    GroupePin.secret,
+    FontAwesomeIcons.breadSlice,
+    [5],
+    modes: {'jass', 'mise'},
+  ),
+  Pin(
+    'pileobjectif',
+    GroupePin.secret,
+    FontAwesomeIcons.crosshairs,
+    [1],
+    modes: {'jass', 'mise'},
   ),
 ];
 

@@ -5,6 +5,7 @@
 ///  - Chronometre.noter() : une action vient d'être faite ; retourne son heure.
 ///  - Chronometre.reprendre() : partie rechargée ; une longue absence est
 ///    retirée de la durée.
+///  - absences / pauses : temps où la partie n'était pas ouverte.
 ///  - Chronometre.duree : temps de jeu, sans les interruptions.
 ///  - toJson() / fromJson() : une courte liste de nombres.
 ///
@@ -18,6 +19,10 @@ class Chronometre {
   /// Absence retirée de la durée quand la partie est rechargée après.
   static const int absenceMax = 3600;
 
+  /// Absence notée quand la partie est rechargée ; plus courte, elle est
+  /// ignorée.
+  static const int absenceNotee = 600;
+
   /// Remplacée dans les tests.
   @visibleForTesting
   static DateTime Function() horloge = DateTime.now;
@@ -27,9 +32,11 @@ class Chronometre {
   /// Début, en secondes depuis 1970.
   final int debut;
   int _derniere; // dernière action
-  final List<(int, int)> _interruptions; // de, à
 
-  Chronometre._(this.debut, this._derniere, this._interruptions);
+  /// Absences avant un rechargement : de, à.
+  final List<(int, int)> absences;
+
+  Chronometre._(this.debut, this._derniere, this.absences);
 
   factory Chronometre.demarrer() => Chronometre._(_maintenant, 0, []);
 
@@ -44,17 +51,24 @@ class Chronometre {
   void reprendre() {
     final avant = _derniere;
     final retour = noter();
-    if (retour - avant > absenceMax) _interruptions.add((avant, retour));
+    if (retour - avant > absenceNotee) absences.add((avant, retour));
   }
 
+  /// Absences assez longues pour être retirées de la durée.
+  Iterable<(int, int)> get pauses =>
+      absences.where((a) => a.$2 - a.$1 > absenceMax);
+
+  DateTime get dateDebut => DateTime.fromMillisecondsSinceEpoch(debut * 1000);
+  DateTime get dateFin => dateDebut.add(Duration(seconds: _derniere));
+
   Duration get duree => Duration(
-    seconds: _interruptions.fold(_derniere, (s, i) => s - (i.$2 - i.$1)),
+    seconds: pauses.fold(_derniere, (s, i) => s - (i.$2 - i.$1)),
   );
 
   List<int> toJson() => [
     debut,
     _derniere,
-    for (final (de, a) in _interruptions) ...[de, a],
+    for (final (de, a) in absences) ...[de, a],
   ];
 
   /// null : partie d'avant l'enregistrement des heures.

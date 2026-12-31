@@ -107,3 +107,10 @@
 31.12.2026 14:07 - Parties enregistrées : heure de chaque action, durée, déroulement de la Pomme, réglages ; données vides plus enregistrées
 31.12.2026 14:07 - Revanches : étiquette, partie précédente et durée affichées dans les statistiques
 31.12.2026 14:07 - Android : Gradle 9.5.0, plugin Android 9.3.1 et Kotlin 2.4.20
+31.12.2026 14:31 - Pins sans niveau : quatre raretés (commun, rare, épique, légendaire), avec une couleur de bord chacune
+31.12.2026 14:31 - 37 idées de pins ajoutées (187 pins en tout, certaines comptées à part au Jass et à la Mise)
+31.12.2026 14:31 - Carte des parties dans les statistiques (OpenStreetMap), avec une liste des lieux et des noms à choisir
+31.12.2026 14:31 - Paramètres : enregistrer le lieu des parties, désactivé au départ
+31.12.2026 14:31 - Jass et Mise : demander qui annonce et qui fait le dernier pli (jamais, facultatif ou obligatoire)
+31.12.2026 14:31 - 1er avril : des poissons nagent sur l'accueil et remplacent les pommes
+31.12.2026 14:31 - Fin de partie : un double appui n'enregistre plus la partie deux fois

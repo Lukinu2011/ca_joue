@@ -81,14 +81,23 @@ abstract final class AppColors {
     (Color(0xFF8FE0E8), Color(0xFF7A3FC4), Color(0xFF432076)),
     (Color(0xFFFF6B7D), Color(0xFF9C0621), Color(0xFF5C0010)),
   ];
-  static const (Color, Color, Color) pinTissu = (
-    Color(0xFFA8433F),
-    Color(0xFF7C2528),
-    Color(0xFF4A1013),
-  );
-  static const Color pinTrameClaire = Color(0x80FFB9A6);
-  static const Color pinTrameSombre = Color(0x803D0A10);
-  static const Color pinCouture = Color(0xFFFFE3D2);
+
+  // Tissu des pins sans niveau, selon la rareté : commun à légendaire
+  static const List<(Color, Color, Color)> pinRaretes = [
+    (Color(0xFF8A9BA8), Color(0xFF5F7080), Color(0xFF3A4752)),
+    (Color(0xFF3F8FE0), Color(0xFF1F5FA8), Color(0xFF0E3768)),
+    (Color(0xFFA95BE0), Color(0xFF7329A8), Color(0xFF43136A)),
+    (Color(0xFFFFC02E), Color(0xFFE07A00), Color(0xFF8A4300)),
+  ];
+  static const Color pinTrameClaire = Color(0x59FFFFFF);
+  static const Color pinTrameSombre = Color(0x59000000);
+  static const Color pinCouture = Color(0xFFFFF3E8);
+
+  // Poissons du 1er avril
+  static const Color poissonOrange = Color(0xFFFF8A3D);
+  static const Color poissonBleu = Color(0xFF3FA7E0);
+  static const Color poissonVert = Color(0xFF45B27A);
+  static const Color poissonRose = Color(0xFFE86A9A);
   static const Color pinRubisOmbre = Color(0x55440000);
 
   // Diamant : contour, tranche, puis facettes de l'ombre à la lumière

@@ -65,6 +65,9 @@ abstract final class AppSizes {
   /// Bouton « Chibrer », à côté des couleurs.
   static const double boutonChibre = 50;
 
+  /// Repère d'un lieu sur la carte.
+  static const double repereCarte = 44;
+
   /// Bord libre en haut et en bas, même quand les barres du téléphone sont
   /// cachées.
   static const double bordSecurite = 8;

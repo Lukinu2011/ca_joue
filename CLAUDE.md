@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Flutter app (Dart package `ca_joue`, Android id `com.example.jassapp`) for keeping score in four Swiss card games: **Jass**, **Mise**, **Pomme** and **Ram's**. Offline only, no backend. Identifiers, comments and commit-style notes are in French; follow that.
+Flutter app (Dart package `ca_joue`, Android id `com.example.jassapp`) for keeping score in four Swiss card games: **Jass**, **Mise**, **Pomme** and **Ram's**. No backend. Everything works offline except the map tiles of `Page_Carte` (OpenStreetMap). Identifiers, comments and commit-style notes are in French; follow that.
 
 **Before any change in `lib/`, apply the `regles-noteapp` skill** (`.claude/skills/regles-noteapp/SKILL.md`): file layout, visual rules, translations, checks and changelog. Pages, navigation, dialogs and storage keys are listed in `docs/PAGES_AND_NAVIGATION.md`.
 
@@ -54,7 +54,11 @@ When a game ends, the game page saves one full `PartieEnregistree` through `Gest
 
 ### Pins (player rewards)
 
-140 pins defined in `lib/models/pins.dart`, computed from saved games in `lib/calcul_pins.dart` and kept in memory: a new game is added incrementally, and everything is recomputed only when `GestionComptes.revisionParties` changes otherwise (deletion). Only the player's choice of displayed pins is stored (`CompteJoueur.pinsChoisis`); pin ids are stored data, don't rename them. `PinsJoueur` shows them next to a name, filtered by game mode; guests have none. Player selection and setup screens deliberately show no pins (too slow on weak phones). Rematch pins compare with the previous game through `revancheDe`.
+187 pins defined in `lib/models/pins.dart`, computed from saved games in `lib/calcul_pins.dart` and kept in memory: a new game is added incrementally, and everything is recomputed only when `GestionComptes.revisionParties` changes otherwise (deletion). Only the player's choice of displayed pins is stored (`CompteJoueur.pinsChoisis`); pin ids are stored data, don't rename them. `PinsJoueur` shows them next to a name, filtered by game mode; guests have none. Player selection and setup screens deliberately show no pins (too slow on weak phones). Pins without levels need a rarity in `raretesPins`. Rematch pins compare with the previous game through `revancheDe`.
+
+### Places and April 1st
+
+`Localisation` (`lib/localisation.dart`) looks for the position when a game page opens, only if the user turned the setting on (off by default), and never blocks saving a game for more than 3 seconds. Positions are personal data: never put real ones in tests or docs. `PremierAvril` only changes what is displayed.
 
 ### Scoring rules live in two places
 

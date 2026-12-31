@@ -6,6 +6,8 @@
 ///               _verifierVictoire(), _confirmerTerminer(), _completer().
 ///  Atout      : _siegeAtout, _nomAtout(), _nomAtoutDuPli(),
 ///               _ouvrirTable(), _basculerAtout().
+///  Qui ?       : _demanderJoueur() (annonce, dernier pli),
+///               _finirDansPanneau().
 ///  Chibre     : _chibrer(), _peutChibrer (l'atout passe au coéquipier).
 ///  Heures     : _chrono (début, actions, absences).
 ///  Couleur    : _choisirCouleur(), _changerCouleur() (atout du tour),
@@ -39,6 +41,7 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../../gestionnaire_comptes.dart';
 import '../../l10n/l10n_ext.dart';
+import '../../localisation.dart';
 import '../../main.dart';
 import '../../models/annonces.dart';
 import '../../models/chronometre.dart';
@@ -57,6 +60,7 @@ import '../../widgets/confirmation.dart';
 import '../../widgets/couleurs_cartes.dart';
 import '../../widgets/jeu_equipes/annonces_dialogues.dart';
 import '../../widgets/jeu_equipes/apercu_partie.dart';
+import '../../widgets/jeu_equipes/choix_joueur.dart';
 import '../../widgets/jeu_equipes/fin_partie.dart';
 import '../../widgets/jeu_equipes/historique.dart';
 import '../../widgets/jeu_equipes/ordre_atout.dart';
@@ -126,6 +130,10 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
   /// de confirmation, ou null). Les deux peuvent être ouverts en même temps.
   final Map<int, String?> _panneaux = {};
 
+  /// Panneau ouvert : équipe -> annonce dont on demande l'auteur.
+  final Map<int, String> _sansAuteur = {};
+  bool _validation = false; // « dernier pli » demandé : un seul à la fois
+
   late String _nompartie;
   late String _nomequipe1;
   late String _nomequipe2;
@@ -141,11 +149,13 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
   List<int> _chibres = [];
   Chronometre? _chrono = Chronometre.demarrer(); // null : ancienne partie
   String? _revancheDe; // id de la partie juste avant
+  bool _enregistrement = false; // un double appui l'enregistrerait deux fois
 
   @override
   void initState() {
     super.initState();
     WakelockPlus.enable();
+    Localisation.preparer();
     final c = config;
     _nompartie = c.nompartie;
     _nomequipe1 = c.nomequipe1;
@@ -275,6 +285,9 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
   /// Nom du joueur qui a fait atout à un pli (null : non suivi).
   String? _nomAtoutDuPli(EntreePoint pli) =>
       nomParId(pli.atoutPar, [..._joueurs1, ..._joueurs2]);
+
+  String? _nomJoueur(String? id) =>
+      nomParId(id, [..._joueurs1, ..._joueurs2]);
 
   String? _nomsChibresDuPli(EntreePoint pli) =>
       nomsParIds(pli.chibres, [..._joueurs1, ..._joueurs2]);
@@ -462,9 +475,50 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
     }
   }
 
-  void ajouterPli() {
+  /// Joueurs à proposer ; vide : rien à demander.
+  List<Map<String, String>> _joueursAChoisir(int equipe) => [
+    for (final j in equipe == 1 ? _joueurs1 : _joueurs2)
+      if ((j['id'] ?? '').isNotEmpty && (j['nom'] ?? '').trim().isNotEmpty) j,
+  ];
+
+  /// Réponse connue sans poser la question ; null : il faut demander.
+  ReponseJoueur? _reponseDirecte(List<Map<String, String>> joueurs) =>
+      switch (joueurs) {
+        [final seul] => (id: seul['id']),
+        [] => (id: null),
+        _ when AffichageJeu.demandeNoms == DemandeNoms.jamais => (id: null),
+        _ => null,
+      };
+
+  /// null : le joueur renonce. Fermer la fenêtre passe la question, sauf si
+  /// la réponse est obligatoire.
+  Future<ReponseJoueur?> _demanderJoueur(
+    String titre,
+    List<Map<String, String>> joueurs,
+  ) async {
+    if (_reponseDirecte(joueurs) case final connue?) return connue;
+    final obligatoire = AffichageJeu.demandeNoms == DemandeNoms.obligatoire;
+    final reponse = await dialogueChoixJoueur(
+      context,
+      titre: titre,
+      joueurs: joueurs,
+      obligatoire: obligatoire,
+    );
+    return reponse ?? (obligatoire ? null : (id: null));
+  }
+
+  Future<void> ajouterPli() async {
+    if (_validation) return;
     final p1 = double.tryParse(_saisie1.text) ?? 0.0;
     final p2 = double.tryParse(_saisie2.text) ?? 0.0;
+    _validation = true;
+    // Match : le dernier pli est à l'équipe qui les a tous faits
+    final dernier = await _demanderJoueur(context.l10n.quidernierpli, [
+      if (p2 != 257) ..._joueursAChoisir(1),
+      if (p1 != 257) ..._joueursAChoisir(2),
+    ]);
+    _validation = false;
+    if (dernier == null || !mounted) return;
     _modifier(() {
       _historique.add(
         EntreePoint(
@@ -475,6 +529,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
           atoutPar: _joueurAtout?['id'],
           atoutEquipe: _siegeAtout?.equipe,
           chibres: _idsChibres,
+          dernierPli: dernier.id,
           heure: _chrono?.noter(),
           couleurAtout: _couleurAtout,
         ).avecDouble(_tourDouble),
@@ -520,11 +575,13 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
     double points, {
     bool forcer = false,
     BuildContext? dialogue, // fenêtre à fermer après l'ajout
+    ReponseJoueur? auteur, // déjà demandé (panneau)
   }) async {
     // Si l'autre équipe a déjà une annonce dans ce tour, une annonce de valeur
     // égale ou supérieure demande confirmation (le Stöck est exempté).
     final autre = equipe == 1 ? 2 : 1;
     final adverse = _plusGrosseAnnonce(autre);
+    var retirer = false;
     if (!forcer && cle != Annonces.stock && adverse > 0) {
       if (points < adverse) return;
       final choix = await dialogueConflitAnnonce(
@@ -534,8 +591,16 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
         adverse: adverse,
       );
       if (!mounted || choix == null) return;
-      if (choix == 'retirer') _retirerAnnonces(autre);
+      retirer = choix == 'retirer';
     }
+    final qui =
+        auteur ??
+        await _demanderJoueur(
+          context.l10n.quiannonce,
+          _joueursAChoisir(equipe),
+        );
+    if (qui == null || !mounted) return;
+    if (retirer) _retirerAnnonces(autre);
     _modifier(
       () => _historique.add(
         EntreePoint(
@@ -543,6 +608,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
           ptsEquipe2: equipe == 2 ? points : 0,
           type: TypeGain.annonce,
           description: cle,
+          annoncePar: qui.id,
           heure: _chrono?.noter(),
         ).avecDouble(_tourDouble),
       ),
@@ -797,6 +863,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
         finManuelle: _finManuelle,
         chrono: _chrono,
         revancheDe: _revancheDe,
+        lieu: await Localisation.lire(),
         antiHoraire: _atout?.antiHoraire,
         atoutDepart: _atout?.depart,
         egaliteObjectif: egaliteraobjectif,
@@ -814,6 +881,8 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
               atoutPar: e.atoutPar,
               atoutEquipe: e.atoutEquipe,
               chibres: e.chibres,
+              annoncePar: e.annoncePar,
+              dernierPli: e.dernierPli,
               heure: e.heure,
               couleurAtout: e.couleurAtout,
               compteDouble: e.compteDouble,
@@ -834,7 +903,10 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
   void _ouvrirAnnonces(int equipe) {
     if (!_atoutPret()) return;
     if (_deuxMoities) {
-      setState(() => _panneaux[equipe] = null);
+      setState(() {
+        _sansAuteur.remove(equipe);
+        _panneaux[equipe] = null;
+      });
       return;
     }
     dialogueAnnonces(
@@ -860,16 +932,40 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
       if (points >= adverse) setState(() => _panneaux[equipe] = cle);
       return;
     }
+    _finirDansPanneau(equipe, cle);
+  }
+
+  /// Demande l'auteur dans le panneau, ou ajoute l'annonce s'il est connu.
+  void _finirDansPanneau(int equipe, String cle) {
+    if (_reponseDirecte(_joueursAChoisir(equipe)) case final connue?) {
+      _validerAuteur(equipe, cle, connue);
+      return;
+    }
+    setState(() {
+      _panneaux[equipe] = null;
+      _sansAuteur[equipe] = cle;
+    });
+  }
+
+  void _validerAuteur(int equipe, String cle, ReponseJoueur auteur) {
+    if (!_atoutPret()) return;
     _panneaux.remove(equipe);
-    _ajouterAnnonce(equipe, cle, points, forcer: true);
+    _sansAuteur.remove(equipe);
+    _ajouterAnnonce(
+      equipe,
+      cle,
+      _valeurAnnonce(cle),
+      forcer: true,
+      auteur: auteur,
+    );
   }
 
   void _validerConflit(int equipe, {required bool retirerAdverse}) {
     if (!_atoutPret()) return;
-    final cle = _panneaux.remove(equipe);
+    final cle = _panneaux[equipe];
     if (cle == null) return;
     if (retirerAdverse) _retirerAnnonces(equipe == 1 ? 2 : 1);
-    _ajouterAnnonce(equipe, cle, _valeurAnnonce(cle), forcer: true);
+    _finirDansPanneau(equipe, cle);
   }
 
   void _ouvrirSpecial() => dialogueMenuSpecial(
@@ -981,6 +1077,8 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
     return [
       TextButton(
         onPressed: () async {
+          if (_enregistrement) return;
+          _enregistrement = true;
           await _enregistrerStatistique();
           await supprimerSauvegardeAuto(_cles);
           if (mounted) _retourAccueil();
@@ -1009,7 +1107,10 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
   Widget _buildBoutonRevanche(BuildContext ctx) => Center(
     child: ElevatedButton(
       onPressed: () async {
+        if (_enregistrement) return;
+        _enregistrement = true;
         final precedente = await _enregistrerStatistique();
+        _enregistrement = false;
         _modifier(() {
           _revancheDe = precedente;
           _chrono = Chronometre.demarrer();
@@ -1062,6 +1163,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
     tours: _tours,
     nomAtout: _nomAtoutDuPli,
     nomsChibres: _nomsChibresDuPli,
+    nomJoueur: _nomJoueur,
     onRevenir: _confirmerRetour,
   );
 
@@ -1239,7 +1341,16 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
         attente != null && adverse > 0 && _valeurAnnonce(attente) >= adverse
         ? attente
         : null;
+    final sansAuteur = _sansAuteur[equipe];
     return PanneauAnnoncesEquipe(
+      question: sansAuteur == null
+          ? null
+          : ListeJoueursAChoisir(
+              titre: context.l10n.quiannonce,
+              joueurs: _joueursAChoisir(equipe),
+              obligatoire: AffichageJeu.demandeNoms == DemandeNoms.obligatoire,
+              onChoix: (r) => _validerAuteur(equipe, sansAuteur, r),
+            ),
       nomEquipe: _nomEquipe(equipe),
       nomAdverse: _nomEquipe(autre),
       adverse: adverse,

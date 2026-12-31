@@ -1969,17 +1969,14 @@ class AppLocalizationsRm extends AppLocalizations {
   String get pinchoisi => 'Mussà sper il num';
 
   @override
-  String get sansniveau => 'Senza nivel';
-
-  @override
   String get niveaumaximum => 'Nivel maximal';
 
   @override
   String get nouveauxpins => 'Novs pins';
 
   @override
-  String pinobtenu(String pin) {
-    return '$pin obtegnì';
+  String pinobtenu(String pin, String rarete) {
+    return '$pin obtegnì ($rarete)';
   }
 
   @override
@@ -2408,4 +2405,299 @@ class AppLocalizationsRm extends AppLocalizations {
   String dureepartie(String duree) {
     return 'Durada: $duree';
   }
+
+  @override
+  String get pinpatatechaudenom => 'Tartuffel chaud';
+
+  @override
+  String get pinpatatechaudeaide => 'Giadas ch\'il giugader ha chibrà';
+
+  @override
+  String get pincadeauempoisonnenom => 'Regal tissientà';
+
+  @override
+  String get pincadeauempoisonneaide => 'Rundas persas suenter avair chibrà';
+
+  @override
+  String get pinconfianceaveuglenom => 'Fidanza tschorva';
+
+  @override
+  String get pinconfianceaveugleaide => 'Rundas gudagnadas suenter avair chibrà';
+
+  @override
+  String get pinsauveurnom => 'Salvader';
+
+  @override
+  String get pinsauveuraide => 'Matchs reussids cun in trumf survegnì tras chibrar';
+
+  @override
+  String get pintoujoursmoinom => 'Adina jau';
+
+  @override
+  String get pintoujoursmoiaide => 'Gudagnar e far mintga trumf da l\'equipa, almain trais giadas';
+
+  @override
+  String get pindoublechibrenom => 'Chibrar dubel';
+
+  @override
+  String get pindoublechibreaide => 'Chibrar en ina runda nua che l\'equipa chibra duas giadas';
+
+  @override
+  String get pinjamaisdeuxnom => 'Trais èn buns';
+
+  @override
+  String get pinjamaisdeuxaide => 'Gudagnar ina partida e sias duas revanschas';
+
+  @override
+  String get pinencoreunenom => 'Anc ina';
+
+  @override
+  String get pinencoreuneaide => 'Tschintg revanschas consecutivas la medema saira';
+
+  @override
+  String get pinrancuniernom => 'Rancorus';
+
+  @override
+  String get pinrancunieraide => 'Partidas che èn revanschas';
+
+  @override
+  String get pinretournementnom => 'Svieuta';
+
+  @override
+  String get pinretournementaide => 'Perder duas partidas, lura gudagnar la segunda revanscha';
+
+  @override
+  String get pinvainqueureclairnom => 'Victur chametg';
+
+  @override
+  String get pinvainqueureclairaide => 'Partidas express gudagnadas';
+
+  @override
+  String get pinreflexenom => 'Reflex';
+
+  @override
+  String get pinreflexeaide => 'Ina runda en main che 30 secundas';
+
+  @override
+  String get pinescargotnom => 'Lindorna';
+
+  @override
+  String get pinescargotaide => 'Ina runda da passa ventg minutas, senza bandunar la partida';
+
+  @override
+  String get pinpausefonduenom => 'Pausa da fondue';
+
+  @override
+  String get pinpausefondueaide => 'Partidas cuntinuadas suenter passa in\'ura';
+
+  @override
+  String get pinfeuilletonnom => 'Raquint en episodas';
+
+  @override
+  String get pinfeuilletonaide => 'Finir ina partida cumenzada il di avant u pli baud';
+
+  @override
+  String get pincentheuresnom => 'Tschient uras';
+
+  @override
+  String get pincentheuresaide => 'Uras da gieu en tut';
+
+  @override
+  String get pinsaintnicolasnom => 'Sontgaclau';
+
+  @override
+  String get pinsaintnicolasaide => 'Giugar ils 6 da december';
+
+  @override
+  String get pincarnavalnom => 'Tschaiver';
+
+  @override
+  String get pincarnavalaide => 'Giugar il mardi da tschaiver';
+
+  @override
+  String get pinjeunefederalnom => 'Rogaziun federala';
+
+  @override
+  String get pinjeunefederalaide => 'Giugar la terza dumengia da settember';
+
+  @override
+  String get pinreveillonnom => 'Silvester';
+
+  @override
+  String get pinreveillonaide => 'Partida cumenzada ils 31 da december e finida il 1. da schaner';
+
+  @override
+  String get pinpoissonavrilnom => 'Sgnoccada d\'avrigl';
+
+  @override
+  String get pinpoissonavrilaide => 'Giugar il 1. d\'avrigl';
+
+  @override
+  String get pininseparablesnom => 'Inseparabels';
+
+  @override
+  String get pininseparablesaide => 'Partidas en la medema equipa cun il medem giugader';
+
+  @override
+  String get pinfreresennemisnom => 'Frars inimis';
+
+  @override
+  String get pinfreresennemisaide => 'Gudagnar cun in giugader e lura cunter el, il medem di';
+
+  @override
+  String get pintourdetablenom => 'Enturn la maisa';
+
+  @override
+  String get pintourdetableaide => 'Gudagnar cun tschintg differents partenaris';
+
+  @override
+  String get pinbizuteurnom => 'Battaisem da fieu';
+
+  @override
+  String get pinbizuteuraide => 'Victorias cunter in giugader en sia emprima partida';
+
+  @override
+  String get pinpresquenom => 'Quasi';
+
+  @override
+  String get pinpresqueaide => 'Terradas cun maximal 10 puncts differenza';
+
+  @override
+  String get pinnoyenom => 'Nagà';
+
+  @override
+  String get pinnoyeaide => 'Terradas cun main che la mesadad dals puncts da l\'adversari';
+
+  @override
+  String get pinpainsecnom => 'Paun sitg';
+
+  @override
+  String get pinpainsecaide => 'Tschintg rundas consecutivas cun main che 40 puncts da stitgs';
+
+  @override
+  String get pinmauvaisjournom => 'Nausch di';
+
+  @override
+  String get pinmauvaisjouraide => 'Tschintg terradas il medem di';
+
+  @override
+  String get pinfestivalnom => 'Festival';
+
+  @override
+  String get pinfestivalaide => 'Quatter annunzias da l\'equipa en la medema runda';
+
+  @override
+  String get pinmetronomenom => 'Metronom';
+
+  @override
+  String get pinmetronomeaide => 'Gudagnar tut las rundas d\'ina partida, almain tschintg';
+
+  @override
+  String get pinfinalenom => 'Grond final';
+
+  @override
+  String get pinfinaleaide => 'Gudagnar la partida cun in match';
+
+  @override
+  String get pinpileobjectifnom => 'Precis la finamira';
+
+  @override
+  String get pinpileobjectifaide => 'Finir cun exact la finamira';
+
+  @override
+  String get pinvoixequipenom => 'La vusch da l\'equipa';
+
+  @override
+  String get pinvoixequipeaide => 'Diesch annunzias fatgas dal giugader sez';
+
+  @override
+  String get pinbuursieclenom => 'Il buur dal tschientaner';
+
+  @override
+  String get pinbuursiecleaide => 'Avair tut ils quatter buurs en maun';
+
+  @override
+  String get pindernierplinom => 'Ultim stitg';
+
+  @override
+  String get pindernierpliaide => 'Ultims stitgs gudagnads';
+
+  @override
+  String get pinglobetrotteurnom => 'Viagiatur dal mund';
+
+  @override
+  String get pinglobetrotteuraide => 'Lieus nua ch\'il giugader ha giugà, cun la memorisaziun dals lieus activada';
+
+  @override
+  String get raretecommun => 'cumin';
+
+  @override
+  String get rareterare => 'rar';
+
+  @override
+  String get rareteepique => 'epic';
+
+  @override
+  String get raretelegendaire => 'legendar';
+
+  @override
+  String get poisson => 'Pesch';
+
+  @override
+  String get poissondavril => 'Sgnoccada d\'avrigl!';
+
+  @override
+  String get passer => 'Sursiglir';
+
+  @override
+  String get quiannonce => 'Tgi ha annunzià?';
+
+  @override
+  String dernierplide(String nom) {
+    return 'Ultim stitg: $nom';
+  }
+
+  @override
+  String get demandenoms => 'Annunzias ed ultim stitg';
+
+  @override
+  String get demandenomsaide => 'Dumandar tge giugader che ha annunzià e tgi che ha fatg l\'ultim stitg d\'ina runda.';
+
+  @override
+  String get jamais => 'Mai';
+
+  @override
+  String get facultatif => 'Facultativ';
+
+  @override
+  String get cartedesparties => 'Carta da las partidas';
+
+  @override
+  String get enregistrerlieux => 'Memorisar il lieu da las partidas';
+
+  @override
+  String get enregistrerlieuxaide => 'La posiziun vegn tegnida en la partida, per la carta (en las statisticas) ed il pin «Viagiatur dal mund». L\'internet serva mo a mussar la carta dad OpenStreetMap.';
+
+  @override
+  String get positionrefusee => 'Posiziun refusada: lubescha ella per l\'app en las configuraziuns dal telefonin.';
+
+  @override
+  String get positioneteinte => 'La localisaziun dal telefonin è deactivada: activescha ella ed emprova anc ina giada.';
+
+  @override
+  String get aucunlieu => 'Anc nagins lieus. La proxima partida finida cumpara qua.';
+
+  @override
+  String get aucunlieudesactive => 'Anc nagins lieus. Activescha «Memorisar il lieu da las partidas» en las configuraziuns, en l\'ultima part.';
+
+  @override
+  String lieunumero(int numero) {
+    return 'Lieu $numero';
+  }
+
+  @override
+  String get nomdulieu => 'Num dal lieu';
+
+  @override
+  String get voirparties => 'Vesair las partidas';
 }

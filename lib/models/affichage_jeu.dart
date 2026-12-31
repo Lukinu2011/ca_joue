@@ -14,6 +14,7 @@
 ///  - AffichageJeu.objectifBase() : objectif quand il est laissé vide.
 ///  - AffichageJeu.atoutObligatoire : choisir l'atout avant de valider.
 ///  - AffichageJeu.designationObligatoire : désigner l'atout ou la blind.
+///  - AffichageJeu.demandeNoms : qui annonce, qui fait le dernier pli.
 ///  - AffichageJeu.blindObligatoire : Pomme, dire qui a pris la blind.
 ///  - AffichageJeu.forcerInfos : les deux réglages précédents ensemble.
 ///  - AffichageJeu.variante() / definirVariante() : variante du jeu.
@@ -48,6 +49,10 @@ enum Progression { barre, fond, desactivee }
 /// Écran de jeu Jass / Mise. faceAFace et memeSens : une moitié par équipe,
 /// celle du haut étant retournée en face à face. Noms enregistrés.
 enum Disposition { normal, faceAFace, memeSens }
+
+/// Jass et Mise : demander qui annonce et qui fait le dernier pli. Noms
+/// enregistrés.
+enum DemandeNoms { jamais, facultatif, obligatoire }
 
 abstract final class AffichageJeu {
   static Box get _box => Hive.box('settings_box');
@@ -109,6 +114,13 @@ abstract final class AffichageJeu {
       _box.get('designationObligatoire', defaultValue: false) == true;
   static Future<void> definirDesignationObligatoire(bool valeur) =>
       _box.put('designationObligatoire', valeur);
+
+  static DemandeNoms get demandeNoms => DemandeNoms.values.firstWhere(
+    (d) => d.name == _box.get('demandeNoms'),
+    orElse: () => DemandeNoms.facultatif,
+  );
+  static Future<void> definirDemandeNoms(DemandeNoms valeur) =>
+      _box.put('demandeNoms', valeur.name);
 
   /// Pomme : pas de tour suivant sans dire qui a pris la blind.
   static bool get blindObligatoire =>

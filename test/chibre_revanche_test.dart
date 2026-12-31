@@ -106,6 +106,7 @@ void main() {
       }
       GestionComptes.revisionParties++;
       await Hive.box('settings_box').put('languageCode', 'fr');
+      await AffichageJeu.definirDemandeNoms(DemandeNoms.jamais);
     });
     SharedPreferences.setMockInitialValues({});
     tester.view

@@ -17,6 +17,7 @@ import 'models/affichage_jeu.dart';
 import 'models/annonces.dart';
 import 'models/chronometre.dart';
 import 'models/couleur_carte.dart';
+import 'models/lieu.dart';
 import 'models/rams.dart';
 import 'partie_stat.dart';
 
@@ -31,6 +32,8 @@ class EntreeHistorique {
   final String? atoutPar; // pli : id du joueur qui a fait atout
   final int? atoutEquipe; // son équipe à ce moment (1 ou 2)
   final List<String> chibres; // pli : ids de ceux qui ont passé l'atout
+  final String? annoncePar; // annonce : id du joueur, null : pas indiqué
+  final String? dernierPli; // pli : id de celui qui fait le dernier
   final int? heure; // secondes depuis le début de la partie
   final CouleurCarte? couleurAtout; // pli : couleur choisie
   final bool compteDouble; // variante : les points ci-dessus sont déjà × 2
@@ -44,6 +47,8 @@ class EntreeHistorique {
     this.atoutPar,
     this.atoutEquipe,
     this.chibres = const [],
+    this.annoncePar,
+    this.dernierPli,
     this.heure,
     this.couleurAtout,
     this.compteDouble = false,
@@ -62,6 +67,8 @@ class EntreeHistorique {
     if (atoutPar != null) 'atoutPar': atoutPar,
     if (atoutEquipe != null) 'atoutEquipe': atoutEquipe,
     if (chibres.isNotEmpty) 'chibres': chibres,
+    'annoncePar': ?annoncePar,
+    'dernierPli': ?dernierPli,
     'heure': ?heure,
     if (couleurAtout != null) 'couleurAtout': couleurAtout!.name,
     if (compteDouble) 'compteDouble': true,
@@ -85,6 +92,8 @@ class EntreeHistorique {
       atoutPar: map['atoutPar'],
       atoutEquipe: (map['atoutEquipe'] as num?)?.toInt(),
       chibres: List<String>.from(map['chibres'] ?? const []),
+      annoncePar: map['annoncePar'],
+      dernierPli: map['dernierPli'],
       heure: (map['heure'] as num?)?.toInt(),
       couleurAtout: CouleurCarte.depuis(map['couleurAtout']),
       compteDouble: map['compteDouble'] == true,
@@ -161,6 +170,7 @@ class PartieEnregistree {
   final bool finManuelle; // partie terminée depuis le menu (gagnant aux points)
   final Chronometre? chrono; // null : partie d'avant les heures
   final String? revancheDe; // id de la partie juste avant
+  final Lieu? lieu; // null : position non enregistrée
 
   // Réglages de la partie, null : non suivi ou inconnu
   final bool? antiHoraire;
@@ -195,6 +205,7 @@ class PartieEnregistree {
     this.finManuelle = false,
     this.chrono,
     this.revancheDe,
+    this.lieu,
     this.antiHoraire,
     this.atoutDepart,
     this.egaliteObjectif = false,
@@ -227,6 +238,7 @@ class PartieEnregistree {
     if (finManuelle) 'finManuelle': true,
     'chrono': ?chrono?.toJson(),
     'revancheDe': ?revancheDe,
+    'lieu': ?lieu?.toJson(),
     'antiHoraire': ?antiHoraire,
     'atoutDepart': ?atoutDepart,
     if (egaliteObjectif) 'egaliteObjectif': true,
@@ -274,6 +286,7 @@ class PartieEnregistree {
       finManuelle: map['finManuelle'] ?? false,
       chrono: Chronometre.fromJson(map['chrono']),
       revancheDe: map['revancheDe']?.toString(),
+      lieu: Lieu.fromJson(map['lieu']),
       antiHoraire: map['antiHoraire'],
       atoutDepart: (map['atoutDepart'] as num?)?.toInt(),
       egaliteObjectif: map['egaliteObjectif'] == true,
@@ -379,6 +392,19 @@ class PartieEnregistree {
     'rams' => joueursRams,
     _ => [...equipe1, ...equipe2],
   };
+
+  /// Heure de la fin de chaque tour ; vide si une manque (ancienne partie).
+  List<int> get finsDeTour {
+    final heures = switch (mode) {
+      'pomme' => [
+        for (final a in actionsPomme)
+          if (a.type == TypeActionPomme.tour) a.heure,
+      ],
+      'rams' => [for (final t in toursRams) t.heure],
+      _ => [for (final e in plis) e.heure],
+    };
+    return heures.contains(null) ? const [] : heures.nonNulls.toList();
+  }
 
   ScoresRams get scoresRams => ScoresRams(
     tours: toursRams,

@@ -21,6 +21,7 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../../gestionnaire_comptes.dart';
 import '../../l10n/l10n_ext.dart';
+import '../../localisation.dart';
 import '../../models/affichage_jeu.dart';
 import '../../models/chronometre.dart';
 import '../../models/rams.dart';
@@ -88,6 +89,7 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
   late bool _antiHoraire = widget.antiHoraire;
   Chronometre? _chrono = Chronometre.demarrer(); // null : ancienne partie
   String? _revancheDe; // id de la partie juste avant
+  bool _enregistrement = false; // un double appui l'enregistrerait deux fois
 
   static int _lireObjectif(dynamic v) {
     final lu = int.tryParse('$v') ?? 0;
@@ -101,6 +103,7 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
   void initState() {
     super.initState();
     WakelockPlus.enable();
+    Localisation.preparer();
     if (_chargementAuto) {
       WidgetsBinding.instance.addPostFrameCallback(
         (_) => _dialogueChargement(),
@@ -388,6 +391,7 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
         finManuelle: manuelle,
         chrono: _chrono,
         revancheDe: _revancheDe,
+        lieu: await Localisation.lire(),
         antiHoraire: _antiHoraire,
       ),
     );
@@ -465,6 +469,8 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
     return [
       TextButton(
         onPressed: () async {
+          if (_enregistrement) return;
+          _enregistrement = true;
           await _statistique(manuelle: manuelle);
           await supprimerSauvegardeAuto(_cles);
           if (mounted) _retourAccueil();
@@ -489,7 +495,10 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
   }
 
   Future<void> _revanche(BuildContext ctx, bool manuelle) async {
+    if (_enregistrement) return;
+    _enregistrement = true;
     final precedente = await _statistique(manuelle: manuelle);
+    _enregistrement = false;
     if (!mounted) return;
     setState(() {
       _revancheDe = precedente;

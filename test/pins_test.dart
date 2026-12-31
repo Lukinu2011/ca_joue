@@ -23,6 +23,7 @@ import 'package:ca_joue/models/affichage_jeu.dart';
 import 'package:ca_joue/models/annonces.dart';
 import 'package:ca_joue/models/chronometre.dart';
 import 'package:ca_joue/models/couleur_carte.dart';
+import 'package:ca_joue/models/lieu.dart';
 import 'package:ca_joue/models/pins.dart';
 import 'package:ca_joue/models/rams.dart';
 import 'package:ca_joue/models/textes_pins.dart';
@@ -165,10 +166,11 @@ void main() {
 
   group('Catalogue', () {
     test('Identifiants uniques et paliers croissants', () {
-      expect(pinsDisponibles.length, 140);
-      expect({for (final p in pinsDisponibles) p.id}.length, 140);
+      expect(pinsDisponibles.length, 187);
+      expect({for (final p in pinsDisponibles) p.id}.length, 187);
       for (final p in pinsDisponibles) {
         expect(p.paliers.length, anyOf(1, 8), reason: p.id);
+        expect(p.rarete != null, p.sansNiveau, reason: p.id);
         // Sinon l'icône est un simple contour, ou absente des captures
         expect(
           p.icone?.data.fontFamily ?? 'FontAwesomeSolid',
@@ -184,6 +186,13 @@ void main() {
           reason: p.id,
         );
       }
+    });
+
+    test('Raretés : aucune clé en trop', () {
+      expect(raretesPins.keys.toSet(), {
+        for (final p in pinsDisponibles)
+          if (p.sansNiveau) p.cle,
+      });
     });
 
     test('Niveau et prochain palier', () {
@@ -643,6 +652,207 @@ void main() {
       expect(v('b', 'panierperce'), 4);
       expect(v('b', 'blindratee'), 1);
       expect(v('c', 'poulemouillee'), 5);
+    });
+
+    test('Chibre, annonceur et dernier pli', () async {
+      EntreeHistorique tour(
+        double p1,
+        double p2, {
+        String par = 'b',
+        List<String> chibres = const ['a'],
+        String? dernier,
+      }) => EntreeHistorique(
+        ptsEquipe1: p1,
+        ptsEquipe2: p2,
+        estAnnonce: false,
+        description: p1 == 257 ? Annonces.match : null,
+        atoutPar: par,
+        atoutEquipe: 1,
+        chibres: chibres,
+        dernierPli: dernier,
+      );
+      await jouer([
+        partie('mise', 'abe', 'cd', [
+          const EntreeHistorique(
+            ptsEquipe1: 200,
+            ptsEquipe2: 0,
+            estAnnonce: true,
+            description: Annonces.deuxCentsBuurs,
+            annoncePar: 'a',
+          ),
+          tour(100, 57, dernier: 'a'),
+          tour(30, 127),
+          tour(257, 0, chibres: ['e', 'a']),
+        ], objectif: 500, objectif2: 500),
+      ]);
+      expect(v('a', 'mise_patatechaude'), 3);
+      expect(v('a', 'mise_confianceaveugle'), 2);
+      expect(v('a', 'cadeauempoisonne'), 1);
+      expect(v('a', 'doublechibre'), 1);
+      expect(v('b', 'mise_sauveur'), 1);
+      expect(v('b', 'mise_toujoursmoi'), 3);
+      expect(v('a', 'mise_toujoursmoi'), 0);
+      expect(v('a', 'mise_buursiecle'), 1);
+      expect(v('b', 'mise_buursiecle'), 0);
+      expect(v('a', 'mise_voixequipe'), 1);
+      expect(v('a', 'mise_dernierpli'), 1);
+      expect(v('a', 'mise_finale'), 1);
+      expect(v('a', 'jass_patatechaude'), 0);
+    });
+
+    test('Suites de revanches', () async {
+      PartieEnregistree p(int n, bool aGagne, {int heure = 18}) =>
+          PartieEnregistree(
+            mode: 'jass',
+            id: 's$n',
+            dateInt: DateTime(2026, 3, 1, heure, n).millisecondsSinceEpoch,
+            objectif: 1000,
+            revancheDe: n == 0 ? null : 's${n - 1}',
+            equipe1: equipe('a'),
+            equipe2: equipe('b'),
+            historique: [aGagne ? pli(157, 0) : pli(0, 157)],
+          );
+      await jouer([
+        for (final (i, g) in [false, false, true, true, true].indexed) p(i, g),
+      ]);
+      expect(v('a', 'retournement'), 1);
+      expect(v('a', 'jamaisdeux'), 3);
+      expect(v('a', 'rancunier'), 4);
+      expect(v('a', 'encoreune'), 4);
+      await jouer([p(5, false)]);
+      expect(v('a', 'encoreune'), 5);
+    });
+
+    test('Durées : réflexe, escargot, pause, feuilleton, réveillon', () async {
+      PartieEnregistree p(
+        String id,
+        DateTime debut,
+        List<int> tours, [
+        List<int> absences = const [],
+      ]) => PartieEnregistree(
+        mode: 'jass',
+        id: id,
+        dateInt: debut
+            .add(Duration(seconds: tours.last))
+            .millisecondsSinceEpoch,
+        objectif: 1000,
+        chrono: Chronometre.fromJson([
+          debut.millisecondsSinceEpoch ~/ 1000,
+          tours.last,
+          ...absences,
+        ]),
+        equipe1: equipe(id),
+        equipe2: equipe('z'),
+        historique: [
+          for (final t in tours)
+            EntreeHistorique(
+              ptsEquipe1: 157,
+              ptsEquipe2: 0,
+              estAnnonce: false,
+              heure: t,
+            ),
+        ],
+      );
+      await jouer([
+        p('a', DateTime(2026, 5, 5, 12), [60, 80]),
+        p('b', DateTime(2026, 5, 5, 12), [60, 1300]),
+        p('c', DateTime(2026, 5, 5, 12), [60, 1300], [70, 1290]),
+        p('d', DateTime(2026, 5, 5, 12), [60, 90000], [70, 89000]),
+        p('e', DateTime(2026, 12, 31, 23), [60, 7200]),
+      ]);
+      expect([for (final i in 'abcde'.split('')) v(i, 'reflexe')], [
+        1, 0, 0, 0, 0, //
+      ]);
+      expect([for (final i in 'abcde'.split('')) v(i, 'escargot')], [
+        0, 1, 0, 0, 1, //
+      ]);
+      expect([for (final i in 'abcde'.split('')) v(i, 'pausefondue')], [
+        0, 0, 0, 1, 0, //
+      ]);
+      expect([for (final i in 'abcde'.split('')) v(i, 'feuilleton')], [
+        0, 0, 0, 1, 1, //
+      ]);
+      expect(v('d', 'reveillon'), 0);
+      expect(v('e', 'reveillon'), 1);
+      expect(v('e', 'centheures'), 2);
+    });
+
+    test('Dates suisses', () async {
+      final h = [pli(157, 0)];
+      await jouer([
+        for (final d in [
+          DateTime(2026, 2, 17, 12), // Mardi gras
+          DateTime(2026, 4, 1, 12),
+          DateTime(2026, 9, 13, 12), // deuxième dimanche
+          DateTime(2026, 9, 20, 12), // troisième
+          DateTime(2026, 12, 6, 12),
+        ])
+          partie('jass', 'a', 'b', h, date: d),
+      ]);
+      for (final pin in [
+        'carnaval',
+        'poissonavril',
+        'jeunefederal',
+        'saintnicolas',
+      ]) {
+        expect(v('a', pin), 1, reason: pin);
+      }
+    });
+
+    test('Duos et malchance', () async {
+      DateTime d(int minute) => DateTime(2026, 6, 6, 12, minute);
+      await jouer([
+        partie('jass', 'ab', 'cd', [pli(100, 57)], date: d(0)),
+        partie('jass', 'ac', 'be', [
+          for (var i = 0; i < 5; i++) pli(140, 17),
+        ], date: d(1)),
+        partie('jass', 'ab', 'cd', [pli(83, 74)], date: d(2)),
+        partie('jass', 'x', 'y', [
+          for (var i = 0; i < 4; i++) annonce(1, Annonces.troisCartes),
+          pli(20, 137),
+        ], date: d(3), objectif: 100),
+      ]);
+      expect(v('a', 'inseparables'), 2);
+      // Avec b puis contre b, avec c puis contre c
+      expect(v('a', 'freresennemis'), 2);
+      expect(v('a', 'tourdetable'), 2);
+      expect(v('a', 'bizuteur'), 1); // e débute
+      expect(v('d', 'presque'), 1);
+      expect(v('e', 'noye'), 1);
+      expect(v('e', 'painsec'), 5);
+      expect(v('a', 'jass_metronome'), 1);
+      expect(v('x', 'jass_festival'), 4);
+      expect(v('x', 'pileobjectif'), 1);
+    });
+
+    test('Lieux : le même à moins de 50 m', () async {
+      const base = Lieu(46.5191, 6.6335);
+      expect(base.distance(const Lieu(46.5291, 6.6335)), closeTo(1112, 5));
+      PartieEnregistree p(Lieu? lieu) => PartieEnregistree(
+        mode: 'jass',
+        id: '${_numero++}',
+        dateInt: DateTime(2026, 6, 1, 12, _numero % 60).millisecondsSinceEpoch,
+        objectif: 1000,
+        lieu: lieu,
+        equipe1: equipe('a'),
+        equipe2: equipe('b'),
+        historique: [pli(157, 0)],
+      );
+      await jouer([
+        p(base),
+        p(const Lieu(46.5194, 6.6335)), // 33 m
+        p(const Lieu(46.5199, 6.6335)), // 89 m
+        p(null),
+      ]);
+      expect(v('a', 'globetrotteur'), 2);
+      final lieux = LieuJoue.regrouper(
+        GestionComptes.recupererToutesLesParties(),
+      );
+      expect(lieux.map((l) => l.parties.length), [2, 1]);
+      await NomsLieux.definir(base, 'Chalet');
+      expect(NomsLieux.pour(const Lieu(46.5194, 6.6335)), 'Chalet');
+      await NomsLieux.definir(base, ' ');
+      expect(NomsLieux.pour(base), isNull);
     });
 
     test('Anciennes statistiques gardées dans le compte', () async {
