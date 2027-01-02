@@ -37,7 +37,7 @@ class BoutonBlindPrise extends StatelessWidget {
       onPressed: onPressed == null
           ? null
           : () {
-              Sons.jouer(Son.jeu);
+              Sons.jouer(Son.blind);
               onPressed!();
             },
       style: OutlinedButton.styleFrom(
@@ -90,7 +90,7 @@ class _DialogueBlindPriseState extends State<_DialogueBlindPrise> {
 
   /// Un seul joueur possible : le toucher suffit.
   void _toucher(String cle) {
-    Sons.jouer(Son.jeu);
+    Sons.jouer(Son.blind);
     if (!widget.multiple) return _fermer({cle});
     setState(() {
       if (!_choisis.remove(cle)) _choisis.add(cle);
@@ -136,7 +136,7 @@ class _DialogueBlindPriseState extends State<_DialogueBlindPrise> {
               leading: const Icon(Icons.block),
               title: Text(l.personne, style: AppTypography.subtitle),
               onTap: () {
-                Sons.jouer(Son.jeu);
+                Sons.jouer(Son.blind);
                 _fermer({});
               },
             ),

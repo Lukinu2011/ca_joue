@@ -2762,6 +2762,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get graphiquedespoints => 'Graphique des points';
 
   @override
+  String get unitegraphique => 'Unité des graphiques';
+
+  @override
+  String get unitegraphiqueaide => 'Temps : les points sont placés selon la durée de jeu. Actions : un pas par action, peu importe le temps passé. Les anciennes parties sans heures restent en actions.';
+
+  @override
+  String get unitetemps => 'Temps';
+
+  @override
+  String get uniteactions => 'Actions';
+
+  @override
   String get scoreactuel => 'Score';
 
   @override
@@ -5626,6 +5638,18 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
 
   @override
   String get graphiquedespoints => 'Graphique des points';
+
+  @override
+  String get unitegraphique => 'Unité des graphiques';
+
+  @override
+  String get unitegraphiqueaide => 'Temps : les points sont placés selon la durée de jeu. Actions : un pas par action, peu importe le temps passé. Les anciennes parties sans heures restent en actions.';
+
+  @override
+  String get unitetemps => 'Temps';
+
+  @override
+  String get uniteactions => 'Actions';
 
   @override
   String get scoreactuel => 'Score';

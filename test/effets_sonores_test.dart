@@ -40,9 +40,16 @@ void main() {
   });
 
   test('Chaque son a son fichier', () {
-    for (final son in Son.values) {
-      expect(File('assets/sons/${son.name}.wav').existsSync(), isTrue);
-    }
+    final fichiers = {
+      for (final f in Directory('assets/sons').listSync())
+        f.uri.pathSegments.last,
+    };
+    expect(fichiers, {for (final son in Son.values) '${son.name}.wav'});
+    // Même ordre que la table du script, pour s'y retrouver
+    final table = RegExp(r"^    '(\w+)':", multiLine: true)
+        .allMatches(File('outils/sons.py').readAsStringSync())
+        .map((m) => m[1]);
+    expect(table, Son.values.map((s) => s.name));
   });
 
   testWidgets('Le son le plus important remplace celui du bouton', (
@@ -58,7 +65,7 @@ void main() {
               TextButton(
                 onPressed: () {
                   Sons.jouer(Son.victoire);
-                  Sons.jouer(Son.points);
+                  Sons.jouer(Son.pli);
                 },
                 child: const Text('Gagner'),
               ),
@@ -118,7 +125,7 @@ void main() {
     await faire(carte.first.onPomme);
     await faire(carte.first.onPoint);
     await faire(carte.first.onPoint); // objectif atteint
-    expect(joues, [Son.points, Son.pomme, Son.points, Son.victoire]);
+    expect(joues, [Son.pointPomme, Son.pomme, Son.pointPomme, Son.victoire]);
   });
 
   testWidgets('On ne quitte pas une partie par le bord ni par retour', (
@@ -189,17 +196,17 @@ void main() {
       joues.clear();
       await tester.tap(find.byIcon(Icons.menu));
       await tester.pumpAndSettle();
-      expect(joues, [Son.menuOuvert], reason: nom);
+      expect(joues, [Son.menuPartie], reason: nom);
       await retour(); // ferme le menu
       expect(page, findsOneWidget, reason: nom);
       if (nom == 'jass_jeu') {
         joues.clear();
         await tester.tap(find.byType(SymboleCouleur).first);
         await tester.pumpAndSettle();
-        expect(joues, [Son.jeu]);
+        expect(joues, [Son.atout]);
         await tester.tap(find.text('Graphique'));
         await tester.pumpAndSettle();
-        expect(joues, [Son.jeu, Son.bouton]);
+        expect(joues, [Son.atout, Son.graphique]);
         nav.pop();
         await tester.pumpAndSettle();
       }

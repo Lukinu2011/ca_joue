@@ -139,7 +139,7 @@ class MenuStats<T> extends StatelessWidget {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadius.lg),
         ),
-        onOpened: () => Sons.deplier(true),
+        onOpened: () => Sons.jouer(Son.liste),
         onSelected: onChoix,
         itemBuilder: (context) => [
           for (final ligne in lignes) ...[

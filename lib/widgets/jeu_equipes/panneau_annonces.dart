@@ -171,7 +171,7 @@ class PanneauAnnoncesEquipe extends StatelessWidget {
         onPressed: bloque || dejaPrise
             ? null
             : () {
-                Sons.jouer(Son.jeu);
+                Sons.jouer(Son.choixAnnonce);
                 onChoix(cle);
               },
         child: FittedBox(

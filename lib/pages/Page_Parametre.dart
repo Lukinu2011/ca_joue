@@ -360,7 +360,7 @@ class _Page_ParametreState extends State<Page_Parametre> {
         onChanged: (v) => setState(() {
           Sons.definirVolume(v);
         }),
-        onFini: () => Sons.jouer(Son.points),
+        onFini: () => Sons.jouer(Son.pli),
       ),
     );
   }
@@ -542,6 +542,15 @@ class _Page_ParametreState extends State<Page_Parametre> {
       _disposition(_equipes),
       _points(_tous),
       _progression(_joueurs),
+      _choix<bool>(
+        icone: Icons.show_chart,
+        titre: l.unitegraphique,
+        aide: l.unitegraphiqueaide,
+        valeur: AffichageJeu.graphiqueParActions,
+        valeurs: const [false, true],
+        nom: (actions) => actions ? l.uniteactions : l.unitetemps,
+        onChoix: AffichageJeu.definirGraphiqueParActions,
+      ),
       _choix<bool>(
         icone: Icons.style,
         titre: l.cartes,

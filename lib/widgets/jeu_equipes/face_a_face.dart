@@ -171,7 +171,7 @@ class MoitieEquipe extends StatelessWidget {
 
   Widget _buildBoutonAnnonces(BuildContext context) => ElevatedButton(
     onPressed: () {
-      Sons.jouer(Son.jeu);
+      Sons.jouer(Son.ouvrirAnnonces);
       onAnnonces();
     },
     style: context.boutons.annonce.merge(
@@ -235,7 +235,10 @@ class BandeCentrale extends StatelessWidget {
   );
 
   Widget _buildHistorique(BuildContext context) => IconButton(
-    onPressed: onHistorique,
+    onPressed: () {
+      Sons.jouer(Son.historique);
+      onHistorique();
+    },
     tooltip: context.l10n.historique,
     icon: Icon(Icons.history_edu, size: AppIconSize.xl),
   );

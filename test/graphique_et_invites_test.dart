@@ -136,6 +136,15 @@ void main() {
     ]);
     expect(c.plusProche(200), 2);
     expect(c.plusProche(-50), 0);
+
+    // Par actions : même les actions du même moment sont séparées
+    final a = c.parActions;
+    expect(a.parHeure, isFalse);
+    expect(a.x, [0, 1, 2, 3, 4]);
+    expect(a.scores.first, [0, 100, 120, 120, 277]);
+    expect(c.seule(1).parActions.scores, [
+      [0, 57, 57, 214, 214],
+    ]);
   });
 
   test('Ancienne partie sans heures : une action par pas', () {
@@ -333,6 +342,39 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('Graphique : temps ou actions', (tester) async {
+    addTearDown(
+      () => AffichageJeu.definirGraphiqueParActions(false),
+    );
+    await ouvrir(tester, Page_Graphique(courbe: exemple(3)));
+    final zone = find
+        .descendant(
+          of: find.byType(GraphiquePoints),
+          matching: find.byType(GestureDetector),
+        )
+        .first;
+    await tester.tap(zone);
+    await tester.pumpAndSettle();
+    expect(find.textContaining(' min'), findsOneWidget);
+
+    await toucher(tester, find.text('Actions'));
+    expect(AffichageJeu.graphiqueParActions, isTrue);
+    expect(find.text('Score'), findsOneWidget, reason: 'retour à la fin');
+    await tester.tap(zone);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Action '), findsOneWidget);
+    await capture(tester, 'g3_actions');
+
+    await toucher(tester, find.text('Temps'));
+    expect(AffichageJeu.graphiqueParActions, isFalse);
+    expect(tester.takeException(), isNull);
+
+    // Sans heures, rien à choisir
+    final ancienne = CourbePoints(noms: ['A', 'B'], evenements: [ev(1, 2)]);
+    await ouvrir(tester, Page_Graphique(courbe: ancienne));
+    expect(find.text('Temps'), findsNothing);
+  });
 
   // ================= INVITÉS ET LANCEMENT =================
   testWidgets('Invité générique : premier numéro libre', (tester) async {

@@ -13,6 +13,7 @@ import '../l10n/l10n_ext.dart';
 import '../models/courbe_points.dart';
 import '../theme/app_dimensions.dart';
 import '../theme/app_typography.dart';
+import '../theme/effets_sonores.dart';
 import '../widgets/barre_app.dart';
 import '../widgets/graphique_points.dart';
 
@@ -21,10 +22,12 @@ class Page_Graphique extends StatelessWidget {
 
   const Page_Graphique({super.key, required this.courbe});
 
-  static Future<void> ouvrir(BuildContext context, CourbePoints courbe) =>
-      Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => Page_Graphique(courbe: courbe)),
-      );
+  static Future<void> ouvrir(BuildContext context, CourbePoints courbe) {
+    Sons.jouer(Son.graphique);
+    return Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => Page_Graphique(courbe: courbe)),
+    );
+  }
 
   Widget _buildVide(BuildContext context) => Center(
     child: Text(context.l10n.aucunpointenregistre, style: AppTypography.body),

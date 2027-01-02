@@ -131,7 +131,7 @@ class CarteJoueurRams extends StatelessWidget {
             visualDensity: VisualDensity.compact,
             materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
             onSelected: (_) {
-              Sons.jouer(Son.jeu);
+              Sons.jouer(Son.blind);
               onBlind!();
             },
           ),
@@ -202,7 +202,7 @@ class ChoixPlis extends StatelessWidget {
         child: InkWell(
           onTap: possible
               ? () {
-                  Sons.jouer(Son.jeu);
+                  Sons.jouer(Son.plisRams);
                   onChoix(valeur);
                 }
               : null,

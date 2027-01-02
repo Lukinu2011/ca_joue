@@ -2759,6 +2759,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get graphiquedespoints => 'Points chart';
 
   @override
+  String get unitegraphique => 'Chart unit';
+
+  @override
+  String get unitegraphiqueaide => 'Time: points are placed by playing time. Actions: one step per action, no matter how long it took. Older games without times stay in actions.';
+
+  @override
+  String get unitetemps => 'Time';
+
+  @override
+  String get uniteactions => 'Actions';
+
+  @override
   String get scoreactuel => 'Score';
 
   @override

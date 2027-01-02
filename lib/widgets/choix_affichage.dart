@@ -34,7 +34,7 @@ class ListeDisposition extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DropdownButton<Disposition>(
     value: valeur,
-    onTap: () => Sons.deplier(true),
+    onTap: () => Sons.jouer(Son.liste),
     isExpanded: large,
     items: [
       for (final d in Disposition.values)
@@ -68,7 +68,7 @@ class ListeProgression extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DropdownButton<Progression>(
     value: valeur,
-    onTap: () => Sons.deplier(true),
+    onTap: () => Sons.jouer(Son.liste),
     isExpanded: large,
     items: [
       for (final p in Progression.values)
@@ -102,7 +102,7 @@ class ListeSkinPomme extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DropdownButton<SkinPomme>(
     value: valeur,
-    onTap: () => Sons.deplier(true),
+    onTap: () => Sons.jouer(Son.liste),
     isExpanded: large,
     items: [
       for (final s in SkinPomme.values)
@@ -141,7 +141,7 @@ class ListeVuePoints extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DropdownButton<bool>(
     value: barres,
-    onTap: () => Sons.deplier(true),
+    onTap: () => Sons.jouer(Son.liste),
     isExpanded: large,
     items: [
       for (final b in [false, true])

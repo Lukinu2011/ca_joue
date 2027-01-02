@@ -2759,6 +2759,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get graphiquedespoints => 'Punktediagramm';
 
   @override
+  String get unitegraphique => 'Einheit der Diagramme';
+
+  @override
+  String get unitegraphiqueaide => 'Zeit: Die Punkte werden nach der Spielzeit gesetzt. Aktionen: ein Schritt pro Aktion, egal wie lange sie dauerte. Ältere Spiele ohne Uhrzeiten bleiben bei Aktionen.';
+
+  @override
+  String get unitetemps => 'Zeit';
+
+  @override
+  String get uniteactions => 'Aktionen';
+
+  @override
   String get scoreactuel => 'Punktestand';
 
   @override

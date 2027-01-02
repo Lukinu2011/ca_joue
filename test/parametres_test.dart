@@ -110,7 +110,7 @@ void main() {
     await tester.drag(curseur, const Offset(600, 0));
     await tester.pumpAndSettle();
     expect(Sons.volume, Sons.volumeMax);
-    expect(joues, [Son.points], reason: 'exemple');
+    expect(joues, [Son.pli], reason: 'exemple');
     await capture(tester, 'y0_sons');
     await tester.drag(curseur, const Offset(-600, 0));
     await tester.pumpAndSettle();

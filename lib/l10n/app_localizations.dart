@@ -5329,6 +5329,30 @@ abstract class AppLocalizations {
   /// **'Points chart'**
   String get graphiquedespoints;
 
+  /// No description provided for @unitegraphique.
+  ///
+  /// In en, this message translates to:
+  /// **'Chart unit'**
+  String get unitegraphique;
+
+  /// No description provided for @unitegraphiqueaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Time: points are placed by playing time. Actions: one step per action, no matter how long it took. Older games without times stay in actions.'**
+  String get unitegraphiqueaide;
+
+  /// No description provided for @unitetemps.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get unitetemps;
+
+  /// No description provided for @uniteactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get uniteactions;
+
   /// No description provided for @scoreactuel.
   ///
   /// In en, this message translates to:

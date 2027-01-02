@@ -117,7 +117,7 @@ class ChoixCouleur extends StatelessWidget {
             clipBehavior: Clip.antiAlias,
             child: InkWell(
               onTap: () {
-                Sons.jouer(Son.jeu);
+                Sons.jouer(Son.atout);
                 onChoix(active ? null : couleur);
               },
               child: SizedBox(

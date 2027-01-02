@@ -231,7 +231,7 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
   });
 
   void _validerTour() {
-    Sons.jouer(Son.points);
+    Sons.jouer(Son.tourRams);
     setState(() {
       final premier = _premierIndex;
       _tours.add(

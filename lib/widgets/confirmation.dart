@@ -9,6 +9,7 @@ library;
 import 'package:flutter/material.dart';
 import '../l10n/l10n_ext.dart';
 import '../theme/app_theme.dart';
+import '../theme/effets_sonores.dart';
 
 Future<bool> confirmer(
   BuildContext context, {
@@ -24,12 +25,18 @@ Future<bool> confirmer(
       content: Text(message),
       actions: [
         TextButton(
-          onPressed: () => Navigator.of(ctx).pop(false),
+          onPressed: () {
+            Sons.jouer(Son.refuser);
+            Navigator.of(ctx).pop(false);
+          },
           child: Text(ctx.l10n.annuler),
         ),
         FilledButton(
           style: destructif ? ctx.boutons.suppression : null,
-          onPressed: () => Navigator.of(ctx).pop(true),
+          onPressed: () {
+            Sons.jouer(Son.confirmer);
+            Navigator.of(ctx).pop(true);
+          },
           child: Text(action),
         ),
       ],

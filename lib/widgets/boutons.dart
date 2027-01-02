@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import '../theme/app_dimensions.dart';
 import '../theme/app_theme.dart';
 import '../theme/app_typography.dart';
+import '../theme/effets_sonores.dart';
 
 class Appui extends StatefulWidget {
   final Widget child;
@@ -85,7 +86,10 @@ class BoutonMenu extends StatelessWidget {
             fixedSize: Size(taille.width * 0.86, taille.height * 0.09),
           ),
         ),
-        onPressed: onPressed,
+        onPressed: () {
+          Sons.jouer(Son.menuAccueil);
+          onPressed();
+        },
         child: Row(
           children: [
             _buildPastille(couleurs),

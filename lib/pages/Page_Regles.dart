@@ -27,11 +27,13 @@ class Page_Regles extends StatelessWidget {
 
   const Page_Regles({super.key, required this.mode});
 
-  static Future<void> ouvrir(BuildContext context, String mode) =>
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (_) => Page_Regles(mode: mode)),
-      );
+  static Future<void> ouvrir(BuildContext context, String mode) {
+    Sons.jouer(Son.regles);
+    return Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => Page_Regles(mode: mode)),
+    );
+  }
 
   Widget _buildAvertissement(BuildContext context) {
     final couleurs = Theme.of(context).colorScheme;

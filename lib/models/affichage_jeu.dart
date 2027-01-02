@@ -11,6 +11,7 @@
 ///  - AffichageJeu.skinPomme : pommes ou patates.
 ///  - AffichageJeu.barresAnnulees : points perdus à cause des pommes en rouge.
 ///  - AffichageJeu.tartesEtChips : pommes regroupées en affichage barres.
+///  - AffichageJeu.graphiqueParActions : unité des graphiques.
 ///  - AffichageJeu.progression() : avancée des joueurs (Pomme, Ram's).
 ///  - AffichageJeu.atout() / definirAtout() : suivi du joueur qui fait atout.
 ///  - AffichageJeu.nomsEquipes / nomsJoueurs : affichés, cachés ou auto.
@@ -118,6 +119,16 @@ abstract final class AffichageJeu {
       _box.listenable(keys: const ['skinPomme']);
   static Future<void> definirSkinPomme(SkinPomme valeur) =>
       _box.put('skinPomme', valeur.name);
+
+  /// Graphiques : une action par pas au lieu du temps de jeu.
+  static bool get graphiqueParActions =>
+      _box.get('graphiqueParActions', defaultValue: false) == true;
+  static Future<void> definirGraphiqueParActions(bool valeur) =>
+      _box.put('graphiqueParActions', valeur);
+
+  /// Prévient les graphiques déjà affichés.
+  static Listenable get uniteGraphiqueChange =>
+      _box.listenable(keys: const ['graphiqueParActions']);
 
   /// Affichage barres : plusieurs pommes regroupées (tarte, chips).
   static bool get tartesEtChips =>

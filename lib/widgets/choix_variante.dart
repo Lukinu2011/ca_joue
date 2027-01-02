@@ -33,7 +33,7 @@ class ChoixVariante extends StatelessWidget {
 
   Widget _buildListe(BuildContext context) => DropdownButton<Variante>(
     value: valeur,
-    onTap: () => Sons.deplier(true),
+    onTap: () => Sons.jouer(Son.liste),
     isExpanded: true,
     itemHeight: null, // selon le contenu : nom et étiquette
     items: [

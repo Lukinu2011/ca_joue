@@ -5,7 +5,7 @@
 ///  - Son : les sons, du moins au plus important.
 ///  - Sons.volume / definirVolume() : réglage en % (Hive `settings_box`).
 ///  - Sons.preparer() : charge les sons au démarrage.
-///  - Sons.deplier() : menu ou liste qui s'ouvre ou se ferme.
+///  - Sons.deplier() : ligne qui se déplie ou se replie.
 ///  - Sons.jouer() : joue un son ; un seul par action, le plus important.
 ///
 /// Les boutons sonnent par l'encre du thème (`EncreHaptique`). Fichiers
@@ -17,22 +17,52 @@ import 'dart:async';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
-/// Chaque nom est celui d'un fichier. ORDRE : valider un pli appuie sur un
-/// bouton, ajoute des points et peut faire gagner ; seul le dernier s'entend.
-/// bouton : tous les boutons sans son à eux. jeu : boutons qui font avancer la
-/// partie (atout, annonces, plis, blind).
+/// Un son par élément, chacun avec son fichier : pour en changer un, modifier
+/// sa ligne dans outils/sons.py. ORDRE : valider un pli appuie sur un bouton,
+/// ajoute des points et peut faire gagner ; seul le dernier s'entend.
+/// bouton : tous les boutons sans son à eux.
 enum Son {
   bouton,
-  menuFerme,
-  menuOuvert,
+  menuAccueil,
+  parametres,
+  commencer,
+  sauvegarder,
+  charger,
+  graphique,
+  uniteGraphique,
+  historique,
+  regles,
+  table,
+  terminer,
+  quitter,
+  refuser,
+  confirmer,
+  liste,
+  menuPartie,
+  voletFerme,
+  voletOuvert,
   interrupteur,
-  jeu,
-  tour,
+  atout,
+  ouvrirAnnonces,
+  choixAnnonce,
+  dernierPli,
+  blind,
+  plisRams,
+  equipeComptage,
+  carteComptage,
+  chibrer,
+  tourSuivant,
   annulation,
+  retourTour,
   pomme,
-  points,
+  pointPomme,
+  tourRams,
+  pli,
+  finComptage,
+  pointsSpeciaux,
   annonce,
   match,
   erreur,
@@ -78,24 +108,39 @@ abstract final class Sons {
     } catch (e) {
       debugPrint('Sons : $e');
     }
-    await Future.wait(Son.values.map(_charger));
+    // Fichiers identiques : un seul lecteur, le démarrage reste léger
+    final pareils = <String, List<Son>>{};
+    for (final son in Son.values) {
+      try {
+        final octets = await rootBundle.load('assets/${_fichier(son)}');
+        final contenu = String.fromCharCodes(Uint8List.sublistView(octets));
+        pareils.putIfAbsent(contenu, () => []).add(son);
+      } catch (e) {
+        debugPrint('Son ${son.name} : $e');
+      }
+    }
+    await Future.wait(pareils.values.map(_charger));
   }
 
-  static Future<void> _charger(Son son) async {
+  static String _fichier(Son son) => 'sons/${son.name}.wav';
+
+  static Future<void> _charger(List<Son> sons) async {
     try {
       // Sans suivi de la position, qui redessinerait l'écran en continu
       final lecteur = AudioPlayer()..positionUpdater = null;
       await lecteur.setPlayerMode(PlayerMode.lowLatency);
       await lecteur.setReleaseMode(ReleaseMode.stop);
-      await lecteur.setSource(AssetSource('sons/${son.name}.wav'));
-      _lecteurs[son] = lecteur;
+      await lecteur.setSource(AssetSource(_fichier(sons.first)));
+      for (final son in sons) {
+        _lecteurs[son] = lecteur;
+      }
     } catch (e) {
-      debugPrint('Son ${son.name} : $e');
+      debugPrint('Son ${sons.first.name} : $e');
     }
   }
 
   static void deplier(bool ouvert) =>
-      jouer(ouvert ? Son.menuOuvert : Son.menuFerme);
+      jouer(ouvert ? Son.voletOuvert : Son.voletFerme);
 
   /// Attend la fin de l'action en cours pour ne garder qu'un son.
   static void jouer(Son son) {

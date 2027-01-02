@@ -273,7 +273,7 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
 
   /// [compte] : tour validé par le comptage, même sans toutes les cartes.
   void _tourSuivant({bool compte = false}) {
-    Sons.jouer(compte ? Son.points : Son.tour);
+    Sons.jouer(compte ? Son.finComptage : Son.tourSuivant);
     setState(() {
       _historique.add({
         ..._finDeTour(),
@@ -710,7 +710,7 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
   // ================= ACTIONS =================
   /// Ajoute un point ou une pomme ('point' / 'pomme').
   void _ajouter(Map<String, dynamic> joueur, String type) {
-    Sons.jouer(type == 'pomme' ? Son.pomme : Son.points);
+    Sons.jouer(type == 'pomme' ? Son.pomme : Son.pointPomme);
     setState(() {
       joueur[type] = _nombre(joueur[type]) + 1;
       _historique.add({

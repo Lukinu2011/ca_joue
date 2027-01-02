@@ -4,6 +4,7 @@
 /// Contenu principal :
 ///  - EvenementPoints : points gagnés ou perdus à un moment.
 ///  - CourbePoints() : scores cumulés, placés selon l'heure des actions.
+///  - parActions : la même courbe, une action par pas au lieu du temps.
 ///  - CourbePoints.dePartie() : à partir d'une partie enregistrée.
 ///  - seule() : la courbe d'un seul joueur ou d'une équipe.
 ///  - tangentes() : courbe lisse qui ne dépasse jamais les vrais scores.
@@ -26,8 +27,8 @@ class CourbePoints {
   final List<String> noms;
   final List<ObjectifCourbe> objectifs;
 
-  /// true : [x] en secondes de jeu ; false : ancienne partie sans heures, une
-  /// action par unité.
+  /// true : [x] en secondes de jeu ; false : une action par unité (ancienne
+  /// partie sans heures, ou [parActions]).
   final bool parHeure;
 
   /// Croissants, sans répétition ; le premier vaut 0.
@@ -36,13 +37,19 @@ class CourbePoints {
   /// Une liste de scores par nom, de la même longueur que [x].
   final List<List<double>> scores;
 
+  final CourbePoints? _parActions;
+
   const CourbePoints._(
     this.noms,
     this.objectifs,
     this.parHeure,
     this.x,
-    this.scores,
-  );
+    this.scores, [
+    this._parActions,
+  ]);
+
+  /// Les mêmes scores, une action par unité au lieu du temps de jeu.
+  CourbePoints get parActions => _parActions ?? this;
 
   /// [pauses] : absences retirées du temps de jeu.
   factory CourbePoints({
@@ -53,6 +60,21 @@ class CourbePoints {
   }) {
     // Tout dans la première seconde : pas de durée à montrer
     final parHeure = evenements.any((e) => (e.heure ?? 0) > 0);
+    final actions = _calculer(noms, evenements, objectifs);
+    return parHeure
+        ? _calculer(noms, evenements, objectifs, pauses, actions)
+        : actions;
+  }
+
+  /// [actions] : la même courbe par actions ; null : c'est elle.
+  static CourbePoints _calculer(
+    List<String> noms,
+    List<EvenementPoints> evenements,
+    List<ObjectifCourbe> objectifs, [
+    Iterable<(int, int)> pauses = const [],
+    CourbePoints? actions,
+  ]) {
+    final parHeure = actions != null;
     double temps(int heure) => pauses
         .fold<int>(
           heure,
@@ -76,7 +98,7 @@ class CourbePoints {
         nouveau ? liste.add(total) : liste.last = total;
       }
     }
-    return CourbePoints._(noms, objectifs, parHeure, x, scores);
+    return CourbePoints._(noms, objectifs, parHeure, x, scores, actions);
   }
 
   /// [nomEquipe] et [nomJoueur] : noms affichés.
@@ -147,6 +169,7 @@ class CourbePoints {
     parHeure,
     x,
     [scores[i]],
+    _parActions?.seule(i, nom: nom),
   );
 
   /// Rien à dessiner avant le premier point.

@@ -5,6 +5,7 @@
 ///  - GraphiquePoints : les courbes, l'objectif en tirets, et la légende.
 ///    Toucher ou glisser montre les scores à ce moment ; toucher un nom ne
 ///    laisse que sa courbe, le retoucher les remet toutes.
+///  - _buildUnite() : temps de jeu ou actions (réglage commun à tous).
 ///  - GraphiquePoints.compact() : petit graphique d'un seul joueur.
 ///  - couleurCourbe() : une couleur fixe par équipe ou joueur.
 ///  - _PeintreCourbes : axes, courbes et repère.
@@ -17,10 +18,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../l10n/l10n_ext.dart';
+import '../models/affichage_jeu.dart';
 import '../models/courbe_points.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_dimensions.dart';
 import '../theme/app_typography.dart';
+import '../theme/effets_sonores.dart';
 
 /// Au-delà de huit : gris, plutôt qu'une couleur déjà prise.
 Color couleurCourbe(BuildContext context, int i) {
@@ -74,8 +77,18 @@ class _GraphiquePointsState extends State<GraphiquePoints>
   int? _seul; // courbe seule à l'écran ; null : toutes
   late List<double> _depuis = List.filled(_courbe.noms.length, 1);
 
-  CourbePoints get _courbe => widget.courbe;
+  final Listenable _unite = AffichageJeu.uniteGraphiqueChange;
+
+  CourbePoints get _courbe => AffichageJeu.graphiqueParActions
+      ? widget.courbe.parActions
+      : widget.courbe;
   int get _moment => min(_choisi ?? _courbe.x.length - 1, _courbe.x.length - 1);
+
+  @override
+  void initState() {
+    super.initState();
+    _unite.addListener(_uniteChangee);
+  }
 
   @override
   void didChangeDependencies() {
@@ -90,9 +103,16 @@ class _GraphiquePointsState extends State<GraphiquePoints>
 
   @override
   void dispose() {
+    _unite.removeListener(_uniteChangee);
     _dessin.dispose();
     _fondu.dispose();
     super.dispose();
+  }
+
+  /// Le moment touché n'a plus la même place : retour à la fin.
+  void _uniteChangee() {
+    setState(() => _choisi = null);
+    if (!MediaQuery.disableAnimationsOf(context)) _dessin.forward(from: 0);
   }
 
   String _texteMoment(double x) => _courbe.parHeure
@@ -178,6 +198,35 @@ class _GraphiquePointsState extends State<GraphiquePoints>
       );
     },
   );
+
+  /// Rien à choisir pour une ancienne partie : elle n'a pas d'heures.
+  Widget _buildUnite() {
+    final l = context.l10n;
+    return SegmentedButton<bool>(
+      showSelectedIcon: false,
+      style: const ButtonStyle(
+        visualDensity: VisualDensity.compact,
+        textStyle: WidgetStatePropertyAll(AppTypography.captionStrong),
+      ),
+      segments: [
+        ButtonSegment(
+          value: false,
+          icon: Icon(Icons.schedule, size: AppIconSize.sm),
+          label: Text(l.unitetemps),
+        ),
+        ButtonSegment(
+          value: true,
+          icon: Icon(Icons.format_list_numbered, size: AppIconSize.sm),
+          label: Text(l.uniteactions),
+        ),
+      ],
+      selected: {AffichageJeu.graphiqueParActions},
+      onSelectionChanged: (choix) {
+        Sons.jouer(Son.uniteGraphique);
+        AffichageJeu.definirGraphiqueParActions(choix.single);
+      },
+    );
+  }
 
   /// Sous un seul nom, les autres restent là, estompés : on passe de l'un à
   /// l'autre sans tout réafficher.
@@ -270,6 +319,7 @@ class _GraphiquePointsState extends State<GraphiquePoints>
     children: [
       SizedBox(height: AppSizes.graphiqueCarte, child: _buildCourbes()),
       const SizedBox(height: AppSpacing.sm),
+      if (widget.courbe.parHeure) _buildUnite(),
       _buildLegende(),
     ],
   );
@@ -278,6 +328,7 @@ class _GraphiquePointsState extends State<GraphiquePoints>
     children: [
       Expanded(flex: 3, child: _buildCourbes()),
       const SizedBox(height: AppSpacing.md),
+      if (widget.courbe.parHeure) _buildUnite(),
       Flexible(flex: 2, child: SingleChildScrollView(child: _buildLegende())),
     ],
   );

@@ -306,7 +306,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
   }
 
   void _chibrer() {
-    Sons.jouer(Son.tour);
+    Sons.jouer(Son.chibrer);
     _modifier(() => _chibres.add(_historique.length));
   }
 
@@ -549,7 +549,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
   void ajouterPli() {
     final p1 = double.tryParse(_saisie1.text) ?? 0.0;
     final p2 = double.tryParse(_saisie2.text) ?? 0.0;
-    Sons.jouer(p1 == 257 || p2 == 257 ? Son.match : Son.points);
+    Sons.jouer(p1 == 257 || p2 == 257 ? Son.match : Son.pli);
     _modifier(() {
       _historique.add(
         EntreePoint(
@@ -658,7 +658,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
   }
 
   void _ajouterSpecial(int equipe, double points) {
-    Sons.jouer(Son.annonce);
+    Sons.jouer(Son.pointsSpeciaux);
     _modifier(
       () => _historique.add(
         EntreePoint(
@@ -757,7 +757,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
     );
     if (!ok || !mounted) return;
     if (dernier + 1 == _historique.length) return;
-    Sons.jouer(Son.annulation);
+    Sons.jouer(Son.retourTour);
     _modifier(() {
       _historique.removeRange(dernier + 1, _historique.length);
       _chibres = [];

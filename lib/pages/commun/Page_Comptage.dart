@@ -168,7 +168,7 @@ class _Page_ComptageState extends State<Page_Comptage> {
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: () {
-            Sons.jouer(Son.jeu);
+            Sons.jouer(Son.carteComptage);
             setState(() => _comptage.basculer(carte, _choisi));
           },
           child: Column(
@@ -299,7 +299,7 @@ class _Page_ComptageState extends State<Page_Comptage> {
       ),
       child: InkWell(
         onTap: () {
-          Sons.jouer(Son.jeu);
+          Sons.jouer(Son.equipeComptage);
           setState(() => _choisi = p.cle);
         },
         child: Padding(
@@ -396,7 +396,12 @@ class _Page_ComptageState extends State<Page_Comptage> {
     width: double.infinity,
     child: ElevatedButton.icon(
       style: context.boutons.validerPoints,
-      onPressed: _validable ? () => Navigator.of(context).pop(true) : null,
+      onPressed: _validable
+          ? () {
+              Sons.jouer(Son.finComptage);
+              Navigator.of(context).pop(true);
+            }
+          : null,
       icon: Icon(Icons.check, size: AppIconSize.md),
       label: Text(context.l10n.utiliserpoints, style: AppTypography.button),
     ),

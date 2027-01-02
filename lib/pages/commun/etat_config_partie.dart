@@ -27,6 +27,7 @@ import '../../models/invites.dart';
 import '../../models/variante.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_typography.dart';
+import '../../theme/effets_sonores.dart';
 import '../../widgets/barre_app.dart';
 import '../../widgets/boutons.dart';
 import '../../widgets/choix_variante.dart';
@@ -292,9 +293,16 @@ abstract class EtatConfigPartie<T extends StatefulWidget> extends State<T> {
   Widget _construireBouton(
     String libelle,
     IconData icone,
+    Son son,
     VoidCallback? onPressed, {
     bool principal = false,
   }) {
+    final action = onPressed == null
+        ? null
+        : () {
+            Sons.jouer(son);
+            onPressed();
+          };
     final image = Icon(icone, size: AppIconSize.md);
     final texte = FittedBox(
       fit: BoxFit.scaleDown,
@@ -309,13 +317,13 @@ abstract class EtatConfigPartie<T extends StatefulWidget> extends State<T> {
       child: Appui(
         child: principal
             ? FilledButton.icon(
-                onPressed: onPressed,
+                onPressed: action,
                 style: taille,
                 icon: image,
                 label: texte,
               )
             : ElevatedButton.icon(
-                onPressed: onPressed,
+                onPressed: action,
                 style: taille,
                 icon: image,
                 label: texte,
@@ -337,22 +345,30 @@ abstract class EtatConfigPartie<T extends StatefulWidget> extends State<T> {
     _construireBouton(
       context.l10n.commencer,
       Icons.flag,
+      Son.commencer,
       peutCommencer ? _commencer : null,
       principal: true,
     ),
     _construireBouton(
       context.l10n.charger,
       Icons.folder,
+      Son.charger,
       _partieChargeable ? _chargerPartie : null,
     ),
   );
 
   Widget construireActionsConfig() => _construireGroupe(
     context.l10n.configuration,
-    _construireBouton(context.l10n.sauvegarder, Icons.save, _sauvegarderConfig),
+    _construireBouton(
+      context.l10n.sauvegarder,
+      Icons.save,
+      Son.sauvegarder,
+      _sauvegarderConfig,
+    ),
     _construireBouton(
       context.l10n.charger,
       Icons.folder,
+      Son.charger,
       _configChargeable ? _chargerConfig : null,
     ),
   );

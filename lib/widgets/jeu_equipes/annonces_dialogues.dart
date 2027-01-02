@@ -37,7 +37,7 @@ Widget _boutonAnnonce(
     onPressed: onTap == null
         ? null
         : () {
-            Sons.jouer(Son.jeu);
+            Sons.jouer(Son.choixAnnonce);
             onTap();
           },
     child: FittedBox(

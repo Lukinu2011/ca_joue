@@ -257,7 +257,7 @@ class ZoneAnnonces extends StatelessWidget {
   Widget _buildBouton(BuildContext context, int equipe) => Expanded(
     child: Appui(child: ElevatedButton(
       onPressed: () {
-        Sons.jouer(Son.jeu);
+        Sons.jouer(Son.ouvrirAnnonces);
         onAnnonce(equipe);
       },
       style: context.boutons.annonce.merge(
@@ -302,7 +302,7 @@ class BoutonDernierPli extends StatelessWidget {
       selected: choisi,
       child: OutlinedButton(
         onPressed: () {
-          Sons.jouer(Son.jeu);
+          Sons.jouer(Son.dernierPli);
           onPressed();
         },
         style: OutlinedButton.styleFrom(
@@ -384,7 +384,10 @@ class BoutonHistorique extends StatelessWidget {
           context,
           Icons.history_edu,
           context.l10n.historique,
-          onPressed,
+          () {
+            Sons.jouer(Son.historique);
+            onPressed();
+          },
         ),
         _buildBouton(
           context,

@@ -2761,6 +2761,18 @@ class AppLocalizationsRm extends AppLocalizations {
   String get graphiquedespoints => 'Grafica dals puncts';
 
   @override
+  String get unitegraphique => 'Unitad da las graficas';
+
+  @override
+  String get unitegraphiqueaide => 'Temp: ils puncts vegnan plazzads tenor il temp da gieu. Acziuns: in pass per acziun, independentamain dal temp. Las partidas veglias senza uras restan en acziuns.';
+
+  @override
+  String get unitetemps => 'Temp';
+
+  @override
+  String get uniteactions => 'Acziuns';
+
+  @override
   String get scoreactuel => 'Resultat';
 
   @override

@@ -16,6 +16,7 @@ import '../l10n/l10n_ext.dart';
 import '../main.dart';
 import '../theme/app_dimensions.dart';
 import '../theme/app_typography.dart';
+import '../theme/effets_sonores.dart';
 import '../widgets/barre_app.dart';
 import '../widgets/boutons.dart';
 import '../widgets/pins_joueur.dart';
@@ -63,7 +64,10 @@ class Page_Acceuil extends StatelessWidget {
     context.l10n.acceuil,
     actions: [
       IconButton(
-        onPressed: () => _ouvrir(context, _buildParametres()),
+        onPressed: () {
+          Sons.jouer(Son.parametres);
+          _ouvrir(context, _buildParametres());
+        },
         icon: Icon(Icons.settings, size: AppIconSize.lg),
       ),
     ],

@@ -22,6 +22,7 @@ import '../../models/ordre_atout.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/app_typography.dart';
+import '../../theme/effets_sonores.dart';
 import '../../widgets/jeu_equipes/ordre_atout.dart';
 import '../../widgets/joueurs.dart';
 import 'etat_config_partie.dart';
@@ -260,7 +261,10 @@ abstract class EtatConfigEquipes<T extends StatefulWidget>
   // ================= ÉLÉMENTS VISUELS =================
   /// Suivi de l'atout activé : les joueurs se gèrent dans la fenêtre.
   Widget construireBoutonTable() => OutlinedButton.icon(
-    onPressed: _ouvrirTable,
+    onPressed: () {
+      Sons.jouer(Son.table);
+      _ouvrirTable();
+    },
     icon: Icon(Icons.table_restaurant, size: AppIconSize.md),
     label: Text(
       '${context.l10n.equipesetatout} (${equipe1.length + equipe2.length})',

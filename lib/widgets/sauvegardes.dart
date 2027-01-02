@@ -426,7 +426,10 @@ class _CarteSauvegarde extends StatelessWidget {
       icon: Icon(Icons.download, size: AppIconSize.md),
       label: Text(context.l10n.charger),
       style: context.boutons.plat,
-      onPressed: onCharger,
+      onPressed: () {
+        Sons.jouer(Son.charger);
+        onCharger();
+      },
     ),
   );
 }

@@ -149,7 +149,7 @@ class LigneChoix<T> extends StatelessWidget {
   Widget build(BuildContext context) => PopupMenuButton<int>(
     tooltip: '',
     enabled: actif,
-    onOpened: () => Sons.deplier(true),
+    onOpened: () => Sons.jouer(Son.liste),
     position: PopupMenuPosition.under,
     // Les positions : une valeur null fermerait le menu sans rien choisir
     onSelected: (i) => onChoix(valeurs[i]),

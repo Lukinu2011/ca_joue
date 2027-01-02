@@ -73,8 +73,10 @@ class MenuPartie extends StatelessWidget {
     String libelle,
     VoidCallback action, {
     bool actif = true,
+    Son? son,
   }) => PopupMenuItem<VoidCallback>(
     value: action,
+    onTap: son == null ? null : () => Sons.jouer(son),
     enabled: actif,
     child: Row(
       children: [
@@ -172,7 +174,7 @@ class MenuPartie extends StatelessWidget {
     return PopupMenuButton<VoidCallback>(
       icon: const Icon(Icons.menu),
       tooltip: l.menu,
-      onOpened: () => Sons.deplier(true),
+      onOpened: () => Sons.jouer(Son.menuPartie),
       onSelected: (action) => action(),
       itemBuilder: (_) => [
         _entree(
@@ -187,12 +189,14 @@ class MenuPartie extends StatelessWidget {
           AppColors.menuSauver,
           l.sauvegarderlapartie,
           onSauvegarder,
+          son: Son.sauvegarder,
         ),
         _entree(
           Icons.folder,
           AppColors.menuCharger,
           l.chargerunepartie,
           onCharger,
+          son: Son.charger,
         ),
         if (onSpecial != null)
           _entree(
@@ -200,12 +204,14 @@ class MenuPartie extends StatelessWidget {
             AppColors.menuSpecial,
             l.annoncepointsspeciaux,
             onSpecial!,
+            son: Son.ouvrirAnnonces,
           ),
         _entree(
           Icons.flag,
           AppColors.menuTerminer,
           l.terminerlapartie,
           onTerminer,
+          son: Son.terminer,
         ),
         if (onAtout != null || onTable != null)
           _entree(
@@ -218,6 +224,7 @@ class MenuPartie extends StatelessWidget {
                 : l.equipesetatout,
             onTable ?? () {},
             actif: onTable != null,
+            son: Son.table,
           ),
         _entree(
           Icons.menu_book,
@@ -239,12 +246,14 @@ class MenuPartie extends StatelessWidget {
           AppColors.menuAccueil,
           l.quitterlapartieetsauvegarder,
           onQuitterEtSauver,
+          son: Son.quitter,
         ),
         _entree(
           Icons.exit_to_app,
           AppColors.menuQuitter,
           l.quitterlapartiesanssauvegarder,
           onQuitter,
+          son: Son.quitter,
         ),
       ],
     );
