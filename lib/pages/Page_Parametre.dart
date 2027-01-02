@@ -6,6 +6,7 @@
 ///  - _choix() / _interrupteur() : une ligne, avec sa recherche.
 ///  - _disposition() / _points() / _progression() / _atout() / _objectif() :
 ///    réglages valables pour un ou plusieurs jeux.
+///  - _volume() : effets sonores, avec un exemple.
 ///  - _general() / _affichage() / _regles() / _avance() / _jeuParJeu() /
 ///    _chute() : ORDRE et contenu de chaque menu.
 ///  - _buildResultats() : réglages trouvés par la recherche.
@@ -27,6 +28,7 @@ import '../models/reglage_chute.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_dimensions.dart';
 import '../theme/app_typography.dart';
+import '../theme/effets_sonores.dart';
 import '../theme/retour_haptique.dart';
 import '../widgets/barre_app.dart';
 import '../widgets/champ_recherche.dart';
@@ -339,6 +341,30 @@ class _Page_ParametreState extends State<Page_Parametre> {
     TailleInterface.grande => context.l10n.taillegrande,
   };
 
+  /// Un exemple s'entend quand on lâche le curseur.
+  Reglage _volume() {
+    final l = context.l10n;
+    final volume = Sons.volume;
+    return Reglage(
+      titre: l.effetssonores,
+      aide: l.effetssonoresaide,
+      ligne: LigneCurseur(
+        icone: volume == 0 ? Icons.volume_off : Icons.volume_up,
+        titre: l.effetssonores,
+        aide: l.effetssonoresaide,
+        valeur: volume,
+        min: 0,
+        max: Sons.volumeMax,
+        pas: Sons.pasVolume,
+        texte: volume == 0 ? l.desactive : '$volume %',
+        onChanged: (v) => setState(() {
+          Sons.definirVolume(v);
+        }),
+        onFini: () => Sons.jouer(Son.points),
+      ),
+    );
+  }
+
   // ================= RÉGLAGES D'UN OU PLUSIEURS JEUX =================
   Reglage _disposition(List<String> modes) => _choix<Disposition>(
     icone: Icons.swap_vert,
@@ -506,6 +532,7 @@ class _Page_ParametreState extends State<Page_Parametre> {
         valeur: RetourHaptique.actif,
         onChanged: RetourHaptique.definirActif,
       ),
+      _volume(),
     ];
   }
 
@@ -780,28 +807,18 @@ class _Page_ParametreState extends State<Page_Parametre> {
     String aide = '',
   }) {
     final valeur = reglage.valeur;
-    return ListTile(
-      leading: Icon(icone),
-      title: Row(
-        children: [
-          Expanded(child: TitreReglage(titre, aide: aide)),
-          Text(
-            reglage == ReglageChute.cartes ? '$valeur' : '$valeur %',
-            style: AppTypography.bodyStrong,
-          ),
-        ],
-      ),
-      subtitle: Slider(
-            padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-            value: valeur.toDouble(),
-            min: reglage.min.toDouble(),
-            max: reglage.max.toDouble(),
-            divisions: (reglage.max - reglage.min) ~/ reglage.pas,
-            semanticFormatterCallback: (v) => '$titre ${v.round()}',
-            onChanged: (v) => setState(() {
-              reglage.definir(v.round());
-            }),
-      ),
+    return LigneCurseur(
+      icone: icone,
+      titre: titre,
+      aide: aide,
+      valeur: valeur,
+      min: reglage.min,
+      max: reglage.max,
+      pas: reglage.pas,
+      texte: reglage == ReglageChute.cartes ? '$valeur' : '$valeur %',
+      onChanged: (v) => setState(() {
+        reglage.definir(v);
+      }),
     );
   }
 

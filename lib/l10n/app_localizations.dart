@@ -2227,6 +2227,18 @@ abstract class AppLocalizations {
   /// **'The phone vibrates lightly when you press a button. Touch vibration must also be turned on in the phone\'s settings.'**
   String get retourhaptiqueaide;
 
+  /// No description provided for @effetssonores.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound effects'**
+  String get effetssonores;
+
+  /// No description provided for @effetssonoresaide.
+  ///
+  /// In en, this message translates to:
+  /// **'Volume of the small sounds for buttons, points, announcements, apples and the end of the game. All the way to the left: no sound. They follow the phone\'s sound volume and stay quiet in silent mode.'**
+  String get effetssonoresaide;
+
   /// No description provided for @taillecartes.
   ///
   /// In en, this message translates to:

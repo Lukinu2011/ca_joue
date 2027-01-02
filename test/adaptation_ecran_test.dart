@@ -26,6 +26,7 @@ import 'package:ca_joue/pages/mise/Page_Mise_setup.dart';
 import 'package:ca_joue/pages/pomme/Page_Pomme_setup.dart';
 import 'package:ca_joue/pages/rams/Page_Rams_game.dart';
 import 'package:ca_joue/pages/rams/Page_Rams_setup.dart';
+import 'package:ca_joue/widgets/reglages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -201,16 +202,28 @@ void main() {
         await tester.scrollUntilVisible(
           f,
           100,
-          scrollable: find.byType(Scrollable).first,
+          // Pas le champ de recherche, qui défile aussi
+          scrollable: find
+              .descendant(
+                of: find.byType(ListView),
+                matching: find.byType(Scrollable),
+              )
+              .first,
         );
         await tester.pumpAndSettle();
       }
 
+      // Le premier curseur de la page règle le volume des sons
+      final curseur = find.descendant(
+        of: find.widgetWithText(LigneCurseur, l.chutecartes),
+        matching: find.byType(Slider),
+      );
+
       await montrer(find.text(l.ramasse36));
       await tester.tap(find.text(l.ramasse36));
       await tester.pumpAndSettle();
-      await montrer(find.byType(Slider).first);
-      await tester.drag(find.byType(Slider).first, const Offset(-600, 0));
+      await montrer(curseur);
+      await tester.drag(curseur, const Offset(-600, 0));
       await tester.pumpAndSettle();
       expect(ReglageChute.cartes.valeur, 0);
       final sortie = Platform.environment['CAPTURES'];

@@ -38,6 +38,7 @@ import '../../models/variante.dart';
 import '../../partie_enregistree.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_typography.dart';
+import '../../theme/effets_sonores.dart';
 import '../../widgets/barre_app.dart';
 import '../Page_Graphique.dart';
 import '../Page_Regles.dart';
@@ -169,6 +170,7 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
   void _annulerDerniereAction() {
     _terminerManuellement = false;
     if (_historique.isEmpty) return;
+    Sons.jouer(Son.annulation);
     _chrono?.noter();
     if (_historique.last['type'] == typeTourPomme) {
       setState(() {
@@ -270,6 +272,7 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
 
   /// [compte] : tour validé par le comptage, même sans toutes les cartes.
   void _tourSuivant({bool compte = false}) {
+    Sons.jouer(compte ? Son.points : Son.tour);
     setState(() {
       _historique.add({
         ..._finDeTour(),
@@ -706,6 +709,7 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
   // ================= ACTIONS =================
   /// Ajoute un point ou une pomme ('point' / 'pomme').
   void _ajouter(Map<String, dynamic> joueur, String type) {
+    Sons.jouer(type == 'pomme' ? Son.pomme : Son.points);
     setState(() {
       joueur[type] = _nombre(joueur[type]) + 1;
       _historique.add({
@@ -764,6 +768,7 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
     required bool peutContinuer,
     bool manuelle = false,
   }) {
+    Sons.jouer(Son.victoire);
     final l = context.l10n;
     final classement = _classementFinal().map(_resultat).toList();
     // Premier du classement = vainqueur de la partie

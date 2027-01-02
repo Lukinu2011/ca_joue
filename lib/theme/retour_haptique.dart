@@ -4,11 +4,12 @@
 /// Contenu principal :
 ///  - RetourHaptique.actif / definirActif() : réglage (Hive `settings_box`).
 ///  - RetourHaptique.vibrer() : vibre si le réglage est activé.
-///  - EncreHaptique : effet d'encre du thème, qui vibre quand l'appui est
-///    validé. Couvre d'un coup tous les boutons, listes et menus.
+///  - RetourHaptique.basculer() : vibration et son d'un interrupteur.
+///  - EncreHaptique : effet d'encre du thème, qui vibre et sonne quand l'appui
+///    est validé. Couvre d'un coup tous les boutons, listes et menus.
 ///
 /// Un interrupteur ou une case touchés directement n'ont pas d'encre : leur
-/// `onChanged` appelle vibrer().
+/// `onChanged` appelle basculer().
 /// ============================================================================
 library;
 
@@ -16,6 +17,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+
+import 'effets_sonores.dart';
 
 abstract final class RetourHaptique {
   static final Stopwatch _depuisVibration = Stopwatch();
@@ -40,9 +43,15 @@ abstract final class RetourHaptique {
       ..start();
     HapticFeedback.lightImpact();
   }
+
+  /// Interrupteur ou case à cocher.
+  static void basculer() {
+    vibrer();
+    Sons.jouer(Son.interrupteur);
+  }
 }
 
-/// Même encre que Flutter par défaut, avec la vibration en plus.
+/// Même encre que Flutter par défaut, avec la vibration et le son en plus.
 class EncreHaptique extends InteractiveInkFeatureFactory {
   const EncreHaptique();
 
@@ -119,6 +128,7 @@ class _AppuiHaptique extends InteractiveInkFeature {
   @override
   void confirm() {
     RetourHaptique.vibrer();
+    Sons.jouer(Son.bouton);
     _finir(_encre.confirm);
   }
 

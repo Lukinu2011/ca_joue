@@ -633,6 +633,8 @@
   "egalitecomptage": "Égalité : qui gagne le point ?",
   "retourhaptique": "Retour haptique",
   "retourhaptiqueaide": "Le téléphone vibre légèrement quand on appuie sur un bouton. Il faut que les vibrations au toucher soient aussi activées dans les réglages du téléphone.",
+  "effetssonores": "Effets sonores",
+  "effetssonoresaide": "Volume des petits sons des boutons, des points, des annonces, des pommes et de la fin de partie. Tout à gauche : aucun son. Ils suivent le volume des sons du téléphone et se taisent en mode silencieux.",
   "taillecartes": "Taille des cartes",
   "taillecartesaide": "Dans le comptage avancé.",
   "tailleecran": "Écran",

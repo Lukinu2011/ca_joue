@@ -29,6 +29,7 @@ import '../../models/rams.dart';
 import '../../partie_enregistree.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_typography.dart';
+import '../../theme/effets_sonores.dart';
 import '../../widgets/barre_app.dart';
 import '../../widgets/confirmation.dart';
 import '../../widgets/icone_pomme.dart';
@@ -229,6 +230,7 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
   });
 
   void _validerTour() {
+    Sons.jouer(Son.points);
     setState(() {
       final premier = _premierIndex;
       _tours.add(
@@ -258,6 +260,7 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
   /// Le tour annulé revient dans la saisie, pour le corriger.
   void _annulerDernierTour() {
     if (_tours.isEmpty) return;
+    Sons.jouer(Son.annulation);
     _chrono?.noter();
     setState(() {
       final tour = _tours.removeLast();
@@ -417,22 +420,25 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
     if (ok && mounted) _dialogueFin(manuelle: true);
   }
 
-  void _dialogueFin({required bool manuelle}) => showDialog<void>(
-    context: context,
-    barrierDismissible: false,
-    builder: (ctx) => AlertDialog(
-      insetPadding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.lg,
-        vertical: AppSpacing.xl,
+  void _dialogueFin({required bool manuelle}) {
+    Sons.jouer(Son.victoire);
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => AlertDialog(
+        insetPadding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.lg,
+          vertical: AppSpacing.xl,
+        ),
+        title: Text(context.l10n.findelapartie),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: SingleChildScrollView(child: _buildContenuFin()),
+        ),
+        actions: _buildActionsFin(ctx, manuelle),
       ),
-      title: Text(context.l10n.findelapartie),
-      content: SizedBox(
-        width: double.maxFinite,
-        child: SingleChildScrollView(child: _buildContenuFin()),
-      ),
-      actions: _buildActionsFin(ctx, manuelle),
-    ),
-  );
+    );
+  }
 
   Widget _buildContenuFin() {
     final l = context.l10n;

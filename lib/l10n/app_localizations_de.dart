@@ -1164,6 +1164,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get retourhaptiqueaide => 'Das Telefon vibriert leicht, wenn man auf eine Taste drückt. Die Vibration bei Berührung muss auch in den Einstellungen des Telefons aktiviert sein.';
 
   @override
+  String get effetssonores => 'Soundeffekte';
+
+  @override
+  String get effetssonoresaide => 'Lautstärke der kleinen Töne für Tasten, Punkte, Ansagen, Äpfel und das Spielende. Ganz links: kein Ton. Sie folgen der Lautstärke der Telefontöne und bleiben im Lautlosmodus stumm.';
+
+  @override
   String get taillecartes => 'Kartengrösse';
 
   @override

@@ -135,3 +135,4 @@
 31.12.2026 16:10 - Ramasse 36 : chute calculée plus finement, les boutons ne dépassent plus du bord
 31.12.2026 16:40 - Mise : l'équipe avec le moins de joueurs fait toujours atout, chacun son tour s'ils sont plusieurs
 31.12.2026 16:44 - Pomme et Ram's : réglage pour montrer en rouge les barres annulées par les pommes
+02.01.2027 12:29 - Effets sonores pour les boutons, points, annonces, pommes, annulations, erreurs et fins de partie, avec réglage du volume

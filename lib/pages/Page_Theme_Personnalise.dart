@@ -256,7 +256,7 @@ class _Page_Theme_PersonnaliseState extends State<Page_Theme_Personnalise> {
     value: _p.brightness == Brightness.dark,
     onChanged: (sombre) {
       _changer(brightness: sombre ? Brightness.dark : Brightness.light);
-      RetourHaptique.vibrer();
+      RetourHaptique.basculer();
     },
   );
 

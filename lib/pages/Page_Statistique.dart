@@ -3208,7 +3208,7 @@ class _CaseSelection extends StatelessWidget {
       secondary: invite ? const Icon(Icons.person_outline) : null,
       onChanged: (v) {
         onChange(v == true);
-        RetourHaptique.vibrer();
+        RetourHaptique.basculer();
       },
     );
   }

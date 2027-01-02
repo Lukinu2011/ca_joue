@@ -633,6 +633,8 @@
   "egalitecomptage": "Gleichstand: Wer bekommt den Punkt?",
   "retourhaptique": "Haptisches Feedback",
   "retourhaptiqueaide": "Das Telefon vibriert leicht, wenn man auf eine Taste drückt. Die Vibration bei Berührung muss auch in den Einstellungen des Telefons aktiviert sein.",
+  "effetssonores": "Soundeffekte",
+  "effetssonoresaide": "Lautstärke der kleinen Töne für Tasten, Punkte, Ansagen, Äpfel und das Spielende. Ganz links: kein Ton. Sie folgen der Lautstärke der Telefontöne und bleiben im Lautlosmodus stumm.",
   "taillecartes": "Kartengrösse",
   "taillecartesaide": "Auf der Seite «Karten zählen».",
   "tailleecran": "Bildschirm",

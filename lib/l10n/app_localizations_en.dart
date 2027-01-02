@@ -1164,6 +1164,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get retourhaptiqueaide => 'The phone vibrates lightly when you press a button. Touch vibration must also be turned on in the phone\'s settings.';
 
   @override
+  String get effetssonores => 'Sound effects';
+
+  @override
+  String get effetssonoresaide => 'Volume of the small sounds for buttons, points, announcements, apples and the end of the game. All the way to the left: no sound. They follow the phone\'s sound volume and stay quiet in silent mode.';
+
+  @override
   String get taillecartes => 'Card size';
 
   @override

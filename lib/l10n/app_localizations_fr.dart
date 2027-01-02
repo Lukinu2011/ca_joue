@@ -1167,6 +1167,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get retourhaptiqueaide => 'Le téléphone vibre légèrement quand on appuie sur un bouton. Il faut que les vibrations au toucher soient aussi activées dans les réglages du téléphone.';
 
   @override
+  String get effetssonores => 'Effets sonores';
+
+  @override
+  String get effetssonoresaide => 'Volume des petits sons des boutons, des points, des annonces, des pommes et de la fin de partie. Tout à gauche : aucun son. Ils suivent le volume des sons du téléphone et se taisent en mode silencieux.';
+
+  @override
   String get taillecartes => 'Taille des cartes';
 
   @override
@@ -4025,6 +4031,12 @@ class AppLocalizationsFrCh extends AppLocalizationsFr {
 
   @override
   String get retourhaptiqueaide => 'Le téléphone vibre légèrement quand on appuie sur un bouton. Il faut que les vibrations au toucher soient aussi activées dans les réglages du téléphone.';
+
+  @override
+  String get effetssonores => 'Effets sonores';
+
+  @override
+  String get effetssonoresaide => 'Volume des petits sons des boutons, des points, des annonces, des pommes et de la fin de partie. Tout à gauche : aucun son. Ils suivent le volume des sons du téléphone et se taisent en mode silencieux.';
 
   @override
   String get taillecartes => 'Taille des cartes';

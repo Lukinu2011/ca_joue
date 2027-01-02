@@ -2,8 +2,8 @@
 /// main.dart — Démarrage de l'application et réglages globaux.
 ///
 /// Contenu principal :
-///  - main() : ouvre les boîtes Hive, charge les réglages et les couleurs
-///    d'Android, lance MyApp.
+///  - main() : ouvre les boîtes Hive, charge les réglages, les couleurs
+///    d'Android et les sons, lance MyApp.
 ///  - cacherBarresSysteme() : plein écran sur téléphone.
 ///  - chargerClassementPomme() / changerClassementPomme() : règle Pomme.
 ///  - _MyAppState._chargerParametres() : thème, langue, règle d'égalité.
@@ -12,6 +12,8 @@
 /// Les thèmes sont dans theme/app_theme.dart (réexporté ici).
 /// ============================================================================
 library;
+
+import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -23,6 +25,7 @@ import 'pages/Page_Acceuil.dart';
 import 'theme/app_theme.dart';
 import 'models/affichage_jeu.dart';
 import 'theme/app_dimensions.dart';
+import 'theme/effets_sonores.dart';
 import 'widgets/mise_a_echelle.dart';
 
 export 'theme/app_theme.dart';
@@ -68,6 +71,7 @@ Future<void> main() async {
 
   await SystemChrome.setPreferredOrientations(orientationsApp);
   await cacherBarresSysteme();
+  unawaited(Sons.preparer()); // ne retarde pas l'ouverture
 
   runApp(const MyApp());
 }

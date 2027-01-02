@@ -41,7 +41,7 @@ Page_Regles : ouverte depuis les 4 pages de préparation et les 4 parties
 | `Page_Regles` | Règles et variantes d'un jeu, avec l'avertissement « Vos règles avant tout ! » | textes de `models/regles_jeu.dart` et `models/variante.dart` | lecture seule, variantes dépliables |
 | `Page_Compte` | Créer, modifier, supprimer des joueurs | Hive `comptes_box` | chargement, recherche, liste vide |
 | `Page_Pins` | Pins d'un joueur, cases de même taille (médaille, nom, barre, avancée) : obtenus en relief, les autres gris, secrets en silhouette ; recherche (jamais un secret pas obtenu) ; toucher un pin ouvre sa description | `CalculPins` (calculé depuis `parties_box`), choix dans `comptes_box` | niveau, avancée, pin choisi, recherche |
-| `Page_Parametre` | Recherche, « Général » (thème ; « Système » : couleurs d'Android 12+, langue, tailles du texte et des icônes, retour haptique), puis menus « Affichage des parties », « Règles », « Avancé » et « Ramasse 36 ». Un choix vaut pour tous les jeux concernés ; « Avancé » le permet jeu par jeu (« Selon le jeu » s'ils diffèrent) | Hive `settings_box` | recherche, menus dépliés, thème choisi |
+| `Page_Parametre` | Recherche, « Général » (thème ; « Système » : couleurs d'Android 12+, langue, tailles du texte et des icônes, retour haptique, volume des effets sonores), puis menus « Affichage des parties », « Règles », « Avancé » et « Ramasse 36 ». Un choix vaut pour tous les jeux concernés ; « Avancé » le permet jeu par jeu (« Selon le jeu » s'ils diffèrent) | Hive `settings_box` | recherche, menus dépliés, thème choisi |
 | `Page_Theme_Personnalise` | Créer ou modifier un thème | palette de travail | aperçu en direct |
 
 ## Navigations
@@ -122,6 +122,7 @@ Page_Regles : ouverte depuis les 4 pages de préparation et les 4 parties
 | Lieux | `settings_box` : `enregistrerLieux` (bool, désactivé par défaut), `nomsLieux` (liste de `{lieu: [latitude, longitude], nom}`) ; `parties_box` : `lieu` = `[latitude, longitude]`, absent si inconnu |
 | Tailles de l'interface (dans `settings_box`) | `tailleTexte`, `tailleIcones` (`petite`, `moyenne` par défaut, `grande`) |
 | Retour haptique (dans `settings_box`) | `retourHaptique` (bool, désactivé par défaut) |
+| Effets sonores (dans `settings_box`) | `volumeSons` (entier de 0 à 100, 70 par défaut ; 0 : aucun son) |
 | Parties Jass / Mise | `<mode>_saved_games_index`, `<mode>_auto_save`, `<mode>_save_<nom>` |
 | Parties Ram's | `rams_saved_games_index`, `rams_auto_save`, `rams_save_<nom>` ; `joueurs`, `penalite`, `antiHoraire`, `premier` (id, tour en cours), `tours` : `{plis, plot, premier, blind, heure}` (`plis` dans l'ordre des joueurs, `null` : passe ; `plot`, `premier`, `blind` : positions, absents si inconnus) ou, au début, la seule liste des plis. `parties_box` : `joueursRams`, `toursRams`, `penaliteRams` |
 | Parties Pomme | `sauvegarde_partie_pomme`, `sauvegarde_auto_pomme`, `pomme_save_<nom>` |

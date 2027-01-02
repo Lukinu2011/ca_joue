@@ -55,6 +55,7 @@ import '../../models/variante.dart';
 import '../../partie_enregistree.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_typography.dart';
+import '../../theme/effets_sonores.dart';
 import '../../widgets/barre_app.dart';
 import '../../widgets/choix_variante.dart';
 import '../../widgets/etiquette.dart';
@@ -303,7 +304,10 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
     return s != null && _chibres.length < _taille(s.equipe) - 1;
   }
 
-  void _chibrer() => _modifier(() => _chibres.add(_historique.length));
+  void _chibrer() {
+    Sons.jouer(Son.tour);
+    _modifier(() => _chibres.add(_historique.length));
+  }
 
   /// Ids de ceux qui ont chibré pendant le tour, dans l'ordre.
   List<String> get _idsChibres => [
@@ -544,6 +548,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
   void ajouterPli() {
     final p1 = double.tryParse(_saisie1.text) ?? 0.0;
     final p2 = double.tryParse(_saisie2.text) ?? 0.0;
+    Sons.jouer(p1 == 257 || p2 == 257 ? Son.match : Son.points);
     _modifier(() {
       _historique.add(
         EntreePoint(
@@ -627,6 +632,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
         );
     if (qui == null || !mounted) return;
     if (retirer) _retirerAnnonces(autre);
+    Sons.jouer(Son.annonce);
     _modifier(
       () => _historique.add(
         EntreePoint(
@@ -651,6 +657,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
   }
 
   void _ajouterSpecial(int equipe, double points) {
+    Sons.jouer(Son.annonce);
     _modifier(
       () => _historique.add(
         EntreePoint(
@@ -701,6 +708,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
 
   void _annulerDerniere() {
     if (!_annulable) return;
+    Sons.jouer(Son.annulation);
     _modifier(() {
       if (_chibres.isNotEmpty && _chibres.last >= _historique.length) {
         _chibres.removeLast();
@@ -748,6 +756,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
     );
     if (!ok || !mounted) return;
     if (dernier + 1 == _historique.length) return;
+    Sons.jouer(Son.annulation);
     _modifier(() {
       _historique.removeRange(dernier + 1, _historique.length);
       _chibres = [];
@@ -1057,6 +1066,7 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
 
   // ================= FIN DE PARTIE =================
   void _dialogueFin(int? gagnant) {
+    Sons.jouer(Son.victoire);
     setState(_panneaux.clear);
     showDialog<void>(
       context: context,

@@ -1166,6 +1166,12 @@ class AppLocalizationsRm extends AppLocalizations {
   String get retourhaptiqueaide => 'Il telefon vibrescha levamain cur ch\'ins smatga in buttun. La vibraziun tar il tutgar sto er esser activada en ils parameters dal telefon.';
 
   @override
+  String get effetssonores => 'Effects sonors';
+
+  @override
+  String get effetssonoresaide => 'Volumen dals pitschens tuns dals buttuns, dals puncts, da las annunzias, dals mails e da la fin da la partida. Dal tut a sanestra: nagin tun. Els suondan il volumen dals tuns dal telefon e taschan en il modus silenzius.';
+
+  @override
   String get taillecartes => 'Grondezza da las cartas';
 
   @override

@@ -6,6 +6,7 @@
 ///  - TitreReglage : nom, et icône « i » qui ouvre l'explication.
 ///  - LigneChoix : le choix actuel sous le nom ; toute la ligne ouvre le menu.
 ///  - LigneInterrupteur : activé ou non.
+///  - LigneCurseur : nombre à régler en glissant.
 ///  - LigneNombre : nombre à écrire dans une fenêtre.
 /// ============================================================================
 library;
@@ -186,8 +187,56 @@ class LigneInterrupteur extends StatelessWidget {
     value: valeur,
     onChanged: (v) {
       onChanged(v);
-      RetourHaptique.vibrer();
+      RetourHaptique.basculer();
     },
+  );
+}
+
+class LigneCurseur extends StatelessWidget {
+  final IconData icone;
+  final String titre;
+  final String aide;
+  final int valeur;
+  final int min;
+  final int max;
+  final int pas;
+  final String texte; // valeur affichée
+  final ValueChanged<int> onChanged;
+  final VoidCallback? onFini; // curseur relâché
+
+  const LigneCurseur({
+    super.key,
+    required this.icone,
+    required this.titre,
+    this.aide = '',
+    required this.valeur,
+    required this.min,
+    required this.max,
+    required this.pas,
+    required this.texte,
+    required this.onChanged,
+    this.onFini,
+  });
+
+  @override
+  Widget build(BuildContext context) => ListTile(
+    leading: Icon(icone),
+    title: Row(
+      children: [
+        Expanded(child: TitreReglage(titre, aide: aide)),
+        Text(texte, style: AppTypography.bodyStrong),
+      ],
+    ),
+    subtitle: Slider(
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+      value: valeur.toDouble(),
+      min: min.toDouble(),
+      max: max.toDouble(),
+      divisions: (max - min) ~/ pas,
+      semanticFormatterCallback: (v) => '$titre ${v.round()}',
+      onChanged: (v) => onChanged(v.round()),
+      onChangeEnd: (_) => onFini?.call(),
+    ),
   );
 }
 

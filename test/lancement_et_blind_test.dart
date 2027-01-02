@@ -516,6 +516,9 @@ void main() {
     Finder ligne(String nom) =>
         find.widgetWithText(SwitchListTile, nom, skipOffstage: false);
 
+    // Les menus du bas ne sont construits qu'en défilant
+    await tester.drag(find.byType(ListView), const Offset(0, -300));
+    await tester.pumpAndSettle();
     // Jeu par jeu : un menu par jeu, avec sa propre explication
     await menu('Avancé');
     for (final (jeu, texte) in [

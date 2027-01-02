@@ -48,6 +48,7 @@ dependencies:
   flutter_map: ^8.4.0
   latlong2: ^0.10.1
   geolocator: ^14.0.1
+  audioplayers: ^6.8.1
 
 dev_dependencies:
   flutter_test:
@@ -75,6 +76,8 @@ flutter:
   assets:
     - assets/cartes/romandes/
     - assets/cartes/alemaniques/
+    # Effets sonores, fabriqués par outils/sons.py
+    - assets/sons/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

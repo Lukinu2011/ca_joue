@@ -21,6 +21,7 @@ import 'package:ca_joue/pages/Page_Calendrier.dart';
 import 'package:ca_joue/pages/Page_Pins.dart';
 import 'package:ca_joue/pages/pomme/Page_Pomme_game.dart';
 import 'package:ca_joue/theme/app_dimensions.dart';
+import 'package:ca_joue/theme/effets_sonores.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -91,6 +92,32 @@ void main() {
     expect(correspond('ICÔNES taille', ['Taille des icônes']), isTrue);
     expect(correspond('taille pomme', ['Taille des icônes']), isFalse);
     expect(correspond('', ['x']), isTrue);
+  });
+
+  testWidgets('Volume des effets sonores', (
+    tester,
+  ) async {
+    final joues = <Son>[];
+    Sons.sortie = joues.add;
+    addTearDown(() => Sons.sortie = null);
+    await demarrer(tester);
+    await toucher(tester, find.byIcon(Icons.settings));
+    final curseur = find.byType(Slider).first;
+    await tester.ensureVisible(curseur);
+    await tester.pumpAndSettle();
+    expect(Sons.volume, Sons.volumeInitial);
+    joues.clear();
+    await tester.drag(curseur, const Offset(600, 0));
+    await tester.pumpAndSettle();
+    expect(Sons.volume, Sons.volumeMax);
+    expect(joues, [Son.points], reason: 'exemple');
+    await capture(tester, 'y0_sons');
+    await tester.drag(curseur, const Offset(-600, 0));
+    await tester.pumpAndSettle();
+    expect(Sons.volume, 0);
+    expect(joues, hasLength(1));
+    expect(find.byIcon(Icons.volume_off), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('Un choix pour tous, puis jeu par jeu', (tester) async {
