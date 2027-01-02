@@ -838,6 +838,7 @@ class _Page_ParametreState extends State<Page_Parametre> {
   Widget _buildMenu(IconData icone, String titre, List<Widget> lignes) =>
       _buildCarte([
         ExpansionTile(
+          onExpansionChanged: Sons.deplier,
           key: PageStorageKey(titre),
           shape: const Border(),
           leading: Icon(icone),
@@ -847,6 +848,7 @@ class _Page_ParametreState extends State<Page_Parametre> {
       ]);
 
   Widget _buildMenuJeu(String mode) => ExpansionTile(
+    onExpansionChanged: Sons.deplier,
     key: PageStorageKey('jeu_$mode'),
     shape: const Border(),
     leading: const Icon(Icons.tune),

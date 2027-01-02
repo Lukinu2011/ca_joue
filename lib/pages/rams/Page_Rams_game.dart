@@ -36,6 +36,7 @@ import '../../widgets/icone_pomme.dart';
 import '../../widgets/jeu_equipes/ordre_atout.dart';
 import '../../widgets/jeu_equipes/saisie.dart';
 import '../../widgets/menu_partie.dart';
+import '../../widgets/page_partie.dart';
 import '../../widgets/messages.dart';
 import '../../widgets/pomme/classement.dart';
 import '../../widgets/rams/carte_joueur_rams.dart';
@@ -662,14 +663,17 @@ class _Page_Rams_gameState extends State<Page_Rams_game> {
   );
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    key: _cleScaffold,
-    drawer: PanneauHistoriqueRams(
-      noms: _noms,
-      tours: _tours,
-      penalite: _penalite,
+  Widget build(BuildContext context) => PagePartie(
+    cleScaffold: _cleScaffold,
+    child: Scaffold(
+      key: _cleScaffold,
+      drawer: PanneauHistoriqueRams(
+        noms: _noms,
+        tours: _tours,
+        penalite: _penalite,
+      ),
+      appBar: _buildBarre(),
+      body: SafeArea(child: _buildDisposition()),
     ),
-    appBar: _buildBarre(),
-    body: SafeArea(child: _buildDisposition()),
   );
 }

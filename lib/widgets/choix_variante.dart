@@ -16,6 +16,7 @@ import '../l10n/l10n_ext.dart';
 import '../models/variante.dart';
 import '../theme/app_dimensions.dart';
 import '../theme/app_typography.dart';
+import '../theme/effets_sonores.dart';
 import 'etiquette.dart';
 
 class ChoixVariante extends StatelessWidget {
@@ -32,6 +33,7 @@ class ChoixVariante extends StatelessWidget {
 
   Widget _buildListe(BuildContext context) => DropdownButton<Variante>(
     value: valeur,
+    onTap: () => Sons.deplier(true),
     isExpanded: true,
     itemHeight: null, // selon le contenu : nom et étiquette
     items: [

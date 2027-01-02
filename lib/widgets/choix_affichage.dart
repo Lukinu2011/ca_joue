@@ -16,6 +16,7 @@ import 'package:flutter/material.dart';
 import '../l10n/l10n_ext.dart';
 import '../models/affichage_jeu.dart';
 import '../theme/app_dimensions.dart';
+import '../theme/effets_sonores.dart';
 import 'icone_pomme.dart';
 
 class ListeDisposition extends StatelessWidget {
@@ -33,6 +34,7 @@ class ListeDisposition extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DropdownButton<Disposition>(
     value: valeur,
+    onTap: () => Sons.deplier(true),
     isExpanded: large,
     items: [
       for (final d in Disposition.values)
@@ -66,6 +68,7 @@ class ListeProgression extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DropdownButton<Progression>(
     value: valeur,
+    onTap: () => Sons.deplier(true),
     isExpanded: large,
     items: [
       for (final p in Progression.values)
@@ -99,6 +102,7 @@ class ListeSkinPomme extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DropdownButton<SkinPomme>(
     value: valeur,
+    onTap: () => Sons.deplier(true),
     isExpanded: large,
     items: [
       for (final s in SkinPomme.values)
@@ -137,6 +141,7 @@ class ListeVuePoints extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DropdownButton<bool>(
     value: barres,
+    onTap: () => Sons.deplier(true),
     isExpanded: large,
     items: [
       for (final b in [false, true])

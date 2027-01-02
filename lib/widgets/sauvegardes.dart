@@ -22,6 +22,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_dimensions.dart';
 import '../theme/app_theme.dart';
 import '../theme/app_typography.dart';
+import '../theme/effets_sonores.dart';
 import 'choix_variante.dart';
 import 'icone_pomme.dart';
 import 'messages.dart';
@@ -342,6 +343,7 @@ class _CarteSauvegarde extends StatelessWidget {
   );
 
   Widget _buildDetail(BuildContext context) => ExpansionTile(
+    onExpansionChanged: Sons.deplier,
     shape: const Border(),
     dense: true,
     showTrailingIcon: false,

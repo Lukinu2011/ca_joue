@@ -22,6 +22,7 @@ import '../models/couleur_carte.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_dimensions.dart';
 import '../theme/app_theme.dart';
+import '../theme/effets_sonores.dart';
 
 String nomCouleur(AppLocalizations l, CouleurCarte couleur) {
   final allemandes = AffichageJeu.cartesAllemandes;
@@ -115,7 +116,10 @@ class ChoixCouleur extends StatelessWidget {
             shape: forme,
             clipBehavior: Clip.antiAlias,
             child: InkWell(
-              onTap: () => onChoix(active ? null : couleur),
+              onTap: () {
+                Sons.jouer(Son.jeu);
+                onChoix(active ? null : couleur);
+              },
               child: SizedBox(
                 height: AppSizes.boutonCouleur,
                 child: Center(

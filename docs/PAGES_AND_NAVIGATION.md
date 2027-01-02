@@ -46,6 +46,8 @@ Page_Regles : ouverte depuis les 4 pages de préparation et les 4 parties
 
 ## Navigations
 
+On ne quitte une partie que par le menu « ☰ » ou la fenêtre de fin : glisser depuis le bord ouvre l'historique, et le bouton retour ferme seulement ce qui est ouvert (`widgets/page_partie.dart`).
+
 | Depuis | Vers | Déclencheur | Paramètres | Retour |
 |---|---|---|---|---|
 | Accueil | Paramètres | icône ⚙ | `actuelTheme`, `actuelLocale`, `egaliteraobjectif` et les 3 callbacks `on…Changed` | callbacks |

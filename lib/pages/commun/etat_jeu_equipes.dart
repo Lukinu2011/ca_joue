@@ -61,6 +61,7 @@ import '../../widgets/choix_variante.dart';
 import '../../widgets/etiquette.dart';
 import '../../widgets/confirmation.dart';
 import '../../widgets/couleurs_cartes.dart';
+import '../../widgets/page_partie.dart';
 import '../../widgets/jeu_equipes/annonces_dialogues.dart';
 import '../../widgets/jeu_equipes/apercu_partie.dart';
 import '../../widgets/jeu_equipes/choix_joueur.dart';
@@ -1502,12 +1503,10 @@ abstract class EtatJeuEquipes<T extends StatefulWidget> extends State<T> {
 
   @override
   Widget build(BuildContext context) {
-    // Le bouton retour ferme d'abord les panneaux d'annonces
-    return PopScope(
-      canPop: _panneaux.isEmpty,
-      onPopInvokedWithResult: (parti, _) {
-        if (!parti) setState(_panneaux.clear);
-      },
+    // Le bouton retour ferme les panneaux d'annonces
+    return PagePartie(
+      cleScaffold: _cleScaffold,
+      onRetour: () => setState(_panneaux.clear),
       child: Scaffold(
         key: _cleScaffold,
         onDrawerChanged: (ouvert) {

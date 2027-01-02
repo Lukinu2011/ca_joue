@@ -19,12 +19,10 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/app_typography.dart';
+import '../../theme/effets_sonores.dart';
 
-typedef ChoixAnnonce = void Function(
-  BuildContext dialogue,
-  String cle,
-  double points,
-);
+typedef ChoixAnnonce =
+    void Function(BuildContext dialogue, String cle, double points);
 
 Widget _boutonAnnonce(
   BuildContext context,
@@ -36,7 +34,12 @@ Widget _boutonAnnonce(
     style: context.boutons.annonce.merge(
       ElevatedButton.styleFrom(minimumSize: const Size.fromHeight(44)),
     ),
-    onPressed: onTap,
+    onPressed: onTap == null
+        ? null
+        : () {
+            Sons.jouer(Son.jeu);
+            onTap();
+          },
     child: FittedBox(
       fit: BoxFit.scaleDown,
       child: Text(libelle, style: AppTypography.buttonLarge),
@@ -50,6 +53,7 @@ Widget _groupeAnnonces(String titre, List<Widget> boutons) => Padding(
     borderRadius: BorderRadius.circular(AppRadius.md),
     elevation: AppElevation.haute,
     child: ExpansionTile(
+      onExpansionChanged: Sons.deplier,
       title: Text(titre),
       shape: const Border(),
       childrenPadding: const EdgeInsets.all(AppSpacing.lg),

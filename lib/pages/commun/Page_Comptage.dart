@@ -24,6 +24,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/app_typography.dart';
+import '../../theme/effets_sonores.dart';
 import '../../widgets/barre_app.dart';
 import '../../widgets/carte_a_jouer.dart';
 import '../../widgets/couleurs_cartes.dart';
@@ -166,7 +167,10 @@ class _Page_ComptageState extends State<Page_Comptage> {
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-          onTap: () => setState(() => _comptage.basculer(carte, _choisi)),
+          onTap: () {
+            Sons.jouer(Son.jeu);
+            setState(() => _comptage.basculer(carte, _choisi));
+          },
           child: Column(
             children: [
               Expanded(child: FaceCarte(carte)),
@@ -294,7 +298,10 @@ class _Page_ComptageState extends State<Page_Comptage> {
         side: BorderSide(color: teinte, width: _choisi == p.cle ? 4 : 1),
       ),
       child: InkWell(
-        onTap: () => setState(() => _choisi = p.cle),
+        onTap: () {
+          Sons.jouer(Son.jeu);
+          setState(() => _choisi = p.cle);
+        },
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.sm),
           child: Column(

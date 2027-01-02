@@ -48,6 +48,7 @@ import '../../widgets/couleurs_cartes.dart';
 import '../../widgets/jeu_equipes/ordre_atout.dart';
 import '../../widgets/jeu_equipes/saisie.dart';
 import '../../widgets/menu_partie.dart';
+import '../../widgets/page_partie.dart';
 import '../../widgets/messages.dart';
 import '../../widgets/pomme/apercu_pomme.dart';
 import '../../widgets/pins_joueur.dart';
@@ -1058,10 +1059,13 @@ class _Page_Pomme_gameState extends State<Page_Pomme_game> {
   );
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    key: _cleScaffold,
-    drawer: _buildPanneau(),
-    appBar: _buildBarre(),
-    body: SafeArea(child: _buildDisposition()),
+  Widget build(BuildContext context) => PagePartie(
+    cleScaffold: _cleScaffold,
+    child: Scaffold(
+      key: _cleScaffold,
+      drawer: _buildPanneau(),
+      appBar: _buildBarre(),
+      body: SafeArea(child: _buildDisposition()),
+    ),
   );
 }

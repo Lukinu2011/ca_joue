@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/l10n_ext.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_typography.dart';
+import '../../theme/effets_sonores.dart';
 
 class BoutonBlindPrise extends StatelessWidget {
   final List<String>? noms; // vide : personne ; null : pas indiqué
@@ -33,7 +34,12 @@ class BoutonBlindPrise extends StatelessWidget {
       final n => l.blindprisepar(n.join(', ')),
     };
     return OutlinedButton(
-      onPressed: onPressed,
+      onPressed: onPressed == null
+          ? null
+          : () {
+              Sons.jouer(Son.jeu);
+              onPressed!();
+            },
       style: OutlinedButton.styleFrom(
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
       ),
@@ -84,6 +90,7 @@ class _DialogueBlindPriseState extends State<_DialogueBlindPrise> {
 
   /// Un seul joueur possible : le toucher suffit.
   void _toucher(String cle) {
+    Sons.jouer(Son.jeu);
     if (!widget.multiple) return _fermer({cle});
     setState(() {
       if (!_choisis.remove(cle)) _choisis.add(cle);
@@ -128,7 +135,10 @@ class _DialogueBlindPriseState extends State<_DialogueBlindPrise> {
               selected: widget.choisis?.isEmpty ?? false,
               leading: const Icon(Icons.block),
               title: Text(l.personne, style: AppTypography.subtitle),
-              onTap: () => _fermer({}),
+              onTap: () {
+                Sons.jouer(Son.jeu);
+                _fermer({});
+              },
             ),
           ],
         ),

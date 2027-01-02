@@ -17,6 +17,7 @@ import '../../l10n/l10n_ext.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/app_typography.dart';
+import '../../theme/effets_sonores.dart';
 import '../pins_joueur.dart';
 import 'ordre_atout.dart';
 import 'saisie.dart';
@@ -169,7 +170,10 @@ class MoitieEquipe extends StatelessWidget {
   );
 
   Widget _buildBoutonAnnonces(BuildContext context) => ElevatedButton(
-    onPressed: onAnnonces,
+    onPressed: () {
+      Sons.jouer(Son.jeu);
+      onAnnonces();
+    },
     style: context.boutons.annonce.merge(
       ElevatedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
     ),

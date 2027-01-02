@@ -9,12 +9,16 @@ import 'package:ca_joue/l10n/l10n_ext.dart';
 import 'package:ca_joue/pages/pomme/Page_Pomme_game.dart';
 import 'package:ca_joue/theme/app_theme.dart';
 import 'package:ca_joue/theme/effets_sonores.dart';
+import 'package:ca_joue/widgets/couleurs_cartes.dart';
+import 'package:ca_joue/widgets/page_partie.dart';
 import 'package:ca_joue/widgets/pomme/carte_joueur.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'adaptation_ecran_test.dart' show pages;
 
 void main() {
   late Directory dossier;
@@ -115,5 +119,93 @@ void main() {
     await faire(carte.first.onPoint);
     await faire(carte.first.onPoint); // objectif atteint
     expect(joues, [Son.points, Son.pomme, Son.points, Son.victoire]);
+  });
+
+  testWidgets('On ne quitte pas une partie par le bord ni par retour', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    tester.binding.defaultBinaryMessenger.setMockMessageHandler(
+      'dev.flutter.pigeon.wakelock_plus_platform_interface'
+      '.WakelockPlusApi.toggle',
+      (_) async => const StandardMessageCodec().encodeMessage([null]),
+    );
+    await tester.runAsync(() => Sons.definirVolume(50));
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: construireTheme(palettesThemes[ThemeApp.clair]!),
+        locale: const Locale('fr'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const SizedBox(),
+      ),
+    );
+    final nav = tester.state<NavigatorState>(find.byType(Navigator));
+    Future<void> glisser() async {
+      final doigt = await tester.startGesture(const Offset(5, 300));
+      for (var i = 0; i < 10; i++) {
+        await doigt.moveBy(const Offset(60, 0));
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      await doigt.up();
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> retour() async {
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+    }
+
+    // Le même geste quitte bien une page ordinaire
+    nav.push(MaterialPageRoute<void>(builder: (_) => const Scaffold()));
+    await tester.pumpAndSettle();
+    await glisser();
+    expect(find.byType(Scaffold), findsNothing);
+
+    for (final nom in ['jass_jeu', 'rams_jeu', 'pomme_jeu']) {
+      nav.push(
+        MaterialPageRoute<void>(
+          builder: (_) =>
+              pages[nom]?.call() ??
+              const Page_Pomme_game(
+                nompartie: 'Test',
+                objectif: '7',
+                joueurs: [
+                  {'id': 'invite_1', 'nom': 'Jo'},
+                  {'id': 'invite_2', 'nom': 'Lou'},
+                ],
+              ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final page = find.byType(PagePartie);
+      await glisser(); // ouvre l'historique
+      expect(page, findsOneWidget, reason: nom);
+      await retour(); // le ferme
+      expect(find.byType(Drawer), findsNothing, reason: nom);
+      await retour();
+      expect(page, findsOneWidget, reason: nom);
+
+      joues.clear();
+      await tester.tap(find.byIcon(Icons.menu));
+      await tester.pumpAndSettle();
+      expect(joues, [Son.menuOuvert], reason: nom);
+      await retour(); // ferme le menu
+      expect(page, findsOneWidget, reason: nom);
+      if (nom == 'jass_jeu') {
+        joues.clear();
+        await tester.tap(find.byType(SymboleCouleur).first);
+        await tester.pumpAndSettle();
+        expect(joues, [Son.jeu]);
+        await tester.tap(find.text('Graphique'));
+        await tester.pumpAndSettle();
+        expect(joues, [Son.jeu, Son.bouton]);
+        nav.pop();
+        await tester.pumpAndSettle();
+      }
+      nav.popUntil((r) => r.isFirst); // comme « Quitter »
+      await tester.pumpAndSettle();
+      expect(page, findsNothing, reason: nom);
+    }
   });
 }

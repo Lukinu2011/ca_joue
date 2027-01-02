@@ -19,6 +19,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/app_typography.dart';
+import '../../theme/effets_sonores.dart';
 import '../boutons.dart';
 import '../pins_joueur.dart';
 import 'ordre_atout.dart';
@@ -127,6 +128,11 @@ class _CarteEquipeState extends State<CarteEquipe> {
     );
   }
 
+  void _basculer() {
+    setState(() => _ouvert = !_ouvert);
+    Sons.deplier(_ouvert);
+  }
+
   Widget _buildCarte() => TapRegion(
     onTapOutside: (_) => _fermer(),
     child: Material(
@@ -139,7 +145,7 @@ class _CarteEquipeState extends State<CarteEquipe> {
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: _depliable ? () => setState(() => _ouvert = !_ouvert) : null,
+        onTap: _depliable ? _basculer : null,
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.lg,
@@ -250,7 +256,10 @@ class ZoneAnnonces extends StatelessWidget {
 
   Widget _buildBouton(BuildContext context, int equipe) => Expanded(
     child: Appui(child: ElevatedButton(
-      onPressed: () => onAnnonce(equipe),
+      onPressed: () {
+        Sons.jouer(Son.jeu);
+        onAnnonce(equipe);
+      },
       style: context.boutons.annonce.merge(
         ElevatedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
       ),
@@ -292,7 +301,10 @@ class BoutonDernierPli extends StatelessWidget {
     return Semantics(
       selected: choisi,
       child: OutlinedButton(
-        onPressed: onPressed,
+        onPressed: () {
+          Sons.jouer(Son.jeu);
+          onPressed();
+        },
         style: OutlinedButton.styleFrom(
           minimumSize: const Size(0, AppSizes.boutonCouleur),
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),

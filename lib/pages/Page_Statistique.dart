@@ -36,6 +36,7 @@ import '../models/variante.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_dimensions.dart';
 import '../theme/app_typography.dart';
+import '../theme/effets_sonores.dart';
 import '../theme/retour_haptique.dart';
 import '../widgets/choix_variante.dart';
 import 'Page_Calendrier.dart';
@@ -2116,6 +2117,7 @@ class _CarteJoueur extends StatelessWidget {
         // Annule le padding interne de surbrillance de ListTile
         data: Theme.of(context).copyWith(dividerColor: AppColors.transparent),
         child: ExpansionTile(
+          onExpansionChanged: Sons.deplier,
           childrenPadding: EdgeInsets.zero,
           tilePadding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.md,
@@ -2552,6 +2554,7 @@ class _CartePartieStat extends StatelessWidget {
         vertical: AppSpacing.xs,
       ),
       child: ExpansionTile(
+        onExpansionChanged: Sons.deplier,
         shape: const Border(),
         title: Text(
           '${titre ?? '${context.l10n.partie} ${index + 1}'} · $resultat',
@@ -2989,6 +2992,7 @@ class _CartePartieEnregistree extends StatelessWidget {
       child: Theme(
         data: Theme.of(context).copyWith(dividerColor: AppColors.transparent),
         child: ExpansionTile(
+          onExpansionChanged: Sons.deplier,
           tilePadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
           shape: const Border(),
           title: Row(
@@ -3135,6 +3139,7 @@ class _SectionDepliable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ExpansionTile(
+      onExpansionChanged: Sons.deplier,
       tilePadding: EdgeInsets.zero,
       initiallyExpanded: ouverteInitialement,
       title: Text(titre),

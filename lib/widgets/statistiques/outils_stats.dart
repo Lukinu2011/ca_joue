@@ -15,6 +15,7 @@ import '../../models/periode.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/app_typography.dart';
+import '../../theme/effets_sonores.dart';
 import '../boutons.dart';
 import '../champ_recherche.dart';
 
@@ -138,6 +139,7 @@ class MenuStats<T> extends StatelessWidget {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadius.lg),
         ),
+        onOpened: () => Sons.deplier(true),
         onSelected: onChoix,
         itemBuilder: (context) => [
           for (final ligne in lignes) ...[

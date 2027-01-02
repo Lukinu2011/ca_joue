@@ -17,6 +17,7 @@ import 'package:flutter/services.dart';
 import '../l10n/l10n_ext.dart';
 import '../theme/app_dimensions.dart';
 import '../theme/app_typography.dart';
+import '../theme/effets_sonores.dart';
 import '../theme/retour_haptique.dart';
 
 class Reglage {
@@ -148,6 +149,7 @@ class LigneChoix<T> extends StatelessWidget {
   Widget build(BuildContext context) => PopupMenuButton<int>(
     tooltip: '',
     enabled: actif,
+    onOpened: () => Sons.deplier(true),
     position: PopupMenuPosition.under,
     // Les positions : une valeur null fermerait le menu sans rien choisir
     onSelected: (i) => onChoix(valeurs[i]),

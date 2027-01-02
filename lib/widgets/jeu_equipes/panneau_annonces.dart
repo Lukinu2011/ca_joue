@@ -21,6 +21,7 @@ import '../../models/annonces.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/app_typography.dart';
+import '../../theme/effets_sonores.dart';
 
 class PanneauAnnoncesEquipe extends StatelessWidget {
   final String nomEquipe;
@@ -167,7 +168,12 @@ class PanneauAnnoncesEquipe extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         ).merge(context.boutons.annonce),
-        onPressed: bloque || dejaPrise ? null : () => onChoix(cle),
+        onPressed: bloque || dejaPrise
+            ? null
+            : () {
+                Sons.jouer(Son.jeu);
+                onChoix(cle);
+              },
         child: FittedBox(
           fit: BoxFit.scaleDown,
           child: Text(

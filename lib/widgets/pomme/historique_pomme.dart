@@ -16,6 +16,7 @@ import '../../models/ordre_blind.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_typography.dart';
+import '../../theme/effets_sonores.dart';
 import '../couleurs_cartes.dart';
 import '../historique_joueurs.dart';
 import '../icone_pomme.dart';
@@ -131,6 +132,7 @@ class ListeToursPomme extends StatelessWidget {
       ),
       clipBehavior: Clip.antiAlias,
       child: ExpansionTile(
+        onExpansionChanged: Sons.deplier,
         shape: const Border(),
         title: Row(
           children: [

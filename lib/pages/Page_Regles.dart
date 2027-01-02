@@ -18,6 +18,7 @@ import '../models/regles_jeu.dart';
 import '../models/variante.dart';
 import '../theme/app_dimensions.dart';
 import '../theme/app_typography.dart';
+import '../theme/effets_sonores.dart';
 import '../widgets/barre_app.dart';
 import '../widgets/choix_variante.dart';
 
@@ -91,6 +92,7 @@ class Page_Regles extends StatelessWidget {
     clipBehavior: Clip.antiAlias,
     margin: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
     child: ExpansionTile(
+      onExpansionChanged: Sons.deplier,
       shape: const Border(),
       title: Text(variante.titre(l), style: AppTypography.subtitle),
       subtitle: Align(

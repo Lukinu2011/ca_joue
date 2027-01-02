@@ -15,6 +15,7 @@ import '../../models/affichage_jeu.dart';
 import '../../models/rams.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_typography.dart';
+import '../../theme/effets_sonores.dart';
 import '../carte_progression.dart';
 import '../icone_pomme.dart';
 import '../jeu_equipes/ordre_atout.dart';
@@ -129,7 +130,10 @@ class CarteJoueurRams extends StatelessWidget {
             selected: blindPrise,
             visualDensity: VisualDensity.compact,
             materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            onSelected: (_) => onBlind!(),
+            onSelected: (_) {
+              Sons.jouer(Son.jeu);
+              onBlind!();
+            },
           ),
       ],
     );
@@ -196,7 +200,12 @@ class ChoixPlis extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadius.md),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-          onTap: possible ? () => onChoix(valeur) : null,
+          onTap: possible
+              ? () {
+                  Sons.jouer(Son.jeu);
+                  onChoix(valeur);
+                }
+              : null,
           child: SizedBox(
             height: AppSizes.boutonCouleur,
             child: Center(

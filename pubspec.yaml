@@ -76,7 +76,7 @@ flutter:
   assets:
     - assets/cartes/romandes/
     - assets/cartes/alemaniques/
-    # Effets sonores, fabriqués par outils/sons.py
+    # Effets sonores, préparés par outils/sons.py
     - assets/sons/
 
   # An image asset can refer to one or more resolution-specific "variants", see

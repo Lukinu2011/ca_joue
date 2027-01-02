@@ -18,6 +18,7 @@ import '../../models/entree_point.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_dimensions.dart';
 import '../../theme/app_typography.dart';
+import '../../theme/effets_sonores.dart';
 import '../couleurs_cartes.dart';
 import '../etiquette.dart';
 
@@ -191,6 +192,7 @@ class CarteTour extends StatelessWidget {
         vertical: AppSpacing.xs,
       ),
       child: ExpansionTile(
+        onExpansionChanged: Sons.deplier,
         shape: const Border(),
         title: Row(
           children: [

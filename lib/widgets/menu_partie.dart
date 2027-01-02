@@ -15,6 +15,7 @@ import '../models/affichage_jeu.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_dimensions.dart';
 import '../theme/app_typography.dart';
+import '../theme/effets_sonores.dart';
 import 'choix_affichage.dart';
 
 class MenuPartie extends StatelessWidget {
@@ -171,6 +172,7 @@ class MenuPartie extends StatelessWidget {
     return PopupMenuButton<VoidCallback>(
       icon: const Icon(Icons.menu),
       tooltip: l.menu,
+      onOpened: () => Sons.deplier(true),
       onSelected: (action) => action(),
       itemBuilder: (_) => [
         _entree(
@@ -276,7 +278,10 @@ class _SousMenuState extends State<_SousMenu> {
   bool _ouvert = false;
 
   Widget _buildEntete() => InkWell(
-    onTap: () => setState(() => _ouvert = !_ouvert),
+    onTap: () {
+      setState(() => _ouvert = !_ouvert);
+      Sons.deplier(_ouvert);
+    },
     child: Container(
       constraints: BoxConstraints(minHeight: widget.height),
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),

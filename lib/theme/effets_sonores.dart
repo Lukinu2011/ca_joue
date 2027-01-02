@@ -5,10 +5,11 @@
 ///  - Son : les sons, du moins au plus important.
 ///  - Sons.volume / definirVolume() : réglage en % (Hive `settings_box`).
 ///  - Sons.preparer() : charge les sons au démarrage.
+///  - Sons.deplier() : menu ou liste qui s'ouvre ou se ferme.
 ///  - Sons.jouer() : joue un son ; un seul par action, le plus important.
 ///
 /// Les boutons sonnent par l'encre du thème (`EncreHaptique`). Fichiers
-/// assets/sons/ fabriqués par outils/sons.py.
+/// assets/sons/ préparés par outils/sons.py depuis des sons libres (CC0).
 /// ============================================================================
 library;
 
@@ -20,9 +21,14 @@ import 'package:hive_flutter/hive_flutter.dart';
 
 /// Chaque nom est celui d'un fichier. ORDRE : valider un pli appuie sur un
 /// bouton, ajoute des points et peut faire gagner ; seul le dernier s'entend.
+/// bouton : tous les boutons sans son à eux. jeu : boutons qui font avancer la
+/// partie (atout, annonces, plis, blind).
 enum Son {
   bouton,
+  menuFerme,
+  menuOuvert,
   interrupteur,
+  jeu,
   tour,
   annulation,
   pomme,
@@ -87,6 +93,9 @@ abstract final class Sons {
       debugPrint('Son ${son.name} : $e');
     }
   }
+
+  static void deplier(bool ouvert) =>
+      jouer(ouvert ? Son.menuOuvert : Son.menuFerme);
 
   /// Attend la fin de l'action en cours pour ne garder qu'un son.
   static void jouer(Son son) {
